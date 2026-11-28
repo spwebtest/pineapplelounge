@@ -15,5 +15,9 @@
       "Record the challenge, round scores and memorable moments."
     ]
   },
-  "results": []
+  "results": [],
+  "players": [],
+  "teams": [],
+  "matches": [],
+  "milestones": []
 }
