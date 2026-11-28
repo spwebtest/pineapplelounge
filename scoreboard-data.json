@@ -1,0 +1,19 @@
+{
+  "deal": {
+    "name": "Deal or No Deal",
+    "icon": "💼",
+    "unit": "money",
+    "facts": [
+      "Record the chosen box, actual box value, banker offers and final decision."
+    ]
+  },
+  "showdown": {
+    "name": "Showdown Saturday",
+    "icon": "⚔️",
+    "unit": "points",
+    "facts": [
+      "Record the challenge, round scores and memorable moments."
+    ]
+  },
+  "results": []
+}
