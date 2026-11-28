@@ -483,3 +483,19 @@ These are proposed operating rules, not records of completed games.
 - **The Forbidden Word:** Announce one word to avoid in normal chat. Members playfully catch each other using it; no compulsory scoring or elimination.
 - **Describe It:** Clue setter chooses an object and forbidden associated words. Describe without using them; first correct guess sets next challenge.
 - **Showdown Saturday variations:** Popular-choice polls remain the established format. Battle of the Best is a knockout variation using 8 or 16 choices in head-to-head polls; winners advance. Ranking and majority-match predictions are further planned variants. Set poll closing and tie handling before play.
+
+## Sunday Storytime
+
+**Hosting:** Self-running · **Duration:** All day · **Status:** Approved — awaiting trial.
+
+### Classic story chain
+Members continue a ridiculous fictional story one sentence at a time.
+
+### Pineapple Drama — soap opera edition
+1. Invent a funny fictional soap opera storyline featuring Pineapple members.
+2. Tag members as characters; participation is voluntary.
+3. Tagged members can continue the plot, add a twist or introduce another character.
+4. Anyone can start a new storyline at any time; multiple plots can run independently.
+5. Keep it fictional, light-hearted and respectful; avoid real allegations or personal information.
+
+No scoring, judging or host intervention is required. Members keep the drama going themselves.
