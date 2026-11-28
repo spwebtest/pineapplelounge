@@ -4,12 +4,20 @@ Admin reference — share individual game links privately with approved guest ho
 
 [Back to Master Games](PINEAPPLE_MASTER_GAMES.md)
 
+## Admin shortcuts
+
+[Host Games Area](https://thepineapplelounge.co.uk/hidden-games.html) — unlisted; the public homepage link has been removed. Share individual game links rather than this directory with guest hosts.
+
+[Public Deal or No Deal](https://thepineapplelounge.co.uk/deal-or-no-deal.html?v=10) — casual play, separate from official records.
+
+## Guest host game links
+
 | Game | Shareable link | Hosting notes |
 |---|---|---|
 | Pineapple Fortunes | [Open game](https://thepineapplelounge.co.uk/pineapple-fortunes.html) | Prepare survey questions and answers; use host and presentation controls. |
 | Pineapple Catchphrase | [Open game](https://thepineapplelounge.co.uk/pineapple-catchphrase.html) | Prepare picture or video clues and track scores. |
 | The Missing Notes | [Guest edition](https://thepineapplelounge.co.uk/the-missing-notes-guest.html?v=2) | Guest PIN required; send separately. |
-| Deal or No Deal | [Open game](https://thepineapplelounge.co.uk/deal-or-no-deal-host.html?v=1) | Open Presentation in the same browser; copy results at the end. New version requires practice testing. |
+| Deal or No Deal | [Open game](https://thepineapplelounge.co.uk/deal-or-no-deal-host.html?v=6) | Six editions including Christmas, 120 prepared allocations, random or custom allocations, and copyable results. No separate presentation mode. Practice testing recommended. |
 
 ## After the game
 Send the organiser the game date, gamer tags or team names where applicable, final results and memorable moments for the Games Archive. Whole-group games use The Pineapple Lounge.
