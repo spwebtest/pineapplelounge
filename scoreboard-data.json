@@ -15,7 +15,73 @@
       "Record the challenge, round scores and memorable moments."
     ]
   },
-  "results": [],
+  "results": [
+    {
+      "game": "deal",
+      "mode": "Group",
+      "name": "The Pineapple Lounge",
+      "title": "Game 1",
+      "date": "2026-09-29",
+      "score": 50000,
+      "notes": "Swapped Box 8 for Box 17.",
+      "details": {
+        "Final banker offer": "£21,000",
+        "Winner": "The Pineapple Lounge"
+      }
+    },
+    {
+      "game": "deal",
+      "mode": "Group",
+      "name": "The Pineapple Lounge",
+      "title": "Game 2",
+      "date": "2026-10-06",
+      "score": 5000,
+      "notes": "Swapped Box 17 for Box 15.",
+      "details": {
+        "Final banker offer": "£55,000",
+        "Winner": "Banker"
+      }
+    },
+    {
+      "game": "deal",
+      "mode": "Group",
+      "name": "The Pineapple Lounge",
+      "title": "Game 3",
+      "date": "",
+      "score": 125000,
+      "notes": "Box 13 delivered the biggest win.",
+      "details": {
+        "Final banker offer": "£52,000",
+        "Winner": "The Pineapple Lounge"
+      }
+    },
+    {
+      "game": "deal",
+      "mode": "Group",
+      "name": "The Pineapple Lounge",
+      "title": "Game 4",
+      "date": "",
+      "score": 5000,
+      "notes": "Second £5,000 win.",
+      "details": {
+        "Final banker offer": "£2,200",
+        "Winner": "The Pineapple Lounge"
+      }
+    },
+    {
+      "game": "deal",
+      "mode": "Group",
+      "name": "The Pineapple Lounge",
+      "title": "Game 5",
+      "date": "",
+      "score": 100000,
+      "notes": "Kept Box 15.",
+      "details": {
+        "Final banker offer": "£55,000",
+        "Winner": "The Pineapple Lounge"
+      }
+    }
+  ],
   "players": [],
   "teams": [],
   "matches": [],
