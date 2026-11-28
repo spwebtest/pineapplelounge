@@ -85,5 +85,21 @@
   "players": [],
   "teams": [],
   "matches": [],
-  "milestones": []
+  "milestones": [
+    {
+      "game": "million",
+      "mode": "Individuals",
+      "date": "2026-11-25",
+      "title": "Qualifying round",
+      "notes": "12 players qualified. Final results not yet recorded."
+    }
+  ],
+  "million": {
+    "name": "The Million Pound Question",
+    "icon": "💷",
+    "unit": "money",
+    "facts": [
+      "Track virtual winnings, highest question reached, lifelines if recorded and memorable moments."
+    ]
+  }
 }
