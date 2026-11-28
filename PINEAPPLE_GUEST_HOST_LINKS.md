@@ -10,6 +10,15 @@ Admin reference — share individual game links privately with approved guest ho
 
 [Public Deal or No Deal](https://thepineapplelounge.co.uk/deal-or-no-deal.html?v=10) — casual play, separate from official records.
 
+## My host games — organiser access
+
+| Game | My host version |
+|---|---|
+| The Missing Notes | [Original host edition](https://thepineapplelounge.co.uk/the-missing-notes.html?v=18) — unlock via Host Games area if prompted. |
+| Deal or No Deal | [Host edition](https://thepineapplelounge.co.uk/deal-or-no-deal-host.html?v=6) |
+| Pineapple Fortunes | [Host game](https://thepineapplelounge.co.uk/pineapple-fortunes.html) |
+| Pineapple Catchphrase | [Host game](https://thepineapplelounge.co.uk/pineapple-catchphrase.html) |
+
 ## Guest host game links
 
 | Game | Shareable link | Hosting notes |
