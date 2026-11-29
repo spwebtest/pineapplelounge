@@ -117,6 +117,12 @@
       "gamerTag": "Toxic Tinkerbell",
       "avatar": "assets/avatars/toxictinkerbell.jpg",
       "archived": false
+    },
+    {
+      "id": "p-ae7963b6-4a69-43fb-960c-c79bc4c0ef65",
+      "gamerTag": "Curvy Chaos",
+      "avatar": "assets/avatars/curvychaos.jpg",
+      "archived": false
     }
   ]
 }
