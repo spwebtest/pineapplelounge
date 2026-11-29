@@ -323,3 +323,6 @@ A rolling eight-day plan around the organiser’s four-on, four-off 7–7 shifts
 - First real avatar: Hunkwithatrunk linked to existing hunkwithatruk.jpg (filename typo); replaces QuizKoala in demo, retaining fictional answers. Live reveal not independently verified.
 - Outstanding: stable-ID public-safe member directory, searchable member picker, gallery, automatic avatar lookup across games and scoreboards, Google Forms/CSV import, expanded question bank and improved audio. No real questionnaire data in public repository.
 - Hosted-game standard: bottom Return to Host control, preserve progress, no host controls or spoilers on presentation screens; audit older games for compliance.
+
+### Member directory prototype
+- [Member Directory](https://thepineapplelounge.co.uk/member-directory.html) — searchable public-safe avatar gallery; first confirmed profile only. Data: `assets/members.json`, stable member IDs, gamer tags and approved avatar paths. No real names or Telegram handles. Remaining: populate approved gamer tags, connect uploader and games to directory, verify live deployment.
