@@ -89,7 +89,8 @@
     {
       "id": "p011",
       "gamerTag": "Silver Fox",
-      "avatar": null
+      "avatar": "assets/avatars/p011.jpg",
+      "archived": false
     }
   ]
 }
