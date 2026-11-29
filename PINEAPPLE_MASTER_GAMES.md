@@ -332,3 +332,6 @@ A rolling eight-day plan around the organiser’s four-on, four-off 7–7 shifts
 
 ### Member Manager
 - [Member Manager](https://thepineapplelounge.co.uk/member-manager.html): add/edit gamer tags, stable IDs, replace/link/remove avatars, archive members. Private names stored locally in browser only, not GitHub. Restricted session token required. Archived entries excluded from gallery and uploader. Live testing pending; Match Lab still uses demo profiles and name-based lookup, stable-ID game integration pending.
+
+### Team Manager
+- [Team Manager](https://thepineapplelounge.co.uk/team-manager.html) uses `assets/teams.json`, stable team IDs and member IDs, names, colours, logos, captains, temporary/permanent status and archiving. Random balanced teams use all active members with preview and explicit save. Shared same-tab token session. Public team metadata and logos only; no private names. Live testing and game/scoreboard integration pending. Older games unchanged.
