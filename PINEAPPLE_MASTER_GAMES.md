@@ -315,3 +315,11 @@ A rolling eight-day plan around the organiser’s four-on, four-off 7–7 shifts
 - **[🍍 Hot Seat Form Responses — Bookings & Curation](https://docs.google.com/spreadsheets/d/1tknIw-TFhg-puXaJatWxRrKRc-CiW20wQFkWfiD-Tdw/edit?usp=drivesdk)** — admin response spreadsheet; access subject to Google Drive permissions.
 
 - **[🍍 Games Feedback Form Responses](https://docs.google.com/spreadsheets/d/1Ac3bwCr124U5RJ1E9CHZ9Ai8OLKTClguEkiizi18L0A/edit?usp=drivesdk)** — admin spreadsheet for reviewing member feedback; access subject to Google Drive permissions.
+
+## Match Lab and avatar tools — 29 November 2026
+
+- [Match Lab](https://thepineapplelounge.co.uk/pineapple-match-lab.html) — six prototype games: Mystery Member, Your Perfect Match, Sisters from Another Mister, Brothers from Another Mother, Opposites Attract and My Nemesis. Fictional answers only; 18 questions, weighted matching, individual/group modes, private host preview, manual presentation reveals, replay and optional prototype sounds. Mobile-first; preserve existing website design.
+- [Avatar Manager](https://thepineapplelounge.co.uk/avatar-manager.html) — working upload confirmed by host; square 512px JPEG, centre crop, circular preview, manual gamer tag entry, restricted GitHub token entered per session. Never share tokens or commit them. [Avatar files](https://github.com/spwebtest/pineapplelounge/tree/main/assets/avatars) are public; upload approved images only.
+- First real avatar: Hunkwithatrunk linked to existing hunkwithatruk.jpg (filename typo); replaces QuizKoala in demo, retaining fictional answers. Live reveal not independently verified.
+- Outstanding: stable-ID public-safe member directory, searchable member picker, gallery, automatic avatar lookup across games and scoreboards, Google Forms/CSV import, expanded question bank and improved audio. No real questionnaire data in public repository.
+- Hosted-game standard: bottom Return to Host control, preserve progress, no host controls or spoilers on presentation screens; audit older games for compliance.
