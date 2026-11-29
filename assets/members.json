@@ -19,7 +19,8 @@
     {
       "id": "p004",
       "gamerTag": "SOGGYFORESKIN",
-      "avatar": null
+      "avatar": "assets/avatars/soggyforeskin.jpg",
+      "archived": false
     },
     {
       "id": "p006",
