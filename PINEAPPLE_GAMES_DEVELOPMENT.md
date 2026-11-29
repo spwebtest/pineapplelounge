@@ -38,3 +38,6 @@ Gamer tags and member-created avatars: optional centrally maintained public-safe
 
 ### Member directory prototype
 - [Member Directory](https://thepineapplelounge.co.uk/member-directory.html) — searchable public-safe avatar gallery; first confirmed profile only. Data: `assets/members.json`, stable member IDs, gamer tags and approved avatar paths. No real names or Telegram handles. Remaining: populate approved gamer tags, connect uploader and games to directory, verify live deployment.
+
+### Avatar integration update
+- Directory populated with 16 confirmed gamer tags, one linked avatar. Searchable gallery and uploader member picker implemented. New uploads use stable member IDs and update the directory via GitHub API; existing avatar path preserved. Match Lab resolves avatars from directory for matching demo names; real member questionnaires remain pending. Enlarged Mystery Member and paired reveals, tap-to-enlarge image preview. Live tests pending for latest changes. Scoreboards, question bank and CSV import remain outstanding.
