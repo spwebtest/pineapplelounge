@@ -200,6 +200,14 @@ Post a prompt. Each reply must be **one word**. No scoring required.
 ### Finish Line Friday — 🟡 Established game / website race
 Run a virtual race and show finishing positions. Announce entrants and any winner rules for that specific race. Detailed race mechanics and points are not fully documented here.
 
+### ⏪ Rewind Friday — 🟡 Approved; awaiting trial
+
+- **Lyrical Rewind:** Reverse the order of the original lyric words without changing them; players identify the song.
+- **Movie Rewind:** Describe film events from ending to beginning; players identify the film.
+- **Optional editions:** Reversed audio, scenes, quotes and soap storylines.
+- Suggested hosting: first correct answer earns a point, or post a batch for all-day play. Low maintenance; 15–30 minutes suggested.
+- Artwork: two retro VHS poster variants created; image files not yet uploaded to the repository.
+
 ### Friday alternatives — 💡 Developing
 **Family Fortunes Friday:** Popular survey answers. **Focus Friday:** Zoom-in guessing. **Fibbing Friday:** Two truths and one lie. **Figure It Out Friday:** Picture puzzles. **Friday Five:** Five numbered puzzles on a poster.
 
