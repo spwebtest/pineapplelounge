@@ -1,0 +1,1012 @@
+{
+  "version": 1,
+  "questions": [
+    {
+      "id": "q1",
+      "category": "Personality",
+      "question": "Quiet evening or busy night?",
+      "options": [
+        "Quiet evening",
+        "Busy night",
+        "Either"
+      ]
+    },
+    {
+      "id": "q2",
+      "category": "Personality",
+      "question": "How do you make decisions?",
+      "options": [
+        "Logic",
+        "Instinct",
+        "Both"
+      ]
+    },
+    {
+      "id": "q3",
+      "category": "Personality",
+      "question": "Planning style?",
+      "options": [
+        "Detailed",
+        "Loose",
+        "Spontaneous"
+      ]
+    },
+    {
+      "id": "q4",
+      "category": "Personality",
+      "question": "New experiences?",
+      "options": [
+        "Seek them",
+        "Sometimes",
+        "Prefer familiar"
+      ]
+    },
+    {
+      "id": "q5",
+      "category": "Personality",
+      "question": "Energy source?",
+      "options": [
+        "Alone",
+        "People",
+        "Both"
+      ]
+    },
+    {
+      "id": "q6",
+      "category": "Personality",
+      "question": "Risk appetite?",
+      "options": [
+        "Low",
+        "Medium",
+        "High"
+      ]
+    },
+    {
+      "id": "q7",
+      "category": "Personality",
+      "question": "Patience?",
+      "options": [
+        "Very patient",
+        "Depends",
+        "Impatient"
+      ]
+    },
+    {
+      "id": "q8",
+      "category": "Personality",
+      "question": "Change of plans?",
+      "options": [
+        "Welcome",
+        "Adapt",
+        "Dislike"
+      ]
+    },
+    {
+      "id": "q9",
+      "category": "Personality",
+      "question": "Attention?",
+      "options": [
+        "Centre",
+        "Background",
+        "Either"
+      ]
+    },
+    {
+      "id": "q10",
+      "category": "Personality",
+      "question": "Optimism?",
+      "options": [
+        "Optimist",
+        "Realist",
+        "Pessimist"
+      ]
+    },
+    {
+      "id": "q11",
+      "category": "Humour",
+      "question": "Favourite humour?",
+      "options": [
+        "Dry",
+        "Silly",
+        "Dark",
+        "Observational"
+      ]
+    },
+    {
+      "id": "q12",
+      "category": "Humour",
+      "question": "Roast yourself?",
+      "options": [
+        "Often",
+        "Sometimes",
+        "Never"
+      ]
+    },
+    {
+      "id": "q13",
+      "category": "Humour",
+      "question": "Banter intensity?",
+      "options": [
+        "Gentle",
+        "Medium",
+        "Brutal"
+      ]
+    },
+    {
+      "id": "q14",
+      "category": "Humour",
+      "question": "Puns?",
+      "options": [
+        "Love",
+        "Tolerate",
+        "Avoid"
+      ]
+    },
+    {
+      "id": "q15",
+      "category": "Humour",
+      "question": "Pranks?",
+      "options": [
+        "Give",
+        "Receive",
+        "Avoid"
+      ]
+    },
+    {
+      "id": "q16",
+      "category": "Humour",
+      "question": "Laugh at awkward moments?",
+      "options": [
+        "Often",
+        "Sometimes",
+        "Never"
+      ]
+    },
+    {
+      "id": "q17",
+      "category": "Humour",
+      "question": "Comedy delivery?",
+      "options": [
+        "Deadpan",
+        "Animated",
+        "Both"
+      ]
+    },
+    {
+      "id": "q18",
+      "category": "Humour",
+      "question": "Inside jokes?",
+      "options": [
+        "Love",
+        "Sometimes",
+        "Not bothered"
+      ]
+    },
+    {
+      "id": "q19",
+      "category": "Humour",
+      "question": "Teasing friends?",
+      "options": [
+        "Often",
+        "Sometimes",
+        "Never"
+      ]
+    },
+    {
+      "id": "q20",
+      "category": "Humour",
+      "question": "Comedy setting?",
+      "options": [
+        "Stand-up",
+        "Sitcom",
+        "Sketch"
+      ]
+    },
+    {
+      "id": "q21",
+      "category": "Social habits",
+      "question": "Party arrival?",
+      "options": [
+        "Early",
+        "On time",
+        "Late"
+      ]
+    },
+    {
+      "id": "q22",
+      "category": "Social habits",
+      "question": "Group size?",
+      "options": [
+        "Small",
+        "Large",
+        "Either"
+      ]
+    },
+    {
+      "id": "q23",
+      "category": "Social habits",
+      "question": "Meeting strangers?",
+      "options": [
+        "Easy",
+        "Depends",
+        "Hard"
+      ]
+    },
+    {
+      "id": "q24",
+      "category": "Social habits",
+      "question": "Group chat style?",
+      "options": [
+        "Active",
+        "Occasional",
+        "Reader"
+      ]
+    },
+    {
+      "id": "q25",
+      "category": "Social habits",
+      "question": "Weekend plans?",
+      "options": [
+        "Out",
+        "Home",
+        "Mixed"
+      ]
+    },
+    {
+      "id": "q26",
+      "category": "Social habits",
+      "question": "Hosting?",
+      "options": [
+        "Love",
+        "Sometimes",
+        "Avoid"
+      ]
+    },
+    {
+      "id": "q27",
+      "category": "Social habits",
+      "question": "Social battery?",
+      "options": [
+        "Short",
+        "Medium",
+        "Long"
+      ]
+    },
+    {
+      "id": "q28",
+      "category": "Social habits",
+      "question": "Dance floor?",
+      "options": [
+        "First",
+        "Eventually",
+        "Never"
+      ]
+    },
+    {
+      "id": "q29",
+      "category": "Social habits",
+      "question": "Conversation?",
+      "options": [
+        "Deep",
+        "Light",
+        "Mixed"
+      ]
+    },
+    {
+      "id": "q30",
+      "category": "Social habits",
+      "question": "Invitations?",
+      "options": [
+        "Organise",
+        "Join",
+        "Wait"
+      ]
+    },
+    {
+      "id": "q31",
+      "category": "Lifestyle",
+      "question": "Morning or night?",
+      "options": [
+        "Morning",
+        "Night",
+        "Either"
+      ]
+    },
+    {
+      "id": "q32",
+      "category": "Lifestyle",
+      "question": "Holiday?",
+      "options": [
+        "Beach",
+        "City",
+        "Adventure"
+      ]
+    },
+    {
+      "id": "q33",
+      "category": "Lifestyle",
+      "question": "Food choices?",
+      "options": [
+        "Familiar",
+        "Adventurous",
+        "Mixed"
+      ]
+    },
+    {
+      "id": "q34",
+      "category": "Lifestyle",
+      "question": "Tidiness?",
+      "options": [
+        "Tidy",
+        "Average",
+        "Messy"
+      ]
+    },
+    {
+      "id": "q35",
+      "category": "Lifestyle",
+      "question": "Shopping?",
+      "options": [
+        "Planned",
+        "Impulse",
+        "Avoid"
+      ]
+    },
+    {
+      "id": "q36",
+      "category": "Lifestyle",
+      "question": "Exercise?",
+      "options": [
+        "Regular",
+        "Occasional",
+        "Rare"
+      ]
+    },
+    {
+      "id": "q37",
+      "category": "Lifestyle",
+      "question": "Music at home?",
+      "options": [
+        "Often",
+        "Sometimes",
+        "Rare"
+      ]
+    },
+    {
+      "id": "q38",
+      "category": "Lifestyle",
+      "question": "Cooking?",
+      "options": [
+        "Love",
+        "Manage",
+        "Avoid"
+      ]
+    },
+    {
+      "id": "q39",
+      "category": "Lifestyle",
+      "question": "Free day?",
+      "options": [
+        "Rest",
+        "Explore",
+        "Projects"
+      ]
+    },
+    {
+      "id": "q40",
+      "category": "Lifestyle",
+      "question": "Travel planning?",
+      "options": [
+        "Itinerary",
+        "Loose plan",
+        "Wing it"
+      ]
+    },
+    {
+      "id": "q41",
+      "category": "Friendship",
+      "question": "Friend in trouble?",
+      "options": [
+        "Listen",
+        "Advise",
+        "Distract"
+      ]
+    },
+    {
+      "id": "q42",
+      "category": "Friendship",
+      "question": "Keeping in touch?",
+      "options": [
+        "Daily",
+        "Weekly",
+        "Occasional"
+      ]
+    },
+    {
+      "id": "q43",
+      "category": "Friendship",
+      "question": "Friendship priority?",
+      "options": [
+        "Loyalty",
+        "Fun",
+        "Honesty"
+      ]
+    },
+    {
+      "id": "q44",
+      "category": "Friendship",
+      "question": "Meetups?",
+      "options": [
+        "Plan ahead",
+        "Last minute",
+        "Either"
+      ]
+    },
+    {
+      "id": "q45",
+      "category": "Friendship",
+      "question": "Sharing hobbies?",
+      "options": [
+        "Important",
+        "Nice",
+        "Not needed"
+      ]
+    },
+    {
+      "id": "q46",
+      "category": "Friendship",
+      "question": "Friend disagreements?",
+      "options": [
+        "Discuss",
+        "Cool off",
+        "Let go"
+      ]
+    },
+    {
+      "id": "q47",
+      "category": "Friendship",
+      "question": "Gifts?",
+      "options": [
+        "Thoughtful",
+        "Funny",
+        "Practical"
+      ]
+    },
+    {
+      "id": "q48",
+      "category": "Friendship",
+      "question": "Celebrations?",
+      "options": [
+        "Big",
+        "Small",
+        "Quiet"
+      ]
+    },
+    {
+      "id": "q49",
+      "category": "Friendship",
+      "question": "Support style?",
+      "options": [
+        "Words",
+        "Actions",
+        "Company"
+      ]
+    },
+    {
+      "id": "q50",
+      "category": "Friendship",
+      "question": "Friendship pace?",
+      "options": [
+        "Quick bond",
+        "Gradual",
+        "Depends"
+      ]
+    },
+    {
+      "id": "q51",
+      "category": "Romance",
+      "question": "Ideal date?",
+      "options": [
+        "Dinner",
+        "Adventure",
+        "Cosy night"
+      ]
+    },
+    {
+      "id": "q52",
+      "category": "Romance",
+      "question": "Affection?",
+      "options": [
+        "Words",
+        "Touch",
+        "Actions",
+        "Time"
+      ]
+    },
+    {
+      "id": "q53",
+      "category": "Romance",
+      "question": "Romantic gestures?",
+      "options": [
+        "Big",
+        "Small",
+        "Neither"
+      ]
+    },
+    {
+      "id": "q54",
+      "category": "Romance",
+      "question": "Flirting style?",
+      "options": [
+        "Playful",
+        "Direct",
+        "Subtle"
+      ]
+    },
+    {
+      "id": "q55",
+      "category": "Romance",
+      "question": "Date planning?",
+      "options": [
+        "Lead",
+        "Share",
+        "Surprise me"
+      ]
+    },
+    {
+      "id": "q56",
+      "category": "Romance",
+      "question": "Shared interests?",
+      "options": [
+        "Essential",
+        "Nice",
+        "Optional"
+      ]
+    },
+    {
+      "id": "q57",
+      "category": "Romance",
+      "question": "Relationship pace?",
+      "options": [
+        "Slow",
+        "Moderate",
+        "Fast"
+      ]
+    },
+    {
+      "id": "q58",
+      "category": "Romance",
+      "question": "Time together?",
+      "options": [
+        "Lots",
+        "Balanced",
+        "Independent"
+      ]
+    },
+    {
+      "id": "q59",
+      "category": "Romance",
+      "question": "Romantic surprises?",
+      "options": [
+        "Love",
+        "Sometimes",
+        "Avoid"
+      ]
+    },
+    {
+      "id": "q60",
+      "category": "Romance",
+      "question": "Ideal evening together?",
+      "options": [
+        "Talk",
+        "Activity",
+        "Relax"
+      ]
+    },
+    {
+      "id": "q61",
+      "category": "Communication",
+      "question": "Preferred contact?",
+      "options": [
+        "Text",
+        "Call",
+        "In person"
+      ]
+    },
+    {
+      "id": "q62",
+      "category": "Communication",
+      "question": "Reply speed?",
+      "options": [
+        "Quick",
+        "When free",
+        "Slow"
+      ]
+    },
+    {
+      "id": "q63",
+      "category": "Communication",
+      "question": "Disagreement?",
+      "options": [
+        "Direct",
+        "Gentle",
+        "Reflect first"
+      ]
+    },
+    {
+      "id": "q64",
+      "category": "Communication",
+      "question": "Feedback?",
+      "options": [
+        "Direct",
+        "Softened",
+        "Written"
+      ]
+    },
+    {
+      "id": "q65",
+      "category": "Communication",
+      "question": "Emojis?",
+      "options": [
+        "Lots",
+        "Some",
+        "None"
+      ]
+    },
+    {
+      "id": "q66",
+      "category": "Communication",
+      "question": "Voice notes?",
+      "options": [
+        "Love",
+        "Sometimes",
+        "Avoid"
+      ]
+    },
+    {
+      "id": "q67",
+      "category": "Communication",
+      "question": "Making decisions together?",
+      "options": [
+        "Discuss",
+        "Delegate",
+        "Alternate"
+      ]
+    },
+    {
+      "id": "q68",
+      "category": "Communication",
+      "question": "Apologies?",
+      "options": [
+        "Words",
+        "Actions",
+        "Both"
+      ]
+    },
+    {
+      "id": "q69",
+      "category": "Communication",
+      "question": "Conversation length?",
+      "options": [
+        "Short",
+        "Long",
+        "Either"
+      ]
+    },
+    {
+      "id": "q70",
+      "category": "Communication",
+      "question": "Silence together?",
+      "options": [
+        "Comfortable",
+        "Depends",
+        "Awkward"
+      ]
+    },
+    {
+      "id": "q71",
+      "category": "Habits",
+      "question": "Late arrivals?",
+      "options": [
+        "Fine",
+        "Annoying",
+        "Unacceptable"
+      ]
+    },
+    {
+      "id": "q72",
+      "category": "Habits",
+      "question": "Mess?",
+      "options": [
+        "Fine",
+        "Some tolerance",
+        "Annoying"
+      ]
+    },
+    {
+      "id": "q73",
+      "category": "Habits",
+      "question": "Spoilers?",
+      "options": [
+        "Fine",
+        "Warn me",
+        "Never"
+      ]
+    },
+    {
+      "id": "q74",
+      "category": "Habits",
+      "question": "Queue jumping?",
+      "options": [
+        "Ignore",
+        "Challenge",
+        "Report"
+      ]
+    },
+    {
+      "id": "q75",
+      "category": "Habits",
+      "question": "Phone at dinner?",
+      "options": [
+        "Fine",
+        "Occasional",
+        "No"
+      ]
+    },
+    {
+      "id": "q76",
+      "category": "Habits",
+      "question": "Loud chewing?",
+      "options": [
+        "Fine",
+        "Annoying",
+        "Awful"
+      ]
+    },
+    {
+      "id": "q77",
+      "category": "Habits",
+      "question": "Unanswered messages?",
+      "options": [
+        "Fine",
+        "Depends",
+        "Annoying"
+      ]
+    },
+    {
+      "id": "q78",
+      "category": "Habits",
+      "question": "Changing plans?",
+      "options": [
+        "Fine",
+        "Notice needed",
+        "Annoying"
+      ]
+    },
+    {
+      "id": "q79",
+      "category": "Habits",
+      "question": "Borrowing things?",
+      "options": [
+        "Fine",
+        "Ask first",
+        "Avoid"
+      ]
+    },
+    {
+      "id": "q80",
+      "category": "Habits",
+      "question": "Interruptions?",
+      "options": [
+        "Fine",
+        "Depends",
+        "Annoying"
+      ]
+    },
+    {
+      "id": "q81",
+      "category": "Interests",
+      "question": "Film genre?",
+      "options": [
+        "Comedy",
+        "Thriller",
+        "Drama",
+        "Fantasy"
+      ]
+    },
+    {
+      "id": "q82",
+      "category": "Interests",
+      "question": "Music preference?",
+      "options": [
+        "Pop",
+        "Rock",
+        "Dance",
+        "Other"
+      ]
+    },
+    {
+      "id": "q83",
+      "category": "Interests",
+      "question": "Quiz topic?",
+      "options": [
+        "Music",
+        "Film",
+        "General knowledge",
+        "Sport"
+      ]
+    },
+    {
+      "id": "q84",
+      "category": "Interests",
+      "question": "Games?",
+      "options": [
+        "Word",
+        "Trivia",
+        "Strategy",
+        "Party"
+      ]
+    },
+    {
+      "id": "q85",
+      "category": "Interests",
+      "question": "Outdoor time?",
+      "options": [
+        "Love",
+        "Sometimes",
+        "Rare"
+      ]
+    },
+    {
+      "id": "q86",
+      "category": "Interests",
+      "question": "Reading?",
+      "options": [
+        "Often",
+        "Sometimes",
+        "Rare"
+      ]
+    },
+    {
+      "id": "q87",
+      "category": "Interests",
+      "question": "Creative hobbies?",
+      "options": [
+        "Making",
+        "Performing",
+        "Watching"
+      ]
+    },
+    {
+      "id": "q88",
+      "category": "Interests",
+      "question": "TV viewing?",
+      "options": [
+        "Binge",
+        "Weekly",
+        "Rare"
+      ]
+    },
+    {
+      "id": "q89",
+      "category": "Interests",
+      "question": "Live events?",
+      "options": [
+        "Comedy",
+        "Music",
+        "Sport",
+        "Theatre"
+      ]
+    },
+    {
+      "id": "q90",
+      "category": "Interests",
+      "question": "Learning?",
+      "options": [
+        "Videos",
+        "Reading",
+        "Doing"
+      ]
+    },
+    {
+      "id": "q91",
+      "category": "Competition",
+      "question": "Winning matters?",
+      "options": [
+        "A lot",
+        "Somewhat",
+        "Not much"
+      ]
+    },
+    {
+      "id": "q92",
+      "category": "Competition",
+      "question": "Team role?",
+      "options": [
+        "Leader",
+        "Support",
+        "Flexible"
+      ]
+    },
+    {
+      "id": "q93",
+      "category": "Competition",
+      "question": "Game strategy?",
+      "options": [
+        "Plan",
+        "Improvise",
+        "Mix"
+      ]
+    },
+    {
+      "id": "q94",
+      "category": "Competition",
+      "question": "Losing?",
+      "options": [
+        "Laugh",
+        "Reflect",
+        "Frustrated"
+      ]
+    },
+    {
+      "id": "q95",
+      "category": "Competition",
+      "question": "Rules?",
+      "options": [
+        "Strict",
+        "Flexible",
+        "Depends"
+      ]
+    },
+    {
+      "id": "q96",
+      "category": "Competition",
+      "question": "Bluffing games?",
+      "options": [
+        "Love",
+        "Sometimes",
+        "Avoid"
+      ]
+    },
+    {
+      "id": "q97",
+      "category": "Competition",
+      "question": "Time pressure?",
+      "options": [
+        "Thrive",
+        "Manage",
+        "Dislike"
+      ]
+    },
+    {
+      "id": "q98",
+      "category": "Competition",
+      "question": "Risk in games?",
+      "options": [
+        "Bold",
+        "Balanced",
+        "Safe"
+      ]
+    },
+    {
+      "id": "q99",
+      "category": "Competition",
+      "question": "Competitive banter?",
+      "options": [
+        "Love",
+        "Gentle",
+        "Avoid"
+      ]
+    },
+    {
+      "id": "q100",
+      "category": "Competition",
+      "question": "Rematch?",
+      "options": [
+        "Immediately",
+        "Later",
+        "No"
+      ]
+    }
+  ]
+}
