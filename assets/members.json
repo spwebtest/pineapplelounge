@@ -123,6 +123,12 @@
       "gamerTag": "Curvy Chaos",
       "avatar": "assets/avatars/curvychaos.jpg",
       "archived": false
+    },
+    {
+      "id": "p-b6ac34ae-3db0-4c5c-941d-d3d812b520f6",
+      "gamerTag": "WraithUK",
+      "avatar": "assets/avatars/wraithuk.jpg",
+      "archived": false
     }
   ]
 }
