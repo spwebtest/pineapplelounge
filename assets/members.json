@@ -2,6 +2,11 @@
   "version": 1,
   "members": [
     {
+      "id": "p001",
+      "gamerTag": "KISSMYCLAWS",
+      "avatar": "assets/avatars/kissmyclaws.jpg"
+    },
+    {
       "id": "p002",
       "gamerTag": "PrettyReckless",
       "avatar": null
