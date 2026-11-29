@@ -34,7 +34,8 @@
     {
       "id": "p010",
       "gamerTag": "ctrlaltchaos",
-      "avatar": null
+      "avatar": "assets/avatars/ctrlaltchaos.jpg",
+      "archived": false
     },
     {
       "id": "p017",
