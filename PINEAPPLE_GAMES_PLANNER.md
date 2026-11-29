@@ -9,7 +9,7 @@ Choose a game from the catalogue by weekday and hosting effort. No obligation to
 | Tuesday | Tunes Tuesday / Telly Tuesday / Teaser Tuesday / Double Trouble |
 | Wednesday | Where’s Scotty / Word Play / What’s That Wednesday / Memory Mayhem / What’s Missing? / Crack the Code |
 | Thursday | Transform / Throw the Dice / Truth or Dare / Throwback / Describe It |
-| Friday | Thank GIF / Finish Line / Find the Lie / Flirt-Off / Fill in the Blank / Frenzy / Film / The Forbidden Word |
+| Friday | Thank GIF / Finish Line / Find the Lie / Flirt-Off / Fill in the Blank / Frenzy / Film / The Forbidden Word / Rewind Friday |
 | Saturday | Showdown / Snap It / Scramble / Six / Scavenger Hunt / Sweepstake / Survival / Game Show / Sitcom / Soundtrack |
 | Sunday | Roast / Wrong ’Un / Caption Club / Storytime / Swap / Excuses / Soapy / Screen / Soundtrack / Memory Chain |
 
