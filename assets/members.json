@@ -9,7 +9,8 @@
     {
       "id": "p002",
       "gamerTag": "PrettyReckless",
-      "avatar": null
+      "avatar": "assets/avatars/prettyreckless.jpg",
+      "archived": false
     },
     {
       "id": "p003",
