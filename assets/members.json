@@ -50,7 +50,8 @@
     {
       "id": "p024",
       "gamerTag": "VelvetVillian",
-      "avatar": null
+      "avatar": "assets/avatars/velvetvillian.jpg",
+      "archived": false
     },
     {
       "id": "p026",
