@@ -74,7 +74,8 @@
     {
       "id": "p043",
       "gamerTag": "ChestQuest",
-      "avatar": null
+      "avatar": "assets/avatars/chestquest.jpg",
+      "archived": false
     },
     {
       "id": "p052",
