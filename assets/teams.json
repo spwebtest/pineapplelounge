@@ -1,1 +1,17 @@
-{"version":1,"teams":[]}
+{
+  "version": 1,
+  "teams": [
+    {
+      "id": "t-d8194310-9fa4-49a9-9a0d-dcc66405a968",
+      "name": "The Overlords",
+      "color": "#a855f7",
+      "type": "permanent",
+      "memberIds": [
+        "p009"
+      ],
+      "captainId": null,
+      "logo": null,
+      "archived": false
+    }
+  ]
+}
