@@ -68,7 +68,8 @@
     {
       "id": "p039",
       "gamerTag": "needsanewgamertag",
-      "avatar": null
+      "avatar": "assets/avatars/needsanewgamertag.jpg",
+      "archived": false
     },
     {
       "id": "p043",
