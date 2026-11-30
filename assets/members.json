@@ -142,6 +142,12 @@
       "gamerTag": "WraithUK",
       "avatar": "assets/avatars/wraithuk.jpg",
       "archived": false
+    },
+    {
+      "id": "p-a4c02229-c563-41bd-9973-daa0978c83d5",
+      "gamerTag": "Platinum Reign",
+      "avatar": "assets/avatars/platinumreign.jpg",
+      "archived": false
     }
   ]
 }
