@@ -160,6 +160,12 @@
       "gamerTag": "Petrolhead",
       "avatar": "assets/avatars/petrolhead.jpg",
       "archived": false
+    },
+    {
+      "id": "p-b3f38f67-d7be-4629-a214-208969263be6",
+      "gamerTag": "Royal Rage",
+      "avatar": "assets/avatars/royalrage.jpg",
+      "archived": false
     }
   ]
 }
