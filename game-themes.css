@@ -1,0 +1,1 @@
+:root{--bg:#100919;--glow:#44136b;--panel:#29153e;--accent:#ffe17b;--edge:#c45aff;--fg:#fff;--motif:"🍍"}:root[data-theme=christmas]{--bg:#24101a;--glow:#8a263e;--panel:#244638;--accent:#ffe5a2;--edge:#e9c879;--motif:"❄️"}:root[data-theme=birthday]{--bg:#251238;--glow:#793d9b;--panel:#47316d;--accent:#ffdc8b;--edge:#f3a9df;--motif:"🎉"}
