@@ -1,0 +1,25 @@
+/* Distinct game mastheads */
+#stage .pine-header,#stage > h1.pine-header{position:relative;overflow:hidden;padding:18px 12px;border:3px solid var(--mast-edge,#f0cc75);border-radius:14px;background:var(--mast-bg,linear-gradient(145deg,#292334,#12111a));color:var(--mast-ink,#fff1bf);text-align:center;box-shadow:inset 0 0 0 4px #ffffff15,0 5px 0 #0005;text-shadow:0 2px 3px #000;letter-spacing:.035em}
+#stage .pine-header h1{color:inherit;text-shadow:inherit;margin:6px 0}
+#stage .pine-header:before{content:var(--mast-icons,"🍍");display:block;font-size:24px;letter-spacing:.25em;margin-bottom:5px}
+[data-mast=detective]{--mast-bg:repeating-linear-gradient(135deg,#33291e 0 16px,#413528 16px 32px);--mast-edge:#c6a779;--mast-icons:"🔎  🗂️  🕵️"}
+[data-mast=member]{--mast-bg:linear-gradient(135deg,#381457,#11172c);--mast-edge:#bc8cff;--mast-icons:"👤  ❔  🍍"}
+[data-mast=celebrity]{--mast-bg:radial-gradient(ellipse at top,#775c22,#16141d);--mast-icons:"⭐  🎭  ⭐"}
+[data-mast=movie]{--mast-bg:linear-gradient(145deg,#731b35,#200b18);--mast-icons:"🎞️  🎬  🍿"}
+[data-mast=music]{--mast-bg:linear-gradient(120deg,#153f57,#43195f);--mast-edge:#58e8e5;--mast-icons:"🎵  🎧  🎶"}
+[data-mast=travel]{--mast-bg:repeating-linear-gradient(0deg,#83502d 0 24px,#98643c 24px 48px);--mast-edge:#e7b678;--mast-icons:"🌍  🧭  ✈️"}
+[data-mast=ladder]{--mast-bg:linear-gradient(135deg,#1b4362,#27334f);--mast-icons:"🔠  🪜  🔠"}
+[data-mast=scramble]{--mast-bg:linear-gradient(135deg,#652b72,#194a69);--mast-icons:"🔤  🔀  🔡"}
+[data-mast=letters]{--mast-bg:linear-gradient(135deg,#245c52,#183344);--mast-icons:"🔡  ❔  🔤"}
+[data-mast=memory]{--mast-bg:linear-gradient(135deg,#57216c,#234d72);--mast-icons:"🧠  💡  🧩"}
+[data-mast=missing]{--mast-bg:linear-gradient(135deg,#235a56,#192b44);--mast-icons:"📦  ❔  🔍"}
+[data-mast=difference]{--mast-bg:linear-gradient(110deg,#234c79 50%,#713c67 50%);--mast-icons:"👀  🔍  👀"}
+[data-mast=showdown]{--mast-bg:linear-gradient(110deg,#164b83 45%,#151820 50%,#8a263a 55%);--mast-icons:"⚔️  ⚡  ⚔️"}
+[data-mast=best]{--mast-bg:radial-gradient(ellipse at top,#806026,#241b22);--mast-icons:"🏅  🏆  🏅"}
+[data-mast=survival]{--mast-bg:linear-gradient(145deg,#872b19,#22171b);--mast-icons:"🔥  ⚠️  🔥"}
+[data-mast=teams]{--mast-bg:linear-gradient(110deg,#244a75 48%,#75263b 52%);--mast-icons:"🛡️  ⚔️  🛡️"}
+[data-mast=fight]{--mast-bg:linear-gradient(145deg,#6e2534,#151925);--mast-icons:"🥊  🔔  🥊"}
+[data-mast=polo]{--mast-bg:linear-gradient(145deg,#17624d,#173a38);--mast-edge:#b4f2d8;--mast-icons:"💋  ⚪  💋"}
+[data-mast=code]{--mast-bg:repeating-linear-gradient(135deg,#333942 0 18px,#282e36 18px 36px);--mast-icons:"⚙️  🔐  ⚙️"}
+:root[data-theme=christmas] #stage .pine-header,body[data-theme=christmas] #stage .pine-header{border-color:#eac66e;background:linear-gradient(135deg,#164d37,#782a38)}
+:root[data-theme=birthday] #stage .pine-header,body[data-theme=birthday] #stage .pine-header{background:linear-gradient(135deg,#522c83,#963b77)}
