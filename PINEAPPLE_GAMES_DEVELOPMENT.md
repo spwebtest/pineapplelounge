@@ -47,3 +47,13 @@ Gamer tags and member-created avatars: optional centrally maintained public-safe
 
 ### Team Manager
 - [Team Manager](https://thepineapplelounge.co.uk/team-manager.html) uses `assets/teams.json`, stable team IDs and member IDs, names, colours, logos, captains, temporary/permanent status and archiving. Random balanced teams use all active members with preview and explicit save. Shared same-tab token session. Public team metadata and logos only; no private names. Live testing and game/scoreboard integration pending. Older games unchanged.
+
+
+## Website game header artwork — agreed 1 December 2026
+
+- [ ] Create bespoke illustrated headers matching existing Telegram poster identities, starting with Where's Scotty? as the reference.
+- Standard artwork: 1200 × 400 px (3:1), WebP or PNG, ideally under 300 KB, large centred title, 10% safe margins. Keep 16:9 Telegram posters separate.
+- [ ] Integrate responsive image headers into host presentation builders; test mobile readability and seasonal swaps (Christmas, birthdays).
+- [ ] Artwork queue: Where's Scotty?, Mystery Monday, Mystery Member, Guess the Celebrity, Guess the Movie, Guess the Song, Word Ladder, Word Scramble, Missing Letters, Memory Mayhem, What's Missing?, Spot the Difference, Code Cracker, The Polo Game, Showdown Saturday, Battle of the Best, Saturday Survival, Team Battles, Fight Night.
+- [ ] Standardise Guess the Location as Where's Scotty? across builders and documentation.
+- Status: shared CSS masthead styles and initial Lock-In/Square Reveal updates committed; bespoke artwork and remaining integration pending. Existing live game-show headers to be reviewed separately.
