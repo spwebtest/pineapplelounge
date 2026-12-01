@@ -4,6 +4,8 @@ Approved and existing games only. One main entry per game. Status reflects known
 
 ## Quick navigation
 
+[🚧 Current seven-phase development roadmap](PINEAPPLE_GAMES_DEVELOPMENT.md#current-seven-phase-roadmap--1-december-2026) — priorities, progress checklist and parked ideas. No new game formats until existing work is finished and tested.
+
 [🎤 Guest Host Links Directory](PINEAPPLE_GUEST_HOST_LINKS.md) — shareable links for approved guest hosts.
 
 [A–Z Games Index](#az-games-index) · [By weekday](#by-weekday) · [By hosting effort](#by-hosting-effort) · [By game length](#by-game-length) · [By genre](#by-genre) · [By game format](#by-game-format) · [Catalogue](#catalogue) · [📖 Game rules & host guide](PINEAPPLE_GAME_RULES.md) · [Related documents](#related-documents) · [Hosting schedule](#hosting-schedule)
