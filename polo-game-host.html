@@ -6,8 +6,8 @@ function el(tag,t,cls){const n=document.createElement(tag);n.textContent=t;if(cl
 function add(s){for(const name of s.split(/[\n,]+/).map(x=>x.trim()).filter(Boolean))if(!players.some(p=>p.name.toLowerCase()===name.toLowerCase()))players.push({name,score:0,live:true});roster()}
 function roster(){$('roster').replaceChildren();players.forEach((p,i)=>{const b=el('button',p.name+' ×');b.onclick=()=>{players.splice(i,1);roster()};$('roster').append(b)})}
 $('add').onclick=()=>{add($('name').value);$('name').value=''};
-$('import').onclick=()=>{add($('bulk').value);$('bulk').value=''};
-$('sample').onclick=()=>add(Array.from({length:8},(_,i)=>'Player '+(i+1)).join('\n'));
+$('import').onclick=()=>{const raw=$('bulk').value;if(!raw.trim())return;add(raw);$('bulk').value='';};
+$('sample').onclick=()=>{players=[];add('🦊 Foxy, 🐻 Big Bear, 😈 Little Devil, 🐱 Kitty, 🦁 Lionheart, 🦋 Butterfly, 🐺 Lone Wolf, 🐼 Panda, 🐯 Tiger, 🦄 Unicorn');};
 function shuffle(a){a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 function draw(msg){const p=phase==='guess'?order.find(x=>x.live&&!picks.has(x)):null;
 $('heading').textContent='Round '+round+' · '+active().length+' remaining';
