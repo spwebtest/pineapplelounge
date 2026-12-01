@@ -3,6 +3,48 @@
 
 Only unapproved or unfinished concepts belong here. Approved games awaiting trial belong in the master catalogue.
 
+## Current seven-phase roadmap — 1 December 2026
+
+**Development freeze:** No new game formats for now. Finish, test and integrate existing games first. Telegram remains the games room; the website is the host production studio.
+
+### 1. Foundations — mostly built
+- [x] Member and Avatar Managers, Team and Couple Managers, Members Gallery, organised admin hub (implemented; live verification remains).
+- [ ] Bulk add teams and couples; hide incomplete and temporary teams from gallery.
+- [ ] Improve random teams: select participants, preview, rename and reshuffle.
+- [ ] Recruit more members with gamer tags.
+
+### 2. Existing games — testing
+- [ ] Test Lock-In, Square Reveal, Word Play/Word Ladder, Memory, Code Cracker, Polo Game, Versus and existing live game shows.
+- [ ] Verify touchscreen controls, bulk import, host/presentation separation, return to host and preserved progress.
+- [ ] Build Catchphrase question bank.
+
+### 3. Artwork and presentation
+- [ ] Complete 1200 × 400 game headers; match Telegram poster identities.
+- [ ] Improve answer reveals, elimination and winner animations, sound effects and theme music.
+- [ ] Test Christmas and birthday themes and mobile layouts.
+
+### 4. Member integration
+- [ ] Connect stable member IDs, gamer tags and avatars across games.
+- [ ] Select individuals, couples and teams; retain manual entry.
+- [ ] Animated avatar introductions and personalised winner/elimination graphics.
+
+### 5. Scoring and achievements
+- [ ] Individual lifetime scores, couples scores, permanent team scores and temporary event scores.
+- [ ] Central results history, achievements, Hall of Fame and optional avatar accessories.
+- [ ] Agree scoring rules before implementation; preserve personal points when changing teams.
+
+### 6. Matching games
+- [ ] Questionnaire bank, consenting member responses through Google Forms, local CSV import.
+- [ ] Complete Your Perfect Match, Sisters from Another Mister, Brothers from Another Mother, Opposites Attract, My Nemesis and Mystery Member.
+
+### 7. Automation
+- [ ] Explore Telegram bot, test in separate group before main group.
+- [ ] Poll results, website integration where practical, automated results and announcements.
+
+**Immediate priority order:** recruit gamer tags; finish managers; test games; create headers; integrate avatars; build central scoring.
+
+**Parking lot:** Escape Room, animated Fight Night, advanced picture Code Cracker, further Polo variations and new formats. Revisit after core work is reliable.
+
 ## Undecided
 - Friday Face-Off, Film Mash-Up, Fails, Forecast, Finish the Joke, Fiction.
 - Saturday Scorecard, Spot the Difference, Secret Mission, Super Six, Standoff.
