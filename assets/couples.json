@@ -1,1 +1,17 @@
-{"teams":[]}
+{
+  "teams": [
+    {
+      "id": "c-4b4683b3-684a-4230-a5d8-a1a107be06a6",
+      "name": "Jokesandsmiles",
+      "color": "#a855f7",
+      "type": "permanent",
+      "memberIds": [
+        "p001",
+        "p009"
+      ],
+      "captainId": null,
+      "logo": "assets/couple-logos/c-4b4683b3-684a-4230-a5d8-a1a107be06a6.jpg",
+      "archived": false
+    }
+  ]
+}
