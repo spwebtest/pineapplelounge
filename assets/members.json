@@ -190,6 +190,12 @@
       "gamerTag": "Angel of Mayhem",
       "avatar": "assets/avatars/angelofmayhem.jpg",
       "archived": false
+    },
+    {
+      "id": "p-1215ac74-8160-4b2a-a363-8ebd626bd2cb",
+      "gamerTag": "Queen Regina",
+      "avatar": "assets/avatars/queenregina.jpg",
+      "archived": false
     }
   ]
 }
