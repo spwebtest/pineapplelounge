@@ -157,3 +157,13 @@ Gamer tags and member-created avatars: optional centrally maintained public-safe
 
 - [x] Homepage Admin link replaced by Login to central account; Scott account links to existing PIN-protected Admin Hub during transition.
 - [ ] Add username-or-email sign-in via secure server-side alias resolution; agree usernames first, avoid exposing private email addresses in public HTML. Retain email sign-in.
+
+
+## Games Manager roadmap — deferred enhancements
+- [ ] Individual puzzle artwork and media uploads.
+- [ ] Word Ladder validation: real words, one letter change per step, no rearranging.
+- [ ] Advanced game-specific fields and validation beyond initial text builders.
+- [ ] Send compatible prepared rounds to Host Games.
+- [ ] Publish compatible independent puzzles to homepage.
+- [ ] Publish member rules without exposing host instructions or answers.
+- [ ] Browser-test Games Manager, database saves, Telegram copying and bulk import.
