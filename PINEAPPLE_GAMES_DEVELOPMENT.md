@@ -131,3 +131,10 @@ Gamer tags and member-created avatars: optional centrally maintained public-safe
 - [ ] Artwork queue: Where's Scotty?, Mystery Monday, Mystery Member, Guess the Celebrity, Guess the Movie, Guess the Song, Word Ladder, Word Scramble, Missing Letters, Memory Mayhem, What's Missing?, Spot the Difference, Code Cracker, The Polo Game, Showdown Saturday, Battle of the Best, Saturday Survival, Team Battles, Fight Night.
 - [ ] Standardise Guess the Location as Where's Scotty? across builders and documentation.
 - Status: shared CSS masthead styles and initial Lock-In/Square Reveal updates committed; bespoke artwork and remaining integration pending. Existing live game-show headers to be reviewed separately.
+
+
+### Daily Themes — agreed interface refinement (3 December 2026)
+- [ ] Simplify Design Libraries before dedicated artwork storage: hide the optional Telegram command field and Copy prompt control until bot integration; preserve stored commands. Replace the large Regenerate caption button with a compact Reset caption control. Keep editable auto-generated title/description caption, one Copy Telegram caption control, artwork, variations and Save theme.
+- [ ] Keep Browse Themes and Weekly Generator unchanged in this refinement; verify mobile layout and both accounts.
+- [ ] Later, expose Telegram bot commands when bot integration is implemented.
+- [ ] Next: dedicated private artwork storage, then saved weekly plans linked to Master Calendar and Telegram-ready daily posts.
