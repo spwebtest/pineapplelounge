@@ -35,6 +35,14 @@ Retrospective based on project work to date; implemented does not mean fully tes
 
 **Current position:** Core tools exist; finish, test and integrate them before expanding. Supabase, external media storage and Telegram bot are not yet connected. Browser-local data is not a permanent shared database. No exact completion percentage is claimed.
 
+## Games Library implementation update — 3 December 2026
+
+- Master Games markdown remains the source of weekday, hosting effort, duration, genre and format classifications. No separate SFW/NSFW filters.
+- Planning Centre Games Library reads catalogue entries and provides searchable descriptions and weekly generator filters.
+- Supabase `game_library` stores captions, member rules, host instructions and media references by catalogue anchor ID. Private `game-media` bucket supports JPEG, PNG, WebP, MP4, MP3, M4A (audio/mp4) and WAV up to 50 MB each. Scott-only access policies; no public media access.
+- Website editor supports multiple uploads, lazy previews, playback and downloads. Database migration applied and table query succeeded; browser upload and playback tests pending.
+- Remaining: media assignment to scheduled games, variations, unassigned media, deletion/orphan cleanup, upload optimisation, recurring games, host links and cross-device testing. No new game formats.
+
 ## Original seven-phase roadmap — 1 December 2026 (retained detail)
 
 **Development freeze:** No new game formats for now. Finish, test and integrate existing games first. Telegram remains the games room; the website is the host production studio.
