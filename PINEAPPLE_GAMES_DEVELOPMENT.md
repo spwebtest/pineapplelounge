@@ -141,3 +141,8 @@ Gamer tags and member-created avatars: optional centrally maintained public-safe
 
 - [x] Design Libraries refinement committed: hidden bot command and Copy prompt controls, compact outlined Reset caption, secondary outlined Copy Telegram caption. Existing commands preserved. Live mobile verification pending.
 - [ ] Review button hierarchy across website: gold for primary actions, outlined secondary actions, compact utility controls; apply consistently during interface polish.
+
+### Central Pineapple account
+- [x] Central account page and sign-in links from Admin Hub, Community and Daily Themes committed. Existing accounts and remembered session reused.
+- [ ] Verify both accounts, navigation and sign-out across sections; consolidate refresh/session handling and add verified signed-in account indicator across management pages.
+- [ ] Integrate member and game management with role-based database permissions before granting access; retain existing admin PIN until replacement is verified.
