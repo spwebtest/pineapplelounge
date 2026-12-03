@@ -3,7 +3,39 @@
 
 Only unapproved or unfinished concepts belong here. Approved games awaiting trial belong in the master catalogue.
 
-## Current seven-phase roadmap — 1 December 2026
+## Agreed direction — 3 December 2026
+
+Supabase is the chosen central database and authentication backend. Finish and test the existing website first, then undertake one coordinated database migration in tested stages. The Telegram bot is the next major project after the website and database are ready. No new game formats during this period.
+
+### Delivery milestones
+1. Finish existing website features, managers, presentation tools, daily themes, community planning and scoring design.
+2. Design and migrate to Supabase: stable member IDs, couples, teams, historical results, game banks and saved progress, themes and variations, community events, schedules, permissions and consenting matching responses. Inventory existing GitHub and browser-local data; back up, deduplicate, reconcile historical scores, test access policies and cross-device operation before cutover. Keep private data out of public GitHub.
+3. Central media library: initially Supabase Storage within allowance; store provider-independent media references. Friend's server is a possible alternative for videos, artwork and audio, subject to capacity, bandwidth, HTTPS, secure uploads, content permission, availability and independent backups. Cloudflare R2 remains an expansion option, not a required migration. No provider connected yet.
+4. Telegram bot: separate test group, secure server-side credentials, approved scheduled posts, topic routing, daily themes and artwork, events/socials, clues, polls, results and announcements. Add retries, duplicate-post prevention, logs and manual override. Keep human approval initially.
+5. Later: multiplayer synchronisation, achievements, analytics and advanced automation as needed.
+
+## Development journey — achievements to 3 December 2026
+
+Retrospective based on project work to date; implemented does not mean fully tested or integrated. Earlier dated entries below are retained as historical snapshots.
+
+| Area | Achieved so far | Remaining |
+|---|---|---|
+| Community and games | Established weekly Telegram themes, reusable game formats, master catalogue and ideas archive; ran quizzes, lock-ins and live competitions | Verify historical results and catalogue statuses |
+| Live game shows | Built Deal or No Deal, Million Pound Ladder, Wheel of Misfortune, Family Fortunes, Missing Notes and Catchphrase tools; several used in live games | Reliability, question banks, consistent host controls and integration |
+| Website foundations | Pineapple hub, organised admin sections, schedule, guest-host and testing areas, host/presentation separation | Audit access, mobile layouts and progress preservation |
+| Member identity | Gamer tags, 512px avatars, avatar uploader, member manager, searchable gallery and stable-ID directory | Complete roster and cross-game integration |
+| Couples and teams | Managers, roster selection, logos, random team preview and gallery modes | Bulk entry, participant selection, roster validation and temporary-team visibility |
+| Game builders | Lock-In, Square Reveal, Word Ladder, Memory, Code Cracker, Polo, Versus and 5/6-letter Wordle tools implemented or prototyped | Test all; Code Cracker and Square Reveal have host-confirmed working versions; Polo and others need further checks |
+| Presentation | Shared theme and masthead CSS, initial Lock-In and Square Reveal headers, seasonal options and reveal controls | Bespoke artwork, consistent headers and animations |
+| Scoreboards | Historical results files and newer Games Archive with overview, results, history and profiles; redundant admin tile removed without deleting history | Reconcile old/new records, stable IDs, couples and team scoring; agree points |
+| Matching | Six Match Lab prototypes using fictional profiles | Consent, questionnaires, CSV import and real-data testing |
+| Daily themes | Interactive picker from 183 catalogue entries, filters, random choice, weekly generator, SFW/NSFW/Mixed controls and Telegram copy; host confirmed picker and generator working | Artwork/variation editor uses local storage; dedicated bulk artwork importer and permanent storage pending |
+| Community planning | Planning Centre implemented with calendar, club events, socials and Rules & News; local record editing and Telegram copy | Confirm latest deployment, import actual events, permanent data and automated feed |
+| Automation | Weekly Pineapple master update and Ecclesia email schedule established separately from website | Connect approved content to future Telegram bot |
+
+**Current position:** Core tools exist; finish, test and integrate them before expanding. Supabase, external media storage and Telegram bot are not yet connected. Browser-local data is not a permanent shared database. No exact completion percentage is claimed.
+
+## Original seven-phase roadmap — 1 December 2026 (retained detail)
 
 **Development freeze:** No new game formats for now. Finish, test and integrate existing games first. Telegram remains the games room; the website is the host production studio.
 
@@ -41,7 +73,7 @@ Only unapproved or unfinished concepts belong here. Approved games awaiting tria
 - [ ] Explore Telegram bot, test in separate group before main group.
 - [ ] Poll results, website integration where practical, automated results and announcements.
 
-**Immediate priority order:** recruit gamer tags; finish managers; test games; create headers; integrate avatars; build central scoring.
+**Immediate priority order:** recruit gamer tags; finish managers; test games; create headers; integrate avatars; design central scoring; finish theme/community tools; then coordinated Supabase migration and Telegram bot.
 
 **Parking lot:** Escape Room, animated Fight Night, advanced picture Code Cracker, further Polo variations and new formats. Revisit after core work is reliable.
 
