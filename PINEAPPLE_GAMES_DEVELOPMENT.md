@@ -138,3 +138,6 @@ Gamer tags and member-created avatars: optional centrally maintained public-safe
 - [ ] Keep Browse Themes and Weekly Generator unchanged in this refinement; verify mobile layout and both accounts.
 - [ ] Later, expose Telegram bot commands when bot integration is implemented.
 - [ ] Next: dedicated private artwork storage, then saved weekly plans linked to Master Calendar and Telegram-ready daily posts.
+
+- [x] Design Libraries refinement committed: hidden bot command and Copy prompt controls, compact outlined Reset caption, secondary outlined Copy Telegram caption. Existing commands preserved. Live mobile verification pending.
+- [ ] Review button hierarchy across website: gold for primary actions, outlined secondary actions, compact utility controls; apply consistently during interface polish.
