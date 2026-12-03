@@ -146,3 +146,6 @@ Gamer tags and member-created avatars: optional centrally maintained public-safe
 - [x] Central account page and sign-in links from Admin Hub, Community and Daily Themes committed. Existing accounts and remembered session reused.
 - [ ] Verify both accounts, navigation and sign-out across sections; consolidate refresh/session handling and add verified signed-in account indicator across management pages.
 - [ ] Integrate member and game management with role-based database permissions before granting access; retain existing admin PIN until replacement is verified.
+
+- [x] Homepage Admin link replaced by Login to central account; Scott account links to existing PIN-protected Admin Hub during transition.
+- [ ] Add username-or-email sign-in via secure server-side alias resolution; agree usernames first, avoid exposing private email addresses in public HTML. Retain email sign-in.
