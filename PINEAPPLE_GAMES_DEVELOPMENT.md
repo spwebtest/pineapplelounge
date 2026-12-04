@@ -167,3 +167,25 @@ Gamer tags and member-created avatars: optional centrally maintained public-safe
 - [ ] Publish compatible independent puzzles to homepage.
 - [ ] Publish member rules without exposing host instructions or answers.
 - [ ] Browser-test Games Manager, database saves, Telegram copying and bulk import.
+
+
+## Website Maintenance & Polish — agreed 4 December 2026
+
+### Batch 1 — Everyday usability
+- [ ] Remember filters, regions and views per account/device; retain sensible defaults.
+- [ ] Duplicate themes, events and game content as drafts without overwriting originals.
+- [ ] Warn about unsaved changes and confirm successful saves only after persistence.
+
+### Batch 2 — Navigation and consistency
+- [ ] Recently edited content shortcuts.
+- [ ] Consistent primary, secondary and utility button styling.
+- [ ] Quick navigation between permitted management areas.
+- [ ] Website version indicator tied to deployed build.
+- [ ] Last updated indicators based on actual saved timestamps.
+
+### Batch 3 — Storage and protection
+- [ ] Compress uploaded images where appropriate, preserving quality and transparency.
+- [ ] Recycle bin with restore and explicit permanent deletion; respect account permissions.
+- [ ] Review database and media backup coverage, retention and restore testing before implementing backup changes.
+
+Apply in small batches; test mobile Safari, desktop and both account roles where relevant. Preserve existing data and permissions. Games feature development remains paused until explicitly resumed.
