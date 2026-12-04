@@ -240,3 +240,23 @@ Apply in small batches; test mobile Safari, desktop and both account roles where
 - [ ] Test in a separate Telegram group before main-group rollout. Restrict commands to approved group/member context; verify admin/host permissions server-side. Keep bot token and privileged database credentials server-side, never in public GitHub or browser code.
 - [ ] Use least-privilege approved-event reads and scoped game writes; preserve Coral's Ecclesia-only editing permissions. Handle Telegram rate limits, retries, duplicate updates, concurrent answers, restart recovery and failed media sends.
 - [ ] Test private answer flow, membership checks, mobile usability, analytics accuracy, booking overrides, duplicate rejection and rollback before production. Mock screenshots and example counts/messages are illustrative only.
+
+
+## Future ideas — Pinder and Telegram Topic Manager (4 December 2026)
+
+**Status: concept only; deferred.** No implementation authorised. Keep current website maintenance, PinePal Manager and existing Telegram roadmap priorities unchanged.
+
+### Pinder — shared interests and member-led meet-ups
+- [ ] Optional Telegram Mini App for verified adult Pineapple members, linked to stable PinePal IDs. Individual and joint couple profiles; both partners consent to joint participation.
+- [ ] Discover section: show actual overlapping, voluntarily shared interests only. No swiping, likes, match requests, compatibility percentages, automatic introductions, prompts to contact someone, profile-view notifications or automatic messages. Discovery is informational and independent of meet-up activity.
+- [ ] Separate Meet-up Board: members or couples independently choose to post invitations for coffee, drinks, dinner, private dates, couple-to-couple meetings or club company. General area, availability, intended company and optional description; edit, close or expire invitations.
+- [ ] Private replies only through member-initiated active invitations; poster controls whether to continue. Private in-app conversations to arrange meetings without requiring Telegram username exchange. No contact initiation from discovery profiles.
+- [ ] Opt-in visibility, pause/withdraw profile, block/report, consent, data minimisation, restricted access and agreed retention/deletion policies. Verify adult membership and Telegram identity server-side; prevent unsolicited contact and protect exact locations. Agree moderation and private messaging security before implementation.
+- [ ] Promotional concept: Pinder pineapple-heart branding; Discover / Post / Respond / Arrange; “No swiping. No pressure. No automatic matches.” Poster mock-up is illustrative, not a launch announcement or working app.
+
+### Telegram Bot Topic Manager
+- [ ] Configure allowed features per approved Telegram group and topic ID: games, event listings, theme posts, meet-up board and admin commands; keep main chat free of unsolicited posts.
+- [ ] Website controls for individual topic permissions, automatic posting and master Pause Bot switch. Enforce permissions server-side, not just in UI.
+- [ ] Mini Apps open separately inside Telegram; restrict launch placement and verify membership and feature permissions server-side rather than assuming topic links enforce access.
+
+Revisit only after the current priorities are complete and development is explicitly approved.
