@@ -189,3 +189,13 @@ Gamer tags and member-created avatars: optional centrally maintained public-safe
 - [ ] Review database and media backup coverage, retention and restore testing before implementing backup changes.
 
 Apply in small batches; test mobile Safari, desktop and both account roles where relevant. Preserve existing data and permissions. Games feature development remains paused until explicitly resumed.
+
+
+## Artwork management — agreed 4 December 2026
+- [x] Ecclesia bulk upload and unassigned artwork inbox code committed; live testing pending.
+- [ ] Pineapple themes: separate private artwork inbox, bulk upload, assign existing theme or create new, preview, save and delete.
+- [ ] Games: separate private artwork inbox with bulk upload and reviewed assignment by game and artwork type.
+- [ ] Promotional artwork: reusable announcements, teasers, rules, seasonal variants and winner posters.
+- [ ] Playable content: puzzle images, question images and answer reveals; unused/used status, archive and delete independently of promotional artwork.
+- [ ] Bulk assignment, filters and download; preserve existing media and verify access controls (Coral manages Ecclesia only).
+- [ ] Later link playable artwork to individual rounds without reopening game-engine development now.
