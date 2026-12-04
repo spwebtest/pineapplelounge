@@ -43,6 +43,10 @@ Retrospective based on project work to date; implemented does not mean fully tes
 - Website editor supports multiple uploads, lazy previews, playback and downloads. Database migration applied and table query succeeded; browser upload and playback tests pending.
 - Remaining: media assignment to scheduled games, variations, unassigned media, deletion/orphan cleanup, upload optimisation, recurring games, host links and cross-device testing. No new game formats.
 
+## Next five delivery stages — 4 December 2026
+
+Approved sequence: (1) finish Games Library: bulk media, variations, scheduling and tests; (2) Today dashboard: scheduled content, host links and quick posting; (3) weekly preparation: readiness and reusable content banks; (4) usage history and favourites; (5) game integration: saved sessions, PinePal selection and results. Preserve master catalogue filters, existing permissions and Telegram as the main group hub. Test each stage before advancing. Telegram automation follows separately. No new game formats.
+
 ## Original seven-phase roadmap — 1 December 2026 (retained detail)
 
 **Development freeze:** No new game formats for now. Finish, test and integrate existing games first. Telegram remains the games room; the website is the host production studio.
