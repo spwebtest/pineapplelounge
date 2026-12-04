@@ -203,3 +203,40 @@ Apply in small batches; test mobile Safari, desktop and both account roles where
 - [ ] Playable content: puzzle images, question images and answer reveals; unused/used status, archive and delete independently of promotional artwork.
 - [ ] Bulk assignment, filters and download; preserve existing media and verify access controls (Coral manages Ecclesia only).
 - [ ] Later link playable artwork to individual rounds without reopening game-engine development now.
+
+
+## Telegram-first Pineapple Bot roadmap — agreed 4 December 2026
+
+**Status: planned, not implemented.** Telegram remains the community and primary playing area; the website is the preparation, administration and live host control centre; Supabase is the shared source of truth. Keep normal chat uninterrupted, use on-demand replies and host-approved scheduled posts. Retain website presentations where useful. Existing games development pause remains in force until explicitly resumed.
+
+### Phase 1 — Event listings and reliable data
+- [ ] Enforce one Club Events record per canonical club and date at database level after auditing existing duplicates; keep Community Socials separate. Same club/date/title is skipped; changed title or details are reviewed as updates, not new events. Rare genuine same-day exceptions need an explicit future design.
+- [ ] Validate JSON, compare old/new values, preserve populated fields when imports omit them, never delete missing listings automatically. Add import audit history and safe undo that respects later edits.
+- [ ] Booking defaults: CJ's and Ecclesia require booking; Afterdark usually welcomes walk-ins; other clubs unconfirmed. Allow manual event override; keep booking requirement separate from availability (available, limited spaces, fully booked, cancelled, unknown). Do not infer availability.
+- [ ] Compact screenshot month headings/filter, club contact/booking caption and exception-only booking labels; verify committed screenshot changes on mobile.
+- [ ] Bot commands /events, /cjs, /ecclesia, /afterdark, /weekend, /socials and seasonal listings; inline club/region/weekend/all-events buttons. Read approved upcoming listings only; display dates, times, organiser, verified availability and booking instructions. No AI needed for deterministic replies.
+
+### Phase 2 — Native Telegram games and reusable engine
+- [ ] Common game sessions, rounds, player registration, spectator registration, answer submission, pass, timers, scoring, reveal, results, pause/resume/end; persistent state and duplicate-safe callbacks.
+- [ ] Manual host (bot collects answers), assisted host (host advances rounds), automatic host (scheduled rounds); host controls on mobile website. Guest hosts limited to authorised games.
+- [ ] First pilot: Movie Lock-In, six rounds, artwork/clues, lock answer or pass, private answer confirmation, count answered/awaiting, deadline, reveal and results. Members must initiate private bot chat before private messages; never expose answers in group.
+- [ ] Next Mystery Monday/Mystery Member clue releases; Wordle (5/6 letters); Code Cracker; Find the Lie polls; Polo Game player selection/elimination. Later Where's Scotty square reveals, Hot & Cold distance feedback, validated Word Ladder, Musical Notes audio clues, Family Fortunes private answers/scoring.
+- [ ] Support native inline buttons, polls (Telegram option limits), images, audio, video and edited progress messages. Connect Games Manager promotional and playable artwork, question banks, rules, private answers, used status, scheduling and winner records. Avoid marking unused content played before successful publication.
+- [ ] Independent challenges, teams and individual wins linked to stable PinePal IDs; no general group activity awards.
+
+### Phase 3 — Participation analytics (private host view)
+- [ ] Game announcement buttons Join Game, Watch Game, Game Rules. Distinguish registered players and registered spectators; permit spectator-to-player transitions where rules allow; avoid double-counting unique people.
+- [ ] Live counts: joined players, registered spectators, answers submitted, awaiting answers, passes, eliminations, completion; authorised host roster with per-round status and timestamps.
+- [ ] Historical analytics by game/date: unique players and registered spectators, participation trends, completion rates, busiest playing times, returning/new players, rounds passed, wins and team results. Define denominators and distinguish registrations from actual submissions.
+- [ ] Telegram bots cannot identify silent readers or everyone viewing a group message. Never label registered spectators as total viewers; no covert tracking. Mini App opens/interactions may be counted separately with clear notice.
+- [ ] Keep detailed individual activity private to authorised hosts; public results and wins only. Link Telegram numeric user ID to PinePal ID via verified opt-in; do not rely on mutable usernames. Minimise stored data, agree retention and access controls before rollout.
+
+### Phase 4 — Advanced games and Telegram Mini Apps
+- [ ] Evaluate native message/button versions of Deal or No Deal, Million Pound Ladder, Wheel of Misfortune and Polo Game; persistent turns, eliminations and board updates.
+- [ ] Adapt existing browser games into Telegram Mini Apps where richer graphics/keypads/animations are needed: Wordle, Code Cracker, Wheel of Misfortune, Million Pound Ladder and other suitable presentations. Mini Apps open inside Telegram but require web hosting and server-side validation of Telegram initData; native message layouts remain limited.
+- [ ] Preserve host/public separation, private answers and game progress; do not expose host controls or secrets.
+
+### Deployment and security gates
+- [ ] Test in a separate Telegram group before main-group rollout. Restrict commands to approved group/member context; verify admin/host permissions server-side. Keep bot token and privileged database credentials server-side, never in public GitHub or browser code.
+- [ ] Use least-privilege approved-event reads and scoped game writes; preserve Coral's Ecclesia-only editing permissions. Handle Telegram rate limits, retries, duplicate updates, concurrent answers, restart recovery and failed media sends.
+- [ ] Test private answer flow, membership checks, mobile usability, analytics accuracy, booking overrides, duplicate rejection and rollback before production. Mock screenshots and example counts/messages are illustrative only.
