@@ -33,4 +33,4 @@ $('present').onclick=()=>{if(phase==='allocate')return alert('Allocate Polos fir
 $('back').onclick=()=>{$('controls').hidden=false;$('back').hidden=true;$('home').hidden=false};
 $('reset').onclick=()=>{if(confirm('Reset this game?'))location.reload()};
 if(sessionStorage.getItem('pineappleHostUnlocked')==='yes'&&localStorage.getItem('pineappleHostPin'))$('app').hidden=false;else $('gate').hidden=false;
-</script></html>
+</script><script src="game-media-storage.js?v=20261206-4"></script><script>(()=>{const stage=document.querySelector("#board");if(!stage||!window.PineMedia)return;PineMedia.url('polo-game','header').then(url=>{const img=new Image();img.alt='Game artwork';img.style.cssText='display:block;width:100%;max-height:110px;object-fit:contain;margin:0 auto 8px';img.onload=()=>stage.prepend(img);img.src=url}).catch(()=>{});})();</script></html>
