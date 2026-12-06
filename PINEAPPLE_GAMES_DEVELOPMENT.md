@@ -30,6 +30,14 @@ Artwork audit priorities: Word Play Ladder and Wordle lack dedicated header slot
 
 Admin navigation proposal: Game Builder, Prepared Games Library, Artwork & Media Manager, Telegram Group Games, Telegram Live Game Specials, PinePal Management, Past Results & Leaderboards. Preserve existing links and guest-host access. No new formats until integration and testing are complete.
 
+## Presentation sharing — agreed 6 December 2026
+
+- [ ] Build a reusable Share Game Image control for existing presentations, capturing only the current game board, clue, answer or winner display, excluding host controls.
+- [ ] Generate a temporary PNG in memory and use native file sharing when supported (including Telegram through the device share sheet). Do not require saving to Photos or Files; offer download only as a fallback. Test iPhone Safari, desktop, image quality, fonts and private signed artwork/CORS handling.
+- [ ] Prioritise Lock-In, Square Reveal, Word Ladder, Wordle, Word Scramble, Missing Letters, Memory games and Code Cracker, then applicable live specials. Keep current game progress intact.
+- [ ] Later, add optional direct Post to Pineapple through the Telegram bot, with explicit destination/topic selection, caption preview, confirmation, server-side credentials and authorised group permissions. Avoid duplicate posting.
+- Keep current media integration work first; sharing belongs to presentation standardisation. No sharing feature is claimed implemented yet.
+
 ## Agreed direction — 3 December 2026
 
 Supabase is the chosen central database and authentication backend. Finish and test the existing website first, then undertake one coordinated database migration in tested stages. The Telegram bot is the next major project after the website and database are ready. No new game formats during this period.
