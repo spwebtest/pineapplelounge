@@ -3,6 +3,33 @@
 
 Only unapproved or unfinished concepts belong here. Approved games awaiting trial belong in the master catalogue.
 
+## Latest agreed direction — 6 December 2026
+
+This is the current implementation priority, superseding earlier sequencing where it conflicts. Preserve earlier entries as history. Existing games, media, saved content and permissions must not be lost.
+
+**Pathway:** Game Builder → Prepared Games Library → automatic Artwork & Media Manager assignments → Game Host Controls → Presentation → Past Results & Leaderboards. Telegram remains the games room.
+
+| Tool | Agreed direction |
+|---|---|
+| Game Builder | One content creation entry point for every applicable existing format; manual editing, validated JSON imports, bulk preparation and save to library. |
+| Prepared Games Library | Central searchable reusable content, format/theme/difficulty/creator filters, edit and preload into the correct host; shared authorised access for Scott and Coral. |
+| Game Artwork & Media Manager | Expand existing Game Media Testing Lab, retain uploads and advanced tests; central posters, thumbnails, headers, backgrounds, intros/outros, music, sound effects, animations and seasonal variants. Show uploaded/partial/missing/not-required based on actual stored assignments. Share assets between Lock-In and Square Reveal where appropriate. |
+| Host controls | Select prepared content, theme, media and game type; automatically resolve assigned media, retain manual overrides and manual content entry. Simple Start Presentation and Return to Host. |
+| Presentation | Mobile-first, recording-friendly layout, consistent headers, manual answer reveal, touch controls, no host clutter; test on phone and desktop. |
+| PinePals and results | Optional tracked PinePal games versus ordinary Telegram group games; integrate stable player IDs, avatars, teams/couples and wins before later achievements. |
+
+### Implementation checklist (not yet completed)
+- [ ] Inventory all existing host pages, Game Builder variants, prepared-library formats, catalogue entries and actual stored media. Distinguish prototypes from deployed and tested games.
+- [ ] Expand and rename Media Lab in Telegram Games Workshop; preserve existing storage references, media assignments and permissions. Add only applicable media slots per format and wire playback before marking ready.
+- [ ] Connect every applicable existing format to central Game Builder and Prepared Games Library; validate imports and correct host routing, including bulk creation.
+- [ ] Standardise host loading and presentation controls; test manual answer display, progress preservation, mobile sizing and recording.
+- [ ] Verify Scott and Coral can create, save, preload and host using authorised shared access; test cross-device persistence without exposing private data.
+- [ ] Connect optional PinePal results and wins, then later leaderboards/achievements.
+
+Artwork audit priorities: Word Play Ladder and Wordle lack dedicated header slots in the inspected Media Lab; check Code Cracker, Versus Battle, Pineapple Fortunes, Catchphrase, Missing Notes and Horse Racing. Verify actual uploaded files rather than assuming a configured slot means artwork exists.
+
+Admin navigation proposal: Game Builder, Prepared Games Library, Artwork & Media Manager, Telegram Group Games, Telegram Live Game Specials, PinePal Management, Past Results & Leaderboards. Preserve existing links and guest-host access. No new formats until integration and testing are complete.
+
 ## Agreed direction — 3 December 2026
 
 Supabase is the chosen central database and authentication backend. Finish and test the existing website first, then undertake one coordinated database migration in tested stages. The Telegram bot is the next major project after the website and database are ready. No new game formats during this period.
