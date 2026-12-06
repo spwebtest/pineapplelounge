@@ -55,4 +55,4 @@ $('board').addEventListener('click',()=>{if(document.body.classList.contains('bo
 $('round').oninput=render;$('mode').onchange=()=>{$('status').textContent=$('mode').value==='teams'?'Team mode: award points to team names.':'Individual mode: award points to player names.'};
 load();history=[];
 })();
-</script></body></html>
+</script><script src="game-media-storage.js?v=20261206-4"></script><script>(()=>{const stage=document.querySelector("#board");if(!stage||!window.PineMedia)return;PineMedia.url('pineapple-fortunes','header').then(url=>{const img=new Image();img.alt='Game artwork';img.style.cssText='display:block;width:100%;max-height:110px;object-fit:contain;margin:0 auto 8px';img.onload=()=>stage.prepend(img);img.src=url}).catch(()=>{});})();</script></body></html>
