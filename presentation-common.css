@@ -1,0 +1,10 @@
+/* Shared presentation polish; game-specific artwork and layouts remain authoritative. */
+#stage,#board{max-width:100%;box-sizing:border-box}
+#stage img,#stage video,#board img,#board video{max-width:100%}
+#presentationControls,#recordBar{flex-wrap:wrap;gap:8px}
+#presentationControls button,#recordBar button,#backHost,#back,#exitRecord{min-height:44px;touch-action:manipulation}
+#host input,#host select,#host textarea{max-width:100%;min-width:0}
+#host button,#host select{touch-action:manipulation}
+body.show #stage,body.hide-record #stage{scroll-margin-top:8px}
+@media(max-width:600px){#presentationControls button,#recordBar button{flex:1 1 135px}#host .controls{flex-wrap:wrap}#host .controls>*{max-width:100%}#stage{overflow-wrap:anywhere}}
+@media(prefers-reduced-motion:reduce){#stage,#board{scroll-behavior:auto}}
