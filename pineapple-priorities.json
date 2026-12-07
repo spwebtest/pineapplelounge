@@ -60,8 +60,28 @@
   "additionalFeatures": [
     {
       "name": "Lock-In audio clues",
-      "status": "Requested",
+      "status": "Deferred until core roadmap complete",
       "scope": "Optional audio per clue, uploaded audio, manual play/replay, preserve text-only games; assess persistent media storage and guest host playback. Picture/video support to be reviewed separately."
+    }
+  ],
+  "finishPlan": [
+    {
+      "phase": 1,
+      "name": "Finish Games",
+      "status": "In progress",
+      "scope": "Finish importer validation and compatibility, play history, unused game suggestions and weekly planner. Confirm appearance fixes and Coral access. Preserve existing controls and saved games."
+    },
+    {
+      "phase": 2,
+      "name": "PinePals",
+      "status": "Next",
+      "scope": "Registration, profiles, avatars, members gallery, teams and couples, wins and leaderboards."
+    },
+    {
+      "phase": 3,
+      "name": "Telegram Bot",
+      "status": "Final major workstream",
+      "scope": "Finish rules, links and events, daily prompts and game commands, PinePal integration and assess Mini App implementation."
     }
   ]
 }
