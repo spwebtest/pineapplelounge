@@ -17,7 +17,7 @@ Travel adapter | 10</textarea>
 <button id="backHost" type="button" aria-label="Return to host controls">← Return to host</button><main id="board" class="board"><div class="brand">🍍 PINEAPPLE FORTUNES 🍍</div><div class="round" id="roundDisplay">ROUND 1</div><div class="boardQuestion" id="questionDisplay"></div><div class="slots" id="slots"></div><div class="boardBottom"><div id="total">REVEALED: 0</div><div id="boardScores"></div><div id="crosses" class="cross">✕ ✕ ✕</div></div></main>
 <script>
 (function(){
-if(sessionStorage.getItem('pineappleHostUnlocked')!=='yes'){location.replace('hidden-games.html');return}
+if(sessionStorage.getItem('pineappleHostUnlocked')!=='yes'){if((()=>{try{const saved=JSON.parse(localStorage.getItem('pineapple.community.auth.v1')||'null');const target='admin.html?returnGame='+encodeURIComponent(location.pathname+location.search);const gate=document.getElementById('gate');const link=gate?.querySelector('a[href="admin.html"]');if(link)link.href=target;if(sessionStorage.getItem('pineappleHostUnlocked')!=='yes'&&saved?.refreshToken&&!sessionStorage.getItem('pineReturnAttempt:'+location.pathname)){sessionStorage.setItem('pineReturnAttempt:'+location.pathname,'1');location.replace(target);return true}}catch{}return false})())return;location.replace('hidden-games.html');return}
 const $=id=>document.getElementById(id);
 let answers=[],open=[],strikes=0,scores={},history=[];
 const snapshot=()=>JSON.stringify({answers,open,strikes,scores});
