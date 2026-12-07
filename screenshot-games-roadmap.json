@@ -1,0 +1,44 @@
+{
+  "stage": 1,
+  "status": "Source audit complete; runtime testing pending",
+  "existing": {
+    "importer": "community-planning.html",
+    "storage": "game_library",
+    "formats": [
+      "Word Scramble",
+      "Missing Letters",
+      "Wordle",
+      "Word Ladder",
+      "Memory Mayhem",
+      "What's Missing?"
+    ],
+    "sharedFields": [
+      "game",
+      "variant",
+      "title",
+      "category",
+      "difficulty",
+      "theme"
+    ],
+    "presentation": "game-format-builder.html and dedicated hosts",
+    "guestHost": "Existing host support",
+    "playedTracking": "Existing round workflow; prepared-format integration needs verification"
+  },
+  "next": [
+    "Add Screenshot Games filter",
+    "Extend existing validator and prompt",
+    "Add shared screenshot renderer with private answers",
+    "Connect saved library launch routes",
+    "Test imports and presentation on iPhone"
+  ],
+  "newFormats": [
+    "Rebus Riddles",
+    "Emoji Decoder",
+    "Numbers & Letters",
+    "Word Bridge",
+    "What's Next?",
+    "Drop a Letter",
+    "Vowel Vanish",
+    "Maths Mayhem"
+  ]
+}
