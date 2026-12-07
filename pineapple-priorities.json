@@ -56,5 +56,12 @@
     "Manual GIF Manager",
     "Game demos",
     "Pre-Made Games"
+  ],
+  "additionalFeatures": [
+    {
+      "name": "Lock-In audio clues",
+      "status": "Requested",
+      "scope": "Optional audio per clue, uploaded audio, manual play/replay, preserve text-only games; assess persistent media storage and guest host playback. Picture/video support to be reviewed separately."
+    }
   ]
 }
