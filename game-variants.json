@@ -1,0 +1,78 @@
+{
+  "groups": [
+    {
+      "canonical": "The Closest Wins",
+      "aliases": [
+        "Closest Wins"
+      ],
+      "variants": [],
+      "note": "Explicit reuse in master catalogue."
+    },
+    {
+      "canonical": "Filth or Innocent?",
+      "aliases": [],
+      "variants": [
+        "Filth or Innocent Friday"
+      ],
+      "note": "Weekday edition; preserve separate prompts."
+    },
+    {
+      "canonical": "One Word",
+      "aliases": [],
+      "variants": [
+        "One Word Friday"
+      ],
+      "note": "Weekday edition; preserve separate status."
+    },
+    {
+      "canonical": "Pineapple Fortunes",
+      "aliases": [],
+      "variants": [
+        "Family Fortunes Friday",
+        "Survey Says Saturday",
+        "Survey Says Sunday"
+      ],
+      "note": "Shared survey mechanics; different hosting formats."
+    },
+    {
+      "canonical": "Saturday Sweepstake",
+      "aliases": [],
+      "variants": [
+        "Sweepstake Saturday",
+        "Horse Racing / Sweepstake"
+      ],
+      "note": "Allocation and virtual race differ; not exact duplicates."
+    },
+    {
+      "canonical": "Mystery Monday",
+      "aliases": [],
+      "variants": [
+        "Mystery Member",
+        "Celebrity Lock-In",
+        "Mystery Celebrity",
+        "Mystery Object",
+        "Mystery Location",
+        "Guess the Movie — Lock In or Pass"
+      ],
+      "note": "Shared reveal mechanics; distinct subjects and rules."
+    },
+    {
+      "canonical": "Wrong ’Un Sunday",
+      "aliases": [],
+      "variants": [
+        "Wrong ’Un Monday",
+        "Wrong ’Un / What a Wrong ’Un / Wrong ’Un Monday"
+      ],
+      "note": "Historical headings retained; rules need confirmation."
+    },
+    {
+      "canonical": "Pineapple Murder Mystery",
+      "aliases": [],
+      "variants": [
+        "Murder Mystery"
+      ],
+      "note": "Historical reference retained as heading."
+    }
+  ],
+  "policy": "Only explicit duplicate aliases hidden from Play and Development; catalogue retains all records. Variants keep independent status."
+}
