@@ -1,0 +1,552 @@
+{
+  "audit": "Proposed implementation priorities",
+  "note": "Priorities are planning recommendations, not changes to approval or readiness. Closest Wins alias excluded from queue.",
+  "tiers": [
+    "Quick wins / prompts",
+    "Reuse existing tools",
+    "New or extended mechanics",
+    "Larger projects"
+  ],
+  "games": [
+    {
+      "name": "Friday Fill in the Blank",
+      "family": "Standalone / review",
+      "priority": 1,
+      "description": "Complete funny sentences; members set new prompts."
+    },
+    {
+      "name": "Friday Frenzy",
+      "family": "Group Challenges",
+      "priority": 3,
+      "description": "Independent quick puzzles released throughout the day."
+    },
+    {
+      "name": "Snap It Saturday",
+      "family": "Standalone / review",
+      "priority": 1,
+      "description": "Photograph objects matching clues; members set subsequent challenges."
+    },
+    {
+      "name": "Saturday Survival",
+      "family": "Group Challenges",
+      "priority": 3,
+      "description": "Mixed elimination rounds until one remains."
+    },
+    {
+      "name": "Saturday Scavenger Hunt",
+      "family": "Standalone / review",
+      "priority": 1,
+      "description": "All-day checklist of objects to photograph."
+    },
+    {
+      "name": "Saturday Sweepstake",
+      "family": "Random Selection",
+      "priority": 2,
+      "description": "Random allocation to competitors; no stakes or entry fee."
+    },
+    {
+      "name": "Saturday Game Show",
+      "family": "Standalone / review",
+      "priority": 3,
+      "description": "Rotating slot for existing live specials; not a separate ruleset."
+    },
+    {
+      "name": "Wrong ’Un Sunday",
+      "family": "Standalone / review",
+      "priority": 3,
+      "description": "Sunday edition of Wrong ’Un; original rules and effort to be confirmed."
+    },
+    {
+      "name": "Sunday Caption Club",
+      "family": "Creative Answers",
+      "priority": 1,
+      "description": "Members caption amusing pictures and submit new pictures."
+    },
+    {
+      "name": "Sunday Swap",
+      "family": "Standalone / review",
+      "priority": 1,
+      "description": "Replace one word in famous titles with the chosen word."
+    },
+    {
+      "name": "Sunday Excuses",
+      "family": "Creative Answers",
+      "priority": 1,
+      "description": "Invent funny excuses for ridiculous situations; members set new scenarios."
+    },
+    {
+      "name": "Say It Sunday",
+      "family": "Standalone / review",
+      "priority": 1,
+      "description": "Existing discussion format; not a priority for rotation."
+    },
+    {
+      "name": "What’s That Wednesday",
+      "family": "Standalone / review",
+      "priority": 3,
+      "description": "Identify films, songs or programmes from clues."
+    },
+    {
+      "name": "The Closest Wins",
+      "family": "Estimation Games",
+      "priority": 2,
+      "description": "Closest numerical estimate wins."
+    },
+    {
+      "name": "Filth or Innocent?",
+      "family": "True or False",
+      "priority": 3,
+      "description": "Cheeky choice or poll."
+    },
+    {
+      "name": "Real or Ridiculous?",
+      "family": "True or False",
+      "priority": 3,
+      "description": "Vote real or ridiculous on a verified claim."
+    },
+    {
+      "name": "The Million Pound Question / Ladder",
+      "family": "Standalone / review",
+      "priority": 4,
+      "description": "15 multiple-choice questions; wrong answer eliminates contestant."
+    },
+    {
+      "name": "The Flirt Factor",
+      "family": "Standalone / review",
+      "priority": 4,
+      "description": "Anonymous contestants answer flirty questions."
+    },
+    {
+      "name": "Mr & Mrs",
+      "family": "Compatibility Games",
+      "priority": 3,
+      "description": "Couples compare answers."
+    },
+    {
+      "name": "Pineapple Murder Mystery",
+      "family": "Standalone / review",
+      "priority": 4,
+      "description": "Fictional suspects, evidence, alibis and final vote."
+    },
+    {
+      "name": "Squid Games",
+      "family": "Standalone / review",
+      "priority": 4,
+      "description": "Themed elimination special."
+    },
+    {
+      "name": "Member Takeover",
+      "family": "Standalone / review",
+      "priority": 1,
+      "description": "Volunteer-hosted session; low effort for regular organiser."
+    },
+    {
+      "name": "Describe It",
+      "family": "Standalone / review",
+      "priority": 1,
+      "description": "Describe a mystery object without specified obvious words; first correct guess sets next challenge."
+    },
+    {
+      "name": "Your Perfect Match",
+      "family": "Compatibility Games",
+      "priority": 3,
+      "description": "Compare shared questionnaire answers to find highest similarity."
+    },
+    {
+      "name": "Sisters from Another Mister",
+      "family": "Compatibility Games",
+      "priority": 3,
+      "description": "Find a female personality twin among consenting participants."
+    },
+    {
+      "name": "Brothers from Another Mother",
+      "family": "Compatibility Games",
+      "priority": 3,
+      "description": "Find a male personality twin among consenting participants."
+    },
+    {
+      "name": "Opposites Attract",
+      "family": "Compatibility Games",
+      "priority": 3,
+      "description": "Find contrasting questionnaire answers."
+    },
+    {
+      "name": "My Nemesis",
+      "family": "Compatibility Games",
+      "priority": 3,
+      "description": "Compare consenting members’ playful opinions, tastes and preferences; reveal the biggest disagreements with a friendly avatar face-off and optional head-to-head challenge."
+    },
+    {
+      "name": "Monday Mayhem",
+      "family": "Group Challenges",
+      "priority": 3,
+      "description": "Wheel spins, surprise challenges and mini-games"
+    },
+    {
+      "name": "Majority Monday",
+      "family": "Survey Games",
+      "priority": 2,
+      "description": "Guess the most popular survey answers"
+    },
+    {
+      "name": "Magnify Monday",
+      "family": "Visual Detective",
+      "priority": 2,
+      "description": "Identify a mystery from a magnified close-up"
+    },
+    {
+      "name": "Make It Up Monday",
+      "family": "Creative Answers",
+      "priority": 1,
+      "description": "Spot the lie among three statements"
+    },
+    {
+      "name": "Missing Link Monday",
+      "family": "Connections",
+      "priority": 3,
+      "description": "Find what connects several pictures"
+    },
+    {
+      "name": "Choo Choo Choose Tuesday",
+      "family": "Standalone / review",
+      "priority": 1,
+      "description": "Choose between two options"
+    },
+    {
+      "name": "Top Answer Tuesday",
+      "family": "Survey Games",
+      "priority": 2,
+      "description": "Predict the top survey response"
+    },
+    {
+      "name": "Tiny Detail Tuesday",
+      "family": "Visual Detective",
+      "priority": 2,
+      "description": "Guess an object from a tiny image detail"
+    },
+    {
+      "name": "Truth or Trash Tuesday",
+      "family": "True or False",
+      "priority": 3,
+      "description": "Vote for the false statement"
+    },
+    {
+      "name": "Two Clues Tuesday",
+      "family": "Mystery & Reveal",
+      "priority": 2,
+      "description": "Combine two picture clues to find an answer"
+    },
+    {
+      "name": "Workshop Wednesday",
+      "family": "Standalone / review",
+      "priority": 3,
+      "description": "Creative activities and member contributions"
+    },
+    {
+      "name": "Wildcard Wednesday",
+      "family": "Group Challenges",
+      "priority": 3,
+      "description": "A surprise game each week"
+    },
+    {
+      "name": "Wheel of Whatever Wednesday",
+      "family": "Random Selection",
+      "priority": 2,
+      "description": "Spin for random games and challenges"
+    },
+    {
+      "name": "What Would They Say Wednesday?",
+      "family": "Standalone / review",
+      "priority": 1,
+      "description": "Guess the group's most common answer"
+    },
+    {
+      "name": "Whopper Wednesday",
+      "family": "Spot the Lie",
+      "priority": 3,
+      "description": "Find the lie among three statements"
+    },
+    {
+      "name": "What's the Link Wednesday?",
+      "family": "Connections",
+      "priority": 3,
+      "description": "Solve visual and celebrity connections"
+    },
+    {
+      "name": "For F… Sake Thursday",
+      "family": "Standalone / review",
+      "priority": 1,
+      "description": "Funny rants about everyday frustrations"
+    },
+    {
+      "name": "Think Like Them Thursday",
+      "family": "Standalone / review",
+      "priority": 1,
+      "description": "Predict popular answers to survey questions"
+    },
+    {
+      "name": "Truth or Twaddle Thursday",
+      "family": "True or False",
+      "priority": 3,
+      "description": "Find the false claim"
+    },
+    {
+      "name": "Think It Thursday",
+      "family": "Standalone / review",
+      "priority": 1,
+      "description": "Visual riddles and brain teasers"
+    },
+    {
+      "name": "Filth or Innocent Friday",
+      "family": "Standalone / review",
+      "priority": 3,
+      "description": "Cheeky questions with a filth-or-innocence choice; created"
+    },
+    {
+      "name": "One Word Friday",
+      "family": "Word Games",
+      "priority": 2,
+      "description": "Answer questions in just one word"
+    },
+    {
+      "name": "Family Fortunes Friday",
+      "family": "Survey Games",
+      "priority": 2,
+      "description": "Predict the top answers in a survey-style quiz"
+    },
+    {
+      "name": "Focus Friday",
+      "family": "Visual Detective",
+      "priority": 2,
+      "description": "Identify close-up images"
+    },
+    {
+      "name": "Fibbing Friday",
+      "family": "Spot the Lie",
+      "priority": 3,
+      "description": "Find the lie in a three-statement poll"
+    },
+    {
+      "name": "Figure It Out Friday",
+      "family": "Standalone / review",
+      "priority": 3,
+      "description": "Mixed visual puzzles and cryptic clues"
+    },
+    {
+      "name": "Friday Five",
+      "family": "Standalone / review",
+      "priority": 1,
+      "description": "Five quick puzzles on one poster"
+    },
+    {
+      "name": "Sweepstake Saturday",
+      "family": "Random Selection",
+      "priority": 2,
+      "description": "Choose racers and watch a virtual race"
+    },
+    {
+      "name": "Sell It Saturday",
+      "family": "Creative Answers",
+      "priority": 1,
+      "description": "Ridiculous sales pitches"
+    },
+    {
+      "name": "Survey Says Saturday",
+      "family": "Survey Games",
+      "priority": 2,
+      "description": "Guess the most popular survey answers"
+    },
+    {
+      "name": "Spot It Saturday",
+      "family": "Visual Detective",
+      "priority": 2,
+      "description": "Guess close-up objects and hidden details"
+    },
+    {
+      "name": "Spot the Porky Saturday",
+      "family": "Spot the Lie",
+      "priority": 3,
+      "description": "Vote for the made-up statement"
+    },
+    {
+      "name": "Solve It Saturday",
+      "family": "Standalone / review",
+      "priority": 3,
+      "description": "Solve a set of picture puzzles"
+    },
+    {
+      "name": "Survey Says Sunday",
+      "family": "Survey Games",
+      "priority": 2,
+      "description": "Predict top survey answers"
+    },
+    {
+      "name": "Squinting Sunday",
+      "family": "Visual Detective",
+      "priority": 2,
+      "description": "Identify extreme close-up pictures"
+    },
+    {
+      "name": "Spot the Lie Sunday",
+      "family": "Spot the Lie",
+      "priority": 3,
+      "description": "Two truths and one lie"
+    },
+    {
+      "name": "Sunday Brain Fry",
+      "family": "Standalone / review",
+      "priority": 3,
+      "description": "Tricky visual puzzles and riddles"
+    },
+    {
+      "name": "Sunday Connections",
+      "family": "Connections",
+      "priority": 3,
+      "description": "Find the link between clues"
+    },
+    {
+      "name": "Higher or Lower",
+      "family": "Estimation Games",
+      "priority": 2,
+      "description": "Predict whether the next value is higher or lower."
+    },
+    {
+      "name": "Blind Ranking",
+      "family": "Standalone / review",
+      "priority": 1,
+      "description": "Rank five items revealed one at a time."
+    },
+    {
+      "name": "Pick Your Fate",
+      "family": "Random Selection",
+      "priority": 2,
+      "description": "Choose a mystery door."
+    },
+    {
+      "name": "Price Is Right",
+      "family": "Estimation Games",
+      "priority": 2,
+      "description": "Estimate a price."
+    },
+    {
+      "name": "Pineapple Bingo",
+      "family": "Standalone / review",
+      "priority": 3,
+      "description": "Mark matching prompts on a grid."
+    },
+    {
+      "name": "What Happens Next",
+      "family": "Standalone / review",
+      "priority": 1,
+      "description": "Predict the ending of a scenario."
+    },
+    {
+      "name": "Pineapple Auction",
+      "family": "Standalone / review",
+      "priority": 4,
+      "description": "Bid virtual money on mystery prizes."
+    },
+    {
+      "name": "Risk It",
+      "family": "Standalone / review",
+      "priority": 3,
+      "description": "Bank points or risk them for more."
+    },
+    {
+      "name": "Secret Missions",
+      "family": "Standalone / review",
+      "priority": 1,
+      "description": "Complete secret challenges throughout the day."
+    },
+    {
+      "name": "Predict the Poll",
+      "family": "Standalone / review",
+      "priority": 1,
+      "description": "Predict how the group will vote."
+    },
+    {
+      "name": "Pineapple Heist",
+      "family": "Standalone / review",
+      "priority": 4,
+      "description": "Teams solve challenges to unlock a vault."
+    },
+    {
+      "name": "Treasure Hunt",
+      "family": "Standalone / review",
+      "priority": 3,
+      "description": "Follow clues released throughout the day."
+    },
+    {
+      "name": "Pineapple Traitors",
+      "family": "Standalone / review",
+      "priority": 4,
+      "description": "Discover hidden opposing roles."
+    },
+    {
+      "name": "Daily Streak",
+      "family": "Standalone / review",
+      "priority": 4,
+      "description": "Complete daily challenges to maintain a streak."
+    },
+    {
+      "name": "Pineapple League",
+      "family": "Standalone / review",
+      "priority": 4,
+      "description": "Weekly competitions with ongoing rankings."
+    },
+    {
+      "name": "Pass the Pineapple",
+      "family": "Standalone / review",
+      "priority": 1,
+      "description": "Complete a challenge and nominate the next player."
+    },
+    {
+      "name": "The 1% Challenge",
+      "family": "Standalone / review",
+      "priority": 3,
+      "description": "Answer progressively harder logic questions."
+    },
+    {
+      "name": "Pineapple Escape Room",
+      "family": "Standalone / review",
+      "priority": 4,
+      "description": "Solve interconnected puzzles to escape."
+    },
+    {
+      "name": "Pineapple Draft",
+      "family": "Standalone / review",
+      "priority": 4,
+      "description": "Select items or people to build the best lineup."
+    },
+    {
+      "name": "The Bluff",
+      "family": "Standalone / review",
+      "priority": 3,
+      "description": "Convince others that an invented answer is correct."
+    },
+    {
+      "name": "Beat the Clock",
+      "family": "Standalone / review",
+      "priority": 3,
+      "description": "Complete challenges before time expires."
+    },
+    {
+      "name": "The Last Word",
+      "family": "Standalone / review",
+      "priority": 3,
+      "description": "Name things in a category until someone runs out."
+    },
+    {
+      "name": "Pineapple Tournament",
+      "family": "Standalone / review",
+      "priority": 4,
+      "description": "Knockout competitions using existing games."
+    },
+    {
+      "name": "Mystery Box",
+      "family": "Standalone / review",
+      "priority": 3,
+      "description": "Choose a mystery reward, challenge or penalty."
+    }
+  ]
+}
