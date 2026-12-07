@@ -1,0 +1,150 @@
+{
+  "audit": "Batch 8",
+  "families": [
+    {
+      "name": "Spot the Lie",
+      "decision": "Shared builder",
+      "games": [
+        "Find the Lie Friday",
+        "Fibbing Friday",
+        "Spot the Porky Saturday",
+        "Spot the Lie Sunday",
+        "Whopper Wednesday"
+      ]
+    },
+    {
+      "name": "True or False",
+      "decision": "Shared builder",
+      "games": [
+        "Real or Ridiculous?",
+        "Truth or Trash Tuesday",
+        "Truth or Twaddle Thursday",
+        "Filth or Innocent?"
+      ]
+    },
+    {
+      "name": "Visual Detective",
+      "decision": "Shared builder",
+      "games": [
+        "Magnify Monday",
+        "Tiny Detail Tuesday",
+        "Focus Friday",
+        "Squinting Sunday",
+        "Zoom In!",
+        "Spot It Saturday"
+      ]
+    },
+    {
+      "name": "Survey Games",
+      "decision": "Shared builder",
+      "games": [
+        "Pineapple Fortunes",
+        "Majority Monday",
+        "Top Answer Tuesday",
+        "Survey Says Saturday",
+        "Survey Says Sunday",
+        "Family Fortunes Friday"
+      ]
+    },
+    {
+      "name": "Connections",
+      "decision": "Shared builder",
+      "games": [
+        "Pineapple Connections",
+        "Missing Link Monday",
+        "What's the Link Wednesday?",
+        "Sunday Connections"
+      ]
+    },
+    {
+      "name": "Estimation Games",
+      "decision": "Shared builder",
+      "games": [
+        "The Closest Wins",
+        "Size Matters",
+        "Higher or Lower",
+        "Price Is Right"
+      ]
+    },
+    {
+      "name": "Creative Answers",
+      "decision": "Shared builder",
+      "games": [
+        "Make It Up Monday",
+        "Sunday Excuses",
+        "Sunday Caption Club",
+        "Sell It Saturday",
+        "Caption Chaos"
+      ]
+    },
+    {
+      "name": "Compatibility Games",
+      "decision": "Shared builder",
+      "games": [
+        "Your Perfect Match",
+        "Mr & Mrs",
+        "Opposites Attract",
+        "My Nemesis",
+        "Sisters from Another Mister",
+        "Brothers from Another Mother"
+      ]
+    },
+    {
+      "name": "Random Selection",
+      "decision": "Shared builder",
+      "games": [
+        "Wheel of Whatever Wednesday",
+        "Wheel of Misfortune",
+        "Pick Your Fate",
+        "Saturday Sweepstake",
+        "Sweepstake Saturday"
+      ]
+    },
+    {
+      "name": "Mystery & Reveal",
+      "decision": "Shared builder",
+      "games": [
+        "Mystery Monday",
+        "Mystery Member",
+        "Celebrity Lock-In",
+        "Guess the Movie — Lock In or Pass",
+        "Two Clues Tuesday",
+        "Clue Reveal"
+      ]
+    },
+    {
+      "name": "Word Games",
+      "decision": "Shared builder",
+      "games": [
+        "Wordle",
+        "Word Ladder",
+        "Word Scramble",
+        "Missing Letters",
+        "One Word",
+        "One Word Friday"
+      ]
+    },
+    {
+      "name": "Memory Games",
+      "decision": "Shared builder",
+      "games": [
+        "Memory Mayhem",
+        "What’s Missing?",
+        "Memory Chain"
+      ]
+    },
+    {
+      "name": "Group Challenges",
+      "decision": "Shared builder",
+      "games": [
+        "Monday Mayhem",
+        "Friday Frenzy",
+        "Saturday Survival",
+        "Showdown Saturday",
+        "Wildcard Wednesday"
+      ]
+    }
+  ],
+  "preserveIndividualStatuses": true,
+  "implementation": "Planned; not yet integrated"
+}
