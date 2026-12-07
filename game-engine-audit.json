@@ -1,0 +1,144 @@
+{
+  "date": "2026-12-07",
+  "status": "Source audit completed for main identified game pages; consolidation proposed, not implemented",
+  "engines": [
+    {
+      "name": "Lock-In",
+      "route": "game-format-builder.html"
+    },
+    {
+      "name": "Word Play",
+      "route": "game-format-builder.html?mode=word"
+    },
+    {
+      "name": "Word Ladder",
+      "route": "word-ladder-host.html"
+    },
+    {
+      "name": "Wordle",
+      "route": "wordle-host.html"
+    },
+    {
+      "name": "Memory",
+      "route": "memory-game-host.html"
+    },
+    {
+      "name": "Puzzle",
+      "route": "screenshot-game-host.html"
+    },
+    {
+      "name": "Square Reveal",
+      "route": "square-reveal-host.html"
+    },
+    {
+      "name": "Hot and Cold",
+      "route": "wheres-scotty-hot-cold.html"
+    },
+    {
+      "name": "Code Cracker",
+      "route": "code-cracker-host.html"
+    },
+    {
+      "name": "Missing Notes",
+      "route": "the-missing-notes.html"
+    },
+    {
+      "name": "Deal or No Deal Classic",
+      "route": "deal-or-no-deal-host.html"
+    },
+    {
+      "name": "Deal or No Deal Teams",
+      "route": "deal-or-no-deal-battle.html"
+    },
+    {
+      "name": "Wheel of Misfortune",
+      "route": "wheel-of-misfortune.html"
+    },
+    {
+      "name": "Horse Racing",
+      "route": "horse-race.html"
+    },
+    {
+      "name": "Fortunes",
+      "route": "pineapple-fortunes.html"
+    },
+    {
+      "name": "Catchphrase",
+      "route": "pineapple-catchphrase.html"
+    },
+    {
+      "name": "Polo",
+      "route": "polo-game-host.html"
+    },
+    {
+      "name": "Versus",
+      "route": "versus-game-host.html"
+    },
+    {
+      "name": "Match",
+      "route": "pineapple-match-lab.html"
+    },
+    {
+      "name": "Size Matters",
+      "route": "size-matters-host.html"
+    },
+    {
+      "name": "Dice",
+      "route": "roll-the-dice.html"
+    }
+  ],
+  "consolidation": [
+    {
+      "family": "Deal or No Deal Teams",
+      "candidates": [
+        "deal-or-no-deal-battle.html",
+        "noel-or-no-noel-host.html",
+        "deal-or-no-deal-chaos.html",
+        "noel-or-no-noel-chaos.html"
+      ],
+      "condition": "Compare rules, state, media, saved content and feature parity before migration; preserve Classic separately."
+    },
+    {
+      "family": "Missing Notes",
+      "candidates": [
+        "the-missing-notes.html",
+        "the-missing-notes-guest.html"
+      ],
+      "condition": "Preserve guest capabilities and access controls."
+    },
+    {
+      "family": "Word Ladder",
+      "candidates": [
+        "game-format-builder.html?mode=word",
+        "word-ladder-host.html"
+      ],
+      "condition": "Verify parity and existing saved games before redirecting."
+    }
+  ],
+  "activityTools": [
+    "Transformation Thursday",
+    "Thank GIF It's Friday",
+    "Insult Generator"
+  ],
+  "playMethods": [
+    "Screenshot",
+    "Live presentation",
+    "Interactive",
+    "Telegram"
+  ],
+  "navigation": {
+    "proposed": [
+      "Play Games",
+      "Create Games",
+      "Game Development"
+    ],
+    "tileActions": [
+      "Play saved game",
+      "Create game",
+      "Rules & instructions"
+    ],
+    "library": "Retain central prepared library; filter by game type from tiles",
+    "rename": "Open Host → Play Game"
+  },
+  "limitations": "Main linked pages inspected; not exhaustive repository inventory or runtime test. No routes or saved games changed. Logical engines are proposed groupings, not verified independent code modules."
+}
