@@ -1,0 +1,60 @@
+{
+  "title": "Pineapple development priorities",
+  "principle": "ChatGPT creates content; Pineapple delivers the experience.",
+  "stages": [
+    {
+      "stage": 1,
+      "name": "Bulk game creation",
+      "status": "Approved",
+      "scope": "Audit existing importer, validation, categories, difficulty and batch management."
+    },
+    {
+      "stage": 2,
+      "name": "Built-in ChatGPT prompts",
+      "status": "Approved",
+      "scope": "Improve existing prompt maker and format-specific copyable prompts."
+    },
+    {
+      "stage": 3,
+      "name": "Self-running games",
+      "status": "Approved",
+      "scope": "Prioritise low-maintenance all-day games and ready-to-post content."
+    },
+    {
+      "stage": 4,
+      "name": "Guest hosting",
+      "status": "Approved",
+      "scope": "Test existing guest access and simplify host controls without weakening authentication."
+    },
+    {
+      "stage": 5,
+      "name": "Game history",
+      "status": "Approved",
+      "scope": "Extend existing usage tracking and duplicate prevention."
+    },
+    {
+      "stage": 6,
+      "name": "PinePal results and achievements",
+      "status": "Approved",
+      "scope": "Integrate results with existing PinePal records, starting with wins."
+    },
+    {
+      "stage": 7,
+      "name": "Telegram Mini App",
+      "status": "Approved for planning",
+      "scope": "Assess interactive games, Telegram authentication and deployment requirements."
+    }
+  ],
+  "onHold": [
+    "Alternative emoji styles",
+    "Custom emoji creation",
+    "External GIF search",
+    "Advanced emoji management"
+  ],
+  "retain": [
+    "Emoji Manager",
+    "Manual GIF Manager",
+    "Game demos",
+    "Pre-Made Games"
+  ]
+}
