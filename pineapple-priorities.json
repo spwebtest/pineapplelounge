@@ -62,6 +62,16 @@
       "name": "Lock-In audio clues",
       "status": "Deferred until core roadmap complete",
       "scope": "Optional audio per clue, uploaded audio, manual play/replay, preserve text-only games; assess persistent media storage and guest host playback. Picture/video support to be reviewed separately."
+    },
+    {
+      "name": "Smart daily game recommendations",
+      "status": "Low priority",
+      "scope": "Extend existing unused-game selector with daily theme recommendations."
+    },
+    {
+      "name": "Weekly game planner",
+      "status": "Low priority",
+      "scope": "Extend existing weekly pack workflow with saved-game planning."
     }
   ],
   "finishPlan": [
@@ -69,7 +79,7 @@
       "phase": 1,
       "name": "Finish Games",
       "status": "In progress",
-      "scope": "Finish importer validation and compatibility, play history, unused game suggestions and weekly planner. Confirm appearance fixes and Coral access. Preserve existing controls and saved games."
+      "scope": "Essential importer validation, compatibility and live checks only. Preserve existing controls and saved games. Do not delay PinePals for optional enhancements."
     },
     {
       "phase": 2,
