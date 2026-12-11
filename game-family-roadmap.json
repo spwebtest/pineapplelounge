@@ -143,6 +143,20 @@
         "Showdown Saturday",
         "Wildcard Wednesday"
       ]
+    },
+    {
+      "name": "Adventure & Decision Games",
+      "decision": "Shared builder",
+      "games": [
+        "Race Around the World",
+        "Escape the Island",
+        "The Great Treasure Hunt",
+        "Escape the Haunted Mansion",
+        "Race to the Summit",
+        "Cruise Ship Chaos",
+        "Race Through Space",
+        "Lost in Time"
+      ]
     }
   ],
   "preserveIndividualStatuses": true,
