@@ -547,6 +547,12 @@
       "family": "Standalone / review",
       "priority": 3,
       "description": "Choose a mystery reward, challenge or penalty."
+    },
+    {
+      "name": "Race Around the World",
+      "family": "Adventure & Decision Games",
+      "priority": 4,
+      "description": "Approved flagship adventure; build shared choice and consequence engine."
     }
   ]
 }
