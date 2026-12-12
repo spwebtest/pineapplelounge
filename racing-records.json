@@ -1,0 +1,308 @@
+{
+  "horses": [
+    "Only Fool and Horsey",
+    "Glue Factory Gal",
+    "Hung Like a Donkey",
+    "Giddy Up Pony",
+    "Dog Food Tomorrow",
+    "Neigh Chance",
+    "Smack the Pony",
+    "Midnight Rouge",
+    "Fifty Shades of Hay",
+    "Soggy Biscuit",
+    "My Little Pony",
+    "Who's Horse Is That"
+  ],
+  "stats": [
+    [
+      75,
+      65,
+      90,
+      55,
+      70
+    ],
+    [
+      35,
+      85,
+      45,
+      80,
+      90
+    ],
+    [
+      78,
+      95,
+      45,
+      65,
+      85
+    ],
+    [
+      96,
+      40,
+      65,
+      35,
+      60
+    ],
+    [
+      50,
+      88,
+      60,
+      90,
+      75
+    ],
+    [
+      94,
+      85,
+      80,
+      70,
+      90
+    ],
+    [
+      72,
+      70,
+      95,
+      60,
+      65
+    ],
+    [
+      86,
+      75,
+      85,
+      55,
+      95
+    ],
+    [
+      68,
+      82,
+      88,
+      65,
+      80
+    ],
+    [
+      55,
+      72,
+      60,
+      98,
+      65
+    ],
+    [
+      88,
+      40,
+      92,
+      45,
+      55
+    ],
+    [
+      76,
+      76,
+      76,
+      76,
+      76
+    ]
+  ],
+  "courses": [
+    {
+      "id": "park",
+      "name": "☀️ Pineapple Park",
+      "description": "Flat sprint · Speed + Nerve",
+      "lane1": "#377d46",
+      "lane2": "#23613a",
+      "sky": "linear-gradient(180deg,#72c9f3 0%,#bde9ff 29%,#8fb76d 30%,#367f45 70%)",
+      "abilities": [
+        0,
+        4
+      ]
+    },
+    {
+      "id": "bog",
+      "name": "🌧️ Boggy Bottoms",
+      "description": "Wet and muddy · Mud + Stamina",
+      "lane1": "#685542",
+      "lane2": "#544335",
+      "sky": "linear-gradient(180deg,#526b80 0%,#8b9da6 30%,#617a57 31%,#5e493a 75%)",
+      "abilities": [
+        3,
+        1
+      ]
+    },
+    {
+      "id": "hill",
+      "name": "⛰️ Knockers Hill",
+      "description": "Hilly endurance · Stamina + Nerve",
+      "lane1": "#507e43",
+      "lane2": "#426b39",
+      "sky": "linear-gradient(165deg,#a5d8f3 0%,#c9e9fa 25%,#678e73 26%,#456d47 45%,#82a367 46%,#487c46 78%)",
+      "abilities": [
+        1,
+        4
+      ]
+    },
+    {
+      "id": "night",
+      "name": "🌙 After Dark Downs",
+      "description": "Floodlit · Nerve + Speed",
+      "lane1": "#2c5362",
+      "lane2": "#24424e",
+      "sky": "linear-gradient(180deg,#101735 0%,#333966 32%,#304d57 33%,#234e56 75%)",
+      "abilities": [
+        4,
+        0
+      ]
+    },
+    {
+      "id": "dust",
+      "name": "🏜️ Dusty Drawers Derby",
+      "description": "Sandy endurance · Stamina + Agility",
+      "lane1": "#b48a50",
+      "lane2": "#9f7643",
+      "sky": "linear-gradient(180deg,#f6bf6d 0%,#f3d7a2 32%,#cba66c 33%,#ae854c 75%)",
+      "abilities": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "twist",
+      "name": "🌀 Twisted Knickers Circuit",
+      "description": "Tight bends · Agility + Speed",
+      "lane1": "#458a65",
+      "lane2": "#36744e",
+      "sky": "linear-gradient(180deg,#8bcdf2 0%,#e1f3fd 29%,#72a67c 30%,#3e835a 75%)",
+      "abilities": [
+        2,
+        0
+      ]
+    }
+  ],
+  "notes": [
+    [
+      "Tight corners and clever overtaking",
+      "Heavy mud and long climbs"
+    ],
+    [
+      "Long muddy races",
+      "Short, fast sprints"
+    ],
+    [
+      "Hills and endurance",
+      "Tight technical bends"
+    ],
+    [
+      "Fast flat sprints",
+      "Long races and wet tracks"
+    ],
+    [
+      "Muddy endurance races",
+      "Short dry sprints"
+    ],
+    [
+      "Fast turf and high-pressure races",
+      "Deep mud and very tight corners"
+    ],
+    [
+      "Twisty technical courses",
+      "Very long races"
+    ],
+    [
+      "Night racing and technical courses",
+      "Heavy mud"
+    ],
+    [
+      "Technical courses and stamina tests",
+      "Explosive short sprints"
+    ],
+    [
+      "Wet, muddy tracks",
+      "Dry, fast courses"
+    ],
+    [
+      "Short sprints and tight bends",
+      "Long climbs and endurance"
+    ],
+    [
+      "Consistent across all courses",
+      "No outstanding speciality"
+    ]
+  ],
+  "owners": {
+    "My Little Pony": [
+      "Scott Noodle"
+    ],
+    "Dog Food Tomorrow": [
+      "Scott Noodle"
+    ]
+  },
+  "history": [
+    {
+      "id": "2026-10-09-1",
+      "date": "2026-10-09",
+      "course": "Not recorded",
+      "label": "Race 1",
+      "finishOrder": [
+        "Hung Like a Donkey",
+        "Midnight Rouge",
+        "Dog Food Tomorrow"
+      ],
+      "partial": true
+    },
+    {
+      "id": "2026-10-09-2",
+      "date": "2026-10-09",
+      "course": "Not recorded",
+      "label": "Race 2",
+      "finishOrder": [
+        "Who's Horse Is That",
+        "Only Fool and Horsey",
+        "Neigh Chance"
+      ],
+      "partial": true
+    },
+    {
+      "id": "2026-10-09-3",
+      "date": "2026-10-09",
+      "course": "Not recorded",
+      "label": "Race 3",
+      "finishOrder": [
+        "Neigh Chance",
+        "Hung Like a Donkey",
+        "Who's Horse Is That"
+      ],
+      "partial": true
+    },
+    {
+      "id": "2026-10-09-4",
+      "date": "2026-10-09",
+      "course": "Not recorded",
+      "label": "Race 4",
+      "finishOrder": [
+        "Only Fool and Horsey",
+        "Midnight Rouge",
+        "Soggy Biscuit"
+      ],
+      "partial": true
+    },
+    {
+      "id": "2026-10-09-5",
+      "date": "2026-10-09",
+      "course": "Not recorded",
+      "label": "Race 5",
+      "finishOrder": [
+        "Neigh Chance",
+        "Who's Horse Is That",
+        "Only Fool and Horsey"
+      ],
+      "partial": true
+    },
+    {
+      "id": "2026-10-09-6",
+      "date": "2026-10-09",
+      "course": "Not recorded",
+      "label": "Grand Final",
+      "finishOrder": [
+        "Neigh Chance",
+        "Hung Like a Donkey",
+        "Only Fool and Horsey"
+      ],
+      "partial": true
+    }
+  ]
+}
