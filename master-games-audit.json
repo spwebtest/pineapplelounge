@@ -1465,8 +1465,13 @@
       "name": "Saturday Sweepstake",
       "kind": "game-candidate",
       "description": "Random allocation to competitors; no stakes or entry fee.",
-      "rules": null,
-      "prompt": null,
+      "rules": "Host announces whether racers are randomly allocated or chosen. Watch the virtual race; finishing order determines results. No entry fee or real stakes.",
+      "prompt": {
+        "type": "standalone text prompt",
+        "text": "Prepare a fictional race roster, allocation sheet and results template; preserve the announced allocation method.",
+        "state": "New draft — awaiting approval",
+        "source": "December 13 catalogue completion pass"
+      },
       "artwork": {
         "state": "storage files present",
         "slots": [
@@ -1504,15 +1509,21 @@
         "Low maintenance"
       ],
       "participationEvidence": null,
-      "proposedThemeAssignment": "standalone"
+      "proposedThemeAssignment": "standalone",
+      "rulesState": "New draft — awaiting approval"
     },
     {
       "id": "data-29",
       "name": "Saturday Game Show",
       "kind": "game-candidate",
       "description": "Rotating slot for existing live specials; not a separate ruleset.",
-      "rules": null,
-      "prompt": null,
+      "rules": "Announce the selected game and its own rules before play. Participation is optional.",
+      "prompt": {
+        "type": "standalone text prompt",
+        "text": "Prepare a host session plan using one existing approved game, its rules, materials and closing announcement.",
+        "state": "New draft — awaiting approval",
+        "source": "December 13 catalogue completion pass"
+      },
       "artwork": {
         "state": "storage files present",
         "slots": [
@@ -1552,7 +1563,8 @@
         "Live hosted"
       ],
       "participationEvidence": null,
-      "proposedThemeAssignment": "standalone"
+      "proposedThemeAssignment": "standalone",
+      "rulesState": "New draft — awaiting approval"
     },
     {
       "id": "data-30",
@@ -1599,8 +1611,13 @@
       "name": "Wrong ’Un Sunday",
       "kind": "game-candidate",
       "description": "Sunday edition of Wrong ’Un; original rules and effort to be confirmed.",
-      "rules": null,
-      "prompt": null,
+      "rules": "Proposed format: respond to a mischievous fictional scenario with a funny answer or choice; host announces any voting rules. Original format requires confirmation.",
+      "prompt": {
+        "type": "standalone text prompt",
+        "text": "Draft ten playful fictional scenarios and humorous response options. Ask the host to confirm the original Wrong ’Un format before use.",
+        "state": "New draft — awaiting approval",
+        "source": "December 13 catalogue completion pass"
+      },
       "artwork": {
         "state": "storage files present",
         "slots": [
@@ -1639,7 +1656,8 @@
       "hostingOptions": [
         "Self-running"
       ],
-      "participationEvidence": null
+      "participationEvidence": null,
+      "rulesState": "New draft — awaiting approval"
     },
     {
       "id": "data-32",
@@ -2916,8 +2934,13 @@
       "name": "Wrong ’Un / What a Wrong ’Un / Wrong ’Un Monday",
       "kind": "game-candidate",
       "description": "Existing comedy format; original rules and hosting effort need confirmation.",
-      "rules": null,
-      "prompt": null,
+      "rules": "Proposed format: respond to a mischievous fictional scenario with a funny answer or choice; host announces any voting rules. Original format requires confirmation.",
+      "prompt": {
+        "type": "standalone text prompt",
+        "text": "Draft ten playful fictional scenarios and humorous response options. Ask the host to confirm the original Wrong ’Un format before use.",
+        "state": "New draft — awaiting approval",
+        "source": "December 13 catalogue completion pass"
+      },
       "artwork": {
         "state": "storage files present",
         "slots": [
@@ -2956,7 +2979,8 @@
       "hostingOptions": [
         "Self-running"
       ],
-      "participationEvidence": null
+      "participationEvidence": null,
+      "rulesState": "New draft — awaiting approval"
     },
     {
       "id": "data-59",
@@ -3174,7 +3198,12 @@
       "kind": "game-candidate",
       "description": "Hosted banker and boxes game.",
       "rules": "Select a personal box from 22 numbered boxes. Open other boxes to eliminate hidden prize values. Consider Banker offers and choose Deal or No Deal. At the final two boxes, keep or swap.",
-      "prompt": null,
+      "prompt": {
+        "type": "standalone text prompt",
+        "text": "Prepare a host setup for the selected existing edition, with its confirmed box count, prize values, banker rules and optional events. Do not alter engine mechanics; ask for missing edition settings.",
+        "state": "New draft — awaiting approval",
+        "source": "December 13 catalogue completion pass"
+      },
       "artwork": {
         "state": "storage files present",
         "slots": [
@@ -3236,8 +3265,13 @@
       "name": "The Polo Game – Kiss or Miss",
       "kind": "game-candidate",
       "description": "Secret mint holders change each round; correct choices earn kisses, wrong choices eliminate immediately. Final two choose between Golden and Infected Polos; most kisses chooses first, random tie. [Host game](polo-game-host.html).",
-      "rules": null,
-      "prompt": null,
+      "rules": "Secret mint holders change each round. Correct choices earn kisses; incorrect choices eliminate. Final two choose between Golden and Infected Polos; most kisses chooses first, random tie. Confirm remaining mechanics with host.",
+      "prompt": {
+        "type": "standalone text prompt",
+        "text": "Prepare a fictional Polo session roster and round commentary using the existing host game. Preserve elimination and final-two mechanics; ask for variant settings.",
+        "state": "New draft — awaiting approval",
+        "source": "December 13 catalogue completion pass"
+      },
       "artwork": {
         "state": "storage files present",
         "slots": [
@@ -3291,15 +3325,21 @@
         "source": "Pineapple project historical summary",
         "notes": "Elimination game; infected Polo discussed as separate variant. Full elimination and selection rules require recovery.",
         "verification": "historical requirements; current gameplay not verified"
-      }
+      },
+      "rulesState": "New draft — awaiting approval"
     },
     {
       "id": "data-65",
       "name": "Wheel of Misfortune",
       "kind": "game-candidate",
       "description": "Elimination wheel with Golden Pass, Back in the Game and Taking You Out.",
-      "rules": null,
-      "prompt": null,
+      "rules": "Host controls spins and elimination. Golden Pass, Back in the Game and Elimination Power follow existing host controls; confirm exact power interactions before play.",
+      "prompt": {
+        "type": "standalone text prompt",
+        "text": "Prepare a wheel session roster and announcement pack. Preserve existing power rules, do not add Safe Spin, and request current host settings.",
+        "state": "New draft — awaiting approval",
+        "source": "December 13 catalogue completion pass"
+      },
       "artwork": {
         "state": "storage files present",
         "slots": [
@@ -3358,15 +3398,21 @@
         "source": "Pineapple project historical summary",
         "notes": "Golden Pass, Back in the Game and Elimination Power retained; Safe Spin removed. Host elimination, avatar overlays and winner celebration discussed. Verify current power mechanics against implementation.",
         "verification": "historical requirements; current gameplay not verified"
-      }
+      },
+      "rulesState": "New draft — awaiting approval"
     },
     {
       "id": "data-66",
       "name": "Pineapple Fortunes",
       "kind": "game-candidate",
       "description": "Family Fortunes-style host-controlled answers and public board.",
-      "rules": null,
-      "prompt": null,
+      "rules": "Players predict survey answers; host reveals matching answers and awards points, including steals according to announced rules.",
+      "prompt": {
+        "type": "standalone text prompt",
+        "text": "Create ten survey questions with answer boards. Use supplied survey counts or explicitly fictional practice data; confirm scoring and steal settings.",
+        "state": "New draft — awaiting approval",
+        "source": "December 13 catalogue completion pass"
+      },
       "artwork": {
         "state": "storage files present",
         "slots": [
@@ -3426,7 +3472,8 @@
         "readiness": "user accepted Ready on 7 December 2026",
         "notes": "Accepted ready in batch 1; full player rules not recovered in this pass.",
         "verification": "historical decision; current deployment not retested"
-      }
+      },
+      "rulesState": "New draft — awaiting approval"
     },
     {
       "id": "data-67",
@@ -3503,8 +3550,13 @@
       "name": "The Million Pound Question / Ladder",
       "kind": "game-candidate",
       "description": "15 multiple-choice questions; wrong answer eliminates contestant.",
-      "rules": null,
-      "prompt": null,
+      "rules": "Answer up to 15 multiple-choice questions; a wrong answer eliminates. Confirm qualification, prize ladder and lifeline settings before play.",
+      "prompt": {
+        "type": "standalone text prompt",
+        "text": "Create fifteen progressively harder four-option questions with verified answers, explanations and plausible distractors. Preserve host-confirmed lifelines and ladder.",
+        "state": "New draft — awaiting approval",
+        "source": "December 13 catalogue completion pass"
+      },
       "artwork": {
         "state": "storage files present",
         "slots": [
@@ -3548,7 +3600,8 @@
         "source": "Pineapple project historical summary",
         "notes": "November 25 event had approximately 30 qualifiers; 50/50 and Ask a Friend lifelines. Qualification and ladder progression rules require review.",
         "verification": "historical requirements; current gameplay not verified"
-      }
+      },
+      "rulesState": "New draft — awaiting approval"
     },
     {
       "id": "data-69",
@@ -3703,8 +3756,13 @@
       "name": "Squid Games",
       "kind": "game-candidate",
       "description": "Themed elimination special.",
-      "rules": null,
-      "prompt": null,
+      "rules": "Proposed format: voluntary virtual mini-game elimination rounds; host announces each challenge and advancement rules. No physical risks.",
+      "prompt": {
+        "type": "standalone text prompt",
+        "text": "Create five safe virtual elimination challenges with clear scoring and tie rules.",
+        "state": "New draft — awaiting approval",
+        "source": "December 13 catalogue completion pass"
+      },
       "artwork": {
         "state": "storage files present",
         "slots": [
@@ -3743,15 +3801,21 @@
       "hostingOptions": [
         "Live hosted"
       ],
-      "participationEvidence": null
+      "participationEvidence": null,
+      "rulesState": "New draft — awaiting approval"
     },
     {
       "id": "data-73",
       "name": "Horse Racing / Sweepstake",
       "kind": "game-candidate",
       "description": "Hosted race or sweepstake; see Saturday low-maintenance variant.",
-      "rules": null,
-      "prompt": null,
+      "rules": "Host selects horses, assigns avatars and manually starts the virtual race. Finishing order determines results; publish only completed non-test races.",
+      "prompt": {
+        "type": "standalone text prompt",
+        "text": "Prepare fictional horse names, facts, race commentary and a results-board template for the existing Pineapple Park engine. No real stakes or engine changes.",
+        "state": "New draft — awaiting approval",
+        "source": "December 13 catalogue completion pass"
+      },
       "artwork": null,
       "demoImages": null,
       "demoVideo": null,
@@ -3801,15 +3865,21 @@
         "source": "Pineapple project discussions 11–12 December 2026",
         "notes": "Pineapple Park reboot: portrait recording, shorter dynamic race, manual start, horse/player avatars, announcer and results board. Fictional odds calculator and owner feature discussed separately. Race and sweepstake allocation should remain distinct concepts.",
         "verification": "historical requirements; current gameplay not verified"
-      }
+      },
+      "rulesState": "New draft — awaiting approval"
     },
     {
       "id": "data-74",
       "name": "Member Takeover",
       "kind": "game-candidate",
       "description": "Volunteer-hosted session; low effort for regular organiser.",
-      "rules": null,
-      "prompt": null,
+      "rules": "Announce the selected game and its own rules before play. Participation is optional.",
+      "prompt": {
+        "type": "standalone text prompt",
+        "text": "Prepare a host session plan using one existing approved game, its rules, materials and closing announcement.",
+        "state": "New draft — awaiting approval",
+        "source": "December 13 catalogue completion pass"
+      },
       "artwork": {
         "state": "storage files present",
         "slots": [
@@ -3846,7 +3916,8 @@
       "hostingOptions": [
         "Live hosted"
       ],
-      "participationEvidence": null
+      "participationEvidence": null,
+      "rulesState": "New draft — awaiting approval"
     },
     {
       "id": "data-75",
@@ -4801,8 +4872,13 @@
       "name": "Wrong ’Un Monday",
       "kind": "game-candidate",
       "description": "Funny mischievous choices and ridiculous responses",
-      "rules": null,
-      "prompt": null,
+      "rules": "Proposed format: respond to a mischievous fictional scenario with a funny answer or choice; host announces any voting rules. Original format requires confirmation.",
+      "prompt": {
+        "type": "standalone text prompt",
+        "text": "Draft ten playful fictional scenarios and humorous response options. Ask the host to confirm the original Wrong ’Un format before use.",
+        "state": "New draft — awaiting approval",
+        "source": "December 13 catalogue completion pass"
+      },
       "artwork": {
         "state": "storage files present",
         "slots": [
@@ -4837,15 +4913,21 @@
       "classificationSource": "admin.html existing mappings",
       "hostingCategory": null,
       "hostingOptions": null,
-      "participationEvidence": null
+      "participationEvidence": null,
+      "rulesState": "New draft — awaiting approval"
     },
     {
       "id": "data-93",
       "name": "Monday Mayhem",
       "kind": "game-candidate",
       "description": "Wheel spins, surprise challenges and mini-games",
-      "rules": null,
-      "prompt": null,
+      "rules": "Host uses a random wheel to select an announced mini-game or optional challenge, then follows its rules.",
+      "prompt": {
+        "type": "standalone text prompt",
+        "text": "Create twelve friendly wheel entries with short instructions, pass options and no unsafe challenges.",
+        "state": "New draft — awaiting approval",
+        "source": "December 13 catalogue completion pass"
+      },
       "artwork": {
         "state": "storage files present",
         "slots": [
@@ -4878,7 +4960,8 @@
       "classificationSource": "admin.html existing mappings",
       "hostingCategory": null,
       "hostingOptions": null,
-      "participationEvidence": null
+      "participationEvidence": null,
+      "rulesState": "New draft — awaiting approval"
     },
     {
       "id": "data-94",
@@ -5388,8 +5471,13 @@
       "name": "Workshop Wednesday",
       "kind": "game-candidate",
       "description": "Creative activities and member contributions",
-      "rules": null,
-      "prompt": null,
+      "rules": "Host posts a creative activity; members voluntarily share their contributions.",
+      "prompt": {
+        "type": "standalone text prompt",
+        "text": "Create five accessible creative activities with examples and optional sharing prompts.",
+        "state": "New draft — awaiting approval",
+        "source": "December 13 catalogue completion pass"
+      },
       "artwork": {
         "state": "storage files present",
         "slots": [
@@ -5422,15 +5510,21 @@
       "classificationSource": "admin.html existing mappings",
       "hostingCategory": null,
       "hostingOptions": null,
-      "participationEvidence": null
+      "participationEvidence": null,
+      "rulesState": "New draft — awaiting approval"
     },
     {
       "id": "data-107",
       "name": "Wildcard Wednesday",
       "kind": "game-candidate",
       "description": "A surprise game each week",
-      "rules": null,
-      "prompt": null,
+      "rules": "Announce the selected game and its own rules before play. Participation is optional.",
+      "prompt": {
+        "type": "standalone text prompt",
+        "text": "Prepare a host session plan using one existing approved game, its rules, materials and closing announcement.",
+        "state": "New draft — awaiting approval",
+        "source": "December 13 catalogue completion pass"
+      },
       "artwork": {
         "state": "storage files present",
         "slots": [
@@ -5463,15 +5557,21 @@
       "classificationSource": "admin.html existing mappings",
       "hostingCategory": null,
       "hostingOptions": null,
-      "participationEvidence": null
+      "participationEvidence": null,
+      "rulesState": "New draft — awaiting approval"
     },
     {
       "id": "data-108",
       "name": "Wheel of Whatever Wednesday",
       "kind": "game-candidate",
       "description": "Spin for random games and challenges",
-      "rules": null,
-      "prompt": null,
+      "rules": "Host uses a random wheel to select an announced mini-game or optional challenge, then follows its rules.",
+      "prompt": {
+        "type": "standalone text prompt",
+        "text": "Create twelve friendly wheel entries with short instructions, pass options and no unsafe challenges.",
+        "state": "New draft — awaiting approval",
+        "source": "December 13 catalogue completion pass"
+      },
       "artwork": {
         "state": "storage files present",
         "slots": [
@@ -5504,7 +5604,8 @@
       "classificationSource": "admin.html existing mappings",
       "hostingCategory": null,
       "hostingOptions": null,
-      "participationEvidence": null
+      "participationEvidence": null,
+      "rulesState": "New draft — awaiting approval"
     },
     {
       "id": "data-109",
@@ -5637,8 +5738,13 @@
       "name": "For F… Sake Thursday",
       "kind": "game-candidate",
       "description": "Funny rants about everyday frustrations",
-      "rules": null,
-      "prompt": null,
+      "rules": "Share humorous responses to everyday frustrations without targeting members or identifying private individuals.",
+      "prompt": {
+        "type": "standalone text prompt",
+        "text": "Create twelve lighthearted everyday frustration prompts suitable for a friendly group.",
+        "state": "New draft — awaiting approval",
+        "source": "December 13 catalogue completion pass"
+      },
       "artwork": null,
       "demoImages": null,
       "demoVideo": null,
@@ -5662,7 +5768,8 @@
       "classificationSource": "admin.html existing mappings",
       "hostingCategory": null,
       "hostingOptions": null,
-      "participationEvidence": null
+      "participationEvidence": null,
+      "rulesState": "New draft — awaiting approval"
     },
     {
       "id": "data-113",
@@ -5833,8 +5940,13 @@
       "name": "Filth or Innocent Friday",
       "kind": "game-candidate",
       "description": "Cheeky questions with a filth-or-innocence choice; created",
-      "rules": null,
-      "prompt": null,
+      "rules": "Vote whether each ambiguous clue has a cheeky or innocent interpretation; host reveals the intended answer.",
+      "prompt": {
+        "type": "standalone text prompt",
+        "text": "Create twelve non-explicit double-meaning clues with innocent answers and playful alternative interpretations. Confirm existing format before use.",
+        "state": "New draft — awaiting approval",
+        "source": "December 13 catalogue completion pass"
+      },
       "artwork": {
         "state": "storage files present",
         "slots": [
@@ -5869,7 +5981,8 @@
       "classificationSource": "admin.html existing mappings",
       "hostingCategory": null,
       "hostingOptions": null,
-      "participationEvidence": null
+      "participationEvidence": null,
+      "rulesState": "New draft — awaiting approval"
     },
     {
       "id": "data-118",
@@ -6135,8 +6248,13 @@
       "name": "Sweepstake Saturday",
       "kind": "game-candidate",
       "description": "Choose racers and watch a virtual race",
-      "rules": null,
-      "prompt": null,
+      "rules": "Host announces whether racers are randomly allocated or chosen. Watch the virtual race; finishing order determines results. No entry fee or real stakes.",
+      "prompt": {
+        "type": "standalone text prompt",
+        "text": "Prepare a fictional race roster, allocation sheet and results template; preserve the announced allocation method.",
+        "state": "New draft — awaiting approval",
+        "source": "December 13 catalogue completion pass"
+      },
       "artwork": {
         "state": "storage files present",
         "slots": [
@@ -6170,7 +6288,8 @@
       "hostingCategory": null,
       "hostingOptions": null,
       "participationEvidence": null,
-      "proposedThemeAssignment": "standalone"
+      "proposedThemeAssignment": "standalone",
+      "rulesState": "New draft — awaiting approval"
     },
     {
       "id": "data-125",
