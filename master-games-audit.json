@@ -9116,14 +9116,16 @@
       "artwork": null,
       "demoImages": null,
       "demoVideo": null,
-      "status": null,
-      "hosting": null,
-      "engineNotes": "Reuse Showdown tournament.",
+      "status": "Approved — awaiting trial",
+      "hosting": "🟡 Low maintenance / 🔴 Live",
+      "engineNotes": "Tournament — demo committed; live testing pending",
       "gameThemes": [
         "Showdown Saturday"
       ],
-      "family": null,
-      "roundStructure": null,
+      "family": "Group Challenges",
+      "roundStructure": [
+        "Multiple Rounds"
+      ],
       "duration": null,
       "participation": null,
       "source": {
@@ -9131,13 +9133,16 @@
         "section": "ideas",
         "index": 9
       },
-      "verification": "repository snapshot; other content not yet checked",
+      "verification": "Prototype source syntax checked; runtime unverified",
       "themeAssignment": "assigned",
       "variantOf": null,
       "aliasOf": null,
       "classificationSource": "admin.html existing mappings",
-      "hostingCategory": null,
-      "hostingOptions": null,
+      "hostingCategory": "Low maintenance",
+      "hostingOptions": [
+        "Low maintenance",
+        "Live hosted"
+      ],
       "participationEvidence": null,
       "proposedFamily": "Group Challenges",
       "familyReview": "Suggested from game mechanics; not approved",
@@ -9155,7 +9160,8 @@
       "artworkReview": {
         "state": "No matched poster in audited slots; inbox review pending",
         "alternatives": []
-      }
+      },
+      "hostUrl": "showdown-tournament-host.html"
     },
     {
       "id": "ideas-10",
@@ -12136,6 +12142,564 @@
         "state": "Existing artwork not yet matched; review inventory",
         "alternatives": []
       }
+    },
+    {
+      "id": "ideas-45",
+      "name": "Classic Showdown",
+      "kind": "game-candidate",
+      "description": "Two choices compete using Telegram poll totals.",
+      "rules": "Enter final vote totals; highest wins; ties draw.",
+      "prompt": {
+        "type": "standalone text prompt",
+        "text": "Create a Classic Showdown event plan with rounds, scoring, tie handling and Telegram or live hosting instructions.",
+        "state": "Draft"
+      },
+      "artwork": null,
+      "demoImages": null,
+      "demoVideo": null,
+      "source": {
+        "file": "master-games.js",
+        "section": "ideas",
+        "index": 45
+      },
+      "gameThemes": [
+        "Showdown Saturday"
+      ],
+      "themeAssignment": "assigned",
+      "family": "Group Challenges",
+      "hostingCategory": "Low maintenance",
+      "hostingOptions": [
+        "Low maintenance",
+        "Live hosted"
+      ],
+      "hosting": "🟡 Low maintenance / 🔴 Live",
+      "roundStructure": [
+        "Multiple Rounds"
+      ],
+      "engineNotes": "Poll & Voting — demo committed; live testing pending",
+      "status": "Approved — awaiting trial",
+      "hostUrl": "showdown-poll-host.html",
+      "verification": "Prototype source syntax checked; runtime unverified"
+    },
+    {
+      "id": "ideas-46",
+      "name": "Pineapple Fight Night",
+      "kind": "game-candidate",
+      "description": "Polls or challenges earn animated attacks.",
+      "rules": "Each demo hit removes ten health; zero health loses.",
+      "prompt": {
+        "type": "standalone text prompt",
+        "text": "Create a Pineapple Fight Night event plan with rounds, scoring, tie handling and Telegram or live hosting instructions.",
+        "state": "Draft"
+      },
+      "artwork": null,
+      "demoImages": null,
+      "demoVideo": null,
+      "source": {
+        "file": "master-games.js",
+        "section": "ideas",
+        "index": 46
+      },
+      "gameThemes": [
+        "Showdown Saturday"
+      ],
+      "themeAssignment": "assigned",
+      "family": "Group Challenges",
+      "hostingCategory": "Low maintenance",
+      "hostingOptions": [
+        "Low maintenance",
+        "Live hosted"
+      ],
+      "hosting": "🟡 Low maintenance / 🔴 Live",
+      "roundStructure": [
+        "Multiple Rounds"
+      ],
+      "engineNotes": "Animated Battle — demo committed; live testing pending",
+      "status": "Approved — awaiting trial",
+      "hostUrl": "showdown-fight-host.html",
+      "verification": "Prototype source syntax checked; runtime unverified"
+    },
+    {
+      "id": "ideas-47",
+      "name": "Quiz Battle",
+      "kind": "game-candidate",
+      "description": "Teams compete for correct answers.",
+      "rules": "Host awards points; highest score wins.",
+      "prompt": {
+        "type": "standalone text prompt",
+        "text": "Create a Quiz Battle event plan with rounds, scoring, tie handling and Telegram or live hosting instructions.",
+        "state": "Draft"
+      },
+      "artwork": null,
+      "demoImages": null,
+      "demoVideo": null,
+      "source": {
+        "file": "master-games.js",
+        "section": "ideas",
+        "index": 47
+      },
+      "gameThemes": [
+        "Showdown Saturday"
+      ],
+      "themeAssignment": "assigned",
+      "family": "Group Challenges",
+      "hostingCategory": "Low maintenance",
+      "hostingOptions": [
+        "Low maintenance",
+        "Live hosted"
+      ],
+      "hosting": "🟡 Low maintenance / 🔴 Live",
+      "roundStructure": [
+        "Multiple Rounds"
+      ],
+      "engineNotes": "Competitive Challenge — demo committed; live testing pending",
+      "status": "Approved — awaiting trial",
+      "hostUrl": "showdown-quiz-host.html",
+      "verification": "Prototype source syntax checked; runtime unverified"
+    },
+    {
+      "id": "ideas-48",
+      "name": "King of the Hill",
+      "kind": "game-candidate",
+      "description": "Winner stays against new challengers.",
+      "rules": "Host announces scoring, progression and tie rules before play.",
+      "prompt": {
+        "type": "standalone text prompt",
+        "text": "Create a King of the Hill event plan with rounds, scoring, tie handling and Telegram or live hosting instructions.",
+        "state": "Draft"
+      },
+      "artwork": null,
+      "demoImages": null,
+      "demoVideo": null,
+      "source": {
+        "file": "master-games.js",
+        "section": "ideas",
+        "index": 48
+      },
+      "gameThemes": [
+        "Showdown Saturday"
+      ],
+      "themeAssignment": "assigned",
+      "family": "Group Challenges",
+      "hostingCategory": "Low maintenance",
+      "hostingOptions": [
+        "Low maintenance",
+        "Live hosted"
+      ],
+      "hosting": "🟡 Low maintenance / 🔴 Live",
+      "roundStructure": [
+        "Multiple Rounds"
+      ],
+      "engineNotes": "Tournament — future development",
+      "status": "Suggested — awaiting development",
+      "verification": "Concept only"
+    },
+    {
+      "id": "ideas-49",
+      "name": "Battle Royale",
+      "kind": "game-candidate",
+      "description": "Multiple contestants face elimination.",
+      "rules": "Host announces scoring, progression and tie rules before play.",
+      "prompt": {
+        "type": "standalone text prompt",
+        "text": "Create a Battle Royale event plan with rounds, scoring, tie handling and Telegram or live hosting instructions.",
+        "state": "Draft"
+      },
+      "artwork": null,
+      "demoImages": null,
+      "demoVideo": null,
+      "source": {
+        "file": "master-games.js",
+        "section": "ideas",
+        "index": 49
+      },
+      "gameThemes": [
+        "Showdown Saturday"
+      ],
+      "themeAssignment": "assigned",
+      "family": "Group Challenges",
+      "hostingCategory": "Low maintenance",
+      "hostingOptions": [
+        "Low maintenance",
+        "Live hosted"
+      ],
+      "hosting": "🟡 Low maintenance / 🔴 Live",
+      "roundStructure": [
+        "Multiple Rounds"
+      ],
+      "engineNotes": "Tournament — future development",
+      "status": "Suggested — awaiting development",
+      "verification": "Concept only"
+    },
+    {
+      "id": "ideas-50",
+      "name": "Champion of Champions",
+      "kind": "game-candidate",
+      "description": "Previous winners compete.",
+      "rules": "Host announces scoring, progression and tie rules before play.",
+      "prompt": {
+        "type": "standalone text prompt",
+        "text": "Create a Champion of Champions event plan with rounds, scoring, tie handling and Telegram or live hosting instructions.",
+        "state": "Draft"
+      },
+      "artwork": null,
+      "demoImages": null,
+      "demoVideo": null,
+      "source": {
+        "file": "master-games.js",
+        "section": "ideas",
+        "index": 50
+      },
+      "gameThemes": [
+        "Showdown Saturday"
+      ],
+      "themeAssignment": "assigned",
+      "family": "Group Challenges",
+      "hostingCategory": "Low maintenance",
+      "hostingOptions": [
+        "Low maintenance",
+        "Live hosted"
+      ],
+      "hosting": "🟡 Low maintenance / 🔴 Live",
+      "roundStructure": [
+        "Multiple Rounds"
+      ],
+      "engineNotes": "Tournament — future development",
+      "status": "Suggested — awaiting development",
+      "verification": "Concept only"
+    },
+    {
+      "id": "ideas-51",
+      "name": "The Comeback",
+      "kind": "game-candidate",
+      "description": "Eliminated contestants compete for another chance.",
+      "rules": "Host announces scoring, progression and tie rules before play.",
+      "prompt": {
+        "type": "standalone text prompt",
+        "text": "Create a The Comeback event plan with rounds, scoring, tie handling and Telegram or live hosting instructions.",
+        "state": "Draft"
+      },
+      "artwork": null,
+      "demoImages": null,
+      "demoVideo": null,
+      "source": {
+        "file": "master-games.js",
+        "section": "ideas",
+        "index": 51
+      },
+      "gameThemes": [
+        "Showdown Saturday"
+      ],
+      "themeAssignment": "assigned",
+      "family": "Group Challenges",
+      "hostingCategory": "Low maintenance",
+      "hostingOptions": [
+        "Low maintenance",
+        "Live hosted"
+      ],
+      "hosting": "🟡 Low maintenance / 🔴 Live",
+      "roundStructure": [
+        "Multiple Rounds"
+      ],
+      "engineNotes": "Tournament — future development",
+      "status": "Suggested — awaiting development",
+      "verification": "Concept only"
+    },
+    {
+      "id": "ideas-52",
+      "name": "Blind Battle",
+      "kind": "game-candidate",
+      "description": "Vote before identities are revealed.",
+      "rules": "Host announces scoring, progression and tie rules before play.",
+      "prompt": {
+        "type": "standalone text prompt",
+        "text": "Create a Blind Battle event plan with rounds, scoring, tie handling and Telegram or live hosting instructions.",
+        "state": "Draft"
+      },
+      "artwork": null,
+      "demoImages": null,
+      "demoVideo": null,
+      "source": {
+        "file": "master-games.js",
+        "section": "ideas",
+        "index": 52
+      },
+      "gameThemes": [
+        "Showdown Saturday"
+      ],
+      "themeAssignment": "assigned",
+      "family": "Group Challenges",
+      "hostingCategory": "Low maintenance",
+      "hostingOptions": [
+        "Low maintenance",
+        "Live hosted"
+      ],
+      "hosting": "🟡 Low maintenance / 🔴 Live",
+      "roundStructure": [
+        "Multiple Rounds"
+      ],
+      "engineNotes": "Poll & Voting — future development",
+      "status": "Suggested — awaiting development",
+      "verification": "Concept only"
+    },
+    {
+      "id": "ideas-53",
+      "name": "Ranking Showdown",
+      "kind": "game-candidate",
+      "description": "Rank competing choices.",
+      "rules": "Host announces scoring, progression and tie rules before play.",
+      "prompt": {
+        "type": "standalone text prompt",
+        "text": "Create a Ranking Showdown event plan with rounds, scoring, tie handling and Telegram or live hosting instructions.",
+        "state": "Draft"
+      },
+      "artwork": null,
+      "demoImages": null,
+      "demoVideo": null,
+      "source": {
+        "file": "master-games.js",
+        "section": "ideas",
+        "index": 53
+      },
+      "gameThemes": [
+        "Showdown Saturday"
+      ],
+      "themeAssignment": "assigned",
+      "family": "Group Challenges",
+      "hostingCategory": "Low maintenance",
+      "hostingOptions": [
+        "Low maintenance",
+        "Live hosted"
+      ],
+      "hosting": "🟡 Low maintenance / 🔴 Live",
+      "roundStructure": [
+        "Multiple Rounds"
+      ],
+      "engineNotes": "Poll & Voting — future development",
+      "status": "Suggested — awaiting development",
+      "verification": "Concept only"
+    },
+    {
+      "id": "ideas-54",
+      "name": "Majority Match",
+      "kind": "game-candidate",
+      "description": "Predict the popular choice.",
+      "rules": "Host announces scoring, progression and tie rules before play.",
+      "prompt": {
+        "type": "standalone text prompt",
+        "text": "Create a Majority Match event plan with rounds, scoring, tie handling and Telegram or live hosting instructions.",
+        "state": "Draft"
+      },
+      "artwork": null,
+      "demoImages": null,
+      "demoVideo": null,
+      "source": {
+        "file": "master-games.js",
+        "section": "ideas",
+        "index": 54
+      },
+      "gameThemes": [
+        "Showdown Saturday"
+      ],
+      "themeAssignment": "assigned",
+      "family": "Group Challenges",
+      "hostingCategory": "Low maintenance",
+      "hostingOptions": [
+        "Low maintenance",
+        "Live hosted"
+      ],
+      "hosting": "🟡 Low maintenance / 🔴 Live",
+      "roundStructure": [
+        "Multiple Rounds"
+      ],
+      "engineNotes": "Poll & Voting — future development",
+      "status": "Suggested — awaiting development",
+      "verification": "Concept only"
+    },
+    {
+      "id": "ideas-55",
+      "name": "PinePal Showdown",
+      "kind": "game-candidate",
+      "description": "Consenting avatars compete.",
+      "rules": "Host announces scoring, progression and tie rules before play.",
+      "prompt": {
+        "type": "standalone text prompt",
+        "text": "Create a PinePal Showdown event plan with rounds, scoring, tie handling and Telegram or live hosting instructions.",
+        "state": "Draft"
+      },
+      "artwork": null,
+      "demoImages": null,
+      "demoVideo": null,
+      "source": {
+        "file": "master-games.js",
+        "section": "ideas",
+        "index": 55
+      },
+      "gameThemes": [
+        "Showdown Saturday"
+      ],
+      "themeAssignment": "assigned",
+      "family": "Group Challenges",
+      "hostingCategory": "Low maintenance",
+      "hostingOptions": [
+        "Low maintenance",
+        "Live hosted"
+      ],
+      "hosting": "🟡 Low maintenance / 🔴 Live",
+      "roundStructure": [
+        "Multiple Rounds"
+      ],
+      "engineNotes": "Animated Battle — future development",
+      "status": "Suggested — awaiting development",
+      "verification": "Concept only"
+    },
+    {
+      "id": "ideas-56",
+      "name": "Couples Clash",
+      "kind": "game-candidate",
+      "description": "Couples compete using approved avatars.",
+      "rules": "Host announces scoring, progression and tie rules before play.",
+      "prompt": {
+        "type": "standalone text prompt",
+        "text": "Create a Couples Clash event plan with rounds, scoring, tie handling and Telegram or live hosting instructions.",
+        "state": "Draft"
+      },
+      "artwork": null,
+      "demoImages": null,
+      "demoVideo": null,
+      "source": {
+        "file": "master-games.js",
+        "section": "ideas",
+        "index": 56
+      },
+      "gameThemes": [
+        "Showdown Saturday"
+      ],
+      "themeAssignment": "assigned",
+      "family": "Group Challenges",
+      "hostingCategory": "Low maintenance",
+      "hostingOptions": [
+        "Low maintenance",
+        "Live hosted"
+      ],
+      "hosting": "🟡 Low maintenance / 🔴 Live",
+      "roundStructure": [
+        "Multiple Rounds"
+      ],
+      "engineNotes": "Animated Battle — future development",
+      "status": "Suggested — awaiting development",
+      "verification": "Concept only"
+    },
+    {
+      "id": "ideas-57",
+      "name": "Team Showdown",
+      "kind": "game-candidate",
+      "description": "Teams compete with animated results.",
+      "rules": "Host announces scoring, progression and tie rules before play.",
+      "prompt": {
+        "type": "standalone text prompt",
+        "text": "Create a Team Showdown event plan with rounds, scoring, tie handling and Telegram or live hosting instructions.",
+        "state": "Draft"
+      },
+      "artwork": null,
+      "demoImages": null,
+      "demoVideo": null,
+      "source": {
+        "file": "master-games.js",
+        "section": "ideas",
+        "index": 57
+      },
+      "gameThemes": [
+        "Showdown Saturday"
+      ],
+      "themeAssignment": "assigned",
+      "family": "Group Challenges",
+      "hostingCategory": "Low maintenance",
+      "hostingOptions": [
+        "Low maintenance",
+        "Live hosted"
+      ],
+      "hosting": "🟡 Low maintenance / 🔴 Live",
+      "roundStructure": [
+        "Multiple Rounds"
+      ],
+      "engineNotes": "Animated Battle — future development",
+      "status": "Suggested — awaiting development",
+      "verification": "Concept only"
+    },
+    {
+      "id": "ideas-58",
+      "name": "Word Battle",
+      "kind": "game-candidate",
+      "description": "Teams earn points through word challenges.",
+      "rules": "Host announces scoring, progression and tie rules before play.",
+      "prompt": {
+        "type": "standalone text prompt",
+        "text": "Create a Word Battle event plan with rounds, scoring, tie handling and Telegram or live hosting instructions.",
+        "state": "Draft"
+      },
+      "artwork": null,
+      "demoImages": null,
+      "demoVideo": null,
+      "source": {
+        "file": "master-games.js",
+        "section": "ideas",
+        "index": 58
+      },
+      "gameThemes": [
+        "Showdown Saturday"
+      ],
+      "themeAssignment": "assigned",
+      "family": "Group Challenges",
+      "hostingCategory": "Low maintenance",
+      "hostingOptions": [
+        "Low maintenance",
+        "Live hosted"
+      ],
+      "hosting": "🟡 Low maintenance / 🔴 Live",
+      "roundStructure": [
+        "Multiple Rounds"
+      ],
+      "engineNotes": "Competitive Challenge — future development",
+      "status": "Suggested — awaiting development",
+      "verification": "Concept only"
+    },
+    {
+      "id": "ideas-59",
+      "name": "Puzzle Showdown",
+      "kind": "game-candidate",
+      "description": "Teams solve puzzles for points.",
+      "rules": "Host announces scoring, progression and tie rules before play.",
+      "prompt": {
+        "type": "standalone text prompt",
+        "text": "Create a Puzzle Showdown event plan with rounds, scoring, tie handling and Telegram or live hosting instructions.",
+        "state": "Draft"
+      },
+      "artwork": null,
+      "demoImages": null,
+      "demoVideo": null,
+      "source": {
+        "file": "master-games.js",
+        "section": "ideas",
+        "index": 59
+      },
+      "gameThemes": [
+        "Showdown Saturday"
+      ],
+      "themeAssignment": "assigned",
+      "family": "Group Challenges",
+      "hostingCategory": "Low maintenance",
+      "hostingOptions": [
+        "Low maintenance",
+        "Live hosted"
+      ],
+      "hosting": "🟡 Low maintenance / 🔴 Live",
+      "roundStructure": [
+        "Multiple Rounds"
+      ],
+      "engineNotes": "Competitive Challenge — future development",
+      "status": "Suggested — awaiting development",
+      "verification": "Concept only"
     }
   ],
   "variantGroups": [
@@ -12900,5 +13464,22 @@
     "workflow": "Choose game, variation, theme and difficulty; copy creation prompt, generate JSON, import, validate, save and host. Historical workflow; current schema and implementation not reverified.",
     "originalImagesRecovered": 0,
     "secondBatch": "Five live game records; core Deal or No Deal rules recovered; other mechanics recorded as partial evidence."
+  },
+  "showdownDevelopment": {
+    "engines": [
+      "Poll & Voting",
+      "Tournament",
+      "Animated Battle",
+      "Competitive Challenge"
+    ],
+    "ideas": [
+      "Telegram manual poll totals and quiz results drive website reveals",
+      "Animated vote counts, suspense and winner celebrations",
+      "Tournament brackets and progression",
+      "Team colours, avatars and scoreboards",
+      "Poll or quiz wins earn attacks, defence and special moves",
+      "Podiums and shareable results"
+    ],
+    "note": "Support both all-day Telegram and live team hosting; private PinePal integration deferred."
   }
 }
