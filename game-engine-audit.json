@@ -7,13 +7,13 @@
       "route": "game-format-builder.html",
       "sourceCheck": {
         "path": "game-format-builder.html",
-        "sha": "ac8cb4d36c77f178dead507d1229b7dbddd75a49",
+        "sha": "f91c56a08955ba67fd66736306df47479ecd1c26",
         "scripts": [
           "game-media-storage.js?v=20261212headers14",
           "https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js",
           "presentation-share.js?v=demo2"
         ],
-        "state": "Source page retrieved; runtime not tested"
+        "state": "Source retrieved 13 December; partial Lock-In user testing, full regression pending"
       }
     },
     {
@@ -21,13 +21,13 @@
       "route": "game-format-builder.html?mode=word",
       "sourceCheck": {
         "path": "game-format-builder.html",
-        "sha": "ac8cb4d36c77f178dead507d1229b7dbddd75a49",
+        "sha": "f91c56a08955ba67fd66736306df47479ecd1c26",
         "scripts": [
           "game-media-storage.js?v=20261212headers14",
           "https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js",
           "presentation-share.js?v=demo2"
         ],
-        "state": "Source page retrieved; runtime not tested"
+        "state": "Source retrieved 13 December; partial Lock-In user testing, full regression pending"
       }
     },
     {
@@ -688,5 +688,38 @@
       ],
       "state": "Host receiver source checked; bulk validator not yet reconciled"
     }
+  },
+  "sharedBuilderReview": {
+    "date": "2026-12-13",
+    "status": "Host layout and terminology approved by Scott; partial functional testing",
+    "variants": [
+      "Mystery Monday",
+      "Mystery Member",
+      "Guess the Movie",
+      "Guess the Song",
+      "Guess the Celebrity",
+      "Where’s Scotty",
+      "Custom Lock-In",
+      "Word Scramble",
+      "Missing Letters"
+    ],
+    "changes": [
+      "Host Game / Return to Host terminology for admin and Coral",
+      "Current game and reveal progress autosaved locally, with Resume Last Game",
+      "Stricter JSON validation; imported clue count retained",
+      "Stage-only screenshot animation override",
+      "Compact mobile stage and grouped admin content controls"
+    ],
+    "verified": [
+      "Guess the Movie import and locked/revealed screenshot appearance confirmed by Scott",
+      "Latest shared builder scripts syntax checked"
+    ],
+    "pending": [
+      "Browser close/reopen resume test",
+      "Wordplay and remaining Lock-In variants",
+      "Coral live interface and latest mobile layout",
+      "Final image persistence not supported by resume"
+    ],
+    "storage": "Latest active game is local to browser and mode; named local saved games and central Content Library remain separate. Moving old Saved Games into Advanced Controls is proposed, not implemented."
   }
 }
