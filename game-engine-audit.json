@@ -4,19 +4,61 @@
   "engines": [
     {
       "name": "Lock-In",
-      "route": "game-format-builder.html"
+      "route": "game-format-builder.html",
+      "sourceCheck": {
+        "path": "game-format-builder.html",
+        "sha": "ac8cb4d36c77f178dead507d1229b7dbddd75a49",
+        "scripts": [
+          "game-media-storage.js?v=20261212headers14",
+          "https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js",
+          "presentation-share.js?v=demo2"
+        ],
+        "state": "Source page retrieved; runtime not tested"
+      }
     },
     {
       "name": "Word Play",
-      "route": "game-format-builder.html?mode=word"
+      "route": "game-format-builder.html?mode=word",
+      "sourceCheck": {
+        "path": "game-format-builder.html",
+        "sha": "ac8cb4d36c77f178dead507d1229b7dbddd75a49",
+        "scripts": [
+          "game-media-storage.js?v=20261212headers14",
+          "https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js",
+          "presentation-share.js?v=demo2"
+        ],
+        "state": "Source page retrieved; runtime not tested"
+      }
     },
     {
       "name": "Word Ladder",
-      "route": "word-ladder-host.html"
+      "route": "word-ladder-host.html",
+      "sourceCheck": {
+        "path": "word-ladder-host.html",
+        "sha": "dab294691de86b9a25bb7747c52529f39c6b4a6c",
+        "scripts": [
+          "prepared-game-library.js?v=20261212coral2",
+          "game-media-storage.js?v=67",
+          "https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js",
+          "presentation-share.js?v=demo2"
+        ],
+        "state": "Source page retrieved; runtime not tested"
+      }
     },
     {
       "name": "Wordle",
-      "route": "wordle-host.html"
+      "route": "wordle-host.html",
+      "sourceCheck": {
+        "path": "wordle-host.html",
+        "sha": "e1bff5b87dd09569eee8cea5e32a6176aa86ff37",
+        "scripts": [
+          "prepared-game-library.js?v=20261212coral2",
+          "game-media-storage.js?v=67",
+          "https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js",
+          "presentation-share.js?v=demo2"
+        ],
+        "state": "Source page retrieved; runtime not tested"
+      }
     },
     {
       "name": "Memory",
@@ -107,19 +149,63 @@
     },
     {
       "name": "Deal or No Deal Classic",
-      "route": "deal-or-no-deal-host.html"
+      "route": "deal-or-no-deal-host.html",
+      "sourceCheck": {
+        "path": "deal-or-no-deal-host.html",
+        "sha": "5e08435e0f6c17acefc9a7d09c82329f068d1907",
+        "scripts": [
+          "https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js",
+          "presentation-share.js?v=2",
+          "game-media-storage.js?v=20261205-40"
+        ],
+        "state": "Source page retrieved; runtime not tested"
+      }
     },
     {
       "name": "Deal or No Deal Teams",
-      "route": "deal-or-no-deal-battle.html"
+      "route": "deal-or-no-deal-battle.html",
+      "sourceCheck": {
+        "path": "deal-or-no-deal-battle.html",
+        "sha": "452f12057fb879d28b8f030a412366729d26aa79",
+        "scripts": [
+          "deal-teams-core.js?v=1",
+          "game-media-storage.js?v=20261206-5",
+          "https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js",
+          "presentation-share.js?v=2",
+          "game-media-storage.js?v=20261205-40"
+        ],
+        "state": "Source page retrieved; runtime not tested"
+      }
     },
     {
       "name": "Wheel of Misfortune",
-      "route": "wheel-of-misfortune.html"
+      "route": "wheel-of-misfortune.html",
+      "sourceCheck": {
+        "path": "wheel-of-misfortune.html",
+        "sha": "1d3ad653c54766a2fafab281bc0a77fb0be4912a",
+        "scripts": [
+          "game-media-storage.js?v=20261205-33",
+          "pinepal-player-selector.js",
+          "https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js",
+          "presentation-share.js?v=2"
+        ],
+        "state": "Source page retrieved; runtime not tested"
+      }
     },
     {
       "name": "Horse Racing",
-      "route": "horse-race.html"
+      "route": "horse-race.html",
+      "sourceCheck": {
+        "path": "horse-race.html",
+        "sha": "5d5c0c4cae8536253602e03b6e7c4e68f5c06110",
+        "scripts": [
+          "game-media-storage.js?v=20261212-15",
+          "https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js",
+          "presentation-share.js?v=2",
+          "pinepal-player-selector.js"
+        ],
+        "state": "Source page retrieved; runtime not tested"
+      }
     },
     {
       "name": "Fortunes",
@@ -274,5 +360,72 @@
       "state": "Deferred at user request",
       "scope": "Consistent presentation and controls across five editions; preserve unique rules and saved games. No consolidation now."
     }
-  ]
+  ],
+  "sharedScriptIndex": {
+    "game-media-storage.js": [
+      "Lock-In",
+      "Word Play",
+      "Word Ladder",
+      "Wordle",
+      "Memory",
+      "Puzzle",
+      "Square Reveal",
+      "Hot and Cold",
+      "Code Cracker",
+      "Missing Notes",
+      "Deal or No Deal Classic",
+      "Deal or No Deal Teams",
+      "Deal or No Deal Teams",
+      "Wheel of Misfortune",
+      "Horse Racing",
+      "Fortunes",
+      "Catchphrase",
+      "Polo",
+      "Versus",
+      "Match",
+      "Dice"
+    ],
+    "presentation-share.js": [
+      "Lock-In",
+      "Word Play",
+      "Word Ladder",
+      "Wordle",
+      "Memory",
+      "Puzzle",
+      "Square Reveal",
+      "Code Cracker",
+      "Missing Notes",
+      "Deal or No Deal Classic",
+      "Deal or No Deal Teams",
+      "Wheel of Misfortune",
+      "Horse Racing",
+      "Fortunes",
+      "Catchphrase",
+      "Polo",
+      "Versus"
+    ],
+    "prepared-game-library.js": [
+      "Word Ladder",
+      "Wordle",
+      "Memory",
+      "Square Reveal",
+      "Code Cracker",
+      "Fortunes",
+      "Catchphrase"
+    ],
+    "emoji-library.js": [
+      "Puzzle"
+    ],
+    "missing-notes-audio.js": [
+      "Missing Notes"
+    ],
+    "deal-teams-core.js": [
+      "Deal or No Deal Teams"
+    ],
+    "pinepal-player-selector.js": [
+      "Wheel of Misfortune",
+      "Horse Racing"
+    ]
+  },
+  "sourceCheckDate": "2026-12-13"
 }
