@@ -9865,23 +9865,25 @@
       "id": "ideas-22",
       "name": "The 1% Challenge",
       "kind": "game-candidate",
-      "description": "Answer progressively harder logic questions.",
-      "rules": "Answer before each reveal.",
+      "description": "Host-led quiz inspired by The 1% Challenge.",
+      "rules": "Progressively harder logic questions; no invented population success rates.",
       "prompt": {
         "type": "standalone text prompt",
-        "text": "Create twelve progressively harder puzzles with suggested time limits, private solutions and clear scoring. Do not claim measured population success rates.",
-        "state": "New draft — awaiting approval",
-        "source": "December 13 catalogue completion pass"
+        "text": "Create 10 verified questions for The 1% Challenge. Progressively harder logic questions; no invented population success rates. Return only JSON using {\"game\":\"quiz\",\"category\":\"The 1% Challenge\",\"title\":\"The 1% Challenge\",\"questions\":[{\"type\":\"open\",\"round\":\"Round 1\",\"question\":\"Question\",\"answer\":\"Answer\"}]}. For multiple-choice include options containing exact answer; true-false uses True or False. Supported types: open, multiple-choice, true-false, picture, audio, video, emoji, rebus, numbers-letters, word-bridge, sequence, vowel-vanish, drop-letter, maths. For media supply mediaNote, not invented URLs.",
+        "state": "Draft — shared engine contract",
+        "source": "quiz-host.html"
       },
       "artwork": null,
       "demoImages": null,
       "demoVideo": null,
-      "status": null,
-      "hosting": null,
-      "engineNotes": "Difficulty ladder.",
+      "status": "Approved — awaiting trial",
+      "hosting": "🔴 Live",
+      "engineNotes": "quiz-host.html; Host-led only; specialist mechanics not automated.",
       "gameThemes": [],
-      "family": null,
-      "roundStructure": null,
+      "family": "Quizzes & Trivia",
+      "roundStructure": [
+        "Multiple Rounds"
+      ],
       "duration": null,
       "participation": null,
       "source": {
@@ -9889,13 +9891,15 @@
         "section": "ideas",
         "index": 22
       },
-      "verification": "repository snapshot; other content not yet checked",
-      "themeAssignment": "unreviewed",
+      "verification": "Shared engine tested by user with Mastermind and Mixed Pineapple examples; other categories not individually tested.",
+      "themeAssignment": "standalone",
       "variantOf": null,
       "aliasOf": null,
       "classificationSource": "admin.html existing mappings",
-      "hostingCategory": null,
-      "hostingOptions": null,
+      "hostingCategory": "Live hosted",
+      "hostingOptions": [
+        "Live hosted"
+      ],
       "participationEvidence": null,
       "proposedFamily": "Logic & Puzzle Games",
       "familyReview": "Suggested from game mechanics; not approved",
@@ -9919,7 +9923,8 @@
       "artworkReview": {
         "state": "No matched poster in audited slots; inbox review pending",
         "alternatives": []
-      }
+      },
+      "hostUrl": "quiz-host.html"
     },
     {
       "id": "ideas-23",
@@ -11143,6 +11148,992 @@
       "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration",
       "artworkReview": {
         "state": "No matched poster in audited slots; inbox review pending",
+        "alternatives": []
+      }
+    },
+    {
+      "id": "quiz-soap",
+      "name": "Soap Quiz",
+      "kind": "game-candidate",
+      "source": {
+        "file": "master-games.js",
+        "section": "data",
+        "index": 145
+      },
+      "artwork": null,
+      "demoImages": null,
+      "demoVideo": null,
+      "description": "Trivia and mixed question formats about soap.",
+      "rules": "Share each question, collect answers, reveal the correct answer and optionally award points.",
+      "status": "Approved — awaiting trial",
+      "hosting": "🟡 Low maintenance",
+      "hostingCategory": "Low maintenance",
+      "hostingOptions": [
+        "Low maintenance"
+      ],
+      "family": "Quizzes & Trivia",
+      "gameThemes": [
+        "Soapy Sunday"
+      ],
+      "themeAssignment": "assigned",
+      "roundStructure": [
+        "Multiple Rounds"
+      ],
+      "duration": null,
+      "participation": null,
+      "engineNotes": "quiz-host.html; Shared quiz engine; category-specific artwork pending verification.",
+      "hostUrl": "quiz-host.html",
+      "verification": "Shared engine tested by user with Mastermind and Mixed Pineapple examples; other categories not individually tested.",
+      "prompt": {
+        "type": "standalone text prompt",
+        "text": "Create 10 verified questions for Soap. Share each question, collect answers, reveal the correct answer and optionally award points. Return only JSON using {\"game\":\"quiz\",\"category\":\"Soap\",\"title\":\"Soap Quiz\",\"questions\":[{\"type\":\"open\",\"round\":\"Round 1\",\"question\":\"Question\",\"answer\":\"Answer\"}]}. For multiple-choice include options containing exact answer; true-false uses True or False. Supported types: open, multiple-choice, true-false, picture, audio, video, emoji, rebus, numbers-letters, word-bridge, sequence, vowel-vanish, drop-letter, maths. For media supply mediaNote, not invented URLs.",
+        "state": "Draft — shared engine contract",
+        "source": "quiz-host.html"
+      },
+      "artworkReview": {
+        "state": "Existing artwork not yet matched; review inventory",
+        "alternatives": []
+      }
+    },
+    {
+      "id": "quiz-music",
+      "name": "Music Quiz",
+      "kind": "game-candidate",
+      "source": {
+        "file": "master-games.js",
+        "section": "data",
+        "index": 146
+      },
+      "artwork": null,
+      "demoImages": null,
+      "demoVideo": null,
+      "description": "Trivia and mixed question formats about music.",
+      "rules": "Share each question, collect answers, reveal the correct answer and optionally award points.",
+      "status": "Approved — awaiting trial",
+      "hosting": "🟡 Low maintenance",
+      "hostingCategory": "Low maintenance",
+      "hostingOptions": [
+        "Low maintenance"
+      ],
+      "family": "Quizzes & Trivia",
+      "gameThemes": [
+        "Tunes Tuesday",
+        "Musical Monday",
+        "Soundtrack Saturday",
+        "Soundtrack Sunday"
+      ],
+      "themeAssignment": "assigned",
+      "roundStructure": [
+        "Multiple Rounds"
+      ],
+      "duration": null,
+      "participation": null,
+      "engineNotes": "quiz-host.html; Shared quiz engine; category-specific artwork pending verification.",
+      "hostUrl": "quiz-host.html",
+      "verification": "Shared engine tested by user with Mastermind and Mixed Pineapple examples; other categories not individually tested.",
+      "prompt": {
+        "type": "standalone text prompt",
+        "text": "Create 10 verified questions for Music. Share each question, collect answers, reveal the correct answer and optionally award points. Return only JSON using {\"game\":\"quiz\",\"category\":\"Music\",\"title\":\"Music Quiz\",\"questions\":[{\"type\":\"open\",\"round\":\"Round 1\",\"question\":\"Question\",\"answer\":\"Answer\"}]}. For multiple-choice include options containing exact answer; true-false uses True or False. Supported types: open, multiple-choice, true-false, picture, audio, video, emoji, rebus, numbers-letters, word-bridge, sequence, vowel-vanish, drop-letter, maths. For media supply mediaNote, not invented URLs.",
+        "state": "Draft — shared engine contract",
+        "source": "quiz-host.html"
+      },
+      "artworkReview": {
+        "state": "Existing artwork not yet matched; review inventory",
+        "alternatives": []
+      }
+    },
+    {
+      "id": "quiz-sports",
+      "name": "Sports Quiz",
+      "kind": "game-candidate",
+      "source": {
+        "file": "master-games.js",
+        "section": "data",
+        "index": 147
+      },
+      "artwork": null,
+      "demoImages": null,
+      "demoVideo": null,
+      "description": "Trivia and mixed question formats about sports.",
+      "rules": "Share each question, collect answers, reveal the correct answer and optionally award points.",
+      "status": "Approved — awaiting trial",
+      "hosting": "🟡 Low maintenance",
+      "hostingCategory": "Low maintenance",
+      "hostingOptions": [
+        "Low maintenance"
+      ],
+      "family": "Quizzes & Trivia",
+      "gameThemes": [],
+      "themeAssignment": "standalone",
+      "roundStructure": [
+        "Multiple Rounds"
+      ],
+      "duration": null,
+      "participation": null,
+      "engineNotes": "quiz-host.html; Shared quiz engine; category-specific artwork pending verification.",
+      "hostUrl": "quiz-host.html",
+      "verification": "Shared engine tested by user with Mastermind and Mixed Pineapple examples; other categories not individually tested.",
+      "prompt": {
+        "type": "standalone text prompt",
+        "text": "Create 10 verified questions for Sports. Share each question, collect answers, reveal the correct answer and optionally award points. Return only JSON using {\"game\":\"quiz\",\"category\":\"Sports\",\"title\":\"Sports Quiz\",\"questions\":[{\"type\":\"open\",\"round\":\"Round 1\",\"question\":\"Question\",\"answer\":\"Answer\"}]}. For multiple-choice include options containing exact answer; true-false uses True or False. Supported types: open, multiple-choice, true-false, picture, audio, video, emoji, rebus, numbers-letters, word-bridge, sequence, vowel-vanish, drop-letter, maths. For media supply mediaNote, not invented URLs.",
+        "state": "Draft — shared engine contract",
+        "source": "quiz-host.html"
+      },
+      "artworkReview": {
+        "state": "Existing artwork not yet matched; review inventory",
+        "alternatives": []
+      }
+    },
+    {
+      "id": "quiz-film",
+      "name": "Film Quiz",
+      "kind": "game-candidate",
+      "source": {
+        "file": "master-games.js",
+        "section": "data",
+        "index": 148
+      },
+      "artwork": null,
+      "demoImages": null,
+      "demoVideo": null,
+      "description": "Trivia and mixed question formats about film.",
+      "rules": "Share each question, collect answers, reveal the correct answer and optionally award points.",
+      "status": "Approved — awaiting trial",
+      "hosting": "🟡 Low maintenance",
+      "hostingCategory": "Low maintenance",
+      "hostingOptions": [
+        "Low maintenance"
+      ],
+      "family": "Quizzes & Trivia",
+      "gameThemes": [
+        "Film Friday",
+        "Movie Monday",
+        "Screen Sunday"
+      ],
+      "themeAssignment": "assigned",
+      "roundStructure": [
+        "Multiple Rounds"
+      ],
+      "duration": null,
+      "participation": null,
+      "engineNotes": "quiz-host.html; Shared quiz engine; category-specific artwork pending verification.",
+      "hostUrl": "quiz-host.html",
+      "verification": "Shared engine tested by user with Mastermind and Mixed Pineapple examples; other categories not individually tested.",
+      "prompt": {
+        "type": "standalone text prompt",
+        "text": "Create 10 verified questions for Film. Share each question, collect answers, reveal the correct answer and optionally award points. Return only JSON using {\"game\":\"quiz\",\"category\":\"Film\",\"title\":\"Film Quiz\",\"questions\":[{\"type\":\"open\",\"round\":\"Round 1\",\"question\":\"Question\",\"answer\":\"Answer\"}]}. For multiple-choice include options containing exact answer; true-false uses True or False. Supported types: open, multiple-choice, true-false, picture, audio, video, emoji, rebus, numbers-letters, word-bridge, sequence, vowel-vanish, drop-letter, maths. For media supply mediaNote, not invented URLs.",
+        "state": "Draft — shared engine contract",
+        "source": "quiz-host.html"
+      },
+      "artworkReview": {
+        "state": "Existing artwork not yet matched; review inventory",
+        "alternatives": []
+      }
+    },
+    {
+      "id": "quiz-tv",
+      "name": "TV Quiz",
+      "kind": "game-candidate",
+      "source": {
+        "file": "master-games.js",
+        "section": "data",
+        "index": 149
+      },
+      "artwork": null,
+      "demoImages": null,
+      "demoVideo": null,
+      "description": "Trivia and mixed question formats about tv.",
+      "rules": "Share each question, collect answers, reveal the correct answer and optionally award points.",
+      "status": "Approved — awaiting trial",
+      "hosting": "🟡 Low maintenance",
+      "hostingCategory": "Low maintenance",
+      "hostingOptions": [
+        "Low maintenance"
+      ],
+      "family": "Quizzes & Trivia",
+      "gameThemes": [
+        "Telly Tuesday",
+        "Screen Sunday"
+      ],
+      "themeAssignment": "assigned",
+      "roundStructure": [
+        "Multiple Rounds"
+      ],
+      "duration": null,
+      "participation": null,
+      "engineNotes": "quiz-host.html; Shared quiz engine; category-specific artwork pending verification.",
+      "hostUrl": "quiz-host.html",
+      "verification": "Shared engine tested by user with Mastermind and Mixed Pineapple examples; other categories not individually tested.",
+      "prompt": {
+        "type": "standalone text prompt",
+        "text": "Create 10 verified questions for TV. Share each question, collect answers, reveal the correct answer and optionally award points. Return only JSON using {\"game\":\"quiz\",\"category\":\"TV\",\"title\":\"TV Quiz\",\"questions\":[{\"type\":\"open\",\"round\":\"Round 1\",\"question\":\"Question\",\"answer\":\"Answer\"}]}. For multiple-choice include options containing exact answer; true-false uses True or False. Supported types: open, multiple-choice, true-false, picture, audio, video, emoji, rebus, numbers-letters, word-bridge, sequence, vowel-vanish, drop-letter, maths. For media supply mediaNote, not invented URLs.",
+        "state": "Draft — shared engine contract",
+        "source": "quiz-host.html"
+      },
+      "artworkReview": {
+        "state": "Existing artwork not yet matched; review inventory",
+        "alternatives": []
+      }
+    },
+    {
+      "id": "quiz-general-knowledge",
+      "name": "General Knowledge Quiz",
+      "kind": "game-candidate",
+      "source": {
+        "file": "master-games.js",
+        "section": "data",
+        "index": 150
+      },
+      "artwork": null,
+      "demoImages": null,
+      "demoVideo": null,
+      "description": "Trivia and mixed question formats about general knowledge.",
+      "rules": "Share each question, collect answers, reveal the correct answer and optionally award points.",
+      "status": "Approved — awaiting trial",
+      "hosting": "🟡 Low maintenance",
+      "hostingCategory": "Low maintenance",
+      "hostingOptions": [
+        "Low maintenance"
+      ],
+      "family": "Quizzes & Trivia",
+      "gameThemes": [],
+      "themeAssignment": "standalone",
+      "roundStructure": [
+        "Multiple Rounds"
+      ],
+      "duration": null,
+      "participation": null,
+      "engineNotes": "quiz-host.html; Shared quiz engine; category-specific artwork pending verification.",
+      "hostUrl": "quiz-host.html",
+      "verification": "Shared engine tested by user with Mastermind and Mixed Pineapple examples; other categories not individually tested.",
+      "prompt": {
+        "type": "standalone text prompt",
+        "text": "Create 10 verified questions for General Knowledge. Share each question, collect answers, reveal the correct answer and optionally award points. Return only JSON using {\"game\":\"quiz\",\"category\":\"General Knowledge\",\"title\":\"General Knowledge Quiz\",\"questions\":[{\"type\":\"open\",\"round\":\"Round 1\",\"question\":\"Question\",\"answer\":\"Answer\"}]}. For multiple-choice include options containing exact answer; true-false uses True or False. Supported types: open, multiple-choice, true-false, picture, audio, video, emoji, rebus, numbers-letters, word-bridge, sequence, vowel-vanish, drop-letter, maths. For media supply mediaNote, not invented URLs.",
+        "state": "Draft — shared engine contract",
+        "source": "quiz-host.html"
+      },
+      "artworkReview": {
+        "state": "Existing artwork not yet matched; review inventory",
+        "alternatives": []
+      }
+    },
+    {
+      "id": "quiz-geography",
+      "name": "Geography Quiz",
+      "kind": "game-candidate",
+      "source": {
+        "file": "master-games.js",
+        "section": "data",
+        "index": 151
+      },
+      "artwork": null,
+      "demoImages": null,
+      "demoVideo": null,
+      "description": "Trivia and mixed question formats about geography.",
+      "rules": "Share each question, collect answers, reveal the correct answer and optionally award points.",
+      "status": "Approved — awaiting trial",
+      "hosting": "🟡 Low maintenance",
+      "hostingCategory": "Low maintenance",
+      "hostingOptions": [
+        "Low maintenance"
+      ],
+      "family": "Quizzes & Trivia",
+      "gameThemes": [],
+      "themeAssignment": "standalone",
+      "roundStructure": [
+        "Multiple Rounds"
+      ],
+      "duration": null,
+      "participation": null,
+      "engineNotes": "quiz-host.html; Shared quiz engine; category-specific artwork pending verification.",
+      "hostUrl": "quiz-host.html",
+      "verification": "Shared engine tested by user with Mastermind and Mixed Pineapple examples; other categories not individually tested.",
+      "prompt": {
+        "type": "standalone text prompt",
+        "text": "Create 10 verified questions for Geography. Share each question, collect answers, reveal the correct answer and optionally award points. Return only JSON using {\"game\":\"quiz\",\"category\":\"Geography\",\"title\":\"Geography Quiz\",\"questions\":[{\"type\":\"open\",\"round\":\"Round 1\",\"question\":\"Question\",\"answer\":\"Answer\"}]}. For multiple-choice include options containing exact answer; true-false uses True or False. Supported types: open, multiple-choice, true-false, picture, audio, video, emoji, rebus, numbers-letters, word-bridge, sequence, vowel-vanish, drop-letter, maths. For media supply mediaNote, not invented URLs.",
+        "state": "Draft — shared engine contract",
+        "source": "quiz-host.html"
+      },
+      "artworkReview": {
+        "state": "Existing artwork not yet matched; review inventory",
+        "alternatives": []
+      }
+    },
+    {
+      "id": "quiz-history",
+      "name": "History Quiz",
+      "kind": "game-candidate",
+      "source": {
+        "file": "master-games.js",
+        "section": "data",
+        "index": 152
+      },
+      "artwork": null,
+      "demoImages": null,
+      "demoVideo": null,
+      "description": "Trivia and mixed question formats about history.",
+      "rules": "Share each question, collect answers, reveal the correct answer and optionally award points.",
+      "status": "Approved — awaiting trial",
+      "hosting": "🟡 Low maintenance",
+      "hostingCategory": "Low maintenance",
+      "hostingOptions": [
+        "Low maintenance"
+      ],
+      "family": "Quizzes & Trivia",
+      "gameThemes": [
+        "Throwback Thursday"
+      ],
+      "themeAssignment": "assigned",
+      "roundStructure": [
+        "Multiple Rounds"
+      ],
+      "duration": null,
+      "participation": null,
+      "engineNotes": "quiz-host.html; Shared quiz engine; category-specific artwork pending verification.",
+      "hostUrl": "quiz-host.html",
+      "verification": "Shared engine tested by user with Mastermind and Mixed Pineapple examples; other categories not individually tested.",
+      "prompt": {
+        "type": "standalone text prompt",
+        "text": "Create 10 verified questions for History. Share each question, collect answers, reveal the correct answer and optionally award points. Return only JSON using {\"game\":\"quiz\",\"category\":\"History\",\"title\":\"History Quiz\",\"questions\":[{\"type\":\"open\",\"round\":\"Round 1\",\"question\":\"Question\",\"answer\":\"Answer\"}]}. For multiple-choice include options containing exact answer; true-false uses True or False. Supported types: open, multiple-choice, true-false, picture, audio, video, emoji, rebus, numbers-letters, word-bridge, sequence, vowel-vanish, drop-letter, maths. For media supply mediaNote, not invented URLs.",
+        "state": "Draft — shared engine contract",
+        "source": "quiz-host.html"
+      },
+      "artworkReview": {
+        "state": "Existing artwork not yet matched; review inventory",
+        "alternatives": []
+      }
+    },
+    {
+      "id": "quiz-comedy-sitcoms",
+      "name": "Comedy & Sitcoms Quiz",
+      "kind": "game-candidate",
+      "source": {
+        "file": "master-games.js",
+        "section": "data",
+        "index": 153
+      },
+      "artwork": null,
+      "demoImages": null,
+      "demoVideo": null,
+      "description": "Trivia and mixed question formats about comedy & sitcoms.",
+      "rules": "Share each question, collect answers, reveal the correct answer and optionally award points.",
+      "status": "Approved — awaiting trial",
+      "hosting": "🟡 Low maintenance",
+      "hostingCategory": "Low maintenance",
+      "hostingOptions": [
+        "Low maintenance"
+      ],
+      "family": "Quizzes & Trivia",
+      "gameThemes": [
+        "Sitcom Saturday"
+      ],
+      "themeAssignment": "assigned",
+      "roundStructure": [
+        "Multiple Rounds"
+      ],
+      "duration": null,
+      "participation": null,
+      "engineNotes": "quiz-host.html; Shared quiz engine; category-specific artwork pending verification.",
+      "hostUrl": "quiz-host.html",
+      "verification": "Shared engine tested by user with Mastermind and Mixed Pineapple examples; other categories not individually tested.",
+      "prompt": {
+        "type": "standalone text prompt",
+        "text": "Create 10 verified questions for Comedy & Sitcoms. Share each question, collect answers, reveal the correct answer and optionally award points. Return only JSON using {\"game\":\"quiz\",\"category\":\"Comedy & Sitcoms\",\"title\":\"Comedy & Sitcoms Quiz\",\"questions\":[{\"type\":\"open\",\"round\":\"Round 1\",\"question\":\"Question\",\"answer\":\"Answer\"}]}. For multiple-choice include options containing exact answer; true-false uses True or False. Supported types: open, multiple-choice, true-false, picture, audio, video, emoji, rebus, numbers-letters, word-bridge, sequence, vowel-vanish, drop-letter, maths. For media supply mediaNote, not invented URLs.",
+        "state": "Draft — shared engine contract",
+        "source": "quiz-host.html"
+      },
+      "artworkReview": {
+        "state": "Existing artwork not yet matched; review inventory",
+        "alternatives": []
+      }
+    },
+    {
+      "id": "quiz-gaming",
+      "name": "Gaming Quiz",
+      "kind": "game-candidate",
+      "source": {
+        "file": "master-games.js",
+        "section": "data",
+        "index": 154
+      },
+      "artwork": null,
+      "demoImages": null,
+      "demoVideo": null,
+      "description": "Trivia and mixed question formats about gaming.",
+      "rules": "Share each question, collect answers, reveal the correct answer and optionally award points.",
+      "status": "Approved — awaiting trial",
+      "hosting": "🟡 Low maintenance",
+      "hostingCategory": "Low maintenance",
+      "hostingOptions": [
+        "Low maintenance"
+      ],
+      "family": "Quizzes & Trivia",
+      "gameThemes": [],
+      "themeAssignment": "standalone",
+      "roundStructure": [
+        "Multiple Rounds"
+      ],
+      "duration": null,
+      "participation": null,
+      "engineNotes": "quiz-host.html; Shared quiz engine; category-specific artwork pending verification.",
+      "hostUrl": "quiz-host.html",
+      "verification": "Shared engine tested by user with Mastermind and Mixed Pineapple examples; other categories not individually tested.",
+      "prompt": {
+        "type": "standalone text prompt",
+        "text": "Create 10 verified questions for Gaming. Share each question, collect answers, reveal the correct answer and optionally award points. Return only JSON using {\"game\":\"quiz\",\"category\":\"Gaming\",\"title\":\"Gaming Quiz\",\"questions\":[{\"type\":\"open\",\"round\":\"Round 1\",\"question\":\"Question\",\"answer\":\"Answer\"}]}. For multiple-choice include options containing exact answer; true-false uses True or False. Supported types: open, multiple-choice, true-false, picture, audio, video, emoji, rebus, numbers-letters, word-bridge, sequence, vowel-vanish, drop-letter, maths. For media supply mediaNote, not invented URLs.",
+        "state": "Draft — shared engine contract",
+        "source": "quiz-host.html"
+      },
+      "artworkReview": {
+        "state": "Existing artwork not yet matched; review inventory",
+        "alternatives": []
+      }
+    },
+    {
+      "id": "quiz-decades",
+      "name": "Decades Quiz",
+      "kind": "game-candidate",
+      "source": {
+        "file": "master-games.js",
+        "section": "data",
+        "index": 155
+      },
+      "artwork": null,
+      "demoImages": null,
+      "demoVideo": null,
+      "description": "Trivia and mixed question formats about decades.",
+      "rules": "Share each question, collect answers, reveal the correct answer and optionally award points.",
+      "status": "Approved — awaiting trial",
+      "hosting": "🟡 Low maintenance",
+      "hostingCategory": "Low maintenance",
+      "hostingOptions": [
+        "Low maintenance"
+      ],
+      "family": "Quizzes & Trivia",
+      "gameThemes": [
+        "Throwback Thursday"
+      ],
+      "themeAssignment": "assigned",
+      "roundStructure": [
+        "Multiple Rounds"
+      ],
+      "duration": null,
+      "participation": null,
+      "engineNotes": "quiz-host.html; Shared quiz engine; category-specific artwork pending verification.",
+      "hostUrl": "quiz-host.html",
+      "verification": "Shared engine tested by user with Mastermind and Mixed Pineapple examples; other categories not individually tested.",
+      "prompt": {
+        "type": "standalone text prompt",
+        "text": "Create 10 verified questions for Decades. Share each question, collect answers, reveal the correct answer and optionally award points. Return only JSON using {\"game\":\"quiz\",\"category\":\"Decades\",\"title\":\"Decades Quiz\",\"questions\":[{\"type\":\"open\",\"round\":\"Round 1\",\"question\":\"Question\",\"answer\":\"Answer\"}]}. For multiple-choice include options containing exact answer; true-false uses True or False. Supported types: open, multiple-choice, true-false, picture, audio, video, emoji, rebus, numbers-letters, word-bridge, sequence, vowel-vanish, drop-letter, maths. For media supply mediaNote, not invented URLs.",
+        "state": "Draft — shared engine contract",
+        "source": "quiz-host.html"
+      },
+      "artworkReview": {
+        "state": "Existing artwork not yet matched; review inventory",
+        "alternatives": []
+      }
+    },
+    {
+      "id": "quiz-christmas",
+      "name": "Christmas Quiz",
+      "kind": "game-candidate",
+      "source": {
+        "file": "master-games.js",
+        "section": "data",
+        "index": 156
+      },
+      "artwork": null,
+      "demoImages": null,
+      "demoVideo": null,
+      "description": "Trivia and mixed question formats about christmas.",
+      "rules": "Share each question, collect answers, reveal the correct answer and optionally award points.",
+      "status": "Approved — awaiting trial",
+      "hosting": "🟡 Low maintenance",
+      "hostingCategory": "Low maintenance",
+      "hostingOptions": [
+        "Low maintenance"
+      ],
+      "family": "Quizzes & Trivia",
+      "gameThemes": [],
+      "themeAssignment": "standalone",
+      "roundStructure": [
+        "Multiple Rounds"
+      ],
+      "duration": null,
+      "participation": null,
+      "engineNotes": "quiz-host.html; Shared quiz engine; category-specific artwork pending verification.",
+      "hostUrl": "quiz-host.html",
+      "verification": "Shared engine tested by user with Mastermind and Mixed Pineapple examples; other categories not individually tested.",
+      "prompt": {
+        "type": "standalone text prompt",
+        "text": "Create 10 verified questions for Christmas. Share each question, collect answers, reveal the correct answer and optionally award points. Return only JSON using {\"game\":\"quiz\",\"category\":\"Christmas\",\"title\":\"Christmas Quiz\",\"questions\":[{\"type\":\"open\",\"round\":\"Round 1\",\"question\":\"Question\",\"answer\":\"Answer\"}]}. For multiple-choice include options containing exact answer; true-false uses True or False. Supported types: open, multiple-choice, true-false, picture, audio, video, emoji, rebus, numbers-letters, word-bridge, sequence, vowel-vanish, drop-letter, maths. For media supply mediaNote, not invented URLs.",
+        "state": "Draft — shared engine contract",
+        "source": "quiz-host.html"
+      },
+      "artworkReview": {
+        "state": "Existing artwork not yet matched; review inventory",
+        "alternatives": []
+      }
+    },
+    {
+      "id": "quiz-scottish",
+      "name": "Scottish Quiz",
+      "kind": "game-candidate",
+      "source": {
+        "file": "master-games.js",
+        "section": "data",
+        "index": 157
+      },
+      "artwork": null,
+      "demoImages": null,
+      "demoVideo": null,
+      "description": "Trivia and mixed question formats about scottish.",
+      "rules": "Share each question, collect answers, reveal the correct answer and optionally award points.",
+      "status": "Approved — awaiting trial",
+      "hosting": "🟡 Low maintenance",
+      "hostingCategory": "Low maintenance",
+      "hostingOptions": [
+        "Low maintenance"
+      ],
+      "family": "Quizzes & Trivia",
+      "gameThemes": [],
+      "themeAssignment": "standalone",
+      "roundStructure": [
+        "Multiple Rounds"
+      ],
+      "duration": null,
+      "participation": null,
+      "engineNotes": "quiz-host.html; Shared quiz engine; category-specific artwork pending verification.",
+      "hostUrl": "quiz-host.html",
+      "verification": "Shared engine tested by user with Mastermind and Mixed Pineapple examples; other categories not individually tested.",
+      "prompt": {
+        "type": "standalone text prompt",
+        "text": "Create 10 verified questions for Scottish. Share each question, collect answers, reveal the correct answer and optionally award points. Return only JSON using {\"game\":\"quiz\",\"category\":\"Scottish\",\"title\":\"Scottish Quiz\",\"questions\":[{\"type\":\"open\",\"round\":\"Round 1\",\"question\":\"Question\",\"answer\":\"Answer\"}]}. For multiple-choice include options containing exact answer; true-false uses True or False. Supported types: open, multiple-choice, true-false, picture, audio, video, emoji, rebus, numbers-letters, word-bridge, sequence, vowel-vanish, drop-letter, maths. For media supply mediaNote, not invented URLs.",
+        "state": "Draft — shared engine contract",
+        "source": "quiz-host.html"
+      },
+      "artworkReview": {
+        "state": "Existing artwork not yet matched; review inventory",
+        "alternatives": []
+      }
+    },
+    {
+      "id": "quiz-mixed-pineapple",
+      "name": "Mixed Pineapple Quiz",
+      "kind": "game-candidate",
+      "source": {
+        "file": "master-games.js",
+        "section": "data",
+        "index": 158
+      },
+      "artwork": null,
+      "demoImages": null,
+      "demoVideo": null,
+      "description": "Trivia and mixed question formats about mixed pineapple.",
+      "rules": "Share each question, collect answers, reveal the correct answer and optionally award points.",
+      "status": "Approved — awaiting trial",
+      "hosting": "🟡 Low maintenance",
+      "hostingCategory": "Low maintenance",
+      "hostingOptions": [
+        "Low maintenance"
+      ],
+      "family": "Quizzes & Trivia",
+      "gameThemes": [],
+      "themeAssignment": "standalone",
+      "roundStructure": [
+        "Multiple Rounds"
+      ],
+      "duration": null,
+      "participation": null,
+      "engineNotes": "quiz-host.html; Shared quiz engine; category-specific artwork pending verification.",
+      "hostUrl": "quiz-host.html",
+      "verification": "Shared engine tested by user with Mastermind and Mixed Pineapple examples; other categories not individually tested.",
+      "prompt": {
+        "type": "standalone text prompt",
+        "text": "Create 10 verified questions for Mixed Pineapple. Share each question, collect answers, reveal the correct answer and optionally award points. Return only JSON using {\"game\":\"quiz\",\"category\":\"Mixed Pineapple\",\"title\":\"Mixed Pineapple Quiz\",\"questions\":[{\"type\":\"open\",\"round\":\"Round 1\",\"question\":\"Question\",\"answer\":\"Answer\"}]}. For multiple-choice include options containing exact answer; true-false uses True or False. Supported types: open, multiple-choice, true-false, picture, audio, video, emoji, rebus, numbers-letters, word-bridge, sequence, vowel-vanish, drop-letter, maths. For media supply mediaNote, not invented URLs.",
+        "state": "Draft — shared engine contract",
+        "source": "quiz-host.html"
+      },
+      "artworkReview": {
+        "state": "Existing artwork not yet matched; review inventory",
+        "alternatives": []
+      }
+    },
+    {
+      "id": "quiz-mastermind",
+      "name": "Mastermind",
+      "kind": "game-candidate",
+      "source": {
+        "file": "master-games.js",
+        "section": "data",
+        "index": 159
+      },
+      "artwork": null,
+      "demoImages": null,
+      "demoVideo": null,
+      "description": "Host-led quiz inspired by Mastermind.",
+      "rules": "Specialist subject followed by general knowledge; host marks answers and manages timing.",
+      "status": "Approved — awaiting trial",
+      "hosting": "🔴 Live",
+      "hostingCategory": "Live hosted",
+      "hostingOptions": [
+        "Live hosted"
+      ],
+      "family": "Quizzes & Trivia",
+      "gameThemes": [],
+      "themeAssignment": "standalone",
+      "roundStructure": [
+        "Multiple Rounds"
+      ],
+      "duration": null,
+      "participation": null,
+      "engineNotes": "quiz-host.html; Host-led only; specialist mechanics not automated.",
+      "hostUrl": "quiz-host.html",
+      "verification": "Shared engine tested by user with Mastermind and Mixed Pineapple examples; other categories not individually tested.",
+      "prompt": {
+        "type": "standalone text prompt",
+        "text": "Create 10 verified questions for Mastermind. Specialist subject followed by general knowledge; host marks answers and manages timing. Return only JSON using {\"game\":\"quiz\",\"category\":\"Mastermind\",\"title\":\"Mastermind\",\"questions\":[{\"type\":\"open\",\"round\":\"Round 1\",\"question\":\"Question\",\"answer\":\"Answer\"}]}. For multiple-choice include options containing exact answer; true-false uses True or False. Supported types: open, multiple-choice, true-false, picture, audio, video, emoji, rebus, numbers-letters, word-bridge, sequence, vowel-vanish, drop-letter, maths. For media supply mediaNote, not invented URLs.",
+        "state": "Draft — shared engine contract",
+        "source": "quiz-host.html"
+      },
+      "artworkReview": {
+        "state": "Existing artwork not yet matched; review inventory",
+        "alternatives": []
+      }
+    },
+    {
+      "id": "quiz-the-chase",
+      "name": "The Chase",
+      "kind": "game-candidate",
+      "source": {
+        "file": "master-games.js",
+        "section": "data",
+        "index": 160
+      },
+      "artwork": null,
+      "demoImages": null,
+      "demoVideo": null,
+      "description": "Host-led quiz inspired by The Chase.",
+      "rules": "Cash-builder and chase rounds; host manages positions and scores manually.",
+      "status": "Approved — awaiting trial",
+      "hosting": "🔴 Live",
+      "hostingCategory": "Live hosted",
+      "hostingOptions": [
+        "Live hosted"
+      ],
+      "family": "Quizzes & Trivia",
+      "gameThemes": [],
+      "themeAssignment": "standalone",
+      "roundStructure": [
+        "Multiple Rounds"
+      ],
+      "duration": null,
+      "participation": null,
+      "engineNotes": "quiz-host.html; Host-led only; specialist mechanics not automated.",
+      "hostUrl": "quiz-host.html",
+      "verification": "Shared engine tested by user with Mastermind and Mixed Pineapple examples; other categories not individually tested.",
+      "prompt": {
+        "type": "standalone text prompt",
+        "text": "Create 10 verified questions for The Chase. Cash-builder and chase rounds; host manages positions and scores manually. Return only JSON using {\"game\":\"quiz\",\"category\":\"The Chase\",\"title\":\"The Chase\",\"questions\":[{\"type\":\"open\",\"round\":\"Round 1\",\"question\":\"Question\",\"answer\":\"Answer\"}]}. For multiple-choice include options containing exact answer; true-false uses True or False. Supported types: open, multiple-choice, true-false, picture, audio, video, emoji, rebus, numbers-letters, word-bridge, sequence, vowel-vanish, drop-letter, maths. For media supply mediaNote, not invented URLs.",
+        "state": "Draft — shared engine contract",
+        "source": "quiz-host.html"
+      },
+      "artworkReview": {
+        "state": "Existing artwork not yet matched; review inventory",
+        "alternatives": []
+      }
+    },
+    {
+      "id": "quiz-the-weakest-link",
+      "name": "The Weakest Link",
+      "kind": "game-candidate",
+      "source": {
+        "file": "master-games.js",
+        "section": "data",
+        "index": 161
+      },
+      "artwork": null,
+      "demoImages": null,
+      "demoVideo": null,
+      "description": "Host-led quiz inspired by The Weakest Link.",
+      "rules": "Host manages banking and elimination manually.",
+      "status": "Approved — awaiting trial",
+      "hosting": "🔴 Live",
+      "hostingCategory": "Live hosted",
+      "hostingOptions": [
+        "Live hosted"
+      ],
+      "family": "Quizzes & Trivia",
+      "gameThemes": [],
+      "themeAssignment": "standalone",
+      "roundStructure": [
+        "Multiple Rounds"
+      ],
+      "duration": null,
+      "participation": null,
+      "engineNotes": "quiz-host.html; Host-led only; specialist mechanics not automated.",
+      "hostUrl": "quiz-host.html",
+      "verification": "Shared engine tested by user with Mastermind and Mixed Pineapple examples; other categories not individually tested.",
+      "prompt": {
+        "type": "standalone text prompt",
+        "text": "Create 10 verified questions for The Weakest Link. Host manages banking and elimination manually. Return only JSON using {\"game\":\"quiz\",\"category\":\"The Weakest Link\",\"title\":\"The Weakest Link\",\"questions\":[{\"type\":\"open\",\"round\":\"Round 1\",\"question\":\"Question\",\"answer\":\"Answer\"}]}. For multiple-choice include options containing exact answer; true-false uses True or False. Supported types: open, multiple-choice, true-false, picture, audio, video, emoji, rebus, numbers-letters, word-bridge, sequence, vowel-vanish, drop-letter, maths. For media supply mediaNote, not invented URLs.",
+        "state": "Draft — shared engine contract",
+        "source": "quiz-host.html"
+      },
+      "artworkReview": {
+        "state": "Existing artwork not yet matched; review inventory",
+        "alternatives": []
+      }
+    },
+    {
+      "id": "quiz-pointless",
+      "name": "Pointless",
+      "kind": "game-candidate",
+      "source": {
+        "file": "master-games.js",
+        "section": "data",
+        "index": 162
+      },
+      "artwork": null,
+      "demoImages": null,
+      "demoVideo": null,
+      "description": "Host-led quiz inspired by Pointless.",
+      "rules": "Use supplied verified survey scores; host totals scores manually.",
+      "status": "Approved — awaiting trial",
+      "hosting": "🔴 Live",
+      "hostingCategory": "Live hosted",
+      "hostingOptions": [
+        "Live hosted"
+      ],
+      "family": "Quizzes & Trivia",
+      "gameThemes": [],
+      "themeAssignment": "standalone",
+      "roundStructure": [
+        "Multiple Rounds"
+      ],
+      "duration": null,
+      "participation": null,
+      "engineNotes": "quiz-host.html; Host-led only; specialist mechanics not automated.",
+      "hostUrl": "quiz-host.html",
+      "verification": "Shared engine tested by user with Mastermind and Mixed Pineapple examples; other categories not individually tested.",
+      "prompt": {
+        "type": "standalone text prompt",
+        "text": "Create 10 verified questions for Pointless. Use supplied verified survey scores; host totals scores manually. Return only JSON using {\"game\":\"quiz\",\"category\":\"Pointless\",\"title\":\"Pointless\",\"questions\":[{\"type\":\"open\",\"round\":\"Round 1\",\"question\":\"Question\",\"answer\":\"Answer\"}]}. For multiple-choice include options containing exact answer; true-false uses True or False. Supported types: open, multiple-choice, true-false, picture, audio, video, emoji, rebus, numbers-letters, word-bridge, sequence, vowel-vanish, drop-letter, maths. For media supply mediaNote, not invented URLs.",
+        "state": "Draft — shared engine contract",
+        "source": "quiz-host.html"
+      },
+      "artworkReview": {
+        "state": "Existing artwork not yet matched; review inventory",
+        "alternatives": []
+      }
+    },
+    {
+      "id": "quiz-fifteen-to-one",
+      "name": "Fifteen to One",
+      "kind": "game-candidate",
+      "source": {
+        "file": "master-games.js",
+        "section": "data",
+        "index": 163
+      },
+      "artwork": null,
+      "demoImages": null,
+      "demoVideo": null,
+      "description": "Host-led quiz inspired by Fifteen to One.",
+      "rules": "Host tracks three lives per contestant manually.",
+      "status": "Approved — awaiting trial",
+      "hosting": "🔴 Live",
+      "hostingCategory": "Live hosted",
+      "hostingOptions": [
+        "Live hosted"
+      ],
+      "family": "Quizzes & Trivia",
+      "gameThemes": [],
+      "themeAssignment": "standalone",
+      "roundStructure": [
+        "Multiple Rounds"
+      ],
+      "duration": null,
+      "participation": null,
+      "engineNotes": "quiz-host.html; Host-led only; specialist mechanics not automated.",
+      "hostUrl": "quiz-host.html",
+      "verification": "Shared engine tested by user with Mastermind and Mixed Pineapple examples; other categories not individually tested.",
+      "prompt": {
+        "type": "standalone text prompt",
+        "text": "Create 10 verified questions for Fifteen to One. Host tracks three lives per contestant manually. Return only JSON using {\"game\":\"quiz\",\"category\":\"Fifteen to One\",\"title\":\"Fifteen to One\",\"questions\":[{\"type\":\"open\",\"round\":\"Round 1\",\"question\":\"Question\",\"answer\":\"Answer\"}]}. For multiple-choice include options containing exact answer; true-false uses True or False. Supported types: open, multiple-choice, true-false, picture, audio, video, emoji, rebus, numbers-letters, word-bridge, sequence, vowel-vanish, drop-letter, maths. For media supply mediaNote, not invented URLs.",
+        "state": "Draft — shared engine contract",
+        "source": "quiz-host.html"
+      },
+      "artworkReview": {
+        "state": "Existing artwork not yet matched; review inventory",
+        "alternatives": []
+      }
+    },
+    {
+      "id": "quiz-tenable",
+      "name": "Tenable",
+      "kind": "game-candidate",
+      "source": {
+        "file": "master-games.js",
+        "section": "data",
+        "index": 164
+      },
+      "artwork": null,
+      "demoImages": null,
+      "demoVideo": null,
+      "description": "Host-led quiz inspired by Tenable.",
+      "rules": "Find ten answers in a category; host checks the accepted list.",
+      "status": "Approved — awaiting trial",
+      "hosting": "🔴 Live",
+      "hostingCategory": "Live hosted",
+      "hostingOptions": [
+        "Live hosted"
+      ],
+      "family": "Quizzes & Trivia",
+      "gameThemes": [],
+      "themeAssignment": "standalone",
+      "roundStructure": [
+        "Multiple Rounds"
+      ],
+      "duration": null,
+      "participation": null,
+      "engineNotes": "quiz-host.html; Host-led only; specialist mechanics not automated.",
+      "hostUrl": "quiz-host.html",
+      "verification": "Shared engine tested by user with Mastermind and Mixed Pineapple examples; other categories not individually tested.",
+      "prompt": {
+        "type": "standalone text prompt",
+        "text": "Create 10 verified questions for Tenable. Find ten answers in a category; host checks the accepted list. Return only JSON using {\"game\":\"quiz\",\"category\":\"Tenable\",\"title\":\"Tenable\",\"questions\":[{\"type\":\"open\",\"round\":\"Round 1\",\"question\":\"Question\",\"answer\":\"Answer\"}]}. For multiple-choice include options containing exact answer; true-false uses True or False. Supported types: open, multiple-choice, true-false, picture, audio, video, emoji, rebus, numbers-letters, word-bridge, sequence, vowel-vanish, drop-letter, maths. For media supply mediaNote, not invented URLs.",
+        "state": "Draft — shared engine contract",
+        "source": "quiz-host.html"
+      },
+      "artworkReview": {
+        "state": "Existing artwork not yet matched; review inventory",
+        "alternatives": []
+      }
+    },
+    {
+      "id": "quiz-only-connect",
+      "name": "Only Connect",
+      "kind": "game-candidate",
+      "source": {
+        "file": "master-games.js",
+        "section": "data",
+        "index": 165
+      },
+      "artwork": null,
+      "demoImages": null,
+      "demoVideo": null,
+      "description": "Host-led quiz inspired by Only Connect.",
+      "rules": "Connections, sequences and missing vowels; connecting wall not implemented.",
+      "status": "Approved — awaiting trial",
+      "hosting": "🔴 Live",
+      "hostingCategory": "Live hosted",
+      "hostingOptions": [
+        "Live hosted"
+      ],
+      "family": "Quizzes & Trivia",
+      "gameThemes": [],
+      "themeAssignment": "standalone",
+      "roundStructure": [
+        "Multiple Rounds"
+      ],
+      "duration": null,
+      "participation": null,
+      "engineNotes": "quiz-host.html; Host-led only; specialist mechanics not automated.",
+      "hostUrl": "quiz-host.html",
+      "verification": "Shared engine tested by user with Mastermind and Mixed Pineapple examples; other categories not individually tested.",
+      "prompt": {
+        "type": "standalone text prompt",
+        "text": "Create 10 verified questions for Only Connect. Connections, sequences and missing vowels; connecting wall not implemented. Return only JSON using {\"game\":\"quiz\",\"category\":\"Only Connect\",\"title\":\"Only Connect\",\"questions\":[{\"type\":\"open\",\"round\":\"Round 1\",\"question\":\"Question\",\"answer\":\"Answer\"}]}. For multiple-choice include options containing exact answer; true-false uses True or False. Supported types: open, multiple-choice, true-false, picture, audio, video, emoji, rebus, numbers-letters, word-bridge, sequence, vowel-vanish, drop-letter, maths. For media supply mediaNote, not invented URLs.",
+        "state": "Draft — shared engine contract",
+        "source": "quiz-host.html"
+      },
+      "artworkReview": {
+        "state": "Existing artwork not yet matched; review inventory",
+        "alternatives": []
+      }
+    },
+    {
+      "id": "quiz-university-challenge",
+      "name": "University Challenge",
+      "kind": "game-candidate",
+      "source": {
+        "file": "master-games.js",
+        "section": "data",
+        "index": 166
+      },
+      "artwork": null,
+      "demoImages": null,
+      "demoVideo": null,
+      "description": "Host-led quiz inspired by University Challenge.",
+      "rules": "Team starters and bonus questions; host manages buzzers and scores.",
+      "status": "Approved — awaiting trial",
+      "hosting": "🔴 Live",
+      "hostingCategory": "Live hosted",
+      "hostingOptions": [
+        "Live hosted"
+      ],
+      "family": "Quizzes & Trivia",
+      "gameThemes": [],
+      "themeAssignment": "standalone",
+      "roundStructure": [
+        "Multiple Rounds"
+      ],
+      "duration": null,
+      "participation": null,
+      "engineNotes": "quiz-host.html; Host-led only; specialist mechanics not automated.",
+      "hostUrl": "quiz-host.html",
+      "verification": "Shared engine tested by user with Mastermind and Mixed Pineapple examples; other categories not individually tested.",
+      "prompt": {
+        "type": "standalone text prompt",
+        "text": "Create 10 verified questions for University Challenge. Team starters and bonus questions; host manages buzzers and scores. Return only JSON using {\"game\":\"quiz\",\"category\":\"University Challenge\",\"title\":\"University Challenge\",\"questions\":[{\"type\":\"open\",\"round\":\"Round 1\",\"question\":\"Question\",\"answer\":\"Answer\"}]}. For multiple-choice include options containing exact answer; true-false uses True or False. Supported types: open, multiple-choice, true-false, picture, audio, video, emoji, rebus, numbers-letters, word-bridge, sequence, vowel-vanish, drop-letter, maths. For media supply mediaNote, not invented URLs.",
+        "state": "Draft — shared engine contract",
+        "source": "quiz-host.html"
+      },
+      "artworkReview": {
+        "state": "Existing artwork not yet matched; review inventory",
+        "alternatives": []
+      }
+    },
+    {
+      "id": "quiz-the-big-fat-quiz",
+      "name": "The Big Fat Quiz",
+      "kind": "game-candidate",
+      "source": {
+        "file": "master-games.js",
+        "section": "data",
+        "index": 167
+      },
+      "artwork": null,
+      "demoImages": null,
+      "demoVideo": null,
+      "description": "Host-led quiz inspired by The Big Fat Quiz.",
+      "rules": "Mixed entertainment and themed rounds.",
+      "status": "Approved — awaiting trial",
+      "hosting": "🔴 Live",
+      "hostingCategory": "Live hosted",
+      "hostingOptions": [
+        "Live hosted"
+      ],
+      "family": "Quizzes & Trivia",
+      "gameThemes": [],
+      "themeAssignment": "standalone",
+      "roundStructure": [
+        "Multiple Rounds"
+      ],
+      "duration": null,
+      "participation": null,
+      "engineNotes": "quiz-host.html; Host-led only; specialist mechanics not automated.",
+      "hostUrl": "quiz-host.html",
+      "verification": "Shared engine tested by user with Mastermind and Mixed Pineapple examples; other categories not individually tested.",
+      "prompt": {
+        "type": "standalone text prompt",
+        "text": "Create 10 verified questions for The Big Fat Quiz. Mixed entertainment and themed rounds. Return only JSON using {\"game\":\"quiz\",\"category\":\"The Big Fat Quiz\",\"title\":\"The Big Fat Quiz\",\"questions\":[{\"type\":\"open\",\"round\":\"Round 1\",\"question\":\"Question\",\"answer\":\"Answer\"}]}. For multiple-choice include options containing exact answer; true-false uses True or False. Supported types: open, multiple-choice, true-false, picture, audio, video, emoji, rebus, numbers-letters, word-bridge, sequence, vowel-vanish, drop-letter, maths. For media supply mediaNote, not invented URLs.",
+        "state": "Draft — shared engine contract",
+        "source": "quiz-host.html"
+      },
+      "artworkReview": {
+        "state": "Existing artwork not yet matched; review inventory",
         "alternatives": []
       }
     }
