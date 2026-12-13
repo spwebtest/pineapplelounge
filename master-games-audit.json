@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "asOf": "2026-12-13",
-  "note": "Null means unverified, not missing. Source records retained; candidate identities and variants require reconciliation. Idea rules are draft source text, not approved rules. Existing prompt generator references and static guides recovered; live catalogue rules remain unverified. Existing Admin Hub classifications copied; unmatched mappings remain unreviewed. Round structure, duration and hosting options recovered from existing Admin Hub index; multiple values preserved. Participation evidence is not a verified classification.",
+  "note": "Null means unverified, not missing. Source records retained; candidate identities and variants require reconciliation. Idea rules are draft source text, not approved rules. Existing prompt generator references and static guides recovered; live catalogue rules remain unverified. Existing Admin Hub classifications copied; unmatched mappings remain unreviewed. Round structure, duration and hosting options recovered from existing Admin Hub index; multiple values preserved. Participation evidence is not a verified classification. Proposed theme assignments are separate from existing classifications and require review; no live filters changed.",
   "themes": [
     "Mystery Monday",
     "Mingle Monday",
@@ -1173,7 +1173,11 @@
       "hostingOptions": [
         "Self-running"
       ],
-      "participationEvidence": null
+      "participationEvidence": null,
+      "proposedGameThemes": [
+        "Friday Frenzy"
+      ],
+      "proposedThemeAssignment": "assigned"
     },
     {
       "id": "data-26",
@@ -1301,7 +1305,8 @@
       "hostingOptions": [
         "Low maintenance"
       ],
-      "participationEvidence": null
+      "participationEvidence": null,
+      "proposedThemeAssignment": "standalone"
     },
     {
       "id": "data-29",
@@ -1339,7 +1344,8 @@
       "hostingOptions": [
         "Live hosted"
       ],
-      "participationEvidence": null
+      "participationEvidence": null,
+      "proposedThemeAssignment": "standalone"
     },
     {
       "id": "data-30",
@@ -1571,7 +1577,11 @@
       "hostingOptions": [
         "Self-running"
       ],
-      "participationEvidence": null
+      "participationEvidence": null,
+      "proposedGameThemes": [
+        "Sunday Roast"
+      ],
+      "proposedThemeAssignment": "assigned"
     },
     {
       "id": "data-35",
@@ -1661,7 +1671,11 @@
       "hostingOptions": [
         "Self-running"
       ],
-      "participationEvidence": null
+      "participationEvidence": null,
+      "proposedGameThemes": [
+        "Mingle Monday"
+      ],
+      "proposedThemeAssignment": "assigned"
     },
     {
       "id": "data-37",
@@ -2191,7 +2205,11 @@
       "hostingOptions": [
         "Low maintenance"
       ],
-      "participationEvidence": null
+      "participationEvidence": null,
+      "proposedGameThemes": [
+        "Teaser Tuesday"
+      ],
+      "proposedThemeAssignment": "assigned"
     },
     {
       "id": "data-50",
@@ -2493,7 +2511,11 @@
       "hostingOptions": [
         "Low maintenance"
       ],
-      "participationEvidence": null
+      "participationEvidence": null,
+      "proposedGameThemes": [
+        "Teaser Tuesday"
+      ],
+      "proposedThemeAssignment": "assigned"
     },
     {
       "id": "data-57",
@@ -2687,7 +2709,11 @@
       "hostingOptions": [
         "Low maintenance"
       ],
-      "participationEvidence": null
+      "participationEvidence": null,
+      "proposedGameThemes": [
+        "Teaser Tuesday"
+      ],
+      "proposedThemeAssignment": "assigned"
     },
     {
       "id": "data-62",
@@ -3831,7 +3857,8 @@
       "classificationSource": "admin.html existing mappings",
       "hostingCategory": null,
       "hostingOptions": null,
-      "participationEvidence": null
+      "participationEvidence": null,
+      "proposedThemeAssignment": "standalone"
     },
     {
       "id": "data-92",
@@ -3929,7 +3956,11 @@
       "classificationSource": "admin.html existing mappings",
       "hostingCategory": null,
       "hostingOptions": null,
-      "participationEvidence": null
+      "participationEvidence": null,
+      "proposedGameThemes": [
+        "Showdown Saturday"
+      ],
+      "proposedThemeAssignment": "assigned"
     },
     {
       "id": "data-95",
@@ -3961,7 +3992,11 @@
       "classificationSource": "admin.html existing mappings",
       "hostingCategory": null,
       "hostingOptions": null,
-      "participationEvidence": null
+      "participationEvidence": null,
+      "proposedGameThemes": [
+        "What’s That Wednesday"
+      ],
+      "proposedThemeAssignment": "assigned"
     },
     {
       "id": "data-96",
@@ -3993,7 +4028,11 @@
       "classificationSource": "admin.html existing mappings",
       "hostingCategory": null,
       "hostingOptions": null,
-      "participationEvidence": null
+      "participationEvidence": null,
+      "proposedGameThemes": [
+        "Sunday Roast"
+      ],
+      "proposedThemeAssignment": "assigned"
     },
     {
       "id": "data-97",
@@ -4025,7 +4064,11 @@
       "classificationSource": "admin.html existing mappings",
       "hostingCategory": null,
       "hostingOptions": null,
-      "participationEvidence": null
+      "participationEvidence": null,
+      "proposedGameThemes": [
+        "Teaser Tuesday"
+      ],
+      "proposedThemeAssignment": "assigned"
     },
     {
       "id": "data-98",
@@ -4191,7 +4234,11 @@
       "classificationSource": "admin.html existing mappings",
       "hostingCategory": null,
       "hostingOptions": null,
-      "participationEvidence": null
+      "participationEvidence": null,
+      "proposedGameThemes": [
+        "Showdown Saturday"
+      ],
+      "proposedThemeAssignment": "assigned"
     },
     {
       "id": "data-103",
@@ -4223,7 +4270,11 @@
       "classificationSource": "admin.html existing mappings",
       "hostingCategory": null,
       "hostingOptions": null,
-      "participationEvidence": null
+      "participationEvidence": null,
+      "proposedGameThemes": [
+        "What’s That Wednesday"
+      ],
+      "proposedThemeAssignment": "assigned"
     },
     {
       "id": "data-104",
@@ -4255,7 +4306,11 @@
       "classificationSource": "admin.html existing mappings",
       "hostingCategory": null,
       "hostingOptions": null,
-      "participationEvidence": null
+      "participationEvidence": null,
+      "proposedGameThemes": [
+        "Find the Lie Friday"
+      ],
+      "proposedThemeAssignment": "assigned"
     },
     {
       "id": "data-105",
@@ -4287,7 +4342,11 @@
       "classificationSource": "admin.html existing mappings",
       "hostingCategory": null,
       "hostingOptions": null,
-      "participationEvidence": null
+      "participationEvidence": null,
+      "proposedGameThemes": [
+        "Mystery Monday"
+      ],
+      "proposedThemeAssignment": "assigned"
     },
     {
       "id": "data-106",
@@ -4415,7 +4474,11 @@
       "classificationSource": "admin.html existing mappings",
       "hostingCategory": null,
       "hostingOptions": null,
-      "participationEvidence": null
+      "participationEvidence": null,
+      "proposedGameThemes": [
+        "Mingle Monday"
+      ],
+      "proposedThemeAssignment": "assigned"
     },
     {
       "id": "data-110",
@@ -4447,7 +4510,11 @@
       "classificationSource": "admin.html existing mappings",
       "hostingCategory": null,
       "hostingOptions": null,
-      "participationEvidence": null
+      "participationEvidence": null,
+      "proposedGameThemes": [
+        "Find the Lie Friday"
+      ],
+      "proposedThemeAssignment": "assigned"
     },
     {
       "id": "data-111",
@@ -4479,7 +4546,11 @@
       "classificationSource": "admin.html existing mappings",
       "hostingCategory": null,
       "hostingOptions": null,
-      "participationEvidence": null
+      "participationEvidence": null,
+      "proposedGameThemes": [
+        "Teaser Tuesday"
+      ],
+      "proposedThemeAssignment": "assigned"
     },
     {
       "id": "data-112",
@@ -4543,7 +4614,11 @@
       "classificationSource": "admin.html existing mappings",
       "hostingCategory": null,
       "hostingOptions": null,
-      "participationEvidence": null
+      "participationEvidence": null,
+      "proposedGameThemes": [
+        "Mingle Monday"
+      ],
+      "proposedThemeAssignment": "assigned"
     },
     {
       "id": "data-114",
@@ -4575,7 +4650,11 @@
       "classificationSource": "admin.html existing mappings",
       "hostingCategory": null,
       "hostingOptions": null,
-      "participationEvidence": null
+      "participationEvidence": null,
+      "proposedGameThemes": [
+        "What’s That Wednesday"
+      ],
+      "proposedThemeAssignment": "assigned"
     },
     {
       "id": "data-115",
@@ -4607,7 +4686,11 @@
       "classificationSource": "admin.html existing mappings",
       "hostingCategory": null,
       "hostingOptions": null,
-      "participationEvidence": null
+      "participationEvidence": null,
+      "proposedGameThemes": [
+        "Find the Lie Friday"
+      ],
+      "proposedThemeAssignment": "assigned"
     },
     {
       "id": "data-116",
@@ -4783,7 +4866,11 @@
       "classificationSource": "admin.html existing mappings",
       "hostingCategory": null,
       "hostingOptions": null,
-      "participationEvidence": null
+      "participationEvidence": null,
+      "proposedGameThemes": [
+        "What’s That Wednesday"
+      ],
+      "proposedThemeAssignment": "assigned"
     },
     {
       "id": "data-121",
@@ -4849,7 +4936,11 @@
       "classificationSource": "admin.html existing mappings",
       "hostingCategory": null,
       "hostingOptions": null,
-      "participationEvidence": null
+      "participationEvidence": null,
+      "proposedGameThemes": [
+        "Friday Frenzy"
+      ],
+      "proposedThemeAssignment": "assigned"
     },
     {
       "id": "data-123",
@@ -4881,7 +4972,11 @@
       "classificationSource": "admin.html existing mappings",
       "hostingCategory": null,
       "hostingOptions": null,
-      "participationEvidence": null
+      "participationEvidence": null,
+      "proposedGameThemes": [
+        "Friday Frenzy"
+      ],
+      "proposedThemeAssignment": "assigned"
     },
     {
       "id": "data-124",
@@ -4913,7 +5008,8 @@
       "classificationSource": "admin.html existing mappings",
       "hostingCategory": null,
       "hostingOptions": null,
-      "participationEvidence": null
+      "participationEvidence": null,
+      "proposedThemeAssignment": "standalone"
     },
     {
       "id": "data-125",
@@ -4945,7 +5041,11 @@
       "classificationSource": "admin.html existing mappings",
       "hostingCategory": null,
       "hostingOptions": null,
-      "participationEvidence": null
+      "participationEvidence": null,
+      "proposedGameThemes": [
+        "Sunday Roast"
+      ],
+      "proposedThemeAssignment": "assigned"
     },
     {
       "id": "data-126",
@@ -4977,7 +5077,11 @@
       "classificationSource": "admin.html existing mappings",
       "hostingCategory": null,
       "hostingOptions": null,
-      "participationEvidence": null
+      "participationEvidence": null,
+      "proposedGameThemes": [
+        "Showdown Saturday"
+      ],
+      "proposedThemeAssignment": "assigned"
     },
     {
       "id": "data-127",
@@ -5009,7 +5113,11 @@
       "classificationSource": "admin.html existing mappings",
       "hostingCategory": null,
       "hostingOptions": null,
-      "participationEvidence": null
+      "participationEvidence": null,
+      "proposedGameThemes": [
+        "What’s That Wednesday"
+      ],
+      "proposedThemeAssignment": "assigned"
     },
     {
       "id": "data-128",
@@ -5075,7 +5183,11 @@
       "classificationSource": "admin.html existing mappings",
       "hostingCategory": null,
       "hostingOptions": null,
-      "participationEvidence": null
+      "participationEvidence": null,
+      "proposedGameThemes": [
+        "Friday Frenzy"
+      ],
+      "proposedThemeAssignment": "assigned"
     },
     {
       "id": "data-130",
@@ -5107,7 +5219,11 @@
       "classificationSource": "admin.html existing mappings",
       "hostingCategory": null,
       "hostingOptions": null,
-      "participationEvidence": null
+      "participationEvidence": null,
+      "proposedGameThemes": [
+        "Showdown Saturday"
+      ],
+      "proposedThemeAssignment": "assigned"
     },
     {
       "id": "data-131",
@@ -5139,7 +5255,11 @@
       "classificationSource": "admin.html existing mappings",
       "hostingCategory": null,
       "hostingOptions": null,
-      "participationEvidence": null
+      "participationEvidence": null,
+      "proposedGameThemes": [
+        "What’s That Wednesday"
+      ],
+      "proposedThemeAssignment": "assigned"
     },
     {
       "id": "data-132",
@@ -5205,7 +5325,11 @@
       "classificationSource": "admin.html existing mappings",
       "hostingCategory": null,
       "hostingOptions": null,
-      "participationEvidence": null
+      "participationEvidence": null,
+      "proposedGameThemes": [
+        "Friday Frenzy"
+      ],
+      "proposedThemeAssignment": "assigned"
     },
     {
       "id": "data-134",
@@ -5237,7 +5361,11 @@
       "classificationSource": "admin.html existing mappings",
       "hostingCategory": null,
       "hostingOptions": null,
-      "participationEvidence": null
+      "participationEvidence": null,
+      "proposedGameThemes": [
+        "Teaser Tuesday"
+      ],
+      "proposedThemeAssignment": "assigned"
     },
     {
       "id": "data-135",
@@ -5467,7 +5595,11 @@
       "classificationSource": "admin.html existing mappings",
       "hostingCategory": null,
       "hostingOptions": null,
-      "participationEvidence": null
+      "participationEvidence": null,
+      "proposedGameThemes": [
+        "Teaser Tuesday"
+      ],
+      "proposedThemeAssignment": "assigned"
     },
     {
       "id": "ideas-1",
@@ -5499,7 +5631,11 @@
       "classificationSource": "admin.html existing mappings",
       "hostingCategory": null,
       "hostingOptions": null,
-      "participationEvidence": null
+      "participationEvidence": null,
+      "proposedGameThemes": [
+        "Showdown Saturday"
+      ],
+      "proposedThemeAssignment": "assigned"
     },
     {
       "id": "ideas-2",
@@ -5631,7 +5767,8 @@
       "classificationSource": "admin.html existing mappings",
       "hostingCategory": null,
       "hostingOptions": null,
-      "participationEvidence": null
+      "participationEvidence": null,
+      "proposedThemeAssignment": "alias"
     },
     {
       "id": "ideas-6",
@@ -5663,7 +5800,11 @@
       "classificationSource": "admin.html existing mappings",
       "hostingCategory": null,
       "hostingOptions": null,
-      "participationEvidence": null
+      "participationEvidence": null,
+      "proposedGameThemes": [
+        "Teaser Tuesday"
+      ],
+      "proposedThemeAssignment": "assigned"
     },
     {
       "id": "ideas-7",
@@ -5957,7 +6098,11 @@
       "classificationSource": "admin.html existing mappings",
       "hostingCategory": null,
       "hostingOptions": null,
-      "participationEvidence": null
+      "participationEvidence": null,
+      "proposedGameThemes": [
+        "Showdown Saturday"
+      ],
+      "proposedThemeAssignment": "assigned"
     },
     {
       "id": "ideas-16",
@@ -6311,7 +6456,11 @@
       "classificationSource": "admin.html existing mappings",
       "hostingCategory": null,
       "hostingOptions": null,
-      "participationEvidence": null
+      "participationEvidence": null,
+      "proposedGameThemes": [
+        "Friday Frenzy"
+      ],
+      "proposedThemeAssignment": "assigned"
     },
     {
       "id": "ideas-27",
@@ -6343,7 +6492,11 @@
       "classificationSource": "admin.html existing mappings",
       "hostingCategory": null,
       "hostingOptions": null,
-      "participationEvidence": null
+      "participationEvidence": null,
+      "proposedGameThemes": [
+        "Friday Frenzy"
+      ],
+      "proposedThemeAssignment": "assigned"
     },
     {
       "id": "ideas-28",
@@ -6409,7 +6562,11 @@
       "classificationSource": "admin.html existing mappings",
       "hostingCategory": null,
       "hostingOptions": null,
-      "participationEvidence": null
+      "participationEvidence": null,
+      "proposedGameThemes": [
+        "Mystery Monday"
+      ],
+      "proposedThemeAssignment": "assigned"
     },
     {
       "id": "ideas-30",
@@ -6475,7 +6632,11 @@
       "classificationSource": "admin.html existing mappings",
       "hostingCategory": null,
       "hostingOptions": null,
-      "participationEvidence": null
+      "participationEvidence": null,
+      "proposedGameThemes": [
+        "Teaser Tuesday"
+      ],
+      "proposedThemeAssignment": "assigned"
     },
     {
       "id": "ideas-32",
@@ -6507,7 +6668,11 @@
       "classificationSource": "admin.html existing mappings",
       "hostingCategory": null,
       "hostingOptions": null,
-      "participationEvidence": null
+      "participationEvidence": null,
+      "proposedGameThemes": [
+        "Teaser Tuesday"
+      ],
+      "proposedThemeAssignment": "assigned"
     },
     {
       "id": "ideas-33",
@@ -6573,7 +6738,11 @@
       "classificationSource": "admin.html existing mappings",
       "hostingCategory": null,
       "hostingOptions": null,
-      "participationEvidence": null
+      "participationEvidence": null,
+      "proposedGameThemes": [
+        "Teaser Tuesday"
+      ],
+      "proposedThemeAssignment": "assigned"
     },
     {
       "id": "ideas-35",
@@ -6673,7 +6842,11 @@
       "classificationSource": "admin.html existing mappings",
       "hostingCategory": null,
       "hostingOptions": null,
-      "participationEvidence": null
+      "participationEvidence": null,
+      "proposedGameThemes": [
+        "Teaser Tuesday"
+      ],
+      "proposedThemeAssignment": "assigned"
     },
     {
       "id": "ideas-38",
@@ -6705,7 +6878,8 @@
       "classificationSource": "admin.html existing mappings",
       "hostingCategory": null,
       "hostingOptions": null,
-      "participationEvidence": null
+      "participationEvidence": null,
+      "proposedThemeAssignment": "standalone"
     },
     {
       "id": "ideas-39",
@@ -6737,7 +6911,8 @@
       "classificationSource": "admin.html existing mappings",
       "hostingCategory": null,
       "hostingOptions": null,
-      "participationEvidence": null
+      "participationEvidence": null,
+      "proposedThemeAssignment": "standalone"
     },
     {
       "id": "ideas-40",
@@ -6769,7 +6944,8 @@
       "classificationSource": "admin.html existing mappings",
       "hostingCategory": null,
       "hostingOptions": null,
-      "participationEvidence": null
+      "participationEvidence": null,
+      "proposedThemeAssignment": "standalone"
     },
     {
       "id": "ideas-41",
@@ -6801,7 +6977,8 @@
       "classificationSource": "admin.html existing mappings",
       "hostingCategory": null,
       "hostingOptions": null,
-      "participationEvidence": null
+      "participationEvidence": null,
+      "proposedThemeAssignment": "standalone"
     },
     {
       "id": "ideas-42",
@@ -6833,7 +7010,8 @@
       "classificationSource": "admin.html existing mappings",
       "hostingCategory": null,
       "hostingOptions": null,
-      "participationEvidence": null
+      "participationEvidence": null,
+      "proposedThemeAssignment": "standalone"
     },
     {
       "id": "ideas-43",
@@ -6865,7 +7043,8 @@
       "classificationSource": "admin.html existing mappings",
       "hostingCategory": null,
       "hostingOptions": null,
-      "participationEvidence": null
+      "participationEvidence": null,
+      "proposedThemeAssignment": "standalone"
     },
     {
       "id": "ideas-44",
@@ -6897,7 +7076,8 @@
       "classificationSource": "admin.html existing mappings",
       "hostingCategory": null,
       "hostingOptions": null,
-      "participationEvidence": null
+      "participationEvidence": null,
+      "proposedThemeAssignment": "standalone"
     }
   ],
   "variantGroups": [
