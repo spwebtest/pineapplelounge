@@ -303,8 +303,13 @@
       "name": "Guess the Songs",
       "kind": "game-candidate",
       "description": "Guess as many songs as possible; initially submit only the number.",
-      "rules": null,
-      "prompt": null,
+      "rules": "Host posts song clues or clips. Players initially submit only their number of recognised songs, then send answers as directed. Reveal the answers after the deadline.",
+      "prompt": {
+        "type": "standalone text prompt",
+        "text": "Create 12 song clues for a chosen theme, with title, artist, difficulty and private answer key. Suggest clip selection without reproducing lyrics or audio.",
+        "state": "New draft — awaiting approval",
+        "source": "December 13 catalogue completion pass"
+      },
       "artwork": null,
       "demoImages": null,
       "demoVideo": null,
@@ -336,7 +341,8 @@
       "hostingOptions": [
         "Low maintenance"
       ],
-      "participationEvidence": null
+      "participationEvidence": null,
+      "rulesState": "New draft — awaiting approval"
     },
     {
       "id": "data-7",
@@ -2550,8 +2556,13 @@
       "name": "Pineapple Connections",
       "kind": "game-candidate",
       "description": "Find the link between clues.",
-      "rules": null,
-      "prompt": null,
+      "rules": "Identify the common connection between the clues. Submit the link before the reveal; accept other defensible connections at the host's discretion.",
+      "prompt": {
+        "type": "standalone text prompt",
+        "text": "Create ten connection puzzles with four clues each, a clear shared link, private answer and explanation. Check for ambiguity.",
+        "state": "New draft — awaiting approval",
+        "source": "December 13 catalogue completion pass"
+      },
       "artwork": {
         "state": "storage files present",
         "slots": [
@@ -2592,15 +2603,21 @@
       "hostingOptions": [
         "Low maintenance"
       ],
-      "participationEvidence": null
+      "participationEvidence": null,
+      "rulesState": "New draft — awaiting approval"
     },
     {
       "id": "data-53",
       "name": "Zoom In!",
       "kind": "game-candidate",
       "description": "Identify an object from a close-up.",
-      "rules": null,
-      "prompt": null,
+      "rules": "Identify the object or detail from the image clue. Host may reveal a wider view or extra clue if needed. Reveal the original object after guesses.",
+      "prompt": {
+        "type": "standalone text prompt",
+        "text": "Create ten visual guessing puzzle briefs with recognisable objects, close-up crop instructions, difficulty, optional wider reveal and private answers. Distinguish image briefs from actual images.",
+        "state": "New draft — awaiting approval",
+        "source": "December 13 catalogue completion pass"
+      },
       "artwork": {
         "state": "storage files present",
         "slots": [
@@ -2641,7 +2658,8 @@
       "hostingOptions": [
         "Low maintenance"
       ],
-      "participationEvidence": null
+      "participationEvidence": null,
+      "rulesState": "New draft — awaiting approval"
     },
     {
       "id": "data-54",
@@ -3016,8 +3034,13 @@
       "name": "Celebrity Guess by Squares",
       "kind": "game-candidate",
       "description": "Reveal picture squares; also a Mystery Monday variant.",
-      "rules": null,
-      "prompt": null,
+      "rules": "Host reveals one picture square at a time. Guess the subject before the full image is uncovered; host announces the answer at the end.",
+      "prompt": {
+        "type": "standalone text prompt",
+        "text": "Create five square-reveal puzzle briefs with subject, image requirements, grid size, reveal order and private answer. Avoid early revealing text.",
+        "state": "New draft — awaiting approval",
+        "source": "December 13 catalogue completion pass"
+      },
       "artwork": {
         "state": "storage files present",
         "slots": [
@@ -3060,7 +3083,8 @@
       "hostingOptions": [
         "Low maintenance"
       ],
-      "participationEvidence": null
+      "participationEvidence": null,
+      "rulesState": "New draft — awaiting approval"
     },
     {
       "id": "data-63",
@@ -3723,8 +3747,13 @@
       "name": "Memory Mayhem",
       "kind": "game-candidate",
       "description": "Study a busy picture briefly, then answer questions about it; no looking back.",
-      "rules": null,
-      "prompt": null,
+      "rules": "Study the picture for the host's chosen time. Once hidden, answer questions from memory without looking back. Reveal answers afterwards.",
+      "prompt": {
+        "type": "standalone text prompt",
+        "text": "Create five memory rounds with eight distinct objects, a suggested 15-second viewing time, image layout brief and five questions with private answers.",
+        "state": "New draft — awaiting approval",
+        "source": "December 13 catalogue completion pass"
+      },
       "artwork": {
         "state": "storage files present",
         "slots": [
@@ -3783,15 +3812,21 @@
         "readiness": "user accepted Ready on 7 December 2026",
         "notes": "Historical test: eight items, 15 seconds; loading, timer, theme, header and screenshots reported passed; disappearance unconfirmed.",
         "verification": "historical decision; current deployment not retested"
-      }
+      },
+      "rulesState": "New draft — awaiting approval"
     },
     {
       "id": "data-76",
       "name": "What’s Missing?",
       "kind": "game-candidate",
       "description": "Compare two pictures and identify the missing objects.",
-      "rules": null,
-      "prompt": null,
+      "rules": "Study the first picture, then identify what has disappeared from the second picture without looking back. Reveal the missing items after guesses.",
+      "prompt": {
+        "type": "standalone text prompt",
+        "text": "Create five paired-image puzzle briefs with eight objects, two removed objects, identical remaining layout and private answer key.",
+        "state": "New draft — awaiting approval",
+        "source": "December 13 catalogue completion pass"
+      },
       "artwork": {
         "state": "storage files present",
         "slots": [
@@ -3846,15 +3881,21 @@
         "readiness": "user accepted Ready on 7 December 2026",
         "notes": "Historical test removes Ribbon and Snowflake from memory puzzle.",
         "verification": "historical decision; current deployment not retested"
-      }
+      },
+      "rulesState": "New draft — awaiting approval"
     },
     {
       "id": "data-77",
       "name": "Memory Chain",
       "kind": "game-candidate",
       "description": "Repeat the previous list and add an item; avoid scrolling back.",
-      "rules": null,
-      "prompt": null,
+      "rules": "Repeat the existing list in order and add one item. Do not scroll back. Host decides how errors are handled before play.",
+      "prompt": {
+        "type": "standalone text prompt",
+        "text": "Suggest ten memory-chain categories and starting items, with simple optional difficulty adjustments.",
+        "state": "New draft — awaiting approval",
+        "source": "December 13 catalogue completion pass"
+      },
       "artwork": {
         "state": "storage files present",
         "slots": [
@@ -3896,7 +3937,8 @@
       "hostingOptions": [
         "Self-running"
       ],
-      "participationEvidence": null
+      "participationEvidence": null,
+      "rulesState": "New draft — awaiting approval"
     },
     {
       "id": "data-78",
@@ -4070,8 +4112,13 @@
       "name": "Describe It",
       "kind": "game-candidate",
       "description": "Describe a mystery object without specified obvious words; first correct guess sets next challenge.",
-      "rules": null,
-      "prompt": null,
+      "rules": "Describe the mystery object without using the prohibited words. First correct guess sets the next challenge.",
+      "prompt": {
+        "type": "standalone text prompt",
+        "text": "Create ten object cards with a target, five prohibited words and difficulty. Keep the target and forbidden words private to the describer.",
+        "state": "New draft — awaiting approval",
+        "source": "December 13 catalogue completion pass"
+      },
       "artwork": null,
       "demoImages": null,
       "demoVideo": null,
@@ -4104,7 +4151,8 @@
       "hostingOptions": [
         "Self-running"
       ],
-      "participationEvidence": null
+      "participationEvidence": null,
+      "rulesState": "New draft — awaiting approval"
     },
     {
       "id": "data-82",
@@ -4112,7 +4160,12 @@
       "kind": "game-candidate",
       "description": "Reveal six progressively easier movie clues. Members privately lock in one answer or pass; no changes or public spoilers. Correct guess using fewest clues wins.",
       "rules": "1. The host reveals up to six clues, one at a time.\n2. When you think you know the answer, message the host to lock it in.\n3. Keep your answer out of the group chat so everyone can continue playing.\n4. Once locked in, your answer is final.\n5. Try to get the correct answer using as few clues as possible.\nThe host reveals the answer at the end.",
-      "prompt": null,
+      "prompt": {
+        "type": "standalone text prompt",
+        "text": "Create ten movie rounds with six progressively easier clues, private title and accepted variants. Avoid title spoilers in early clues; verify factual details.",
+        "state": "New draft — awaiting approval",
+        "source": "December 13 catalogue completion pass"
+      },
       "artwork": null,
       "demoImages": null,
       "demoVideo": null,
@@ -4464,8 +4517,13 @@
       "name": "Square Reveal",
       "kind": "game-candidate",
       "description": "Uncover a picture one square at a time",
-      "rules": null,
-      "prompt": null,
+      "rules": "Host reveals one picture square at a time. Guess the subject before the full image is uncovered; host announces the answer at the end.",
+      "prompt": {
+        "type": "standalone text prompt",
+        "text": "Create five square-reveal puzzle briefs with subject, image requirements, grid size, reveal order and private answer. Avoid early revealing text.",
+        "state": "New draft — awaiting approval",
+        "source": "December 13 catalogue completion pass"
+      },
       "artwork": null,
       "demoImages": null,
       "demoVideo": null,
@@ -4500,15 +4558,21 @@
         "readiness": "user accepted Ready on 7 December 2026",
         "notes": "Accepted ready in batch 1; shared artwork and separate game layout; full rules not recovered.",
         "verification": "historical decision; current deployment not retested"
-      }
+      },
+      "rulesState": "New draft — awaiting approval"
     },
     {
       "id": "data-90",
       "name": "Clue Reveal",
       "kind": "game-candidate",
       "description": "Give progressively easier clues to identify the answer",
-      "rules": null,
-      "prompt": null,
+      "rules": "Host releases clues from harder to easier. Players guess the answer before the final reveal; host specifies whether guesses are private or public.",
+      "prompt": {
+        "type": "standalone text prompt",
+        "text": "Create ten mystery rounds with six progressively easier clues, private answers and accepted alternatives.",
+        "state": "New draft — awaiting approval",
+        "source": "December 13 catalogue completion pass"
+      },
       "artwork": null,
       "demoImages": null,
       "demoVideo": null,
@@ -4534,7 +4598,8 @@
       "classificationSource": "admin.html existing mappings",
       "hostingCategory": null,
       "hostingOptions": null,
-      "participationEvidence": null
+      "participationEvidence": null,
+      "rulesState": "New draft — awaiting approval"
     },
     {
       "id": "data-91",
@@ -4703,8 +4768,13 @@
       "name": "Magnify Monday",
       "kind": "game-candidate",
       "description": "Identify a mystery from a magnified close-up",
-      "rules": null,
-      "prompt": null,
+      "rules": "Identify the object or detail from the image clue. Host may reveal a wider view or extra clue if needed. Reveal the original object after guesses.",
+      "prompt": {
+        "type": "standalone text prompt",
+        "text": "Create ten visual guessing puzzle briefs with recognisable objects, close-up crop instructions, difficulty, optional wider reveal and private answers. Distinguish image briefs from actual images.",
+        "state": "New draft — awaiting approval",
+        "source": "December 13 catalogue completion pass"
+      },
       "artwork": null,
       "demoImages": null,
       "demoVideo": null,
@@ -4732,7 +4802,8 @@
       "proposedGameThemes": [
         "What’s That Wednesday"
       ],
-      "proposedThemeAssignment": "assigned"
+      "proposedThemeAssignment": "assigned",
+      "rulesState": "New draft — awaiting approval"
     },
     {
       "id": "data-96",
@@ -4775,8 +4846,13 @@
       "name": "Missing Link Monday",
       "kind": "game-candidate",
       "description": "Find what connects several pictures",
-      "rules": null,
-      "prompt": null,
+      "rules": "Identify the common connection between the clues. Submit the link before the reveal; accept other defensible connections at the host's discretion.",
+      "prompt": {
+        "type": "standalone text prompt",
+        "text": "Create ten connection puzzles with four clues each, a clear shared link, private answer and explanation. Check for ambiguity.",
+        "state": "New draft — awaiting approval",
+        "source": "December 13 catalogue completion pass"
+      },
       "artwork": null,
       "demoImages": null,
       "demoVideo": null,
@@ -4804,7 +4880,8 @@
       "proposedGameThemes": [
         "Teaser Tuesday"
       ],
-      "proposedThemeAssignment": "assigned"
+      "proposedThemeAssignment": "assigned",
+      "rulesState": "New draft — awaiting approval"
     },
     {
       "id": "data-98",
@@ -4845,8 +4922,13 @@
       "name": "Mystery Object",
       "kind": "game-candidate",
       "description": "Identify an object",
-      "rules": null,
-      "prompt": null,
+      "rules": "Identify the object or detail from the image clue. Host may reveal a wider view or extra clue if needed. Reveal the original object after guesses.",
+      "prompt": {
+        "type": "standalone text prompt",
+        "text": "Create ten visual guessing puzzle briefs with recognisable objects, close-up crop instructions, difficulty, optional wider reveal and private answers. Distinguish image briefs from actual images.",
+        "state": "New draft — awaiting approval",
+        "source": "December 13 catalogue completion pass"
+      },
       "artwork": null,
       "demoImages": null,
       "demoVideo": null,
@@ -4872,7 +4954,8 @@
       "classificationSource": "admin.html existing mappings",
       "hostingCategory": null,
       "hostingOptions": null,
-      "participationEvidence": null
+      "participationEvidence": null,
+      "rulesState": "New draft — awaiting approval"
     },
     {
       "id": "data-100",
@@ -5631,8 +5714,13 @@
       "name": "Focus Friday",
       "kind": "game-candidate",
       "description": "Identify close-up images",
-      "rules": null,
-      "prompt": null,
+      "rules": "Identify the object or detail from the image clue. Host may reveal a wider view or extra clue if needed. Reveal the original object after guesses.",
+      "prompt": {
+        "type": "standalone text prompt",
+        "text": "Create ten visual guessing puzzle briefs with recognisable objects, close-up crop instructions, difficulty, optional wider reveal and private answers. Distinguish image briefs from actual images.",
+        "state": "New draft — awaiting approval",
+        "source": "December 13 catalogue completion pass"
+      },
       "artwork": null,
       "demoImages": null,
       "demoVideo": null,
@@ -5660,7 +5748,8 @@
       "proposedGameThemes": [
         "What’s That Wednesday"
       ],
-      "proposedThemeAssignment": "assigned"
+      "proposedThemeAssignment": "assigned",
+      "rulesState": "New draft — awaiting approval"
     },
     {
       "id": "data-121",
@@ -5896,8 +5985,13 @@
       "name": "Spot It Saturday",
       "kind": "game-candidate",
       "description": "Guess close-up objects and hidden details",
-      "rules": null,
-      "prompt": null,
+      "rules": "Identify the object or detail from the image clue. Host may reveal a wider view or extra clue if needed. Reveal the original object after guesses.",
+      "prompt": {
+        "type": "standalone text prompt",
+        "text": "Create ten visual guessing puzzle briefs with recognisable objects, close-up crop instructions, difficulty, optional wider reveal and private answers. Distinguish image briefs from actual images.",
+        "state": "New draft — awaiting approval",
+        "source": "December 13 catalogue completion pass"
+      },
       "artwork": null,
       "demoImages": null,
       "demoVideo": null,
@@ -5925,7 +6019,8 @@
       "proposedGameThemes": [
         "What’s That Wednesday"
       ],
-      "proposedThemeAssignment": "assigned"
+      "proposedThemeAssignment": "assigned",
+      "rulesState": "New draft — awaiting approval"
     },
     {
       "id": "data-128",
@@ -6150,8 +6245,13 @@
       "name": "Sunday Connections",
       "kind": "game-candidate",
       "description": "Find the link between clues",
-      "rules": null,
-      "prompt": null,
+      "rules": "Identify the common connection between the clues. Submit the link before the reveal; accept other defensible connections at the host's discretion.",
+      "prompt": {
+        "type": "standalone text prompt",
+        "text": "Create ten connection puzzles with four clues each, a clear shared link, private answer and explanation. Check for ambiguity.",
+        "state": "New draft — awaiting approval",
+        "source": "December 13 catalogue completion pass"
+      },
       "artwork": null,
       "demoImages": null,
       "demoVideo": null,
@@ -6179,7 +6279,8 @@
       "proposedGameThemes": [
         "Teaser Tuesday"
       ],
-      "proposedThemeAssignment": "assigned"
+      "proposedThemeAssignment": "assigned",
+      "rulesState": "New draft — awaiting approval"
     },
     {
       "id": "data-135",
@@ -6422,8 +6523,13 @@
       "name": "Missing Letters",
       "kind": "game-candidate",
       "description": "Complete a word or phrase by filling missing letters.",
-      "rules": null,
-      "prompt": null,
+      "rules": "Fill the blanks to complete the word or phrase using the category clue. Reveal the intended answer after guesses.",
+      "prompt": {
+        "type": "standalone text prompt",
+        "text": "Create twelve missing-letter puzzles with category, exact blank positions, difficulty and private answers. Check for plausible alternatives.",
+        "state": "New draft — awaiting approval",
+        "source": "December 13 catalogue completion pass"
+      },
       "artwork": null,
       "demoImages": null,
       "demoVideo": null,
@@ -6462,7 +6568,8 @@
         "source": "game-media-lab.html",
         "verification": "storage contents not checked",
         "match": "exact normalized name"
-      }
+      },
+      "rulesState": "New draft — awaiting approval"
     },
     {
       "id": "ideas-0",
@@ -7515,7 +7622,12 @@
       "kind": "game-candidate",
       "description": "Decode a phrase from word placement, size or repetition. Example: HEAD above HEELS = head over heels.",
       "rules": "Post the puzzle without its answer. Players guess the phrase; accept equivalent wording. Reveal after the deadline.",
-      "prompt": null,
+      "prompt": {
+        "type": "standalone text prompt",
+        "text": "Create ten rebus puzzles using word position, repetition or size, with a plain-text layout or image brief and private answer explanation.",
+        "state": "New draft — awaiting approval",
+        "source": "December 13 catalogue completion pass"
+      },
       "artwork": null,
       "demoImages": null,
       "demoVideo": null,
