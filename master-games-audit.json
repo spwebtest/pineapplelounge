@@ -136,7 +136,11 @@
       "proposedParticipation": [
         "Individuals"
       ],
-      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration",
+      "artworkReview": {
+        "state": "Assigned storage file; visual verification pending",
+        "alternatives": []
+      }
     },
     {
       "id": "data-2",
@@ -358,7 +362,11 @@
       "proposedParticipation": [
         "Individuals"
       ],
-      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration",
+      "artworkReview": {
+        "state": "No matched poster in audited slots; inbox review pending",
+        "alternatives": []
+      }
     },
     {
       "id": "data-7",
@@ -428,7 +436,11 @@
       "proposedParticipation": [
         "Individuals"
       ],
-      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration",
+      "artworkReview": {
+        "state": "Assigned storage file; visual verification pending",
+        "alternatives": []
+      }
     },
     {
       "id": "data-8",
@@ -547,7 +559,11 @@
       "proposedParticipation": [
         "Individuals"
       ],
-      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration",
+      "artworkReview": {
+        "state": "Assigned storage file; visual verification pending",
+        "alternatives": []
+      }
     },
     {
       "id": "data-10",
@@ -631,7 +647,11 @@
       "proposedParticipation": [
         "Individuals"
       ],
-      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration",
+      "artworkReview": {
+        "state": "Assigned storage file; visual verification pending",
+        "alternatives": []
+      }
     },
     {
       "id": "data-11",
@@ -830,7 +850,11 @@
       "proposedParticipation": [
         "Individuals"
       ],
-      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration",
+      "artworkReview": {
+        "state": "No matched poster in audited slots; inbox review pending",
+        "alternatives": []
+      }
     },
     {
       "id": "data-15",
@@ -891,7 +915,11 @@
       "proposedParticipation": [
         "Individuals"
       ],
-      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration",
+      "artworkReview": {
+        "state": "Assigned storage file; visual verification pending",
+        "alternatives": []
+      }
     },
     {
       "id": "data-16",
@@ -1084,7 +1112,11 @@
       "proposedParticipation": [
         "Individuals"
       ],
-      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration",
+      "artworkReview": {
+        "state": "No matched poster in audited slots; inbox review pending",
+        "alternatives": []
+      }
     },
     {
       "id": "data-20",
@@ -1151,7 +1183,17 @@
       "proposedParticipation": [
         "Individuals"
       ],
-      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration",
+      "artworkReview": {
+        "state": "Assigned storage file; visual verification pending",
+        "alternatives": [
+          {
+            "game": "friday-fill-in-the-blank",
+            "cue": "thumbnail",
+            "files": 2
+          }
+        ]
+      }
     },
     {
       "id": "data-21",
@@ -1346,7 +1388,11 @@
       "proposedParticipation": [
         "Individuals"
       ],
-      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration",
+      "artworkReview": {
+        "state": "Assigned storage file; visual verification pending",
+        "alternatives": []
+      }
     },
     {
       "id": "data-25",
@@ -1416,7 +1462,11 @@
       "proposedParticipation": [
         "Individuals"
       ],
-      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration",
+      "artworkReview": {
+        "state": "Assigned storage file; visual verification pending",
+        "alternatives": []
+      }
     },
     {
       "id": "data-26",
@@ -1466,7 +1516,11 @@
       "proposedParticipation": [
         "Individuals"
       ],
-      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration",
+      "artworkReview": {
+        "state": "No matched poster in audited slots; inbox review pending",
+        "alternatives": []
+      }
     },
     {
       "id": "data-27",
@@ -1533,7 +1587,11 @@
       "proposedParticipation": [
         "Individuals"
       ],
-      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration",
+      "artworkReview": {
+        "state": "Assigned storage file; visual verification pending",
+        "alternatives": []
+      }
     },
     {
       "id": "data-28",
@@ -1592,7 +1650,11 @@
       "proposedParticipation": [
         "Individuals"
       ],
-      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration",
+      "artworkReview": {
+        "state": "Assigned storage file; visual verification pending",
+        "alternatives": []
+      }
     },
     {
       "id": "data-29",
@@ -1652,7 +1714,11 @@
       "proposedParticipation": [
         "Individuals"
       ],
-      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration",
+      "artworkReview": {
+        "state": "Assigned storage file; visual verification pending",
+        "alternatives": []
+      }
     },
     {
       "id": "data-30",
@@ -1754,7 +1820,11 @@
       "proposedParticipation": [
         "Individuals"
       ],
-      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration",
+      "artworkReview": {
+        "state": "Assigned storage file; visual verification pending",
+        "alternatives": []
+      }
     },
     {
       "id": "data-32",
@@ -1819,7 +1889,11 @@
       "proposedParticipation": [
         "Individuals"
       ],
-      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration",
+      "artworkReview": {
+        "state": "Assigned storage file; visual verification pending",
+        "alternatives": []
+      }
     },
     {
       "id": "data-33",
@@ -1940,7 +2014,11 @@
       "proposedParticipation": [
         "Individuals"
       ],
-      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration",
+      "artworkReview": {
+        "state": "Assigned storage file; visual verification pending",
+        "alternatives": []
+      }
     },
     {
       "id": "data-35",
@@ -2005,7 +2083,11 @@
       "proposedParticipation": [
         "Individuals"
       ],
-      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration",
+      "artworkReview": {
+        "state": "Assigned storage file; visual verification pending",
+        "alternatives": []
+      }
     },
     {
       "id": "data-36",
@@ -2059,7 +2141,11 @@
       "proposedParticipation": [
         "Individuals"
       ],
-      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration",
+      "artworkReview": {
+        "state": "No matched poster in audited slots; inbox review pending",
+        "alternatives": []
+      }
     },
     {
       "id": "data-37",
@@ -2366,7 +2452,11 @@
       "proposedParticipation": [
         "Individuals"
       ],
-      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration",
+      "artworkReview": {
+        "state": "Assigned storage file; visual verification pending",
+        "alternatives": []
+      }
     },
     {
       "id": "data-44",
@@ -2627,7 +2717,11 @@
       "proposedParticipation": [
         "Individuals"
       ],
-      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration",
+      "artworkReview": {
+        "state": "Assigned storage file; visual verification pending",
+        "alternatives": []
+      }
     },
     {
       "id": "data-50",
@@ -2692,7 +2786,11 @@
       "proposedParticipation": [
         "Individuals"
       ],
-      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration",
+      "artworkReview": {
+        "state": "Assigned storage file; visual verification pending",
+        "alternatives": []
+      }
     },
     {
       "id": "data-51",
@@ -2748,7 +2846,11 @@
       "proposedParticipation": [
         "Individuals"
       ],
-      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration",
+      "artworkReview": {
+        "state": "No matched poster in audited slots; inbox review pending",
+        "alternatives": []
+      }
     },
     {
       "id": "data-52",
@@ -2807,7 +2909,11 @@
       "proposedParticipation": [
         "Individuals"
       ],
-      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration",
+      "artworkReview": {
+        "state": "Assigned storage file; visual verification pending",
+        "alternatives": []
+      }
     },
     {
       "id": "data-53",
@@ -2866,7 +2972,11 @@
       "proposedParticipation": [
         "Individuals"
       ],
-      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration",
+      "artworkReview": {
+        "state": "Assigned storage file; visual verification pending",
+        "alternatives": []
+      }
     },
     {
       "id": "data-54",
@@ -2918,7 +3028,11 @@
       "proposedParticipation": [
         "Individuals"
       ],
-      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration",
+      "artworkReview": {
+        "state": "No matched poster in audited slots; inbox review pending",
+        "alternatives": []
+      }
     },
     {
       "id": "data-55",
@@ -2970,7 +3084,11 @@
       "proposedParticipation": [
         "Individuals"
       ],
-      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration",
+      "artworkReview": {
+        "state": "No matched poster in audited slots; inbox review pending",
+        "alternatives": []
+      }
     },
     {
       "id": "data-56",
@@ -3033,7 +3151,11 @@
       "proposedParticipation": [
         "Individuals"
       ],
-      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration",
+      "artworkReview": {
+        "state": "Assigned storage file; visual verification pending",
+        "alternatives": []
+      }
     },
     {
       "id": "data-57",
@@ -3092,7 +3214,17 @@
       "proposedParticipation": [
         "Individuals"
       ],
-      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration",
+      "artworkReview": {
+        "state": "Assigned storage file; visual verification pending",
+        "alternatives": [
+          {
+            "game": "real-or-ridiculous",
+            "cue": "thumbnail",
+            "files": 2
+          }
+        ]
+      }
     },
     {
       "id": "data-58",
@@ -3154,7 +3286,11 @@
       "proposedParticipation": [
         "Individuals"
       ],
-      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration",
+      "artworkReview": {
+        "state": "Assigned storage file; visual verification pending",
+        "alternatives": []
+      }
     },
     {
       "id": "data-59",
@@ -3213,7 +3349,11 @@
       "proposedParticipation": [
         "Individuals"
       ],
-      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration",
+      "artworkReview": {
+        "state": "No matched poster in audited slots; inbox review pending",
+        "alternatives": []
+      }
     },
     {
       "id": "data-60",
@@ -3263,7 +3403,11 @@
       "proposedParticipation": [
         "Individuals"
       ],
-      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration",
+      "artworkReview": {
+        "state": "No matched poster in audited slots; inbox review pending",
+        "alternatives": []
+      }
     },
     {
       "id": "data-61",
@@ -3326,7 +3470,11 @@
       "proposedParticipation": [
         "Individuals"
       ],
-      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration",
+      "artworkReview": {
+        "state": "Assigned storage file; visual verification pending",
+        "alternatives": []
+      }
     },
     {
       "id": "data-62",
@@ -3389,7 +3537,11 @@
       "proposedParticipation": [
         "Individuals"
       ],
-      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration",
+      "artworkReview": {
+        "state": "Assigned storage file; visual verification pending",
+        "alternatives": []
+      }
     },
     {
       "id": "data-63",
@@ -3463,7 +3615,11 @@
       "proposedParticipation": [
         "Individuals"
       ],
-      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration",
+      "artworkReview": {
+        "state": "Assigned storage file; visual verification pending",
+        "alternatives": []
+      }
     },
     {
       "id": "data-64",
@@ -3537,7 +3693,11 @@
       "proposedParticipation": [
         "Individuals"
       ],
-      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration",
+      "artworkReview": {
+        "state": "Assigned storage file; visual verification pending",
+        "alternatives": []
+      }
     },
     {
       "id": "data-65",
@@ -3614,7 +3774,11 @@
       "proposedParticipation": [
         "Individuals"
       ],
-      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration",
+      "artworkReview": {
+        "state": "Assigned storage file; visual verification pending",
+        "alternatives": []
+      }
     },
     {
       "id": "data-66",
@@ -3693,7 +3857,11 @@
         "Individuals",
         "Teams"
       ],
-      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration",
+      "artworkReview": {
+        "state": "Assigned storage file; visual verification pending",
+        "alternatives": []
+      }
     },
     {
       "id": "data-67",
@@ -3769,7 +3937,11 @@
       "proposedParticipation": [
         "Individuals"
       ],
-      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration",
+      "artworkReview": {
+        "state": "Assigned storage file; visual verification pending",
+        "alternatives": []
+      }
     },
     {
       "id": "data-68",
@@ -3833,7 +4005,11 @@
       "proposedParticipation": [
         "Individuals"
       ],
-      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration",
+      "artworkReview": {
+        "state": "Assigned storage file; visual verification pending",
+        "alternatives": []
+      }
     },
     {
       "id": "data-69",
@@ -3893,7 +4069,11 @@
       "proposedParticipation": [
         "Individuals"
       ],
-      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration",
+      "artworkReview": {
+        "state": "Assigned storage file; visual verification pending",
+        "alternatives": []
+      }
     },
     {
       "id": "data-70",
@@ -3953,7 +4133,11 @@
       "proposedParticipation": [
         "Couples"
       ],
-      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration",
+      "artworkReview": {
+        "state": "Assigned storage file; visual verification pending",
+        "alternatives": []
+      }
     },
     {
       "id": "data-71",
@@ -4003,7 +4187,11 @@
       "proposedParticipation": [
         "Individuals"
       ],
-      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration",
+      "artworkReview": {
+        "state": "No matched poster in audited slots; inbox review pending",
+        "alternatives": []
+      }
     },
     {
       "id": "data-72",
@@ -4062,7 +4250,11 @@
       "proposedParticipation": [
         "Individuals"
       ],
-      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration",
+      "artworkReview": {
+        "state": "Assigned storage file; visual verification pending",
+        "alternatives": []
+      }
     },
     {
       "id": "data-73",
@@ -4132,7 +4324,11 @@
       "proposedParticipation": [
         "Individuals"
       ],
-      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration",
+      "artworkReview": {
+        "state": "No matched poster in audited slots; inbox review pending",
+        "alternatives": []
+      }
     },
     {
       "id": "data-74",
@@ -4195,7 +4391,11 @@
       "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration",
       "proposedThemeAssignment": "standalone",
       "proposedGameThemes": null,
-      "themeProposalState": "Suggested compatibility, not a schedule or approved live assignment"
+      "themeProposalState": "Suggested compatibility, not a schedule or approved live assignment",
+      "artworkReview": {
+        "state": "Assigned storage file; visual verification pending",
+        "alternatives": []
+      }
     },
     {
       "id": "data-75",
@@ -4272,7 +4472,11 @@
       "proposedParticipation": [
         "Individuals"
       ],
-      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration",
+      "artworkReview": {
+        "state": "Assigned storage file; visual verification pending",
+        "alternatives": []
+      }
     },
     {
       "id": "data-76",
@@ -4345,7 +4549,11 @@
       "proposedParticipation": [
         "Individuals"
       ],
-      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration",
+      "artworkReview": {
+        "state": "Assigned storage file; visual verification pending",
+        "alternatives": []
+      }
     },
     {
       "id": "data-77",
@@ -4405,7 +4613,11 @@
       "proposedParticipation": [
         "Individuals"
       ],
-      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration",
+      "artworkReview": {
+        "state": "Assigned storage file; visual verification pending",
+        "alternatives": []
+      }
     },
     {
       "id": "data-78",
@@ -4474,7 +4686,11 @@
         "Individuals",
         "Teams"
       ],
-      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration",
+      "artworkReview": {
+        "state": "Assigned storage file; visual verification pending",
+        "alternatives": []
+      }
     },
     {
       "id": "data-79",
@@ -4536,7 +4752,11 @@
       "proposedParticipation": [
         "Individuals"
       ],
-      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration",
+      "artworkReview": {
+        "state": "Assigned storage file; visual verification pending",
+        "alternatives": []
+      }
     },
     {
       "id": "data-80",
@@ -4597,7 +4817,11 @@
       "proposedParticipation": [
         "Individuals"
       ],
-      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration",
+      "artworkReview": {
+        "state": "Assigned storage file; visual verification pending",
+        "alternatives": []
+      }
     },
     {
       "id": "data-81",
@@ -4650,7 +4874,11 @@
       "proposedParticipation": [
         "Individuals"
       ],
-      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration",
+      "artworkReview": {
+        "state": "No matched poster in audited slots; inbox review pending",
+        "alternatives": []
+      }
     },
     {
       "id": "data-82",
@@ -4726,7 +4954,11 @@
       "proposedParticipation": [
         "Individuals"
       ],
-      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration",
+      "artworkReview": {
+        "state": "No matched poster in audited slots; inbox review pending",
+        "alternatives": []
+      }
     },
     {
       "id": "data-83",
@@ -4787,7 +5019,11 @@
       "proposedParticipation": [
         "Individuals"
       ],
-      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration",
+      "artworkReview": {
+        "state": "Assigned storage file; visual verification pending",
+        "alternatives": []
+      }
     },
     {
       "id": "data-84",
@@ -4848,7 +5084,11 @@
       "proposedParticipation": [
         "Individuals"
       ],
-      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration",
+      "artworkReview": {
+        "state": "Assigned storage file; visual verification pending",
+        "alternatives": []
+      }
     },
     {
       "id": "data-85",
@@ -4909,7 +5149,17 @@
       "proposedParticipation": [
         "Individuals"
       ],
-      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration",
+      "artworkReview": {
+        "state": "Assigned storage file; visual verification pending",
+        "alternatives": [
+          {
+            "game": "brothers-from-another-mother",
+            "cue": "thumbnail",
+            "files": 2
+          }
+        ]
+      }
     },
     {
       "id": "data-86",
@@ -4970,7 +5220,11 @@
       "proposedParticipation": [
         "Individuals"
       ],
-      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration",
+      "artworkReview": {
+        "state": "Assigned storage file; visual verification pending",
+        "alternatives": []
+      }
     },
     {
       "id": "data-87",
@@ -5031,7 +5285,11 @@
       "proposedParticipation": [
         "Individuals"
       ],
-      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration",
+      "artworkReview": {
+        "state": "Assigned storage file; visual verification pending",
+        "alternatives": []
+      }
     },
     {
       "id": "data-88",
@@ -5108,7 +5366,11 @@
       "proposedParticipation": [
         "Individuals"
       ],
-      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration",
+      "artworkReview": {
+        "state": "No matched poster in audited slots; inbox review pending",
+        "alternatives": []
+      }
     },
     {
       "id": "data-89",
@@ -5170,7 +5432,11 @@
       "proposedParticipation": [
         "Individuals"
       ],
-      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration",
+      "artworkReview": {
+        "state": "No matched poster in audited slots; inbox review pending",
+        "alternatives": []
+      }
     },
     {
       "id": "data-90",
@@ -5221,7 +5487,11 @@
       "proposedParticipation": [
         "Individuals"
       ],
-      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration",
+      "artworkReview": {
+        "state": "No matched poster in audited slots; inbox review pending",
+        "alternatives": []
+      }
     },
     {
       "id": "data-91",
@@ -5282,7 +5552,11 @@
       "proposedParticipation": [
         "Individuals"
       ],
-      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration",
+      "artworkReview": {
+        "state": "Assigned storage file; visual verification pending",
+        "alternatives": []
+      }
     },
     {
       "id": "data-92",
@@ -5344,7 +5618,11 @@
       "proposedParticipation": [
         "Individuals"
       ],
-      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration",
+      "artworkReview": {
+        "state": "Assigned storage file; visual verification pending",
+        "alternatives": []
+      }
     },
     {
       "id": "data-93",
@@ -5408,7 +5686,11 @@
         "Friday Frenzy",
         "Showdown Saturday"
       ],
-      "themeProposalState": "Suggested compatibility, not a schedule or approved live assignment"
+      "themeProposalState": "Suggested compatibility, not a schedule or approved live assignment",
+      "artworkReview": {
+        "state": "Assigned storage file; visual verification pending",
+        "alternatives": []
+      }
     },
     {
       "id": "data-94",
@@ -5461,7 +5743,11 @@
       "proposedParticipation": [
         "Individuals"
       ],
-      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration",
+      "artworkReview": {
+        "state": "No matched poster in audited slots; inbox review pending",
+        "alternatives": []
+      }
     },
     {
       "id": "data-95",
@@ -5514,7 +5800,11 @@
       "proposedParticipation": [
         "Individuals"
       ],
-      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration",
+      "artworkReview": {
+        "state": "No matched poster in audited slots; inbox review pending",
+        "alternatives": []
+      }
     },
     {
       "id": "data-96",
@@ -5569,7 +5859,11 @@
       "proposedParticipation": [
         "Individuals"
       ],
-      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration",
+      "artworkReview": {
+        "state": "No matched poster in audited slots; inbox review pending",
+        "alternatives": []
+      }
     },
     {
       "id": "data-97",
@@ -5622,7 +5916,11 @@
       "proposedParticipation": [
         "Individuals"
       ],
-      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration",
+      "artworkReview": {
+        "state": "No matched poster in audited slots; inbox review pending",
+        "alternatives": []
+      }
     },
     {
       "id": "data-98",
@@ -5675,7 +5973,11 @@
       "proposedParticipation": [
         "Individuals"
       ],
-      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration",
+      "artworkReview": {
+        "state": "No matched poster in audited slots; inbox review pending",
+        "alternatives": []
+      }
     },
     {
       "id": "data-99",
@@ -5728,7 +6030,11 @@
       "proposedParticipation": [
         "Individuals"
       ],
-      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration",
+      "artworkReview": {
+        "state": "No matched poster in audited slots; inbox review pending",
+        "alternatives": []
+      }
     },
     {
       "id": "data-100",
@@ -5781,7 +6087,11 @@
       "proposedParticipation": [
         "Individuals"
       ],
-      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration",
+      "artworkReview": {
+        "state": "No matched poster in audited slots; inbox review pending",
+        "alternatives": []
+      }
     },
     {
       "id": "data-101",
@@ -5847,7 +6157,17 @@
         "Mingle Monday",
         "Teaser Tuesday"
       ],
-      "themeProposalState": "Suggested compatibility, not a schedule or approved live assignment"
+      "themeProposalState": "Suggested compatibility, not a schedule or approved live assignment",
+      "artworkReview": {
+        "state": "Assigned storage file; visual verification pending",
+        "alternatives": [
+          {
+            "game": "choo-choo-choose-tuesday",
+            "cue": "thumbnail",
+            "files": 2
+          }
+        ]
+      }
     },
     {
       "id": "data-102",
@@ -5900,7 +6220,11 @@
       "proposedParticipation": [
         "Individuals"
       ],
-      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration",
+      "artworkReview": {
+        "state": "No matched poster in audited slots; inbox review pending",
+        "alternatives": []
+      }
     },
     {
       "id": "data-103",
@@ -5953,7 +6277,11 @@
       "proposedParticipation": [
         "Individuals"
       ],
-      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration",
+      "artworkReview": {
+        "state": "No matched poster in audited slots; inbox review pending",
+        "alternatives": []
+      }
     },
     {
       "id": "data-104",
@@ -6008,7 +6336,11 @@
       "proposedParticipation": [
         "Individuals"
       ],
-      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration",
+      "artworkReview": {
+        "state": "No matched poster in audited slots; inbox review pending",
+        "alternatives": []
+      }
     },
     {
       "id": "data-105",
@@ -6061,7 +6393,11 @@
       "proposedParticipation": [
         "Individuals"
       ],
-      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration",
+      "artworkReview": {
+        "state": "No matched poster in audited slots; inbox review pending",
+        "alternatives": []
+      }
     },
     {
       "id": "data-106",
@@ -6126,7 +6462,11 @@
       "proposedGameThemes": [
         "Transform Thursday"
       ],
-      "themeProposalState": "Suggested compatibility, not a schedule or approved live assignment"
+      "themeProposalState": "Suggested compatibility, not a schedule or approved live assignment",
+      "artworkReview": {
+        "state": "Assigned storage file; visual verification pending",
+        "alternatives": []
+      }
     },
     {
       "id": "data-107",
@@ -6187,7 +6527,11 @@
       "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration",
       "proposedThemeAssignment": "standalone",
       "proposedGameThemes": null,
-      "themeProposalState": "Suggested compatibility, not a schedule or approved live assignment"
+      "themeProposalState": "Suggested compatibility, not a schedule or approved live assignment",
+      "artworkReview": {
+        "state": "Assigned storage file; visual verification pending",
+        "alternatives": []
+      }
     },
     {
       "id": "data-108",
@@ -6250,7 +6594,11 @@
       "proposedGameThemes": [
         "Friday Frenzy"
       ],
-      "themeProposalState": "Suggested compatibility, not a schedule or approved live assignment"
+      "themeProposalState": "Suggested compatibility, not a schedule or approved live assignment",
+      "artworkReview": {
+        "state": "Assigned storage file; visual verification pending",
+        "alternatives": []
+      }
     },
     {
       "id": "data-109",
@@ -6305,7 +6653,11 @@
       "proposedParticipation": [
         "Individuals"
       ],
-      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration",
+      "artworkReview": {
+        "state": "No matched poster in audited slots; inbox review pending",
+        "alternatives": []
+      }
     },
     {
       "id": "data-110",
@@ -6358,7 +6710,11 @@
       "proposedParticipation": [
         "Individuals"
       ],
-      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration",
+      "artworkReview": {
+        "state": "No matched poster in audited slots; inbox review pending",
+        "alternatives": []
+      }
     },
     {
       "id": "data-111",
@@ -6411,7 +6767,11 @@
       "proposedParticipation": [
         "Individuals"
       ],
-      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration",
+      "artworkReview": {
+        "state": "No matched poster in audited slots; inbox review pending",
+        "alternatives": []
+      }
     },
     {
       "id": "data-112",
@@ -6467,7 +6827,11 @@
       "proposedGameThemes": [
         "Sunday Roast"
       ],
-      "themeProposalState": "Suggested compatibility, not a schedule or approved live assignment"
+      "themeProposalState": "Suggested compatibility, not a schedule or approved live assignment",
+      "artworkReview": {
+        "state": "No matched poster in audited slots; inbox review pending",
+        "alternatives": []
+      }
     },
     {
       "id": "data-113",
@@ -6522,7 +6886,11 @@
       "proposedParticipation": [
         "Individuals"
       ],
-      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration",
+      "artworkReview": {
+        "state": "No matched poster in audited slots; inbox review pending",
+        "alternatives": []
+      }
     },
     {
       "id": "data-114",
@@ -6577,7 +6945,11 @@
       "proposedParticipation": [
         "Individuals"
       ],
-      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration",
+      "artworkReview": {
+        "state": "No matched poster in audited slots; inbox review pending",
+        "alternatives": []
+      }
     },
     {
       "id": "data-115",
@@ -6632,7 +7004,11 @@
       "proposedParticipation": [
         "Individuals"
       ],
-      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration",
+      "artworkReview": {
+        "state": "No matched poster in audited slots; inbox review pending",
+        "alternatives": []
+      }
     },
     {
       "id": "data-116",
@@ -6689,7 +7065,11 @@
         "Teaser Tuesday",
         "Friday Frenzy"
       ],
-      "themeProposalState": "Suggested compatibility, not a schedule or approved live assignment"
+      "themeProposalState": "Suggested compatibility, not a schedule or approved live assignment",
+      "artworkReview": {
+        "state": "No matched poster in audited slots; inbox review pending",
+        "alternatives": []
+      }
     },
     {
       "id": "data-117",
@@ -6751,7 +7131,11 @@
       "proposedParticipation": [
         "Individuals"
       ],
-      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration",
+      "artworkReview": {
+        "state": "Assigned storage file; visual verification pending",
+        "alternatives": []
+      }
     },
     {
       "id": "data-118",
@@ -6817,7 +7201,11 @@
       "proposedParticipation": [
         "Individuals"
       ],
-      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration",
+      "artworkReview": {
+        "state": "Assigned storage file; visual verification pending",
+        "alternatives": []
+      }
     },
     {
       "id": "data-119",
@@ -6871,7 +7259,11 @@
       "proposedGameThemes": [
         "Showdown Saturday"
       ],
-      "themeProposalState": "Suggested compatibility, not a schedule or approved live assignment"
+      "themeProposalState": "Suggested compatibility, not a schedule or approved live assignment",
+      "artworkReview": {
+        "state": "No matched poster in audited slots; inbox review pending",
+        "alternatives": []
+      }
     },
     {
       "id": "data-120",
@@ -6924,7 +7316,11 @@
       "proposedParticipation": [
         "Individuals"
       ],
-      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration",
+      "artworkReview": {
+        "state": "No matched poster in audited slots; inbox review pending",
+        "alternatives": []
+      }
     },
     {
       "id": "data-121",
@@ -6975,7 +7371,11 @@
       "proposedParticipation": [
         "Individuals"
       ],
-      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration",
+      "artworkReview": {
+        "state": "No matched poster in audited slots; inbox review pending",
+        "alternatives": []
+      }
     },
     {
       "id": "data-122",
@@ -7030,7 +7430,11 @@
       "proposedParticipation": [
         "Individuals"
       ],
-      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration",
+      "artworkReview": {
+        "state": "No matched poster in audited slots; inbox review pending",
+        "alternatives": []
+      }
     },
     {
       "id": "data-123",
@@ -7085,7 +7489,11 @@
       "proposedParticipation": [
         "Individuals"
       ],
-      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration",
+      "artworkReview": {
+        "state": "No matched poster in audited slots; inbox review pending",
+        "alternatives": []
+      }
     },
     {
       "id": "data-124",
@@ -7144,7 +7552,11 @@
       "proposedParticipation": [
         "Individuals"
       ],
-      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration",
+      "artworkReview": {
+        "state": "Assigned storage file; visual verification pending",
+        "alternatives": []
+      }
     },
     {
       "id": "data-125",
@@ -7206,7 +7618,11 @@
       "proposedParticipation": [
         "Individuals"
       ],
-      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration",
+      "artworkReview": {
+        "state": "Assigned storage file; visual verification pending",
+        "alternatives": []
+      }
     },
     {
       "id": "data-126",
@@ -7259,7 +7675,11 @@
       "proposedParticipation": [
         "Individuals"
       ],
-      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration",
+      "artworkReview": {
+        "state": "No matched poster in audited slots; inbox review pending",
+        "alternatives": []
+      }
     },
     {
       "id": "data-127",
@@ -7312,7 +7732,11 @@
       "proposedParticipation": [
         "Individuals"
       ],
-      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration",
+      "artworkReview": {
+        "state": "No matched poster in audited slots; inbox review pending",
+        "alternatives": []
+      }
     },
     {
       "id": "data-128",
@@ -7363,7 +7787,11 @@
       "proposedParticipation": [
         "Individuals"
       ],
-      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration",
+      "artworkReview": {
+        "state": "No matched poster in audited slots; inbox review pending",
+        "alternatives": []
+      }
     },
     {
       "id": "data-129",
@@ -7418,7 +7846,11 @@
       "proposedParticipation": [
         "Individuals"
       ],
-      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration",
+      "artworkReview": {
+        "state": "No matched poster in audited slots; inbox review pending",
+        "alternatives": []
+      }
     },
     {
       "id": "data-130",
@@ -7471,7 +7903,11 @@
       "proposedParticipation": [
         "Individuals"
       ],
-      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration",
+      "artworkReview": {
+        "state": "No matched poster in audited slots; inbox review pending",
+        "alternatives": []
+      }
     },
     {
       "id": "data-131",
@@ -7524,7 +7960,11 @@
       "proposedParticipation": [
         "Individuals"
       ],
-      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration",
+      "artworkReview": {
+        "state": "No matched poster in audited slots; inbox review pending",
+        "alternatives": []
+      }
     },
     {
       "id": "data-132",
@@ -7575,7 +8015,11 @@
       "proposedParticipation": [
         "Individuals"
       ],
-      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration",
+      "artworkReview": {
+        "state": "No matched poster in audited slots; inbox review pending",
+        "alternatives": []
+      }
     },
     {
       "id": "data-133",
@@ -7630,7 +8074,11 @@
       "proposedParticipation": [
         "Individuals"
       ],
-      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration",
+      "artworkReview": {
+        "state": "No matched poster in audited slots; inbox review pending",
+        "alternatives": []
+      }
     },
     {
       "id": "data-134",
@@ -7683,7 +8131,11 @@
       "proposedParticipation": [
         "Individuals"
       ],
-      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration",
+      "artworkReview": {
+        "state": "No matched poster in audited slots; inbox review pending",
+        "alternatives": []
+      }
     },
     {
       "id": "data-135",
@@ -7732,7 +8184,11 @@
       "proposedParticipation": [
         "Individuals"
       ],
-      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration",
+      "artworkReview": {
+        "state": "No matched poster in audited slots; inbox review pending",
+        "alternatives": []
+      }
     },
     {
       "id": "data-136",
@@ -7808,7 +8264,11 @@
       "proposedParticipation": [
         "Individuals"
       ],
-      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration",
+      "artworkReview": {
+        "state": "No matched poster in audited slots; inbox review pending",
+        "alternatives": []
+      }
     },
     {
       "id": "data-137",
@@ -7889,7 +8349,11 @@
       "proposedParticipation": [
         "Individuals"
       ],
-      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration",
+      "artworkReview": {
+        "state": "Assigned storage file; visual verification pending",
+        "alternatives": []
+      }
     },
     {
       "id": "data-138",
@@ -7947,7 +8411,11 @@
       "proposedParticipation": [
         "Individuals"
       ],
-      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration",
+      "artworkReview": {
+        "state": "No matched poster in audited slots; inbox review pending",
+        "alternatives": []
+      }
     },
     {
       "id": "data-139",
@@ -8005,7 +8473,11 @@
       "proposedParticipation": [
         "Individuals"
       ],
-      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration",
+      "artworkReview": {
+        "state": "No matched poster in audited slots; inbox review pending",
+        "alternatives": []
+      }
     },
     {
       "id": "ideas-0",
@@ -8057,7 +8529,11 @@
       "proposedParticipation": [
         "Individuals"
       ],
-      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration",
+      "artworkReview": {
+        "state": "No matched poster in audited slots; inbox review pending",
+        "alternatives": []
+      }
     },
     {
       "id": "ideas-1",
@@ -8111,7 +8587,11 @@
       "proposedParticipation": [
         "Individuals"
       ],
-      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration",
+      "artworkReview": {
+        "state": "No matched poster in audited slots; inbox review pending",
+        "alternatives": []
+      }
     },
     {
       "id": "ideas-2",
@@ -8163,7 +8643,11 @@
       "proposedParticipation": [
         "Individuals"
       ],
-      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration",
+      "artworkReview": {
+        "state": "No matched poster in audited slots; inbox review pending",
+        "alternatives": []
+      }
     },
     {
       "id": "ideas-3",
@@ -8216,7 +8700,11 @@
       "proposedGameThemes": [
         "Mystery Monday"
       ],
-      "themeProposalState": "Suggested compatibility, not a schedule or approved live assignment"
+      "themeProposalState": "Suggested compatibility, not a schedule or approved live assignment",
+      "artworkReview": {
+        "state": "No matched poster in audited slots; inbox review pending",
+        "alternatives": []
+      }
     },
     {
       "id": "ideas-4",
@@ -8268,7 +8756,11 @@
       "proposedParticipation": [
         "Individuals"
       ],
-      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration",
+      "artworkReview": {
+        "state": "No matched poster in audited slots; inbox review pending",
+        "alternatives": []
+      }
     },
     {
       "id": "ideas-5",
@@ -8319,7 +8811,11 @@
       "proposedParticipation": [
         "Individuals"
       ],
-      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration",
+      "artworkReview": {
+        "state": "No matched poster in audited slots; inbox review pending",
+        "alternatives": []
+      }
     },
     {
       "id": "ideas-6",
@@ -8371,7 +8867,11 @@
       "proposedParticipation": [
         "Individuals"
       ],
-      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration",
+      "artworkReview": {
+        "state": "No matched poster in audited slots; inbox review pending",
+        "alternatives": []
+      }
     },
     {
       "id": "ideas-7",
@@ -8435,7 +8935,11 @@
       "proposedGameThemes": [
         "Friday Frenzy"
       ],
-      "themeProposalState": "Suggested compatibility, not a schedule or approved live assignment"
+      "themeProposalState": "Suggested compatibility, not a schedule or approved live assignment",
+      "artworkReview": {
+        "state": "Assigned storage file; visual verification pending",
+        "alternatives": []
+      }
     },
     {
       "id": "ideas-8",
@@ -8485,7 +8989,11 @@
       "proposedParticipation": [
         "Individuals"
       ],
-      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration",
+      "artworkReview": {
+        "state": "No matched poster in audited slots; inbox review pending",
+        "alternatives": []
+      }
     },
     {
       "id": "ideas-9",
@@ -8537,7 +9045,11 @@
       "proposedParticipation": [
         "Individuals"
       ],
-      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration",
+      "artworkReview": {
+        "state": "No matched poster in audited slots; inbox review pending",
+        "alternatives": []
+      }
     },
     {
       "id": "ideas-10",
@@ -8589,7 +9101,11 @@
       "proposedParticipation": [
         "Individuals"
       ],
-      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration",
+      "artworkReview": {
+        "state": "No matched poster in audited slots; inbox review pending",
+        "alternatives": []
+      }
     },
     {
       "id": "ideas-11",
@@ -8642,7 +9158,11 @@
       "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration",
       "proposedThemeAssignment": "standalone",
       "proposedGameThemes": null,
-      "themeProposalState": "Suggested compatibility, not a schedule or approved live assignment"
+      "themeProposalState": "Suggested compatibility, not a schedule or approved live assignment",
+      "artworkReview": {
+        "state": "No matched poster in audited slots; inbox review pending",
+        "alternatives": []
+      }
     },
     {
       "id": "ideas-12",
@@ -8692,7 +9212,11 @@
       "proposedParticipation": [
         "Individuals"
       ],
-      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration",
+      "artworkReview": {
+        "state": "No matched poster in audited slots; inbox review pending",
+        "alternatives": []
+      }
     },
     {
       "id": "ideas-13",
@@ -8745,7 +9269,11 @@
       "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration",
       "proposedThemeAssignment": "standalone",
       "proposedGameThemes": null,
-      "themeProposalState": "Suggested compatibility, not a schedule or approved live assignment"
+      "themeProposalState": "Suggested compatibility, not a schedule or approved live assignment",
+      "artworkReview": {
+        "state": "No matched poster in audited slots; inbox review pending",
+        "alternatives": []
+      }
     },
     {
       "id": "ideas-14",
@@ -8798,7 +9326,11 @@
       "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration",
       "proposedThemeAssignment": "standalone",
       "proposedGameThemes": null,
-      "themeProposalState": "Suggested compatibility, not a schedule or approved live assignment"
+      "themeProposalState": "Suggested compatibility, not a schedule or approved live assignment",
+      "artworkReview": {
+        "state": "No matched poster in audited slots; inbox review pending",
+        "alternatives": []
+      }
     },
     {
       "id": "ideas-15",
@@ -8852,7 +9384,11 @@
       "proposedParticipation": [
         "Individuals"
       ],
-      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration",
+      "artworkReview": {
+        "state": "No matched poster in audited slots; inbox review pending",
+        "alternatives": []
+      }
     },
     {
       "id": "ideas-16",
@@ -8903,7 +9439,11 @@
         "Individuals",
         "Teams"
       ],
-      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration",
+      "artworkReview": {
+        "state": "No matched poster in audited slots; inbox review pending",
+        "alternatives": []
+      }
     },
     {
       "id": "ideas-17",
@@ -8958,7 +9498,11 @@
       "proposedGameThemes": [
         "Mystery Monday"
       ],
-      "themeProposalState": "Suggested compatibility, not a schedule or approved live assignment"
+      "themeProposalState": "Suggested compatibility, not a schedule or approved live assignment",
+      "artworkReview": {
+        "state": "No matched poster in audited slots; inbox review pending",
+        "alternatives": []
+      }
     },
     {
       "id": "ideas-18",
@@ -9017,7 +9561,11 @@
       "proposedParticipation": [
         "Individuals"
       ],
-      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration",
+      "artworkReview": {
+        "state": "Assigned storage file; visual verification pending",
+        "alternatives": []
+      }
     },
     {
       "id": "ideas-19",
@@ -9070,7 +9618,11 @@
       "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration",
       "proposedThemeAssignment": "standalone",
       "proposedGameThemes": null,
-      "themeProposalState": "Suggested compatibility, not a schedule or approved live assignment"
+      "themeProposalState": "Suggested compatibility, not a schedule or approved live assignment",
+      "artworkReview": {
+        "state": "No matched poster in audited slots; inbox review pending",
+        "alternatives": []
+      }
     },
     {
       "id": "ideas-20",
@@ -9123,7 +9675,11 @@
       "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration",
       "proposedThemeAssignment": "standalone",
       "proposedGameThemes": null,
-      "themeProposalState": "Suggested compatibility, not a schedule or approved live assignment"
+      "themeProposalState": "Suggested compatibility, not a schedule or approved live assignment",
+      "artworkReview": {
+        "state": "No matched poster in audited slots; inbox review pending",
+        "alternatives": []
+      }
     },
     {
       "id": "ideas-21",
@@ -9187,7 +9743,17 @@
       "proposedGameThemes": [
         "Mingle Monday"
       ],
-      "themeProposalState": "Suggested compatibility, not a schedule or approved live assignment"
+      "themeProposalState": "Suggested compatibility, not a schedule or approved live assignment",
+      "artworkReview": {
+        "state": "Assigned storage file; visual verification pending",
+        "alternatives": [
+          {
+            "game": "pass-the-pineapple",
+            "cue": "thumbnail",
+            "files": 2
+          }
+        ]
+      }
     },
     {
       "id": "ideas-22",
@@ -9243,7 +9809,11 @@
         "Teaser Tuesday",
         "Friday Frenzy"
       ],
-      "themeProposalState": "Suggested compatibility, not a schedule or approved live assignment"
+      "themeProposalState": "Suggested compatibility, not a schedule or approved live assignment",
+      "artworkReview": {
+        "state": "No matched poster in audited slots; inbox review pending",
+        "alternatives": []
+      }
     },
     {
       "id": "ideas-23",
@@ -9294,7 +9864,11 @@
         "Individuals",
         "Teams"
       ],
-      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration",
+      "artworkReview": {
+        "state": "No matched poster in audited slots; inbox review pending",
+        "alternatives": []
+      }
     },
     {
       "id": "ideas-24",
@@ -9347,7 +9921,11 @@
       "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration",
       "proposedThemeAssignment": "standalone",
       "proposedGameThemes": null,
-      "themeProposalState": "Suggested compatibility, not a schedule or approved live assignment"
+      "themeProposalState": "Suggested compatibility, not a schedule or approved live assignment",
+      "artworkReview": {
+        "state": "No matched poster in audited slots; inbox review pending",
+        "alternatives": []
+      }
     },
     {
       "id": "ideas-25",
@@ -9399,7 +9977,11 @@
       "proposedParticipation": [
         "Individuals"
       ],
-      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration",
+      "artworkReview": {
+        "state": "No matched poster in audited slots; inbox review pending",
+        "alternatives": []
+      }
     },
     {
       "id": "ideas-26",
@@ -9453,7 +10035,11 @@
       "proposedParticipation": [
         "Individuals"
       ],
-      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration",
+      "artworkReview": {
+        "state": "No matched poster in audited slots; inbox review pending",
+        "alternatives": []
+      }
     },
     {
       "id": "ideas-27",
@@ -9507,7 +10093,11 @@
       "proposedParticipation": [
         "Individuals"
       ],
-      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration",
+      "artworkReview": {
+        "state": "No matched poster in audited slots; inbox review pending",
+        "alternatives": []
+      }
     },
     {
       "id": "ideas-28",
@@ -9559,7 +10149,11 @@
       "proposedParticipation": [
         "Individuals"
       ],
-      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration",
+      "artworkReview": {
+        "state": "No matched poster in audited slots; inbox review pending",
+        "alternatives": []
+      }
     },
     {
       "id": "ideas-29",
@@ -9613,7 +10207,11 @@
       "proposedParticipation": [
         "Individuals"
       ],
-      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration",
+      "artworkReview": {
+        "state": "No matched poster in audited slots; inbox review pending",
+        "alternatives": []
+      }
     },
     {
       "id": "ideas-30",
@@ -9665,7 +10263,11 @@
       "proposedParticipation": [
         "Individuals"
       ],
-      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration",
+      "artworkReview": {
+        "state": "No matched poster in audited slots; inbox review pending",
+        "alternatives": []
+      }
     },
     {
       "id": "ideas-31",
@@ -9719,7 +10321,11 @@
       "proposedParticipation": [
         "Individuals"
       ],
-      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration",
+      "artworkReview": {
+        "state": "No matched poster in audited slots; inbox review pending",
+        "alternatives": []
+      }
     },
     {
       "id": "ideas-32",
@@ -9773,7 +10379,11 @@
       "proposedParticipation": [
         "Individuals"
       ],
-      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration",
+      "artworkReview": {
+        "state": "No matched poster in audited slots; inbox review pending",
+        "alternatives": []
+      }
     },
     {
       "id": "ideas-33",
@@ -9825,7 +10435,11 @@
       "proposedParticipation": [
         "Individuals"
       ],
-      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration",
+      "artworkReview": {
+        "state": "No matched poster in audited slots; inbox review pending",
+        "alternatives": []
+      }
     },
     {
       "id": "ideas-34",
@@ -9879,7 +10493,11 @@
       "proposedParticipation": [
         "Individuals"
       ],
-      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration",
+      "artworkReview": {
+        "state": "No matched poster in audited slots; inbox review pending",
+        "alternatives": []
+      }
     },
     {
       "id": "ideas-35",
@@ -9931,7 +10549,11 @@
       "proposedParticipation": [
         "Individuals"
       ],
-      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration",
+      "artworkReview": {
+        "state": "No matched poster in audited slots; inbox review pending",
+        "alternatives": []
+      }
     },
     {
       "id": "ideas-36",
@@ -9983,7 +10605,11 @@
       "proposedParticipation": [
         "Individuals"
       ],
-      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration",
+      "artworkReview": {
+        "state": "No matched poster in audited slots; inbox review pending",
+        "alternatives": []
+      }
     },
     {
       "id": "ideas-37",
@@ -10037,7 +10663,11 @@
       "proposedParticipation": [
         "Individuals"
       ],
-      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration",
+      "artworkReview": {
+        "state": "No matched poster in audited slots; inbox review pending",
+        "alternatives": []
+      }
     },
     {
       "id": "ideas-38",
@@ -10086,7 +10716,11 @@
       "proposedParticipation": [
         "Individuals"
       ],
-      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration",
+      "artworkReview": {
+        "state": "No matched poster in audited slots; inbox review pending",
+        "alternatives": []
+      }
     },
     {
       "id": "ideas-39",
@@ -10135,7 +10769,11 @@
       "proposedParticipation": [
         "Individuals"
       ],
-      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration",
+      "artworkReview": {
+        "state": "No matched poster in audited slots; inbox review pending",
+        "alternatives": []
+      }
     },
     {
       "id": "ideas-40",
@@ -10184,7 +10822,11 @@
       "proposedParticipation": [
         "Individuals"
       ],
-      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration",
+      "artworkReview": {
+        "state": "No matched poster in audited slots; inbox review pending",
+        "alternatives": []
+      }
     },
     {
       "id": "ideas-41",
@@ -10233,7 +10875,11 @@
       "proposedParticipation": [
         "Individuals"
       ],
-      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration",
+      "artworkReview": {
+        "state": "No matched poster in audited slots; inbox review pending",
+        "alternatives": []
+      }
     },
     {
       "id": "ideas-42",
@@ -10282,7 +10928,11 @@
       "proposedParticipation": [
         "Individuals"
       ],
-      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration",
+      "artworkReview": {
+        "state": "No matched poster in audited slots; inbox review pending",
+        "alternatives": []
+      }
     },
     {
       "id": "ideas-43",
@@ -10331,7 +10981,11 @@
       "proposedParticipation": [
         "Individuals"
       ],
-      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration",
+      "artworkReview": {
+        "state": "No matched poster in audited slots; inbox review pending",
+        "alternatives": []
+      }
     },
     {
       "id": "ideas-44",
@@ -10380,7 +11034,11 @@
       "proposedParticipation": [
         "Individuals"
       ],
-      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration",
+      "artworkReview": {
+        "state": "No matched poster in audited slots; inbox review pending",
+        "alternatives": []
+      }
     }
   ],
   "variantGroups": [
@@ -11086,6 +11744,46 @@
       ],
       "demoVideosLocated": 0,
       "scope": "game-media mp4 mov webm excluding inbox daily themes umbrella inbox and horses; no visual verification"
+    },
+    "reconciliation": {
+      "date": "2026-12-13",
+      "assigned": 61,
+      "unmatched": 96,
+      "unmatchedIndividualSlots": [
+        {
+          "game": "polo-game",
+          "cue": "thumbnail",
+          "files": 1
+        }
+      ],
+      "duplicateOrAlternativeSlots": [
+        {
+          "game": "brothers-from-another-mother",
+          "cue": "thumbnail",
+          "files": 2
+        },
+        {
+          "game": "choo-choo-choose-tuesday",
+          "cue": "thumbnail",
+          "files": 2
+        },
+        {
+          "game": "friday-fill-in-the-blank",
+          "cue": "thumbnail",
+          "files": 2
+        },
+        {
+          "game": "pass-the-pineapple",
+          "cue": "thumbnail",
+          "files": 2
+        },
+        {
+          "game": "real-or-ridiculous",
+          "cue": "thumbnail",
+          "files": 2
+        }
+      ],
+      "note": "Multiple files are not necessarily different posters. No files moved or deleted; daily photo and umbrella artwork excluded."
     }
   },
   "historyRecovery": {
