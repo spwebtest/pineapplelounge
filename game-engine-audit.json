@@ -444,8 +444,8 @@
         ]
       },
       "constraints": [
-        "One to six nonempty string clues",
-        "Answer required",
+        "One to six nonempty string clues, each at most 180 characters",
+        "Nonempty string answer required",
         "Variant must exactly match an existing selector option"
       ],
       "state": "Source checked; runtime not tested"
@@ -463,8 +463,8 @@
         ]
       },
       "constraints": [
-        "Nonempty array of nonempty strings",
-        "Each item contains | separating puzzle and answer",
+        "One to eight nonempty string puzzles, each at most 180 characters",
+        "Exactly one | separating nonempty puzzle and answer",
         "Variant must exactly match an existing selector option"
       ],
       "state": "Source checked; runtime not tested"
