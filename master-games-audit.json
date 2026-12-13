@@ -78,8 +78,13 @@
       "name": "Mystery Member",
       "kind": "game-candidate",
       "description": "Same three formats using a consenting member’s photo or facts; collect reusable approved clues through Google Forms and reveal their gamer tag/avatar at the end.",
-      "rules": null,
-      "prompt": null,
+      "rules": "Use only clues or images explicitly approved by the featured member. Players guess their PinePal identity; reveal the approved gamer tag at the end.",
+      "prompt": {
+        "type": "standalone text prompt",
+        "text": "Create progressive clues using only member-approved supplied facts. Do not infer identities, invent personal details or reveal real names.",
+        "state": "New draft — awaiting approval",
+        "source": "December 13 catalogue completion pass"
+      },
       "artwork": {
         "state": "storage files present",
         "slots": [
@@ -126,7 +131,8 @@
         "source": "game-media-lab.html",
         "verification": "storage contents not checked",
         "match": "exact normalized name"
-      }
+      },
+      "rulesState": "New draft — awaiting approval"
     },
     {
       "id": "data-2",
@@ -453,7 +459,12 @@
       "kind": "game-candidate",
       "description": "Guess location using distance feedback.",
       "rules": "1. Post a location guess in the group.\n2. The host gives hot or cold feedback based on how close your guess is to the mystery location.\n3. Use the feedback from previous guesses to narrow down the search.\n4. Keep guessing until the mystery location is found, following any round-specific instructions from the host.",
-      "prompt": null,
+      "prompt": {
+        "type": "standalone text prompt",
+        "text": "Choose a public landmark and create a host-only location key, progressive hints and distance feedback bands. Verify geography; never use a private address.",
+        "state": "New draft — awaiting approval",
+        "source": "December 13 catalogue completion pass"
+      },
       "artwork": {
         "state": "storage files present; alias match pending visual review",
         "slots": [
@@ -521,7 +532,12 @@
       "kind": "game-candidate",
       "description": "Progressive location clues with private locked guess.",
       "rules": "1. Watch for each new clue or image reveal.\n2. When you think you know the location, message the host to lock in your answer.\n3. Keep your answer out of the group chat.\n4. Once locked in, your answer is final.\n5. Try to identify the location with as few clues as possible.",
-      "prompt": null,
+      "prompt": {
+        "type": "standalone text prompt",
+        "text": "Create six increasingly easy clues for Where’s Scotty Lock-In, with verified facts and a separate answer. Preserve one private locked guess per player.",
+        "state": "New draft — awaiting approval",
+        "source": "December 13 catalogue completion pass"
+      },
       "artwork": {
         "state": "storage files present; alias match pending visual review",
         "slots": [
@@ -1223,8 +1239,13 @@
       "name": "Saturday Scramble",
       "kind": "game-candidate",
       "description": "Unscramble words, names or titles.",
-      "rules": null,
-      "prompt": null,
+      "rules": "Unscramble the displayed letters to identify the word or title before the reveal.",
+      "prompt": {
+        "type": "standalone text prompt",
+        "text": "Create twelve scrambled words or titles with category hints and exact answer keys. Check letter counts.",
+        "state": "New draft — awaiting approval",
+        "source": "December 13 catalogue completion pass"
+      },
       "artwork": {
         "state": "storage files present",
         "slots": [
@@ -1265,7 +1286,8 @@
       "hostingOptions": [
         "Low maintenance"
       ],
-      "participationEvidence": null
+      "participationEvidence": null,
+      "rulesState": "New draft — awaiting approval"
     },
     {
       "id": "data-25",
@@ -2690,8 +2712,13 @@
       "name": "Pineapple Countdown",
       "kind": "game-candidate",
       "description": "Short countdown-style puzzle.",
-      "rules": null,
-      "prompt": null,
+      "rules": "Solve the displayed word or number puzzle within the announced time limit.",
+      "prompt": {
+        "type": "standalone text prompt",
+        "text": "Create ten timed word or arithmetic puzzles with solutions and workings.",
+        "state": "New draft — awaiting approval",
+        "source": "December 13 catalogue completion pass"
+      },
       "artwork": null,
       "demoImages": null,
       "demoVideo": null,
@@ -2723,15 +2750,21 @@
       "hostingOptions": [
         "Low maintenance"
       ],
-      "participationEvidence": null
+      "participationEvidence": null,
+      "rulesState": "New draft — awaiting approval"
     },
     {
       "id": "data-55",
       "name": "Say What You See",
       "kind": "game-candidate",
       "description": "Solve a rebus picture puzzle.",
-      "rules": null,
-      "prompt": null,
+      "rules": "Interpret the displayed visual clues and submit the intended phrase or answer.",
+      "prompt": {
+        "type": "standalone text prompt",
+        "text": "Create ten visual rebus or paired-image puzzles with image-generation briefs, hints and separate answers.",
+        "state": "New draft — awaiting approval",
+        "source": "December 13 catalogue completion pass"
+      },
       "artwork": null,
       "demoImages": null,
       "demoVideo": null,
@@ -2763,15 +2796,21 @@
       "hostingOptions": [
         "Low maintenance"
       ],
-      "participationEvidence": null
+      "participationEvidence": null,
+      "rulesState": "New draft — awaiting approval"
     },
     {
       "id": "data-56",
       "name": "Put It in Order",
       "kind": "game-candidate",
       "description": "Arrange items by stated criterion.",
-      "rules": null,
-      "prompt": null,
+      "rules": "Arrange the items according to the stated criterion before the reveal.",
+      "prompt": {
+        "type": "standalone text prompt",
+        "text": "Create ten ordering puzzles with five items each, unambiguous criteria, correct order and factual verification notes.",
+        "state": "New draft — awaiting approval",
+        "source": "December 13 catalogue completion pass"
+      },
       "artwork": {
         "state": "storage files present",
         "slots": [
@@ -2814,7 +2853,8 @@
       "proposedGameThemes": [
         "Teaser Tuesday"
       ],
-      "proposedThemeAssignment": "assigned"
+      "proposedThemeAssignment": "assigned",
+      "rulesState": "New draft — awaiting approval"
     },
     {
       "id": "data-57",
@@ -2923,8 +2963,13 @@
       "name": "Who Am I?",
       "kind": "game-candidate",
       "description": "Identity guessing.",
-      "rules": null,
-      "prompt": null,
+      "rules": "Reveal clues progressively; players guess the hidden identity or place before the final reveal.",
+      "prompt": {
+        "type": "standalone text prompt",
+        "text": "Create six progressive clue rounds for Who Am I? with verified facts, increasingly obvious clues and private answers.",
+        "state": "New draft — awaiting approval",
+        "source": "December 13 catalogue completion pass"
+      },
       "artwork": null,
       "demoImages": null,
       "demoVideo": null,
@@ -2960,7 +3005,8 @@
         "source": "game-media-lab.html",
         "verification": "storage contents not checked",
         "match": "exact normalized name"
-      }
+      },
+      "rulesState": "New draft — awaiting approval"
     },
     {
       "id": "data-60",
@@ -3013,8 +3059,13 @@
       "name": "Pineapple Puzzles",
       "kind": "game-candidate",
       "description": "Standalone puzzles.",
-      "rules": null,
-      "prompt": null,
+      "rules": "Solve the displayed puzzles before the announced deadline; reveal answers and explanations afterwards.",
+      "prompt": {
+        "type": "standalone text prompt",
+        "text": "Create a five-puzzle pack for Pineapple Puzzles using varied logic, visual and word puzzles. Include poster-ready questions and a separate checked answer key.",
+        "state": "New draft — awaiting approval",
+        "source": "December 13 catalogue completion pass"
+      },
       "artwork": {
         "state": "storage files present",
         "slots": [
@@ -3057,7 +3108,8 @@
       "proposedGameThemes": [
         "Teaser Tuesday"
       ],
-      "proposedThemeAssignment": "assigned"
+      "proposedThemeAssignment": "assigned",
+      "rulesState": "New draft — awaiting approval"
     },
     {
       "id": "data-62",
@@ -3381,8 +3433,13 @@
       "name": "Pineapple Catchphrase",
       "kind": "game-candidate",
       "description": "Picture and video guessing; website tested, group trial not confirmed. Normal 1, bonus 3, super 5 points. [Game](pineapple-catchphrase.html).",
-      "rules": null,
-      "prompt": null,
+      "rules": "Guess the phrase represented by each image or clip. Normal rounds score 1, bonus 3 and super rounds 5.",
+      "prompt": {
+        "type": "standalone text prompt",
+        "text": "Create ten original visual catchphrases with image briefs, answers and round types. Keep answers off player artwork.",
+        "state": "New draft — awaiting approval",
+        "source": "December 13 catalogue completion pass"
+      },
       "artwork": {
         "state": "storage files present",
         "slots": [
@@ -3438,7 +3495,8 @@
         "readiness": "user accepted Ready on 7 December 2026",
         "notes": "Accepted ready in batch 1; full player rules not recovered in this pass.",
         "verification": "historical decision; current deployment not retested"
-      }
+      },
+      "rulesState": "New draft — awaiting approval"
     },
     {
       "id": "data-68",
@@ -3548,8 +3606,13 @@
       "name": "Mr & Mrs",
       "kind": "game-candidate",
       "description": "Couples compare answers.",
-      "rules": null,
-      "prompt": null,
+      "rules": "Consenting partners answer the same questions independently, then compare answers. Agree scoring before starting; allow passes.",
+      "prompt": {
+        "type": "standalone text prompt",
+        "text": "Create twenty lighthearted partner questions, private answer sheets and matching rules. Avoid intrusive questions.",
+        "state": "New draft — awaiting approval",
+        "source": "December 13 catalogue completion pass"
+      },
       "artwork": {
         "state": "storage files present",
         "slots": [
@@ -3588,15 +3651,21 @@
       "hostingOptions": [
         "Live hosted"
       ],
-      "participationEvidence": "Couples compare answers."
+      "participationEvidence": "Couples compare answers.",
+      "rulesState": "New draft — awaiting approval"
     },
     {
       "id": "data-71",
       "name": "Pineapple Murder Mystery",
       "kind": "game-candidate",
       "description": "Fictional suspects, evidence, alibis and final vote.",
-      "rules": null,
-      "prompt": null,
+      "rules": "Players examine fictional evidence and alibis, then submit a suspect and explanation before the solution reveal.",
+      "prompt": {
+        "type": "standalone text prompt",
+        "text": "Create a fictional non-graphic whodunnit with suspect cards, timeline, evidence, fair clues and a consistent host-only solution. Use invented characters unless members opt in.",
+        "state": "New draft — awaiting approval",
+        "source": "December 13 catalogue completion pass"
+      },
       "artwork": null,
       "demoImages": null,
       "demoVideo": null,
@@ -3626,7 +3695,8 @@
       "hostingOptions": [
         "Live hosted"
       ],
-      "participationEvidence": null
+      "participationEvidence": null,
+      "rulesState": "New draft — awaiting approval"
     },
     {
       "id": "data-72",
@@ -4529,7 +4599,12 @@
       "kind": "game-candidate",
       "description": "Six progressively easier, reworded celebrity clues; players pass or privately message one locked-in guess; one guess each; played",
       "rules": "1. The host reveals up to six clues, one at a time.\n2. When you think you know the answer, message the host to lock it in.\n3. Keep your answer out of the group chat so everyone can continue playing.\n4. Once locked in, your answer is final.\n5. Try to get the correct answer using as few clues as possible.\nThe host reveals the answer at the end.",
-      "prompt": null,
+      "prompt": {
+        "type": "standalone text prompt",
+        "text": "Create six increasingly easy clues for Celebrity Lock-In, with verified facts and a separate answer. Preserve one private locked guess per player.",
+        "state": "New draft — awaiting approval",
+        "source": "December 13 catalogue completion pass"
+      },
       "artwork": null,
       "demoImages": null,
       "demoVideo": null,
@@ -4678,8 +4753,13 @@
       "name": "Murder Mystery",
       "kind": "game-candidate",
       "description": "Special fictional whodunnit featuring group members as characters",
-      "rules": null,
-      "prompt": null,
+      "rules": "Players examine fictional evidence and alibis, then submit a suspect and explanation before the solution reveal.",
+      "prompt": {
+        "type": "standalone text prompt",
+        "text": "Create a fictional non-graphic whodunnit with suspect cards, timeline, evidence, fair clues and a consistent host-only solution. Use invented characters unless members opt in.",
+        "state": "New draft — awaiting approval",
+        "source": "December 13 catalogue completion pass"
+      },
       "artwork": {
         "state": "storage files present",
         "slots": [
@@ -4713,7 +4793,8 @@
       "hostingCategory": null,
       "hostingOptions": null,
       "participationEvidence": null,
-      "proposedThemeAssignment": "standalone"
+      "proposedThemeAssignment": "standalone",
+      "rulesState": "New draft — awaiting approval"
     },
     {
       "id": "data-92",
@@ -4972,8 +5053,13 @@
       "name": "Mystery Celebrity",
       "kind": "game-candidate",
       "description": "Identify a celebrity",
-      "rules": null,
-      "prompt": null,
+      "rules": "Reveal clues progressively; players guess the hidden identity or place before the final reveal.",
+      "prompt": {
+        "type": "standalone text prompt",
+        "text": "Create six progressive clue rounds for Mystery Celebrity with verified facts, increasingly obvious clues and private answers.",
+        "state": "New draft — awaiting approval",
+        "source": "December 13 catalogue completion pass"
+      },
       "artwork": null,
       "demoImages": null,
       "demoVideo": null,
@@ -4999,7 +5085,8 @@
       "classificationSource": "admin.html existing mappings",
       "hostingCategory": null,
       "hostingOptions": null,
-      "participationEvidence": null
+      "participationEvidence": null,
+      "rulesState": "New draft — awaiting approval"
     },
     {
       "id": "data-99",
@@ -5046,8 +5133,13 @@
       "name": "Mystery Location",
       "kind": "game-candidate",
       "description": "Guess the hidden place",
-      "rules": null,
-      "prompt": null,
+      "rules": "Reveal clues progressively; players guess the hidden identity or place before the final reveal.",
+      "prompt": {
+        "type": "standalone text prompt",
+        "text": "Create six progressive clue rounds for Mystery Location with verified facts, increasingly obvious clues and private answers.",
+        "state": "New draft — awaiting approval",
+        "source": "December 13 catalogue completion pass"
+      },
       "artwork": null,
       "demoImages": null,
       "demoVideo": null,
@@ -5073,15 +5165,21 @@
       "classificationSource": "admin.html existing mappings",
       "hostingCategory": null,
       "hostingOptions": null,
-      "participationEvidence": null
+      "participationEvidence": null,
+      "rulesState": "New draft — awaiting approval"
     },
     {
       "id": "data-101",
       "name": "Choo Choo Choose Tuesday",
       "kind": "game-candidate",
       "description": "Choose between two options",
-      "rules": null,
-      "prompt": null,
+      "rules": "Choose one of two options in each poll; reveal the group result after voting.",
+      "prompt": {
+        "type": "standalone text prompt",
+        "text": "Create twelve friendly either-or polls with balanced choices and no assumed correct answer.",
+        "state": "New draft — awaiting approval",
+        "source": "December 13 catalogue completion pass"
+      },
       "artwork": {
         "state": "storage files present",
         "slots": [
@@ -5114,15 +5212,21 @@
       "classificationSource": "admin.html existing mappings",
       "hostingCategory": null,
       "hostingOptions": null,
-      "participationEvidence": null
+      "participationEvidence": null,
+      "rulesState": "New draft — awaiting approval"
     },
     {
       "id": "data-102",
       "name": "Top Answer Tuesday",
       "kind": "game-candidate",
       "description": "Predict the top survey response",
-      "rules": null,
-      "prompt": null,
+      "rules": "Predict the most popular answer to a survey question before results are revealed.",
+      "prompt": {
+        "type": "standalone text prompt",
+        "text": "Create ten survey questions and a host collection sheet. Keep actual response counts blank until collected; label any example data fictional.",
+        "state": "New draft — awaiting approval",
+        "source": "December 13 catalogue completion pass"
+      },
       "artwork": null,
       "demoImages": null,
       "demoVideo": null,
@@ -5150,15 +5254,21 @@
       "proposedGameThemes": [
         "Showdown Saturday"
       ],
-      "proposedThemeAssignment": "assigned"
+      "proposedThemeAssignment": "assigned",
+      "rulesState": "New draft — awaiting approval"
     },
     {
       "id": "data-103",
       "name": "Tiny Detail Tuesday",
       "kind": "game-candidate",
       "description": "Guess an object from a tiny image detail",
-      "rules": null,
-      "prompt": null,
+      "rules": "Identify the object from a close-up image before the full image is revealed.",
+      "prompt": {
+        "type": "standalone text prompt",
+        "text": "Create ten object-identification rounds with matching close-up and full-image briefs, hints and answers.",
+        "state": "New draft — awaiting approval",
+        "source": "December 13 catalogue completion pass"
+      },
       "artwork": null,
       "demoImages": null,
       "demoVideo": null,
@@ -5186,7 +5296,8 @@
       "proposedGameThemes": [
         "What’s That Wednesday"
       ],
-      "proposedThemeAssignment": "assigned"
+      "proposedThemeAssignment": "assigned",
+      "rulesState": "New draft — awaiting approval"
     },
     {
       "id": "data-104",
@@ -5235,8 +5346,13 @@
       "name": "Two Clues Tuesday",
       "kind": "game-candidate",
       "description": "Combine two picture clues to find an answer",
-      "rules": null,
-      "prompt": null,
+      "rules": "Interpret the displayed visual clues and submit the intended phrase or answer.",
+      "prompt": {
+        "type": "standalone text prompt",
+        "text": "Create ten visual rebus or paired-image puzzles with image-generation briefs, hints and separate answers.",
+        "state": "New draft — awaiting approval",
+        "source": "December 13 catalogue completion pass"
+      },
       "artwork": null,
       "demoImages": null,
       "demoVideo": null,
@@ -5264,7 +5380,8 @@
       "proposedGameThemes": [
         "Mystery Monday"
       ],
-      "proposedThemeAssignment": "assigned"
+      "proposedThemeAssignment": "assigned",
+      "rulesState": "New draft — awaiting approval"
     },
     {
       "id": "data-106",
@@ -5394,8 +5511,13 @@
       "name": "What Would They Say Wednesday?",
       "kind": "game-candidate",
       "description": "Guess the group's most common answer",
-      "rules": null,
-      "prompt": null,
+      "rules": "Predict the most popular answer to a survey question before results are revealed.",
+      "prompt": {
+        "type": "standalone text prompt",
+        "text": "Create ten survey questions and a host collection sheet. Keep actual response counts blank until collected; label any example data fictional.",
+        "state": "New draft — awaiting approval",
+        "source": "December 13 catalogue completion pass"
+      },
       "artwork": null,
       "demoImages": null,
       "demoVideo": null,
@@ -5423,7 +5545,8 @@
       "proposedGameThemes": [
         "Mingle Monday"
       ],
-      "proposedThemeAssignment": "assigned"
+      "proposedThemeAssignment": "assigned",
+      "rulesState": "New draft — awaiting approval"
     },
     {
       "id": "data-110",
@@ -5472,8 +5595,13 @@
       "name": "What's the Link Wednesday?",
       "kind": "game-candidate",
       "description": "Solve visual and celebrity connections",
-      "rules": null,
-      "prompt": null,
+      "rules": "Identify the shared connection between the displayed clues.",
+      "prompt": {
+        "type": "standalone text prompt",
+        "text": "Create ten sets of four clues with a unique shared connection, hints and verified explanations.",
+        "state": "New draft — awaiting approval",
+        "source": "December 13 catalogue completion pass"
+      },
       "artwork": null,
       "demoImages": null,
       "demoVideo": null,
@@ -5501,7 +5629,8 @@
       "proposedGameThemes": [
         "Teaser Tuesday"
       ],
-      "proposedThemeAssignment": "assigned"
+      "proposedThemeAssignment": "assigned",
+      "rulesState": "New draft — awaiting approval"
     },
     {
       "id": "data-112",
@@ -5582,8 +5711,13 @@
       "name": "Take a Closer Look Thursday",
       "kind": "game-candidate",
       "description": "Guess objects from magnified pictures",
-      "rules": null,
-      "prompt": null,
+      "rules": "Identify the object from a close-up image before the full image is revealed.",
+      "prompt": {
+        "type": "standalone text prompt",
+        "text": "Create ten object-identification rounds with matching close-up and full-image briefs, hints and answers.",
+        "state": "New draft — awaiting approval",
+        "source": "December 13 catalogue completion pass"
+      },
       "artwork": null,
       "demoImages": null,
       "demoVideo": null,
@@ -5611,7 +5745,8 @@
       "proposedGameThemes": [
         "What’s That Wednesday"
       ],
-      "proposedThemeAssignment": "assigned"
+      "proposedThemeAssignment": "assigned",
+      "rulesState": "New draft — awaiting approval"
     },
     {
       "id": "data-115",
@@ -5660,8 +5795,13 @@
       "name": "Think It Thursday",
       "kind": "game-candidate",
       "description": "Visual riddles and brain teasers",
-      "rules": null,
-      "prompt": null,
+      "rules": "Solve the displayed puzzles before the announced deadline; reveal answers and explanations afterwards.",
+      "prompt": {
+        "type": "standalone text prompt",
+        "text": "Create a five-puzzle pack for Think It Thursday using varied logic, visual and word puzzles. Include poster-ready questions and a separate checked answer key.",
+        "state": "New draft — awaiting approval",
+        "source": "December 13 catalogue completion pass"
+      },
       "artwork": null,
       "demoImages": null,
       "demoVideo": null,
@@ -5685,7 +5825,8 @@
       "classificationSource": "admin.html existing mappings",
       "hostingCategory": null,
       "hostingOptions": null,
-      "participationEvidence": null
+      "participationEvidence": null,
+      "rulesState": "New draft — awaiting approval"
     },
     {
       "id": "data-117",
@@ -5790,8 +5931,13 @@
       "name": "Family Fortunes Friday",
       "kind": "game-candidate",
       "description": "Predict the top answers in a survey-style quiz",
-      "rules": null,
-      "prompt": null,
+      "rules": "Predict the most popular answer to a survey question before results are revealed.",
+      "prompt": {
+        "type": "standalone text prompt",
+        "text": "Create ten survey questions and a host collection sheet. Keep actual response counts blank until collected; label any example data fictional.",
+        "state": "New draft — awaiting approval",
+        "source": "December 13 catalogue completion pass"
+      },
       "artwork": null,
       "demoImages": null,
       "demoVideo": null,
@@ -5815,7 +5961,8 @@
       "classificationSource": "admin.html existing mappings",
       "hostingCategory": null,
       "hostingOptions": null,
-      "participationEvidence": null
+      "participationEvidence": null,
+      "rulesState": "New draft — awaiting approval"
     },
     {
       "id": "data-120",
@@ -5904,8 +6051,13 @@
       "name": "Figure It Out Friday",
       "kind": "game-candidate",
       "description": "Mixed visual puzzles and cryptic clues",
-      "rules": null,
-      "prompt": null,
+      "rules": "Solve the displayed puzzles before the announced deadline; reveal answers and explanations afterwards.",
+      "prompt": {
+        "type": "standalone text prompt",
+        "text": "Create a five-puzzle pack for Figure It Out Friday using varied logic, visual and word puzzles. Include poster-ready questions and a separate checked answer key.",
+        "state": "New draft — awaiting approval",
+        "source": "December 13 catalogue completion pass"
+      },
       "artwork": null,
       "demoImages": null,
       "demoVideo": null,
@@ -5933,15 +6085,21 @@
       "proposedGameThemes": [
         "Friday Frenzy"
       ],
-      "proposedThemeAssignment": "assigned"
+      "proposedThemeAssignment": "assigned",
+      "rulesState": "New draft — awaiting approval"
     },
     {
       "id": "data-123",
       "name": "Friday Five",
       "kind": "game-candidate",
       "description": "Five quick puzzles on one poster",
-      "rules": null,
-      "prompt": null,
+      "rules": "Solve the displayed puzzles before the announced deadline; reveal answers and explanations afterwards.",
+      "prompt": {
+        "type": "standalone text prompt",
+        "text": "Create a five-puzzle pack for Friday Five using varied logic, visual and word puzzles. Include poster-ready questions and a separate checked answer key.",
+        "state": "New draft — awaiting approval",
+        "source": "December 13 catalogue completion pass"
+      },
       "artwork": null,
       "demoImages": null,
       "demoVideo": null,
@@ -5969,7 +6127,8 @@
       "proposedGameThemes": [
         "Friday Frenzy"
       ],
-      "proposedThemeAssignment": "assigned"
+      "proposedThemeAssignment": "assigned",
+      "rulesState": "New draft — awaiting approval"
     },
     {
       "id": "data-124",
@@ -6193,8 +6352,13 @@
       "name": "Solve It Saturday",
       "kind": "game-candidate",
       "description": "Solve a set of picture puzzles",
-      "rules": null,
-      "prompt": null,
+      "rules": "Solve the displayed puzzles before the announced deadline; reveal answers and explanations afterwards.",
+      "prompt": {
+        "type": "standalone text prompt",
+        "text": "Create a five-puzzle pack for Solve It Saturday using varied logic, visual and word puzzles. Include poster-ready questions and a separate checked answer key.",
+        "state": "New draft — awaiting approval",
+        "source": "December 13 catalogue completion pass"
+      },
       "artwork": null,
       "demoImages": null,
       "demoVideo": null,
@@ -6222,7 +6386,8 @@
       "proposedGameThemes": [
         "Friday Frenzy"
       ],
-      "proposedThemeAssignment": "assigned"
+      "proposedThemeAssignment": "assigned",
+      "rulesState": "New draft — awaiting approval"
     },
     {
       "id": "data-130",
@@ -6271,8 +6436,13 @@
       "name": "Squinting Sunday",
       "kind": "game-candidate",
       "description": "Identify extreme close-up pictures",
-      "rules": null,
-      "prompt": null,
+      "rules": "Identify the object from a close-up image before the full image is revealed.",
+      "prompt": {
+        "type": "standalone text prompt",
+        "text": "Create ten object-identification rounds with matching close-up and full-image briefs, hints and answers.",
+        "state": "New draft — awaiting approval",
+        "source": "December 13 catalogue completion pass"
+      },
       "artwork": null,
       "demoImages": null,
       "demoVideo": null,
@@ -6300,7 +6470,8 @@
       "proposedGameThemes": [
         "What’s That Wednesday"
       ],
-      "proposedThemeAssignment": "assigned"
+      "proposedThemeAssignment": "assigned",
+      "rulesState": "New draft — awaiting approval"
     },
     {
       "id": "data-132",
@@ -6347,8 +6518,13 @@
       "name": "Sunday Brain Fry",
       "kind": "game-candidate",
       "description": "Tricky visual puzzles and riddles",
-      "rules": null,
-      "prompt": null,
+      "rules": "Solve the displayed puzzles before the announced deadline; reveal answers and explanations afterwards.",
+      "prompt": {
+        "type": "standalone text prompt",
+        "text": "Create a five-puzzle pack for Sunday Brain Fry using varied logic, visual and word puzzles. Include poster-ready questions and a separate checked answer key.",
+        "state": "New draft — awaiting approval",
+        "source": "December 13 catalogue completion pass"
+      },
       "artwork": null,
       "demoImages": null,
       "demoVideo": null,
@@ -6376,7 +6552,8 @@
       "proposedGameThemes": [
         "Friday Frenzy"
       ],
-      "proposedThemeAssignment": "assigned"
+      "proposedThemeAssignment": "assigned",
+      "rulesState": "New draft — awaiting approval"
     },
     {
       "id": "data-134",
@@ -7121,7 +7298,12 @@
       "kind": "game-candidate",
       "description": "Predict the ending of a scenario.",
       "rules": "Lock one prediction before reveal.",
-      "prompt": null,
+      "prompt": {
+        "type": "standalone text prompt",
+        "text": "Create ten fictional scenarios with three plausible endings and a hidden intended outcome. Label fictional scenarios clearly.",
+        "state": "New draft — awaiting approval",
+        "source": "December 13 catalogue completion pass"
+      },
       "artwork": null,
       "demoImages": null,
       "demoVideo": null,
@@ -7976,7 +8158,12 @@
       "kind": "game-candidate",
       "description": "Decode initials beside a number. Example: 4 S in a Y = four seasons in a year.",
       "rules": "Keep numbers and initials visible; hide expansions. Accept equivalent wording; reveal at deadline.",
-      "prompt": null,
+      "prompt": {
+        "type": "standalone text prompt",
+        "text": "Create twelve puzzles following this format: Decode initials beside a number. Example: 4 S in a Y = four seasons in a year.. Include difficulty progression, hints and checked solutions. Flag ambiguous alternatives.",
+        "state": "New draft — awaiting approval",
+        "source": "December 13 catalogue completion pass"
+      },
       "artwork": null,
       "demoImages": null,
       "demoVideo": null,
@@ -8051,7 +8238,12 @@
       "kind": "game-candidate",
       "description": "Complete a logical sequence. Example: 2, 6, 12, 20, ? = 30.",
       "rules": "Show sequence only; players submit next term. Prefer simple uniquely intended patterns; accept justified alternatives.",
-      "prompt": null,
+      "prompt": {
+        "type": "standalone text prompt",
+        "text": "Create twelve puzzles following this format: Complete a logical sequence. Example: 2, 6, 12, 20, ? = 30.. Include difficulty progression, hints and checked solutions. Flag ambiguous alternatives.",
+        "state": "New draft — awaiting approval",
+        "source": "December 13 catalogue completion pass"
+      },
       "artwork": null,
       "demoImages": null,
       "demoVideo": null,
@@ -8087,7 +8279,12 @@
       "kind": "game-candidate",
       "description": "Remove one letter and rearrange. Example: BREAD minus D = BEAR.",
       "rules": "Remove exactly one letter; use all remaining letters once. Accept valid dictionary words matching any clue.",
-      "prompt": null,
+      "prompt": {
+        "type": "standalone text prompt",
+        "text": "Create twelve puzzles following this format: Remove one letter and rearrange. Example: BREAD minus D = BEAR.. Include difficulty progression, hints and checked solutions. Flag ambiguous alternatives.",
+        "state": "New draft — awaiting approval",
+        "source": "December 13 catalogue completion pass"
+      },
       "artwork": null,
       "demoImages": null,
       "demoVideo": null,
@@ -8121,7 +8318,12 @@
       "kind": "game-candidate",
       "description": "Identify a title or phrase with vowels removed. Example: JRSSC PRK = Jurassic Park.",
       "rules": "Remove A E I O U only; retain Y. Players restore vowels and identify original; accept spelling variants.",
-      "prompt": null,
+      "prompt": {
+        "type": "standalone text prompt",
+        "text": "Create twelve puzzles following this format: Identify a title or phrase with vowels removed. Example: JRSSC PRK = Jurassic Park.. Include difficulty progression, hints and checked solutions. Flag ambiguous alternatives.",
+        "state": "New draft — awaiting approval",
+        "source": "December 13 catalogue completion pass"
+      },
       "artwork": null,
       "demoImages": null,
       "demoVideo": null,
@@ -8155,7 +8357,12 @@
       "kind": "game-candidate",
       "description": "Solve arithmetic and number puzzles. Example: 6 × 4 + 5 − 3 = 26.",
       "rules": "Use standard order of operations unless stated. Post question only; reveal answer and working later.",
-      "prompt": null,
+      "prompt": {
+        "type": "standalone text prompt",
+        "text": "Create twelve puzzles following this format: Solve arithmetic and number puzzles. Example: 6 × 4 + 5 − 3 = 26.. Include difficulty progression, hints and checked solutions. Flag ambiguous alternatives.",
+        "state": "New draft — awaiting approval",
+        "source": "December 13 catalogue completion pass"
+      },
       "artwork": null,
       "demoImages": null,
       "demoVideo": null,
