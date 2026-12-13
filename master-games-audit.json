@@ -3095,6 +3095,10 @@
         "source": "game-media-lab.html",
         "verification": "storage contents not checked",
         "match": "proposed alias"
+      },
+      "implementationReference": {
+        "page": "deal-or-no-deal-editions.html",
+        "verification": "repository page inspected; live gameplay not tested"
       }
     },
     {
@@ -3148,6 +3152,10 @@
         "source": "game-media-lab.html",
         "verification": "storage contents not checked",
         "match": "proposed alias"
+      },
+      "implementationReference": {
+        "page": "polo-game-host.html",
+        "verification": "repository page inspected; live gameplay not tested"
       }
     },
     {
@@ -3201,6 +3209,15 @@
         "source": "game-media-lab.html",
         "verification": "storage contents not checked",
         "match": "exact normalized name"
+      },
+      "implementationReference": {
+        "page": "wheel-of-misfortune.html",
+        "verification": "repository page inspected; live gameplay not tested"
+      },
+      "implementationNotes": {
+        "text": "Host-controlled spins. Timer alerts every two minutes; no automatic spins. Special spaces are removed after use, except Back in the Game remains until a player is returned. Elimination Power is a one-use ability; Taking You Out lets its eliminated holder choose another surviving player. Golden Pass protects against Taking You Out.",
+        "source": "wheel-of-misfortune.html",
+        "state": "partial operational guidance, not complete player rules"
       }
     },
     {
@@ -3254,6 +3271,15 @@
         "source": "game-media-lab.html",
         "verification": "storage contents not checked",
         "match": "exact normalized name"
+      },
+      "implementationReference": {
+        "page": "pineapple-fortunes.html",
+        "verification": "repository page inspected; live gameplay not tested"
+      },
+      "implementationNotes": {
+        "text": "Host reveals answers and manually awards points to players or teams, including steals.",
+        "source": "pineapple-fortunes.html",
+        "state": "partial operational guidance, not complete player rules"
       }
     },
     {
@@ -3308,6 +3334,10 @@
         "source": "game-media-lab.html",
         "verification": "storage contents not checked",
         "match": "exact normalized name"
+      },
+      "implementationReference": {
+        "page": "pineapple-catchphrase.html",
+        "verification": "repository page inspected; live gameplay not tested"
       }
     },
     {
@@ -3576,6 +3606,15 @@
         "source": "game-media-lab.html",
         "verification": "storage contents not checked",
         "match": "proposed alias"
+      },
+      "implementationReference": {
+        "page": "horse-race.html",
+        "verification": "repository page inspected; live gameplay not tested"
+      },
+      "implementationNotes": {
+        "text": "Host selects horses or enters custom names, assigns PinePal avatars manually or randomly, and exports completed races for the Racing Post; test races should not be published.",
+        "source": "horse-race.html",
+        "state": "partial operational guidance, not complete player rules"
       }
     },
     {
@@ -3678,6 +3717,10 @@
         "source": "game-media-lab.html",
         "verification": "storage contents not checked",
         "match": "exact normalized name"
+      },
+      "implementationReference": {
+        "page": "memory-game-host.html",
+        "verification": "repository page inspected; live gameplay not tested"
       }
     },
     {
@@ -6123,6 +6166,10 @@
         "source": "game-media-lab.html",
         "verification": "storage contents not checked",
         "match": "proposed alias"
+      },
+      "implementationReference": {
+        "page": "wordle-host.html",
+        "verification": "repository page inspected; live gameplay not tested"
       }
     },
     {
@@ -6178,6 +6225,15 @@
         "source": "game-media-lab.html",
         "verification": "storage contents not checked",
         "match": "proposed alias"
+      },
+      "implementationReference": {
+        "page": "word-ladder-host.html",
+        "verification": "repository page inspected; live gameplay not tested"
+      },
+      "implementationNotes": {
+        "text": "Host edits word fields and selects Build / reset puzzle.",
+        "source": "word-ladder-host.html",
+        "state": "partial operational guidance, not complete player rules"
       }
     },
     {
