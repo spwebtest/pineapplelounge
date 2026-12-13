@@ -786,8 +786,13 @@
       "name": "Flirt or Divert",
       "kind": "game-candidate",
       "description": "Rate chat-up lines using a 1–5 poll.",
-      "rules": null,
-      "prompt": null,
+      "rules": "Host posts a chat-up line. Members optionally rate it from 1 to 5; reveal the poll results.",
+      "prompt": {
+        "type": "standalone text prompt",
+        "text": "Write twelve playful, non-explicit chat-up lines for consenting adults, with a 1–5 rating poll.",
+        "state": "New draft — awaiting approval",
+        "source": "December 13 catalogue completion pass"
+      },
       "artwork": {
         "state": "storage files present",
         "slots": [
@@ -828,7 +833,8 @@
       "hostingOptions": [
         "Low maintenance"
       ],
-      "participationEvidence": null
+      "participationEvidence": null,
+      "rulesState": "New draft — awaiting approval"
     },
     {
       "id": "data-16",
@@ -1849,8 +1855,13 @@
       "name": "Say It Sunday",
       "kind": "game-candidate",
       "description": "Existing discussion format; not a priority for rotation.",
-      "rules": null,
-      "prompt": null,
+      "rules": "Host posts a discussion question. Members may answer or pass; no compulsory scoring.",
+      "prompt": {
+        "type": "standalone text prompt",
+        "text": "Create twelve friendly discussion starters with optional follow-up questions; avoid compulsory personal disclosure.",
+        "state": "New draft — awaiting approval",
+        "source": "December 13 catalogue completion pass"
+      },
       "artwork": null,
       "demoImages": null,
       "demoVideo": null,
@@ -1884,7 +1895,8 @@
       "proposedGameThemes": [
         "Mingle Monday"
       ],
-      "proposedThemeAssignment": "assigned"
+      "proposedThemeAssignment": "assigned",
+      "rulesState": "New draft — awaiting approval"
     },
     {
       "id": "data-37",
@@ -2392,8 +2404,13 @@
       "name": "The Closest Wins",
       "kind": "game-candidate",
       "description": "Closest numerical estimate wins.",
-      "rules": null,
-      "prompt": null,
+      "rules": "Submit a numerical estimate before the reveal. Closest absolute difference wins; equal distances tie.",
+      "prompt": {
+        "type": "standalone text prompt",
+        "text": "Create ten numerical estimation questions with units, verified answers or verification notes and a private answer key.",
+        "state": "New draft — awaiting approval",
+        "source": "December 13 catalogue completion pass"
+      },
       "artwork": {
         "state": "storage files present",
         "slots": [
@@ -2436,7 +2453,8 @@
       "proposedGameThemes": [
         "Teaser Tuesday"
       ],
-      "proposedThemeAssignment": "assigned"
+      "proposedThemeAssignment": "assigned",
+      "rulesState": "New draft — awaiting approval"
     },
     {
       "id": "data-50",
@@ -3467,8 +3485,13 @@
       "name": "The Flirt Factor",
       "kind": "game-candidate",
       "description": "Anonymous contestants answer flirty questions.",
-      "rules": null,
-      "prompt": null,
+      "rules": "Consenting contestants privately answer playful questions. Host shares anonymised responses; participants may pass. Agree selection and scoring before play.",
+      "prompt": {
+        "type": "standalone text prompt",
+        "text": "Create twelve light-hearted flirty questions for consenting adults, with optional pass and no identifying information.",
+        "state": "New draft — awaiting approval",
+        "source": "December 13 catalogue completion pass"
+      },
       "artwork": {
         "state": "storage files present",
         "slots": [
@@ -3505,7 +3528,8 @@
       "hostingOptions": [
         "Live hosted"
       ],
-      "participationEvidence": null
+      "participationEvidence": null,
+      "rulesState": "New draft — awaiting approval"
     },
     {
       "id": "data-70",
@@ -4231,8 +4255,13 @@
       "name": "Your Perfect Match",
       "kind": "game-candidate",
       "description": "Compare shared questionnaire answers to find highest similarity.",
-      "rules": null,
-      "prompt": null,
+      "rules": "Opt-in participants answer the same questionnaire. Compare shared answers to find the highest similarity; explain ties and obtain consent before publishing results.",
+      "prompt": {
+        "type": "standalone text prompt",
+        "text": "Create twelve light-hearted multiple-choice personality questions with consistent answer codes and a simple equal-weight similarity scoring guide. Avoid sensitive attributes.",
+        "state": "New draft — awaiting approval",
+        "source": "December 13 catalogue completion pass"
+      },
       "artwork": {
         "state": "storage files present",
         "slots": [
@@ -4269,15 +4298,21 @@
       "hostingOptions": [
         "Low maintenance"
       ],
-      "participationEvidence": null
+      "participationEvidence": null,
+      "rulesState": "New draft — awaiting approval"
     },
     {
       "id": "data-84",
       "name": "Sisters from Another Mister",
       "kind": "game-candidate",
       "description": "Find a female personality twin among consenting participants.",
-      "rules": null,
-      "prompt": null,
+      "rules": "Opt-in participants answer the same questionnaire. Compare shared answers to find the highest similarity; explain ties and obtain consent before publishing results.",
+      "prompt": {
+        "type": "standalone text prompt",
+        "text": "Create twelve light-hearted multiple-choice personality questions with consistent answer codes and a simple equal-weight similarity scoring guide. Avoid sensitive attributes.",
+        "state": "New draft — awaiting approval",
+        "source": "December 13 catalogue completion pass"
+      },
       "artwork": {
         "state": "storage files present",
         "slots": [
@@ -4314,15 +4349,21 @@
       "hostingOptions": [
         "Low maintenance"
       ],
-      "participationEvidence": null
+      "participationEvidence": null,
+      "rulesState": "New draft — awaiting approval"
     },
     {
       "id": "data-85",
       "name": "Brothers from Another Mother",
       "kind": "game-candidate",
       "description": "Find a male personality twin among consenting participants.",
-      "rules": null,
-      "prompt": null,
+      "rules": "Opt-in participants answer the same questionnaire. Compare shared answers to find the highest similarity; explain ties and obtain consent before publishing results.",
+      "prompt": {
+        "type": "standalone text prompt",
+        "text": "Create twelve light-hearted multiple-choice personality questions with consistent answer codes and a simple equal-weight similarity scoring guide. Avoid sensitive attributes.",
+        "state": "New draft — awaiting approval",
+        "source": "December 13 catalogue completion pass"
+      },
       "artwork": {
         "state": "storage files present",
         "slots": [
@@ -4359,15 +4400,21 @@
       "hostingOptions": [
         "Low maintenance"
       ],
-      "participationEvidence": null
+      "participationEvidence": null,
+      "rulesState": "New draft — awaiting approval"
     },
     {
       "id": "data-86",
       "name": "Opposites Attract",
       "kind": "game-candidate",
       "description": "Find contrasting questionnaire answers.",
-      "rules": null,
-      "prompt": null,
+      "rules": "Opt-in participants answer the same playful preference questions. Compare differences; reveal contrasting matches only with consent. Keep rivalry friendly.",
+      "prompt": {
+        "type": "standalone text prompt",
+        "text": "Create twelve harmless preference questions with consistent answer codes and a difference scoring guide; avoid sensitive traits or insulting labels.",
+        "state": "New draft — awaiting approval",
+        "source": "December 13 catalogue completion pass"
+      },
       "artwork": {
         "state": "storage files present",
         "slots": [
@@ -4404,15 +4451,21 @@
       "hostingOptions": [
         "Low maintenance"
       ],
-      "participationEvidence": null
+      "participationEvidence": null,
+      "rulesState": "New draft — awaiting approval"
     },
     {
       "id": "data-87",
       "name": "My Nemesis",
       "kind": "game-candidate",
       "description": "Compare consenting members’ playful opinions, tastes and preferences; reveal the biggest disagreements with a friendly avatar face-off and optional head-to-head challenge.",
-      "rules": null,
-      "prompt": null,
+      "rules": "Opt-in participants answer the same playful preference questions. Compare differences; reveal contrasting matches only with consent. Keep rivalry friendly.",
+      "prompt": {
+        "type": "standalone text prompt",
+        "text": "Create twelve harmless preference questions with consistent answer codes and a difference scoring guide; avoid sensitive traits or insulting labels.",
+        "state": "New draft — awaiting approval",
+        "source": "December 13 catalogue completion pass"
+      },
       "artwork": {
         "state": "storage files present",
         "slots": [
@@ -4449,7 +4502,8 @@
       "hostingOptions": [
         "Low maintenance"
       ],
-      "participationEvidence": null
+      "participationEvidence": null,
+      "rulesState": "New draft — awaiting approval"
     },
     {
       "id": "data-88",
@@ -4732,8 +4786,13 @@
       "name": "Majority Monday",
       "kind": "game-candidate",
       "description": "Guess the most popular survey answers",
-      "rules": null,
-      "prompt": null,
+      "rules": "Predict the most popular answer before the poll closes. Host reveals actual group results; ties share credit unless agreed otherwise.",
+      "prompt": {
+        "type": "standalone text prompt",
+        "text": "Create twelve group-friendly survey questions with four to six distinct poll options. Keep predictions separate from real results; do not invent survey statistics.",
+        "state": "New draft — awaiting approval",
+        "source": "December 13 catalogue completion pass"
+      },
       "artwork": null,
       "demoImages": null,
       "demoVideo": null,
@@ -4761,7 +4820,8 @@
       "proposedGameThemes": [
         "Showdown Saturday"
       ],
-      "proposedThemeAssignment": "assigned"
+      "proposedThemeAssignment": "assigned",
+      "rulesState": "New draft — awaiting approval"
     },
     {
       "id": "data-95",
@@ -5444,8 +5504,13 @@
       "name": "Think Like Them Thursday",
       "kind": "game-candidate",
       "description": "Predict popular answers to survey questions",
-      "rules": null,
-      "prompt": null,
+      "rules": "Predict the most popular answer before the poll closes. Host reveals actual group results; ties share credit unless agreed otherwise.",
+      "prompt": {
+        "type": "standalone text prompt",
+        "text": "Create twelve group-friendly survey questions with four to six distinct poll options. Keep predictions separate from real results; do not invent survey statistics.",
+        "state": "New draft — awaiting approval",
+        "source": "December 13 catalogue completion pass"
+      },
       "artwork": null,
       "demoImages": null,
       "demoVideo": null,
@@ -5473,7 +5538,8 @@
       "proposedGameThemes": [
         "Mingle Monday"
       ],
-      "proposedThemeAssignment": "assigned"
+      "proposedThemeAssignment": "assigned",
+      "rulesState": "New draft — awaiting approval"
     },
     {
       "id": "data-114",
@@ -5904,8 +5970,13 @@
       "name": "Sell It Saturday",
       "kind": "game-candidate",
       "description": "Ridiculous sales pitches",
-      "rules": null,
-      "prompt": null,
+      "rules": "Host supplies an unusual item. Players submit a funny sales pitch; host may run a vote after submissions close.",
+      "prompt": {
+        "type": "standalone text prompt",
+        "text": "Create ten absurd everyday products with a short sales-pitch challenge and optional judging criteria.",
+        "state": "New draft — awaiting approval",
+        "source": "December 13 catalogue completion pass"
+      },
       "artwork": {
         "state": "storage files present",
         "slots": [
@@ -5942,15 +6013,21 @@
       "proposedGameThemes": [
         "Sunday Roast"
       ],
-      "proposedThemeAssignment": "assigned"
+      "proposedThemeAssignment": "assigned",
+      "rulesState": "New draft — awaiting approval"
     },
     {
       "id": "data-126",
       "name": "Survey Says Saturday",
       "kind": "game-candidate",
       "description": "Guess the most popular survey answers",
-      "rules": null,
-      "prompt": null,
+      "rules": "Predict the most popular answer before the poll closes. Host reveals actual group results; ties share credit unless agreed otherwise.",
+      "prompt": {
+        "type": "standalone text prompt",
+        "text": "Create twelve group-friendly survey questions with four to six distinct poll options. Keep predictions separate from real results; do not invent survey statistics.",
+        "state": "New draft — awaiting approval",
+        "source": "December 13 catalogue completion pass"
+      },
       "artwork": null,
       "demoImages": null,
       "demoVideo": null,
@@ -5978,7 +6055,8 @@
       "proposedGameThemes": [
         "Showdown Saturday"
       ],
-      "proposedThemeAssignment": "assigned"
+      "proposedThemeAssignment": "assigned",
+      "rulesState": "New draft — awaiting approval"
     },
     {
       "id": "data-127",
@@ -6097,8 +6175,13 @@
       "name": "Survey Says Sunday",
       "kind": "game-candidate",
       "description": "Predict top survey answers",
-      "rules": null,
-      "prompt": null,
+      "rules": "Predict the most popular answer before the poll closes. Host reveals actual group results; ties share credit unless agreed otherwise.",
+      "prompt": {
+        "type": "standalone text prompt",
+        "text": "Create twelve group-friendly survey questions with four to six distinct poll options. Keep predictions separate from real results; do not invent survey statistics.",
+        "state": "New draft — awaiting approval",
+        "source": "December 13 catalogue completion pass"
+      },
       "artwork": null,
       "demoImages": null,
       "demoVideo": null,
@@ -6126,7 +6209,8 @@
       "proposedGameThemes": [
         "Showdown Saturday"
       ],
-      "proposedThemeAssignment": "assigned"
+      "proposedThemeAssignment": "assigned",
+      "rulesState": "New draft — awaiting approval"
     },
     {
       "id": "data-131",
@@ -6618,7 +6702,12 @@
       "kind": "game-candidate",
       "description": "Predict the most popular poll answer.",
       "rules": "Lock prediction before voting closes.",
-      "prompt": null,
+      "prompt": {
+        "type": "standalone text prompt",
+        "text": "Create twelve group-friendly survey questions with four to six distinct poll options. Keep predictions separate from real results; do not invent survey statistics.",
+        "state": "New draft — awaiting approval",
+        "source": "December 13 catalogue completion pass"
+      },
       "artwork": null,
       "demoImages": null,
       "demoVideo": null,
@@ -6654,7 +6743,12 @@
       "kind": "game-candidate",
       "description": "Rank five items revealed one at a time.",
       "rules": "No moving an item once placed.",
-      "prompt": null,
+      "prompt": {
+        "type": "standalone text prompt",
+        "text": "Create five blind-ranking rounds with five items per round and a reveal order. Reveal items individually and keep future items private.",
+        "state": "New draft — awaiting approval",
+        "source": "December 13 catalogue completion pass"
+      },
       "artwork": null,
       "demoImages": null,
       "demoVideo": null,
@@ -6759,7 +6853,12 @@
       "kind": "game-candidate",
       "description": "Guess a numerical answer.",
       "rules": "Closest guess wins; equal distances tie.",
-      "prompt": null,
+      "prompt": {
+        "type": "standalone text prompt",
+        "text": "Create ten numerical estimation questions with units, verified answers or verification notes and a private answer key.",
+        "state": "New draft — awaiting approval",
+        "source": "December 13 catalogue completion pass"
+      },
       "artwork": null,
       "demoImages": null,
       "demoVideo": null,
@@ -6792,7 +6891,12 @@
       "kind": "game-candidate",
       "description": "Estimate a price.",
       "rules": "Closest estimate wins.",
-      "prompt": null,
+      "prompt": {
+        "type": "standalone text prompt",
+        "text": "Create ten UK price estimation questions with product, pack size, currency, date and source or verification note. Do not invent current prices.",
+        "state": "New draft — awaiting approval",
+        "source": "December 13 catalogue completion pass"
+      },
       "artwork": null,
       "demoImages": null,
       "demoVideo": null,
@@ -6869,7 +6973,12 @@
       "kind": "game-candidate",
       "description": "Write a funny caption.",
       "rules": "Submit one caption; most votes wins.",
-      "prompt": null,
+      "prompt": {
+        "type": "standalone text prompt",
+        "text": "Create ten funny caption challenge image briefs with neutral subjects and no identifying private information. Do not supply the winning caption.",
+        "state": "New draft — awaiting approval",
+        "source": "December 13 catalogue completion pass"
+      },
       "artwork": null,
       "demoImages": null,
       "demoVideo": null,
@@ -7099,7 +7208,12 @@
       "kind": "game-candidate",
       "description": "Predict how the group will vote.",
       "rules": "Lock predictions before voting closes.",
-      "prompt": null,
+      "prompt": {
+        "type": "standalone text prompt",
+        "text": "Create twelve group-friendly survey questions with four to six distinct poll options. Keep predictions separate from real results; do not invent survey statistics.",
+        "state": "New draft — awaiting approval",
+        "source": "December 13 catalogue completion pass"
+      },
       "artwork": null,
       "demoImages": null,
       "demoVideo": null,
@@ -7441,7 +7555,12 @@
       "kind": "game-candidate",
       "description": "Convince others that an invented answer is correct.",
       "rules": "Vote before the truth is revealed.",
-      "prompt": null,
+      "prompt": {
+        "type": "standalone text prompt",
+        "text": "Create ten obscure trivia questions with a verified correct answer and space for player-invented bluffs. Reveal the truth only after voting.",
+        "state": "New draft — awaiting approval",
+        "source": "December 13 catalogue completion pass"
+      },
       "artwork": null,
       "demoImages": null,
       "demoVideo": null,
