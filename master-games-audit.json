@@ -80,7 +80,16 @@
       "description": "Same three formats using a consenting member’s photo or facts; collect reusable approved clues through Google Forms and reveal their gamer tag/avatar at the end.",
       "rules": null,
       "prompt": null,
-      "artwork": null,
+      "artwork": {
+        "state": "storage files present",
+        "slots": [
+          {
+            "game": "lock-in-mystery-member",
+            "cue": "thumbnail",
+            "files": 1
+          }
+        ]
+      },
       "demoImages": null,
       "demoVideo": null,
       "status": "Approved — awaiting trial",
@@ -336,7 +345,16 @@
       "description": "Reveal piano-note clues; batch releases or live host controls.",
       "rules": null,
       "prompt": null,
-      "artwork": null,
+      "artwork": {
+        "state": "storage files present",
+        "slots": [
+          {
+            "game": "the-missing-notes",
+            "cue": "thumbnail",
+            "files": 1
+          }
+        ]
+      },
       "demoImages": null,
       "demoVideo": null,
       "status": "Established / tested",
@@ -709,7 +727,16 @@
       "description": "Rate chat-up lines using a 1–5 poll.",
       "rules": null,
       "prompt": null,
-      "artwork": null,
+      "artwork": {
+        "state": "storage files present",
+        "slots": [
+          {
+            "game": "flirt-or-divert",
+            "cue": "thumbnail",
+            "files": 1
+          }
+        ]
+      },
       "demoImages": null,
       "demoVideo": null,
       "status": "Established / tested",
@@ -941,7 +968,16 @@
         "type": "parameterised existing generator",
         "url": "game-prompt-maker.html?game=Friday%20Fill%20in%20the%20Blank"
       },
-      "artwork": null,
+      "artwork": {
+        "state": "storage files present",
+        "slots": [
+          {
+            "game": "friday-fill-in-the-blank",
+            "cue": "thumbnail",
+            "files": 2
+          }
+        ]
+      },
       "demoImages": null,
       "demoVideo": null,
       "status": "Approved — awaiting trial",
@@ -1122,7 +1158,16 @@
       "description": "Unscramble words, names or titles.",
       "rules": null,
       "prompt": null,
-      "artwork": null,
+      "artwork": {
+        "state": "storage files present",
+        "slots": [
+          {
+            "game": "saturday-scramble",
+            "cue": "thumbnail",
+            "files": 1
+          }
+        ]
+      },
       "demoImages": null,
       "demoVideo": null,
       "status": "Approved — awaiting trial",
@@ -1167,7 +1212,16 @@
         "type": "parameterised existing generator",
         "url": "game-prompt-maker.html?game=Saturday%20Six"
       },
-      "artwork": null,
+      "artwork": {
+        "state": "storage files present",
+        "slots": [
+          {
+            "game": "saturday-six",
+            "cue": "thumbnail",
+            "files": 1
+          }
+        ]
+      },
       "demoImages": null,
       "demoVideo": null,
       "status": "Approved — awaiting trial",
@@ -1262,7 +1316,16 @@
         "type": "parameterised existing generator",
         "url": "game-prompt-maker.html?game=Saturday%20Scavenger%20Hunt"
       },
-      "artwork": null,
+      "artwork": {
+        "state": "storage files present",
+        "slots": [
+          {
+            "game": "saturday-scavenger-hunt",
+            "cue": "thumbnail",
+            "files": 1
+          }
+        ]
+      },
       "demoImages": null,
       "demoVideo": null,
       "status": "Approved — awaiting trial",
@@ -1309,7 +1372,16 @@
       "description": "Random allocation to competitors; no stakes or entry fee.",
       "rules": null,
       "prompt": null,
-      "artwork": null,
+      "artwork": {
+        "state": "storage files present",
+        "slots": [
+          {
+            "game": "saturday-sweepstake",
+            "cue": "thumbnail",
+            "files": 1
+          }
+        ]
+      },
       "demoImages": null,
       "demoVideo": null,
       "status": "Approved — awaiting trial",
@@ -1346,7 +1418,16 @@
       "description": "Rotating slot for existing live specials; not a separate ruleset.",
       "rules": null,
       "prompt": null,
-      "artwork": null,
+      "artwork": {
+        "state": "storage files present",
+        "slots": [
+          {
+            "game": "saturday-game-show",
+            "cue": "thumbnail",
+            "files": 1
+          }
+        ]
+      },
       "demoImages": null,
       "demoVideo": null,
       "status": "Approved — awaiting trial",
@@ -1425,7 +1506,16 @@
       "description": "Sunday edition of Wrong ’Un; original rules and effort to be confirmed.",
       "rules": null,
       "prompt": null,
-      "artwork": null,
+      "artwork": {
+        "state": "storage files present",
+        "slots": [
+          {
+            "game": "wrong-un-sunday",
+            "cue": "thumbnail",
+            "files": 1
+          }
+        ]
+      },
       "demoImages": null,
       "demoVideo": null,
       "status": "Approved — awaiting trial",
@@ -1468,7 +1558,16 @@
         "type": "parameterised existing generator",
         "url": "game-prompt-maker.html?game=Sunday%20Caption%20Club"
       },
-      "artwork": null,
+      "artwork": {
+        "state": "storage files present",
+        "slots": [
+          {
+            "game": "sunday-caption-club",
+            "cue": "thumbnail",
+            "files": 1
+          }
+        ]
+      },
       "demoImages": null,
       "demoVideo": null,
       "status": "Approved — awaiting trial",
@@ -1572,7 +1671,16 @@
         "type": "parameterised existing generator",
         "url": "game-prompt-maker.html?game=Sunday%20Swap"
       },
-      "artwork": null,
+      "artwork": {
+        "state": "storage files present",
+        "slots": [
+          {
+            "game": "sunday-swap",
+            "cue": "thumbnail",
+            "files": 1
+          }
+        ]
+      },
       "demoImages": null,
       "demoVideo": null,
       "status": "Approved — awaiting trial",
@@ -1626,7 +1734,16 @@
         "type": "parameterised existing generator",
         "url": "game-prompt-maker.html?game=Sunday%20Excuses"
       },
-      "artwork": null,
+      "artwork": {
+        "state": "storage files present",
+        "slots": [
+          {
+            "game": "sunday-excuses",
+            "cue": "thumbnail",
+            "files": 1
+          }
+        ]
+      },
       "demoImages": null,
       "demoVideo": null,
       "status": "Approved — awaiting trial",
@@ -1960,7 +2077,16 @@
         "type": "parameterised existing generator",
         "url": "game-prompt-maker.html?game=Rewind%20Friday"
       },
-      "artwork": null,
+      "artwork": {
+        "state": "storage files present",
+        "slots": [
+          {
+            "game": "rewind-friday",
+            "cue": "thumbnail",
+            "files": 1
+          }
+        ]
+      },
       "demoImages": null,
       "demoVideo": null,
       "status": "Approved — awaiting trial",
@@ -2207,7 +2333,16 @@
       "description": "Closest numerical estimate wins.",
       "rules": null,
       "prompt": null,
-      "artwork": null,
+      "artwork": {
+        "state": "storage files present",
+        "slots": [
+          {
+            "game": "the-closest-wins",
+            "cue": "thumbnail",
+            "files": 1
+          }
+        ]
+      },
       "demoImages": null,
       "demoVideo": null,
       "status": "Existing — status unconfirmed",
@@ -2254,7 +2389,16 @@
         "type": "parameterised existing generator",
         "url": "game-prompt-maker.html?game=Size%20Matters"
       },
-      "artwork": null,
+      "artwork": {
+        "state": "storage files present",
+        "slots": [
+          {
+            "game": "size-matters",
+            "cue": "thumbnail",
+            "files": 1
+          }
+        ]
+      },
       "demoImages": null,
       "demoVideo": null,
       "status": "Approved — awaiting trial",
@@ -2353,7 +2497,16 @@
       "description": "Find the link between clues.",
       "rules": null,
       "prompt": null,
-      "artwork": null,
+      "artwork": {
+        "state": "storage files present",
+        "slots": [
+          {
+            "game": "pineapple-connections",
+            "cue": "thumbnail",
+            "files": 1
+          }
+        ]
+      },
       "demoImages": null,
       "demoVideo": null,
       "status": "Existing — status unconfirmed",
@@ -2393,7 +2546,16 @@
       "description": "Identify an object from a close-up.",
       "rules": null,
       "prompt": null,
-      "artwork": null,
+      "artwork": {
+        "state": "storage files present",
+        "slots": [
+          {
+            "game": "zoom-in",
+            "cue": "thumbnail",
+            "files": 1
+          }
+        ]
+      },
       "demoImages": null,
       "demoVideo": null,
       "status": "Existing — status unconfirmed",
@@ -2513,7 +2675,16 @@
       "description": "Arrange items by stated criterion.",
       "rules": null,
       "prompt": null,
-      "artwork": null,
+      "artwork": {
+        "state": "storage files present",
+        "slots": [
+          {
+            "game": "put-it-in-order",
+            "cue": "thumbnail",
+            "files": 1
+          }
+        ]
+      },
       "demoImages": null,
       "demoVideo": null,
       "status": "Approved — awaiting trial",
@@ -2555,7 +2726,16 @@
       "description": "Vote real or ridiculous on a verified claim.",
       "rules": null,
       "prompt": null,
-      "artwork": null,
+      "artwork": {
+        "state": "storage files present",
+        "slots": [
+          {
+            "game": "real-or-ridiculous",
+            "cue": "thumbnail",
+            "files": 2
+          }
+        ]
+      },
       "demoImages": null,
       "demoVideo": null,
       "status": "Approved — awaiting trial",
@@ -2595,7 +2775,16 @@
       "description": "Existing comedy format; original rules and hosting effort need confirmation.",
       "rules": null,
       "prompt": null,
-      "artwork": null,
+      "artwork": {
+        "state": "storage files present",
+        "slots": [
+          {
+            "game": "wrong-un-what-a-wrong-un-wrong-un-monday",
+            "cue": "thumbnail",
+            "files": 1
+          }
+        ]
+      },
       "demoImages": null,
       "demoVideo": null,
       "status": "Existing — status unconfirmed",
@@ -2717,7 +2906,16 @@
       "description": "Standalone puzzles.",
       "rules": null,
       "prompt": null,
-      "artwork": null,
+      "artwork": {
+        "state": "storage files present",
+        "slots": [
+          {
+            "game": "pineapple-puzzles",
+            "cue": "thumbnail",
+            "files": 1
+          }
+        ]
+      },
       "demoImages": null,
       "demoVideo": null,
       "status": "Existing — status unconfirmed",
@@ -2759,7 +2957,16 @@
       "description": "Reveal picture squares; also a Mystery Monday variant.",
       "rules": null,
       "prompt": null,
-      "artwork": null,
+      "artwork": {
+        "state": "storage files present",
+        "slots": [
+          {
+            "game": "celebrity-guess-by-squares",
+            "cue": "thumbnail",
+            "files": 1
+          }
+        ]
+      },
       "demoImages": null,
       "demoVideo": null,
       "status": "Established / tested",
@@ -2801,7 +3008,16 @@
       "description": "Hosted banker and boxes game.",
       "rules": null,
       "prompt": null,
-      "artwork": null,
+      "artwork": {
+        "state": "storage files present",
+        "slots": [
+          {
+            "game": "deal-or-no-deal",
+            "cue": "thumbnail",
+            "files": 1
+          }
+        ]
+      },
       "demoImages": null,
       "demoVideo": null,
       "status": "Established / tested",
@@ -2845,7 +3061,16 @@
       "description": "Secret mint holders change each round; correct choices earn kisses, wrong choices eliminate immediately. Final two choose between Golden and Infected Polos; most kisses chooses first, random tie. [Host game](polo-game-host.html).",
       "rules": null,
       "prompt": null,
-      "artwork": null,
+      "artwork": {
+        "state": "storage files present",
+        "slots": [
+          {
+            "game": "the-polo-game-kiss-or-miss",
+            "cue": "thumbnail",
+            "files": 1
+          }
+        ]
+      },
       "demoImages": null,
       "demoVideo": null,
       "status": "Website prototype — testing",
@@ -2889,7 +3114,16 @@
       "description": "Elimination wheel with Golden Pass, Back in the Game and Taking You Out.",
       "rules": null,
       "prompt": null,
-      "artwork": null,
+      "artwork": {
+        "state": "storage files present",
+        "slots": [
+          {
+            "game": "wheel-of-misfortune",
+            "cue": "thumbnail",
+            "files": 1
+          }
+        ]
+      },
       "demoImages": null,
       "demoVideo": null,
       "status": "Established / tested",
@@ -2933,7 +3167,16 @@
       "description": "Family Fortunes-style host-controlled answers and public board.",
       "rules": null,
       "prompt": null,
-      "artwork": null,
+      "artwork": {
+        "state": "storage files present",
+        "slots": [
+          {
+            "game": "pineapple-fortunes",
+            "cue": "thumbnail",
+            "files": 1
+          }
+        ]
+      },
       "demoImages": null,
       "demoVideo": null,
       "status": "Established / tested",
@@ -2977,7 +3220,16 @@
       "description": "Picture and video guessing; website tested, group trial not confirmed. Normal 1, bonus 3, super 5 points. [Game](pineapple-catchphrase.html).",
       "rules": null,
       "prompt": null,
-      "artwork": null,
+      "artwork": {
+        "state": "storage files present",
+        "slots": [
+          {
+            "game": "pineapple-catchphrase",
+            "cue": "thumbnail",
+            "files": 1
+          }
+        ]
+      },
       "demoImages": null,
       "demoVideo": null,
       "status": "Established / tested",
@@ -3022,7 +3274,16 @@
       "description": "15 multiple-choice questions; wrong answer eliminates contestant.",
       "rules": null,
       "prompt": null,
-      "artwork": null,
+      "artwork": {
+        "state": "storage files present",
+        "slots": [
+          {
+            "game": "the-million-pound-question-ladder",
+            "cue": "thumbnail",
+            "files": 1
+          }
+        ]
+      },
       "demoImages": null,
       "demoVideo": null,
       "status": "Established / tested",
@@ -3060,7 +3321,16 @@
       "description": "Anonymous contestants answer flirty questions.",
       "rules": null,
       "prompt": null,
-      "artwork": null,
+      "artwork": {
+        "state": "storage files present",
+        "slots": [
+          {
+            "game": "the-flirt-factor",
+            "cue": "thumbnail",
+            "files": 1
+          }
+        ]
+      },
       "demoImages": null,
       "demoVideo": null,
       "status": "Established / tested",
@@ -3096,7 +3366,16 @@
       "description": "Couples compare answers.",
       "rules": null,
       "prompt": null,
-      "artwork": null,
+      "artwork": {
+        "state": "storage files present",
+        "slots": [
+          {
+            "game": "mr-mrs",
+            "cue": "thumbnail",
+            "files": 1
+          }
+        ]
+      },
       "demoImages": null,
       "demoVideo": null,
       "status": "Established / tested",
@@ -3172,7 +3451,16 @@
       "description": "Themed elimination special.",
       "rules": null,
       "prompt": null,
-      "artwork": null,
+      "artwork": {
+        "state": "storage files present",
+        "slots": [
+          {
+            "game": "squid-games",
+            "cue": "thumbnail",
+            "files": 1
+          }
+        ]
+      },
       "demoImages": null,
       "demoVideo": null,
       "status": "Existing — status unconfirmed",
@@ -3254,7 +3542,16 @@
       "description": "Volunteer-hosted session; low effort for regular organiser.",
       "rules": null,
       "prompt": null,
-      "artwork": null,
+      "artwork": {
+        "state": "storage files present",
+        "slots": [
+          {
+            "game": "member-takeover",
+            "cue": "thumbnail",
+            "files": 1
+          }
+        ]
+      },
       "demoImages": null,
       "demoVideo": null,
       "status": "Existing — status unconfirmed",
@@ -3290,7 +3587,16 @@
       "description": "Study a busy picture briefly, then answer questions about it; no looking back.",
       "rules": null,
       "prompt": null,
-      "artwork": null,
+      "artwork": {
+        "state": "storage files present",
+        "slots": [
+          {
+            "game": "memory-mayhem",
+            "cue": "thumbnail",
+            "files": 1
+          }
+        ]
+      },
       "demoImages": null,
       "demoVideo": null,
       "status": "Approved — awaiting trial",
@@ -3338,7 +3644,16 @@
       "description": "Compare two pictures and identify the missing objects.",
       "rules": null,
       "prompt": null,
-      "artwork": null,
+      "artwork": {
+        "state": "storage files present",
+        "slots": [
+          {
+            "game": "whats-missing",
+            "cue": "thumbnail",
+            "files": 1
+          }
+        ]
+      },
       "demoImages": null,
       "demoVideo": null,
       "status": "Approved — awaiting trial",
@@ -3386,7 +3701,16 @@
       "description": "Repeat the previous list and add an item; avoid scrolling back.",
       "rules": null,
       "prompt": null,
-      "artwork": null,
+      "artwork": {
+        "state": "storage files present",
+        "slots": [
+          {
+            "game": "memory-chain",
+            "cue": "thumbnail",
+            "files": 1
+          }
+        ]
+      },
       "demoImages": null,
       "demoVideo": null,
       "status": "Approved — awaiting trial",
@@ -3427,7 +3751,16 @@
       "description": "Work together on puzzles revealing digits or letters of a secret code.",
       "rules": null,
       "prompt": null,
-      "artwork": null,
+      "artwork": {
+        "state": "storage files present",
+        "slots": [
+          {
+            "game": "crack-the-code",
+            "cue": "thumbnail",
+            "files": 1
+          }
+        ]
+      },
       "demoImages": null,
       "demoVideo": null,
       "status": "Approved — awaiting trial",
@@ -3474,7 +3807,16 @@
       "description": "Match every item in two shuffled lists.",
       "rules": null,
       "prompt": null,
-      "artwork": null,
+      "artwork": {
+        "state": "storage files present",
+        "slots": [
+          {
+            "game": "double-trouble",
+            "cue": "thumbnail",
+            "files": 1
+          }
+        ]
+      },
       "demoImages": null,
       "demoVideo": null,
       "status": "Approved — awaiting trial",
@@ -3515,7 +3857,16 @@
       "description": "Avoid the announced word in normal chat and catch each other using it; no compulsory scores.",
       "rules": null,
       "prompt": null,
-      "artwork": null,
+      "artwork": {
+        "state": "storage files present",
+        "slots": [
+          {
+            "game": "the-forbidden-word",
+            "cue": "thumbnail",
+            "files": 1
+          }
+        ]
+      },
       "demoImages": null,
       "demoVideo": null,
       "status": "Approved — awaiting trial",
@@ -3644,7 +3995,16 @@
       "description": "Compare shared questionnaire answers to find highest similarity.",
       "rules": null,
       "prompt": null,
-      "artwork": null,
+      "artwork": {
+        "state": "storage files present",
+        "slots": [
+          {
+            "game": "your-perfect-match",
+            "cue": "thumbnail",
+            "files": 1
+          }
+        ]
+      },
       "demoImages": null,
       "demoVideo": null,
       "status": "Approved — awaiting trial",
@@ -3680,7 +4040,16 @@
       "description": "Find a female personality twin among consenting participants.",
       "rules": null,
       "prompt": null,
-      "artwork": null,
+      "artwork": {
+        "state": "storage files present",
+        "slots": [
+          {
+            "game": "sisters-from-another-mister",
+            "cue": "thumbnail",
+            "files": 1
+          }
+        ]
+      },
       "demoImages": null,
       "demoVideo": null,
       "status": "Approved — awaiting trial",
@@ -3716,7 +4085,16 @@
       "description": "Find a male personality twin among consenting participants.",
       "rules": null,
       "prompt": null,
-      "artwork": null,
+      "artwork": {
+        "state": "storage files present",
+        "slots": [
+          {
+            "game": "brothers-from-another-mother",
+            "cue": "thumbnail",
+            "files": 2
+          }
+        ]
+      },
       "demoImages": null,
       "demoVideo": null,
       "status": "Approved — awaiting trial",
@@ -3752,7 +4130,16 @@
       "description": "Find contrasting questionnaire answers.",
       "rules": null,
       "prompt": null,
-      "artwork": null,
+      "artwork": {
+        "state": "storage files present",
+        "slots": [
+          {
+            "game": "opposites-attract",
+            "cue": "thumbnail",
+            "files": 1
+          }
+        ]
+      },
       "demoImages": null,
       "demoVideo": null,
       "status": "Approved — awaiting trial",
@@ -3788,7 +4175,16 @@
       "description": "Compare consenting members’ playful opinions, tastes and preferences; reveal the biggest disagreements with a friendly avatar face-off and optional head-to-head challenge.",
       "rules": null,
       "prompt": null,
-      "artwork": null,
+      "artwork": {
+        "state": "storage files present",
+        "slots": [
+          {
+            "game": "my-nemesis",
+            "cue": "thumbnail",
+            "files": 1
+          }
+        ]
+      },
       "demoImages": null,
       "demoVideo": null,
       "status": "Approved — awaiting trial",
@@ -3937,7 +4333,16 @@
       "description": "Special fictional whodunnit featuring group members as characters",
       "rules": null,
       "prompt": null,
-      "artwork": null,
+      "artwork": {
+        "state": "storage files present",
+        "slots": [
+          {
+            "game": "murder-mystery",
+            "cue": "thumbnail",
+            "files": 1
+          }
+        ]
+      },
       "demoImages": null,
       "demoVideo": null,
       "status": "Historical idea — review",
@@ -3970,7 +4375,16 @@
       "description": "Funny mischievous choices and ridiculous responses",
       "rules": null,
       "prompt": null,
-      "artwork": null,
+      "artwork": {
+        "state": "storage files present",
+        "slots": [
+          {
+            "game": "wrong-un-monday",
+            "cue": "thumbnail",
+            "files": 1
+          }
+        ]
+      },
       "demoImages": null,
       "demoVideo": null,
       "status": "Historical idea — review",
@@ -4004,7 +4418,16 @@
       "description": "Wheel spins, surprise challenges and mini-games",
       "rules": null,
       "prompt": null,
-      "artwork": null,
+      "artwork": {
+        "state": "storage files present",
+        "slots": [
+          {
+            "game": "monday-mayhem",
+            "cue": "thumbnail",
+            "files": 1
+          }
+        ]
+      },
       "demoImages": null,
       "demoVideo": null,
       "status": "Historical idea — review",
@@ -4282,7 +4705,16 @@
       "description": "Choose between two options",
       "rules": null,
       "prompt": null,
-      "artwork": null,
+      "artwork": {
+        "state": "storage files present",
+        "slots": [
+          {
+            "game": "choo-choo-choose-tuesday",
+            "cue": "thumbnail",
+            "files": 2
+          }
+        ]
+      },
       "demoImages": null,
       "demoVideo": null,
       "status": "Historical idea — review",
@@ -4458,7 +4890,16 @@
       "description": "Creative activities and member contributions",
       "rules": null,
       "prompt": null,
-      "artwork": null,
+      "artwork": {
+        "state": "storage files present",
+        "slots": [
+          {
+            "game": "workshop-wednesday",
+            "cue": "thumbnail",
+            "files": 1
+          }
+        ]
+      },
       "demoImages": null,
       "demoVideo": null,
       "status": "Historical idea — review",
@@ -4490,7 +4931,16 @@
       "description": "A surprise game each week",
       "rules": null,
       "prompt": null,
-      "artwork": null,
+      "artwork": {
+        "state": "storage files present",
+        "slots": [
+          {
+            "game": "wildcard-wednesday",
+            "cue": "thumbnail",
+            "files": 1
+          }
+        ]
+      },
       "demoImages": null,
       "demoVideo": null,
       "status": "Historical idea — review",
@@ -4522,7 +4972,16 @@
       "description": "Spin for random games and challenges",
       "rules": null,
       "prompt": null,
-      "artwork": null,
+      "artwork": {
+        "state": "storage files present",
+        "slots": [
+          {
+            "game": "wheel-of-whatever-wednesday",
+            "cue": "thumbnail",
+            "files": 1
+          }
+        ]
+      },
       "demoImages": null,
       "demoVideo": null,
       "status": "Historical idea — review",
@@ -4834,7 +5293,16 @@
       "description": "Cheeky questions with a filth-or-innocence choice; created",
       "rules": null,
       "prompt": null,
-      "artwork": null,
+      "artwork": {
+        "state": "storage files present",
+        "slots": [
+          {
+            "game": "filth-or-innocent-friday",
+            "cue": "thumbnail",
+            "files": 1
+          }
+        ]
+      },
       "demoImages": null,
       "demoVideo": null,
       "status": "Historical idea — review",
@@ -4873,7 +5341,16 @@
         "type": "parameterised existing generator",
         "url": "game-prompt-maker.html?game=One%20Word%20Friday"
       },
-      "artwork": null,
+      "artwork": {
+        "state": "storage files present",
+        "slots": [
+          {
+            "game": "one-word-friday",
+            "cue": "thumbnail",
+            "files": 1
+          }
+        ]
+      },
       "demoImages": null,
       "demoVideo": null,
       "status": "Historical idea — review",
@@ -5088,7 +5565,16 @@
       "description": "Choose racers and watch a virtual race",
       "rules": null,
       "prompt": null,
-      "artwork": null,
+      "artwork": {
+        "state": "storage files present",
+        "slots": [
+          {
+            "game": "sweepstake-saturday",
+            "cue": "thumbnail",
+            "files": 1
+          }
+        ]
+      },
       "demoImages": null,
       "demoVideo": null,
       "status": "Historical idea — review",
@@ -5121,7 +5607,16 @@
       "description": "Ridiculous sales pitches",
       "rules": null,
       "prompt": null,
-      "artwork": null,
+      "artwork": {
+        "state": "storage files present",
+        "slots": [
+          {
+            "game": "sell-it-saturday",
+            "cue": "thumbnail",
+            "files": 1
+          }
+        ]
+      },
       "demoImages": null,
       "demoVideo": null,
       "status": "Historical idea — review",
@@ -5514,7 +6009,16 @@
       "rules": null,
       "prompt": null,
       "artwork": null,
-      "demoImages": null,
+      "demoImages": {
+        "state": "storage files present",
+        "slots": [
+          {
+            "game": "wordle",
+            "cue": "demo",
+            "files": 1
+          }
+        ]
+      },
       "demoVideo": null,
       "status": "Existing — status unconfirmed",
       "hosting": "Unconfirmed",
@@ -5559,7 +6063,16 @@
       "description": "Change one letter at a time to connect two words.",
       "rules": null,
       "prompt": null,
-      "artwork": null,
+      "artwork": {
+        "state": "storage files present",
+        "slots": [
+          {
+            "game": "word-ladder",
+            "cue": "thumbnail",
+            "files": 1
+          }
+        ]
+      },
       "demoImages": null,
       "demoVideo": null,
       "status": "Existing — status unconfirmed",
@@ -5940,7 +6453,16 @@
       "description": "Mark matching prompts on a grid.",
       "rules": "First valid line wins.",
       "prompt": null,
-      "artwork": null,
+      "artwork": {
+        "state": "storage files present",
+        "slots": [
+          {
+            "game": "pineapple-bingo",
+            "cue": "thumbnail",
+            "files": 1
+          }
+        ]
+      },
       "demoImages": null,
       "demoVideo": null,
       "status": null,
@@ -6302,7 +6824,16 @@
       "description": "Discover hidden opposing roles.",
       "rules": "Keep assigned roles secret.",
       "prompt": null,
-      "artwork": null,
+      "artwork": {
+        "state": "storage files present",
+        "slots": [
+          {
+            "game": "pineapple-traitors",
+            "cue": "thumbnail",
+            "files": 1
+          }
+        ]
+      },
       "demoImages": null,
       "demoVideo": null,
       "status": null,
@@ -6398,7 +6929,16 @@
       "description": "Complete a challenge and nominate the next player.",
       "rules": "Participation is voluntary.",
       "prompt": null,
-      "artwork": null,
+      "artwork": {
+        "state": "storage files present",
+        "slots": [
+          {
+            "game": "pass-the-pineapple",
+            "cue": "thumbnail",
+            "files": 2
+          }
+        ]
+      },
       "demoImages": null,
       "demoVideo": null,
       "status": null,
@@ -7429,6 +7969,448 @@
         "name": "Insult Generator"
       }
     ],
-    "verification": "repository slot inventory only; no live storage checks"
+    "verification": "repository slot inventory only; no live storage checks",
+    "liveAudit": {
+      "date": "2026-12-13",
+      "scope": "game-media thumbnail and demo slots; excludes daily theme artwork, Ecclesia, inbox, horses and umbrella artwork",
+      "slotCounts": [
+        {
+          "game": "brothers-from-another-mother",
+          "cue": "thumbnail",
+          "files": 2
+        },
+        {
+          "game": "celebrity-guess-by-squares",
+          "cue": "thumbnail",
+          "files": 1
+        },
+        {
+          "game": "choo-choo-choose-tuesday",
+          "cue": "thumbnail",
+          "files": 2
+        },
+        {
+          "game": "crack-the-code",
+          "cue": "thumbnail",
+          "files": 1
+        },
+        {
+          "game": "deal-or-no-deal",
+          "cue": "thumbnail",
+          "files": 1
+        },
+        {
+          "game": "double-trouble",
+          "cue": "thumbnail",
+          "files": 1
+        },
+        {
+          "game": "film-friday",
+          "cue": "thumbnail",
+          "files": 1
+        },
+        {
+          "game": "filth-or-innocent-friday",
+          "cue": "thumbnail",
+          "files": 1
+        },
+        {
+          "game": "find-the-lie-friday",
+          "cue": "thumbnail",
+          "files": 1
+        },
+        {
+          "game": "finish-line-friday",
+          "cue": "thumbnail",
+          "files": 2
+        },
+        {
+          "game": "flirt-or-divert",
+          "cue": "thumbnail",
+          "files": 1
+        },
+        {
+          "game": "friday-fill-in-the-blank",
+          "cue": "thumbnail",
+          "files": 2
+        },
+        {
+          "game": "lock-in-mystery-member",
+          "cue": "thumbnail",
+          "files": 1
+        },
+        {
+          "game": "lock-in-mystery-monday",
+          "cue": "thumbnail",
+          "files": 1
+        },
+        {
+          "game": "lock-in-scotty",
+          "cue": "thumbnail",
+          "files": 1
+        },
+        {
+          "game": "member-takeover",
+          "cue": "thumbnail",
+          "files": 1
+        },
+        {
+          "game": "memory-chain",
+          "cue": "thumbnail",
+          "files": 1
+        },
+        {
+          "game": "memory-mayhem",
+          "cue": "thumbnail",
+          "files": 1
+        },
+        {
+          "game": "mingle-monday",
+          "cue": "thumbnail",
+          "files": 1
+        },
+        {
+          "game": "monday-mayhem",
+          "cue": "thumbnail",
+          "files": 1
+        },
+        {
+          "game": "mr-mrs",
+          "cue": "thumbnail",
+          "files": 1
+        },
+        {
+          "game": "murder-mystery",
+          "cue": "thumbnail",
+          "files": 1
+        },
+        {
+          "game": "musical-monday",
+          "cue": "thumbnail",
+          "files": 1
+        },
+        {
+          "game": "my-nemesis",
+          "cue": "thumbnail",
+          "files": 1
+        },
+        {
+          "game": "one-word-friday",
+          "cue": "thumbnail",
+          "files": 1
+        },
+        {
+          "game": "opposites-attract",
+          "cue": "thumbnail",
+          "files": 1
+        },
+        {
+          "game": "pass-the-pineapple",
+          "cue": "thumbnail",
+          "files": 2
+        },
+        {
+          "game": "pineapple-bingo",
+          "cue": "thumbnail",
+          "files": 1
+        },
+        {
+          "game": "pineapple-catchphrase",
+          "cue": "thumbnail",
+          "files": 1
+        },
+        {
+          "game": "pineapple-connections",
+          "cue": "thumbnail",
+          "files": 1
+        },
+        {
+          "game": "pineapple-fortunes",
+          "cue": "thumbnail",
+          "files": 1
+        },
+        {
+          "game": "pineapple-puzzles",
+          "cue": "thumbnail",
+          "files": 1
+        },
+        {
+          "game": "pineapple-traitors",
+          "cue": "thumbnail",
+          "files": 1
+        },
+        {
+          "game": "polo-game",
+          "cue": "thumbnail",
+          "files": 1
+        },
+        {
+          "game": "put-it-in-order",
+          "cue": "thumbnail",
+          "files": 1
+        },
+        {
+          "game": "real-or-ridiculous",
+          "cue": "thumbnail",
+          "files": 2
+        },
+        {
+          "game": "rewind-friday",
+          "cue": "thumbnail",
+          "files": 1
+        },
+        {
+          "game": "saturday-game-show",
+          "cue": "thumbnail",
+          "files": 1
+        },
+        {
+          "game": "saturday-scavenger-hunt",
+          "cue": "thumbnail",
+          "files": 1
+        },
+        {
+          "game": "saturday-scramble",
+          "cue": "thumbnail",
+          "files": 1
+        },
+        {
+          "game": "saturday-six",
+          "cue": "thumbnail",
+          "files": 1
+        },
+        {
+          "game": "saturday-sweepstake",
+          "cue": "thumbnail",
+          "files": 1
+        },
+        {
+          "game": "screen-sunday",
+          "cue": "thumbnail",
+          "files": 1
+        },
+        {
+          "game": "sell-it-saturday",
+          "cue": "thumbnail",
+          "files": 1
+        },
+        {
+          "game": "showdown-saturday",
+          "cue": "thumbnail",
+          "files": 1
+        },
+        {
+          "game": "sisters-from-another-mister",
+          "cue": "thumbnail",
+          "files": 1
+        },
+        {
+          "game": "sitcom-saturday",
+          "cue": "thumbnail",
+          "files": 1
+        },
+        {
+          "game": "size-matters",
+          "cue": "thumbnail",
+          "files": 1
+        },
+        {
+          "game": "snap-it-saturday",
+          "cue": "thumbnail",
+          "files": 1
+        },
+        {
+          "game": "soapy-sunday",
+          "cue": "thumbnail",
+          "files": 1
+        },
+        {
+          "game": "soundtrack-saturday",
+          "cue": "thumbnail",
+          "files": 1
+        },
+        {
+          "game": "soundtrack-sunday",
+          "cue": "thumbnail",
+          "files": 1
+        },
+        {
+          "game": "squid-games",
+          "cue": "thumbnail",
+          "files": 1
+        },
+        {
+          "game": "sunday-caption-club",
+          "cue": "thumbnail",
+          "files": 1
+        },
+        {
+          "game": "sunday-excuses",
+          "cue": "thumbnail",
+          "files": 1
+        },
+        {
+          "game": "sunday-roast",
+          "cue": "thumbnail",
+          "files": 1
+        },
+        {
+          "game": "sunday-storytime",
+          "cue": "thumbnail",
+          "files": 1
+        },
+        {
+          "game": "sunday-swap",
+          "cue": "thumbnail",
+          "files": 1
+        },
+        {
+          "game": "sweepstake-saturday",
+          "cue": "thumbnail",
+          "files": 1
+        },
+        {
+          "game": "teaser-tuesday",
+          "cue": "thumbnail",
+          "files": 1
+        },
+        {
+          "game": "telly-tuesday",
+          "cue": "thumbnail",
+          "files": 1
+        },
+        {
+          "game": "thank-gif-its-friday",
+          "cue": "thumbnail",
+          "files": 1
+        },
+        {
+          "game": "the-closest-wins",
+          "cue": "thumbnail",
+          "files": 1
+        },
+        {
+          "game": "the-flirt-factor",
+          "cue": "thumbnail",
+          "files": 1
+        },
+        {
+          "game": "the-forbidden-word",
+          "cue": "thumbnail",
+          "files": 1
+        },
+        {
+          "game": "the-million-pound-question-ladder",
+          "cue": "thumbnail",
+          "files": 1
+        },
+        {
+          "game": "the-missing-notes",
+          "cue": "thumbnail",
+          "files": 1
+        },
+        {
+          "game": "the-polo-game-kiss-or-miss",
+          "cue": "thumbnail",
+          "files": 1
+        },
+        {
+          "game": "throwback-thursday",
+          "cue": "thumbnail",
+          "files": 1
+        },
+        {
+          "game": "transformation-thursday",
+          "cue": "thumbnail",
+          "files": 1
+        },
+        {
+          "game": "tunes-tuesday",
+          "cue": "thumbnail",
+          "files": 1
+        },
+        {
+          "game": "whats-missing",
+          "cue": "thumbnail",
+          "files": 1
+        },
+        {
+          "game": "whats-that-wednesday",
+          "cue": "thumbnail",
+          "files": 1
+        },
+        {
+          "game": "wheel-of-misfortune",
+          "cue": "thumbnail",
+          "files": 1
+        },
+        {
+          "game": "wheel-of-whatever-wednesday",
+          "cue": "thumbnail",
+          "files": 1
+        },
+        {
+          "game": "wheres-scotty-hot-cold",
+          "cue": "thumbnail",
+          "files": 1
+        },
+        {
+          "game": "wheres-scotty-wednesday",
+          "cue": "thumbnail",
+          "files": 1
+        },
+        {
+          "game": "wildcard-wednesday",
+          "cue": "thumbnail",
+          "files": 1
+        },
+        {
+          "game": "word-ladder",
+          "cue": "thumbnail",
+          "files": 1
+        },
+        {
+          "game": "word-play-wednesday",
+          "cue": "thumbnail",
+          "files": 2
+        },
+        {
+          "game": "wordle",
+          "cue": "demo",
+          "files": 1
+        },
+        {
+          "game": "workshop-wednesday",
+          "cue": "thumbnail",
+          "files": 1
+        },
+        {
+          "game": "wrong-un-monday",
+          "cue": "thumbnail",
+          "files": 1
+        },
+        {
+          "game": "wrong-un-sunday",
+          "cue": "thumbnail",
+          "files": 1
+        },
+        {
+          "game": "wrong-un-what-a-wrong-un-wrong-un-monday",
+          "cue": "thumbnail",
+          "files": 1
+        },
+        {
+          "game": "your-perfect-match",
+          "cue": "thumbnail",
+          "files": 1
+        },
+        {
+          "game": "zoom-in",
+          "cue": "thumbnail",
+          "files": 1
+        }
+      ],
+      "verification": "file existence only; visual content and unmatched aliases not verified"
+    }
   }
 }
