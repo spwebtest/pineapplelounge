@@ -111,7 +111,13 @@
       "hostingOptions": [
         "Low maintenance"
       ],
-      "participationEvidence": null
+      "participationEvidence": null,
+      "mediaReference": {
+        "id": "lock-in-mystery-member",
+        "source": "game-media-lab.html",
+        "verification": "storage contents not checked",
+        "match": "exact normalized name"
+      }
     },
     {
       "id": "data-2",
@@ -363,7 +369,13 @@
         "Low maintenance",
         "Live hosted"
       ],
-      "participationEvidence": null
+      "participationEvidence": null,
+      "mediaReference": {
+        "id": "the-missing-notes",
+        "source": "game-media-lab.html",
+        "verification": "storage contents not checked",
+        "match": "exact normalized name"
+      }
     },
     {
       "id": "data-8",
@@ -443,7 +455,13 @@
       "hostingOptions": [
         "Live hosted"
       ],
-      "participationEvidence": null
+      "participationEvidence": null,
+      "mediaReference": {
+        "id": "wheres-scotty-hot-cold",
+        "source": "game-media-lab.html",
+        "verification": "storage contents not checked",
+        "match": "proposed alias"
+      }
     },
     {
       "id": "data-10",
@@ -483,7 +501,13 @@
       "hostingOptions": [
         "Low maintenance"
       ],
-      "participationEvidence": null
+      "participationEvidence": null,
+      "mediaReference": {
+        "id": "lock-in-scotty",
+        "source": "game-media-lab.html",
+        "verification": "storage contents not checked",
+        "match": "proposed alias"
+      }
     },
     {
       "id": "data-11",
@@ -617,7 +641,13 @@
       "hostingOptions": [
         "Low maintenance"
       ],
-      "participationEvidence": null
+      "participationEvidence": null,
+      "mediaReference": {
+        "id": "roll-the-dice",
+        "source": "game-media-lab.html",
+        "verification": "storage contents not checked",
+        "match": "proposed alias"
+      }
     },
     {
       "id": "data-14",
@@ -2631,7 +2661,13 @@
       "hostingOptions": [
         "Low maintenance"
       ],
-      "participationEvidence": null
+      "participationEvidence": null,
+      "mediaReference": {
+        "id": "who-am-i",
+        "source": "game-media-lab.html",
+        "verification": "storage contents not checked",
+        "match": "exact normalized name"
+      }
     },
     {
       "id": "data-60",
@@ -2793,7 +2829,13 @@
       "hostingOptions": [
         "Live hosted"
       ],
-      "participationEvidence": null
+      "participationEvidence": null,
+      "mediaReference": {
+        "id": "deal-or-no-deal",
+        "source": "game-media-lab.html",
+        "verification": "storage contents not checked",
+        "match": "proposed alias"
+      }
     },
     {
       "id": "data-64",
@@ -2831,7 +2873,13 @@
       "hostingOptions": [
         "Live hosted"
       ],
-      "participationEvidence": null
+      "participationEvidence": null,
+      "mediaReference": {
+        "id": "polo-game",
+        "source": "game-media-lab.html",
+        "verification": "storage contents not checked",
+        "match": "proposed alias"
+      }
     },
     {
       "id": "data-65",
@@ -2869,7 +2917,13 @@
       "hostingOptions": [
         "Live hosted"
       ],
-      "participationEvidence": null
+      "participationEvidence": null,
+      "mediaReference": {
+        "id": "wheel-of-misfortune",
+        "source": "game-media-lab.html",
+        "verification": "storage contents not checked",
+        "match": "exact normalized name"
+      }
     },
     {
       "id": "data-66",
@@ -2907,7 +2961,13 @@
       "hostingOptions": [
         "Live hosted"
       ],
-      "participationEvidence": null
+      "participationEvidence": null,
+      "mediaReference": {
+        "id": "pineapple-fortunes",
+        "source": "game-media-lab.html",
+        "verification": "storage contents not checked",
+        "match": "exact normalized name"
+      }
     },
     {
       "id": "data-67",
@@ -2946,7 +3006,13 @@
       "hostingOptions": [
         "Live hosted"
       ],
-      "participationEvidence": null
+      "participationEvidence": null,
+      "mediaReference": {
+        "id": "pineapple-catchphrase",
+        "source": "game-media-lab.html",
+        "verification": "storage contents not checked",
+        "match": "exact normalized name"
+      }
     },
     {
       "id": "data-68",
@@ -3172,7 +3238,13 @@
       "hostingOptions": [
         "Live hosted"
       ],
-      "participationEvidence": null
+      "participationEvidence": null,
+      "mediaReference": {
+        "id": "horse-race",
+        "source": "game-media-lab.html",
+        "verification": "storage contents not checked",
+        "match": "proposed alias"
+      }
     },
     {
       "id": "data-74",
@@ -3250,7 +3322,13 @@
       "hostingOptions": [
         "Low maintenance"
       ],
-      "participationEvidence": null
+      "participationEvidence": null,
+      "mediaReference": {
+        "id": "memory-mayhem",
+        "source": "game-media-lab.html",
+        "verification": "storage contents not checked",
+        "match": "exact normalized name"
+      }
     },
     {
       "id": "data-76",
@@ -3292,7 +3370,13 @@
       "hostingOptions": [
         "Low maintenance"
       ],
-      "participationEvidence": null
+      "participationEvidence": null,
+      "mediaReference": {
+        "id": "whats-missing",
+        "source": "game-media-lab.html",
+        "verification": "storage contents not checked",
+        "match": "exact normalized name"
+      }
     },
     {
       "id": "data-77",
@@ -3374,7 +3458,13 @@
       "hostingOptions": [
         "Low maintenance"
       ],
-      "participationEvidence": null
+      "participationEvidence": null,
+      "mediaReference": {
+        "id": "code-cracker",
+        "source": "game-media-lab.html",
+        "verification": "storage contents not checked",
+        "match": "proposed alias"
+      }
     },
     {
       "id": "data-79",
@@ -3538,7 +3628,13 @@
       "hostingOptions": [
         "Low maintenance"
       ],
-      "participationEvidence": null
+      "participationEvidence": null,
+      "mediaReference": {
+        "id": "lock-in-movie",
+        "source": "game-media-lab.html",
+        "verification": "storage contents not checked",
+        "match": "proposed alias"
+      }
     },
     {
       "id": "data-83",
@@ -3754,7 +3850,13 @@
       "classificationSource": "admin.html existing mappings",
       "hostingCategory": null,
       "hostingOptions": null,
-      "participationEvidence": null
+      "participationEvidence": null,
+      "mediaReference": {
+        "id": "lock-in-celebrity",
+        "source": "game-media-lab.html",
+        "verification": "storage contents not checked",
+        "match": "proposed alias"
+      }
     },
     {
       "id": "data-89",
@@ -5441,7 +5543,13 @@
       "hostingOptions": [
         "Low maintenance"
       ],
-      "participationEvidence": null
+      "participationEvidence": null,
+      "mediaReference": {
+        "id": "wordle",
+        "source": "game-media-lab.html",
+        "verification": "storage contents not checked",
+        "match": "proposed alias"
+      }
     },
     {
       "id": "data-137",
@@ -5481,7 +5589,13 @@
       "hostingOptions": [
         "Low maintenance"
       ],
-      "participationEvidence": null
+      "participationEvidence": null,
+      "mediaReference": {
+        "id": "word-ladder",
+        "source": "game-media-lab.html",
+        "verification": "storage contents not checked",
+        "match": "proposed alias"
+      }
     },
     {
       "id": "data-138",
@@ -5522,7 +5636,13 @@
       "hostingOptions": [
         "Low maintenance"
       ],
-      "participationEvidence": null
+      "participationEvidence": null,
+      "mediaReference": {
+        "id": "word-scramble",
+        "source": "game-media-lab.html",
+        "verification": "storage contents not checked",
+        "match": "exact normalized name"
+      }
     },
     {
       "id": "data-139",
@@ -5563,7 +5683,13 @@
       "hostingOptions": [
         "Low maintenance"
       ],
-      "participationEvidence": null
+      "participationEvidence": null,
+      "mediaReference": {
+        "id": "missing-letters",
+        "source": "game-media-lab.html",
+        "verification": "storage contents not checked",
+        "match": "exact normalized name"
+      }
     },
     {
       "id": "ideas-0",
@@ -7157,5 +7283,151 @@
       ],
       "note": "Related lock-in mechanics; separate subject and rules."
     }
-  ]
+  ],
+  "mediaInventory": {
+    "source": "game-media-lab.html",
+    "registeredSlots": [
+      {
+        "id": "lock-in-mystery-monday",
+        "name": "Mystery Monday"
+      },
+      {
+        "id": "lock-in-mystery-member",
+        "name": "Mystery Member"
+      },
+      {
+        "id": "lock-in-movie",
+        "name": "Guess the Movie"
+      },
+      {
+        "id": "lock-in-song",
+        "name": "Guess the Song"
+      },
+      {
+        "id": "lock-in-celebrity",
+        "name": "Guess the Celebrity"
+      },
+      {
+        "id": "lock-in-scotty",
+        "name": "Where’s Scotty?"
+      },
+      {
+        "id": "lock-in-custom",
+        "name": "Custom Lock-In"
+      },
+      {
+        "id": "word-scramble",
+        "name": "Word Scramble"
+      },
+      {
+        "id": "missing-letters",
+        "name": "Missing Letters"
+      },
+      {
+        "id": "word-ladder",
+        "name": "Word Play Ladder"
+      },
+      {
+        "id": "wordle",
+        "name": "Wordle – Guess the Word"
+      },
+      {
+        "id": "memory-mayhem",
+        "name": "Memory Mayhem"
+      },
+      {
+        "id": "whats-missing",
+        "name": "What’s Missing?"
+      },
+      {
+        "id": "spot-the-difference",
+        "name": "Spot the Difference"
+      },
+      {
+        "id": "code-cracker",
+        "name": "Code Cracker"
+      },
+      {
+        "id": "wheres-scotty-hot-cold",
+        "name": "Where’s Scotty – Hot & Cold"
+      },
+      {
+        "id": "who-am-i",
+        "name": "Who Am I?"
+      },
+      {
+        "id": "wheel-of-misfortune",
+        "name": "Wheel of Misfortune"
+      },
+      {
+        "id": "deal-or-no-deal",
+        "name": "Deal or No Deal Classic"
+      },
+      {
+        "id": "deal-or-no-deal-chaos",
+        "name": "Deal or No Deal Chaos"
+      },
+      {
+        "id": "deal-or-no-deal-battle",
+        "name": "Deal or No Deal Battle"
+      },
+      {
+        "id": "noel-or-no-noel",
+        "name": "Noel or No Noel Classic"
+      },
+      {
+        "id": "noel-or-no-noel-chaos",
+        "name": "Noel or No Noel Chaos"
+      },
+      {
+        "id": "pineapple-fortunes",
+        "name": "Pineapple Fortunes"
+      },
+      {
+        "id": "pineapple-catchphrase",
+        "name": "Pineapple Catchphrase"
+      },
+      {
+        "id": "the-missing-notes",
+        "name": "The Missing Notes"
+      },
+      {
+        "id": "polo-game",
+        "name": "Polo – Kiss or Miss"
+      },
+      {
+        "id": "versus-game",
+        "name": "Versus Battle"
+      },
+      {
+        "id": "horse-race",
+        "name": "Horse Racing"
+      },
+      {
+        "id": "thank-gif-its-friday",
+        "name": "Thank GIF It’s Friday"
+      },
+      {
+        "id": "roll-the-dice",
+        "name": "Roll the Dice"
+      },
+      {
+        "id": "transformation-thursday",
+        "name": "Transformation Thursday"
+      },
+      {
+        "id": "pineapple-match",
+        "name": "Pineapple Match"
+      },
+      {
+        "id": "pineapple-wheel",
+        "name": "Pineapple Wheel"
+      },
+      {
+        "id": "insult-generator",
+        "name": "Insult Generator"
+      }
+    ],
+    "verification": "repository slot inventory only; no live storage checks"
+  }
 }
