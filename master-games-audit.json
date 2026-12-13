@@ -4447,8 +4447,8 @@
       "id": "data-75",
       "name": "Memory Mayhem",
       "kind": "game-candidate",
-      "description": "Study a busy picture briefly, then answer questions about it; no looking back.",
-      "rules": "Study the picture for the host's chosen time. Once hidden, answer questions from memory without looking back. Reveal answers afterwards.",
+      "description": "Memorise a set of objects, then recall as many as possible when all are hidden.",
+      "rules": "Study the objects for the chosen viewing time. Once all are hidden, name as many as possible without looking back. Reveal the original objects afterwards.",
       "prompt": {
         "type": "standalone text prompt",
         "text": "Create five memory rounds with eight distinct objects, a suggested 15-second viewing time, image layout brief and five questions with private answers.",
@@ -4469,7 +4469,7 @@
       "demoVideo": null,
       "status": "Approved — awaiting trial",
       "hosting": "🟡 Low maintenance",
-      "engineNotes": null,
+      "engineNotes": "Memory shared engine: design approved 13 December 2026; separate live test outstanding.",
       "gameThemes": [
         "What’s That Wednesday",
         "Friday Frenzy"
@@ -4534,8 +4534,8 @@
       "id": "data-76",
       "name": "What’s Missing?",
       "kind": "game-candidate",
-      "description": "Compare two pictures and identify the missing objects.",
-      "rules": "Study the first picture, then identify what has disappeared from the second picture without looking back. Reveal the missing items after guesses.",
+      "description": "Identify which objects disappear from a previously displayed set.",
+      "rules": "Memorise the original objects, then identify which have disappeared from the second display. Reveal missing objects after guesses.",
       "prompt": {
         "type": "standalone text prompt",
         "text": "Create five paired-image puzzle briefs with eight objects, two removed objects, identical remaining layout and private answer key.",
@@ -4556,7 +4556,7 @@
       "demoVideo": null,
       "status": "Approved — awaiting trial",
       "hosting": "🟡 Low maintenance",
-      "engineNotes": null,
+      "engineNotes": "Memory shared engine: Scott confirmed live test working 13 December 2026.",
       "gameThemes": [
         "What’s That Wednesday",
         "Friday Frenzy"
