@@ -8480,6 +8480,45 @@
         }
       ],
       "verification": "file existence only; visual content and unmatched aliases not verified"
+    },
+    "inboxAudit": {
+      "files": 128,
+      "distinct_hashes": 113,
+      "unhashed": 0,
+      "state": "unassigned or previously assigned copies; visual review required",
+      "excludedFromCompletion": true
+    },
+    "videoAudit": {
+      "files": 6,
+      "slots": [
+        {
+          "game": "deal-or-no-deal",
+          "cue": "intro",
+          "files": 1
+        },
+        {
+          "game": "horse-race",
+          "cue": "course-video-park",
+          "files": 1
+        },
+        {
+          "game": "horse-race",
+          "cue": "intro",
+          "files": 1
+        },
+        {
+          "game": "noel-or-no-noel",
+          "cue": "intro",
+          "files": 1
+        },
+        {
+          "game": "wheel-of-misfortune",
+          "cue": "intro",
+          "files": 2
+        }
+      ],
+      "demoVideosLocated": 0,
+      "scope": "game-media mp4 mov webm excluding inbox daily themes umbrella inbox and horses; no visual verification"
     }
   }
 }
