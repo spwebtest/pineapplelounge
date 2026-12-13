@@ -20,27 +20,90 @@
     },
     {
       "name": "Memory",
-      "route": "memory-game-host.html"
+      "route": "memory-game-host.html",
+      "sourceCheck": {
+        "path": "memory-game-host.html",
+        "sha": "0895b9981f0c20f4fe038d913a139b0ce61b0cbc",
+        "scripts": [
+          "game-media-storage.js?v=67",
+          "prepared-game-library.js?v=20261212coral2",
+          "https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js",
+          "presentation-share.js?v=demo2"
+        ],
+        "state": "Source page retrieved; runtime not tested"
+      }
     },
     {
       "name": "Puzzle",
-      "route": "screenshot-game-host.html"
+      "route": "screenshot-game-host.html",
+      "sourceCheck": {
+        "path": "screenshot-game-host.html",
+        "sha": "5a24ad79c8b60fe256a4074ebbb7daf899c3218f",
+        "scripts": [
+          "game-media-storage.js?v=demo1",
+          "emoji-library.js?v=1",
+          "https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js",
+          "presentation-share.js?v=demo2"
+        ],
+        "state": "Source page retrieved; runtime not tested"
+      }
     },
     {
       "name": "Square Reveal",
-      "route": "square-reveal-host.html"
+      "route": "square-reveal-host.html",
+      "sourceCheck": {
+        "path": "square-reveal-host.html",
+        "sha": "be22f5de4a7bae3a3ebbe0ee5d698deed33f2cd0",
+        "scripts": [
+          "game-media-storage.js?v=67",
+          "prepared-game-library.js?v=3",
+          "https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js",
+          "presentation-share.js?v=demo2"
+        ],
+        "state": "Source page retrieved; runtime not tested"
+      }
     },
     {
       "name": "Hot and Cold",
-      "route": "wheres-scotty-hot-cold.html"
+      "route": "wheres-scotty-hot-cold.html",
+      "sourceCheck": {
+        "path": "wheres-scotty-hot-cold.html",
+        "sha": "c6a32836edae429d436e9ab2e03aa5178c47fa89",
+        "scripts": [
+          "game-media-storage.js?v=20261206-5"
+        ],
+        "state": "Source page retrieved; runtime not tested"
+      }
     },
     {
       "name": "Code Cracker",
-      "route": "code-cracker-host.html"
+      "route": "code-cracker-host.html",
+      "sourceCheck": {
+        "path": "code-cracker-host.html",
+        "sha": "8a4768961e3d75c768392f0b5bb8fd5d7ea5b316",
+        "scripts": [
+          "game-media-storage.js?v=demo1",
+          "prepared-game-library.js?v=2",
+          "https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js",
+          "presentation-share.js?v=demo2"
+        ],
+        "state": "Source page retrieved; runtime not tested"
+      }
     },
     {
       "name": "Missing Notes",
-      "route": "the-missing-notes.html"
+      "route": "the-missing-notes.html",
+      "sourceCheck": {
+        "path": "the-missing-notes.html",
+        "sha": "50542d614c6d49d61850fac33a0cc0d6727f945f",
+        "scripts": [
+          "missing-notes-audio.js?v=1",
+          "game-media-storage.js?v=20261206-4",
+          "https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js",
+          "presentation-share.js?v=2"
+        ],
+        "state": "Source page retrieved; runtime not tested"
+      }
     },
     {
       "name": "Deal or No Deal Classic",
@@ -140,5 +203,12 @@
     "library": "Retain central prepared library; filter by game type from tiles",
     "rename": "Open Host → Play Game"
   },
-  "limitations": "Main linked pages inspected; not exhaustive repository inventory or runtime test. No routes or saved games changed. Logical engines are proposed groupings, not verified independent code modules."
+  "limitations": "Main linked pages inspected; not exhaustive repository inventory or runtime test. No routes or saved games changed. Logical engines are proposed groupings, not verified independent code modules.",
+  "futureProposals": [
+    {
+      "name": "Deal or No Deal standardisation",
+      "state": "Deferred at user request",
+      "scope": "Consistent presentation and controls across five editions; preserve unique rules and saved games. No consolidation now."
+    }
+  ]
 }
