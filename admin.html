@@ -33,8 +33,9 @@ const panel=document.getElementById('advancedGameFilters'),grid=document.getElem
 if(!panel||!grid||!nav||panel.dataset.compact)return;
 panel.dataset.compact='yes';panel.open=true;
 const body=grid.closest('.hub-body'),index=document.getElementById('masterIndexFilters');
+nav.after(panel);
 const group=(name)=>{const d=document.createElement('details');d.className='filter-group';d.open=true;const h=document.createElement('summary');h.textContent=name;d.append(h);panel.append(d);return d};
-const type=group('Game type & audience'),format=group('Round structure'),hosting=group('Hosting'),schedule=group('Schedule'),content=group('Content & themes'),duration=group('Duration'),status=group('Status & availability');
+const status=group('Status & availability'),schedule=group('Schedule'),content=group('Content & themes'),format=group('Round structure'),hosting=group('Hosting'),duration=group('Duration'),type=group('Game type & audience');
 const moreNav=document.createElement('div');moreNav.className='simple-game-nav';type.append(moreNav);
 moreNav.hidden=true; // Keep all existing game navigation in its original section.
 // Preserve existing navigation listeners, including special host and PinePal views.
