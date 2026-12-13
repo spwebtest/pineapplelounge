@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "asOf": "2026-12-13",
-  "note": "Null means unverified, not missing. Source records retained; candidate identities and variants require reconciliation. Idea rules are draft source text, not approved rules. Existing prompt generator references and static guides recovered; live catalogue rules remain unverified. Existing Admin Hub classifications copied; unmatched mappings remain unreviewed. Round structure, duration and hosting options recovered from existing Admin Hub index; multiple values preserved. Participation evidence is not a verified classification. Proposed theme assignments are separate from existing classifications and require review; no live filters changed.",
+  "note": "Null means unverified, not missing. Source records retained; candidate identities and variants require reconciliation. Idea rules are draft source text, not approved rules. Existing prompt generator references and static guides recovered; live catalogue rules remain unverified. Existing Admin Hub classifications copied; unmatched mappings remain unreviewed. Round structure, duration and hosting options recovered from existing Admin Hub index; multiple values preserved. Participation evidence is not a verified classification. Proposed theme assignments are separate from existing classifications and require review; no live filters changed. User confirmed Roll the Dice is a supporting tool, not a separate game; Truth or Dare remains an individual game.",
   "themes": [
     "Mystery Monday",
     "Mingle Monday",
@@ -606,7 +606,7 @@
     {
       "id": "data-13",
       "name": "Throw the Dice Thursday",
-      "kind": "game-candidate",
+      "kind": "tool-reference",
       "description": "Roll 1–6 to select a challenge.",
       "rules": null,
       "prompt": null,
@@ -616,9 +616,7 @@
       "status": "Existing — status unconfirmed",
       "hosting": "🟡 Low maintenance",
       "engineNotes": null,
-      "gameThemes": [
-        "Temptation Thursday"
-      ],
+      "gameThemes": [],
       "family": null,
       "roundStructure": [
         "Single Round"
@@ -633,7 +631,7 @@
         "index": 13
       },
       "verification": "repository snapshot; other content not yet checked",
-      "themeAssignment": "assigned",
+      "themeAssignment": "supporting-tool",
       "variantOf": null,
       "aliasOf": null,
       "classificationSource": "admin.html existing mappings",
@@ -644,10 +642,10 @@
       "participationEvidence": null,
       "mediaReference": {
         "id": "roll-the-dice",
-        "source": "game-media-lab.html",
-        "verification": "storage contents not checked",
-        "match": "proposed alias"
-      }
+        "source": "user confirmed old site tool",
+        "verification": "storage contents not checked"
+      },
+      "relatedGame": "Truth or Dare"
     },
     {
       "id": "data-14",
@@ -699,7 +697,10 @@
       "hostingOptions": [
         "Self-running"
       ],
-      "participationEvidence": null
+      "participationEvidence": null,
+      "supportingTools": [
+        "roll-the-dice"
+      ]
     },
     {
       "id": "data-15",
