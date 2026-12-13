@@ -440,9 +440,18 @@
       "name": "Where’s Scotty? Hot or Cold",
       "kind": "game-candidate",
       "description": "Guess location using distance feedback.",
-      "rules": null,
+      "rules": "1. Post a location guess in the group.\n2. The host gives hot or cold feedback based on how close your guess is to the mystery location.\n3. Use the feedback from previous guesses to narrow down the search.\n4. Keep guessing until the mystery location is found, following any round-specific instructions from the host.",
       "prompt": null,
-      "artwork": null,
+      "artwork": {
+        "state": "storage files present; alias match pending visual review",
+        "slots": [
+          {
+            "game": "wheres-scotty-hot-cold",
+            "cue": "thumbnail",
+            "files": 1
+          }
+        ]
+      },
       "demoImages": null,
       "demoVideo": null,
       "status": "Established / tested",
@@ -479,7 +488,20 @@
         "source": "game-media-lab.html",
         "verification": "storage contents not checked",
         "match": "proposed alias"
-      }
+      },
+      "liveCatalogue": {
+        "gameId": "wheres-scotty-hot-cold",
+        "readiness": "Testing",
+        "source": "published game_catalogue",
+        "match": "media ID; title variant review"
+      },
+      "rulesState": "published catalogue rules",
+      "ruleSources": [
+        {
+          "source": "published game_catalogue",
+          "text": "1. Post a location guess in the group.\n2. The host gives hot or cold feedback based on how close your guess is to the mystery location.\n3. Use the feedback from previous guesses to narrow down the search.\n4. Keep guessing until the mystery location is found, following any round-specific instructions from the host."
+        }
+      ]
     },
     {
       "id": "data-10",
@@ -488,7 +510,16 @@
       "description": "Progressive location clues with private locked guess.",
       "rules": "1. Watch for each new clue or image reveal.\n2. When you think you know the location, message the host to lock in your answer.\n3. Keep your answer out of the group chat.\n4. Once locked in, your answer is final.\n5. Try to identify the location with as few clues as possible.",
       "prompt": null,
-      "artwork": null,
+      "artwork": {
+        "state": "storage files present; alias match pending visual review",
+        "slots": [
+          {
+            "game": "lock-in-scotty",
+            "cue": "thumbnail",
+            "files": 1
+          }
+        ]
+      },
       "demoImages": null,
       "demoVideo": null,
       "status": "Established / tested",
@@ -3957,7 +3988,7 @@
       "name": "Guess the Movie — Lock In or Pass",
       "kind": "game-candidate",
       "description": "Reveal six progressively easier movie clues. Members privately lock in one answer or pass; no changes or public spoilers. Correct guess using fewest clues wins.",
-      "rules": null,
+      "rules": "1. The host reveals up to six clues, one at a time.\n2. When you think you know the answer, message the host to lock it in.\n3. Keep your answer out of the group chat so everyone can continue playing.\n4. Once locked in, your answer is final.\n5. Try to get the correct answer using as few clues as possible.\nThe host reveals the answer at the end.",
       "prompt": null,
       "artwork": null,
       "demoImages": null,
@@ -3998,7 +4029,20 @@
         "source": "game-media-lab.html",
         "verification": "storage contents not checked",
         "match": "proposed alias"
-      }
+      },
+      "liveCatalogue": {
+        "gameId": "lock-in-movie",
+        "readiness": "Testing",
+        "source": "published game_catalogue",
+        "match": "media ID; title variant review"
+      },
+      "rulesState": "published catalogue rules",
+      "ruleSources": [
+        {
+          "source": "published game_catalogue",
+          "text": "1. The host reveals up to six clues, one at a time.\n2. When you think you know the answer, message the host to lock it in.\n3. Keep your answer out of the group chat so everyone can continue playing.\n4. Once locked in, your answer is final.\n5. Try to get the correct answer using as few clues as possible.\nThe host reveals the answer at the end."
+        }
+      ]
     },
     {
       "id": "data-83",
@@ -4230,7 +4274,7 @@
       "name": "Celebrity Lock-In",
       "kind": "game-candidate",
       "description": "Six progressively easier, reworded celebrity clues; players pass or privately message one locked-in guess; one guess each; played",
-      "rules": null,
+      "rules": "1. The host reveals up to six clues, one at a time.\n2. When you think you know the answer, message the host to lock it in.\n3. Keep your answer out of the group chat so everyone can continue playing.\n4. Once locked in, your answer is final.\n5. Try to get the correct answer using as few clues as possible.\nThe host reveals the answer at the end.",
       "prompt": null,
       "artwork": null,
       "demoImages": null,
@@ -4265,7 +4309,20 @@
         "source": "game-media-lab.html",
         "verification": "storage contents not checked",
         "match": "proposed alias"
-      }
+      },
+      "liveCatalogue": {
+        "gameId": "lock-in-celebrity",
+        "readiness": "Testing",
+        "source": "published game_catalogue",
+        "match": "media ID; title variant review"
+      },
+      "rulesState": "published catalogue rules",
+      "ruleSources": [
+        {
+          "source": "published game_catalogue",
+          "text": "1. The host reveals up to six clues, one at a time.\n2. When you think you know the answer, message the host to lock it in.\n3. Keep your answer out of the group chat so everyone can continue playing.\n4. Once locked in, your answer is final.\n5. Try to get the correct answer using as few clues as possible.\nThe host reveals the answer at the end."
+        }
+      ]
     },
     {
       "id": "data-89",
