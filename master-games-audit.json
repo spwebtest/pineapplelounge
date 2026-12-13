@@ -4192,7 +4192,10 @@
       "proposedParticipation": [
         "Individuals"
       ],
-      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration",
+      "proposedThemeAssignment": "standalone",
+      "proposedGameThemes": null,
+      "themeProposalState": "Suggested compatibility, not a schedule or approved live assignment"
     },
     {
       "id": "data-75",
@@ -5399,7 +5402,13 @@
       "proposedParticipation": [
         "Individuals"
       ],
-      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration",
+      "proposedThemeAssignment": "assigned",
+      "proposedGameThemes": [
+        "Friday Frenzy",
+        "Showdown Saturday"
+      ],
+      "themeProposalState": "Suggested compatibility, not a schedule or approved live assignment"
     },
     {
       "id": "data-94",
@@ -5832,7 +5841,13 @@
       "proposedParticipation": [
         "Individuals"
       ],
-      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration",
+      "proposedThemeAssignment": "assigned",
+      "proposedGameThemes": [
+        "Mingle Monday",
+        "Teaser Tuesday"
+      ],
+      "themeProposalState": "Suggested compatibility, not a schedule or approved live assignment"
     },
     {
       "id": "data-102",
@@ -6106,7 +6121,12 @@
       "proposedParticipation": [
         "Individuals"
       ],
-      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration",
+      "proposedThemeAssignment": "assigned",
+      "proposedGameThemes": [
+        "Transform Thursday"
+      ],
+      "themeProposalState": "Suggested compatibility, not a schedule or approved live assignment"
     },
     {
       "id": "data-107",
@@ -6164,7 +6184,10 @@
       "proposedParticipation": [
         "Individuals"
       ],
-      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration",
+      "proposedThemeAssignment": "standalone",
+      "proposedGameThemes": null,
+      "themeProposalState": "Suggested compatibility, not a schedule or approved live assignment"
     },
     {
       "id": "data-108",
@@ -6222,7 +6245,12 @@
       "proposedParticipation": [
         "Individuals"
       ],
-      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration",
+      "proposedThemeAssignment": "assigned",
+      "proposedGameThemes": [
+        "Friday Frenzy"
+      ],
+      "themeProposalState": "Suggested compatibility, not a schedule or approved live assignment"
     },
     {
       "id": "data-109",
@@ -6434,7 +6462,12 @@
       "proposedParticipation": [
         "Individuals"
       ],
-      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration",
+      "proposedThemeAssignment": "assigned",
+      "proposedGameThemes": [
+        "Sunday Roast"
+      ],
+      "themeProposalState": "Suggested compatibility, not a schedule or approved live assignment"
     },
     {
       "id": "data-113",
@@ -6650,7 +6683,13 @@
       "proposedParticipation": [
         "Individuals"
       ],
-      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration",
+      "proposedThemeAssignment": "assigned",
+      "proposedGameThemes": [
+        "Teaser Tuesday",
+        "Friday Frenzy"
+      ],
+      "themeProposalState": "Suggested compatibility, not a schedule or approved live assignment"
     },
     {
       "id": "data-117",
@@ -6827,7 +6866,12 @@
       "proposedParticipation": [
         "Individuals"
       ],
-      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration",
+      "proposedThemeAssignment": "assigned",
+      "proposedGameThemes": [
+        "Showdown Saturday"
+      ],
+      "themeProposalState": "Suggested compatibility, not a schedule or approved live assignment"
     },
     {
       "id": "data-120",
@@ -8167,7 +8211,12 @@
       "proposedParticipation": [
         "Individuals"
       ],
-      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration",
+      "proposedThemeAssignment": "assigned",
+      "proposedGameThemes": [
+        "Mystery Monday"
+      ],
+      "themeProposalState": "Suggested compatibility, not a schedule or approved live assignment"
     },
     {
       "id": "ideas-4",
@@ -8381,7 +8430,12 @@
       "proposedParticipation": [
         "Individuals"
       ],
-      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration",
+      "proposedThemeAssignment": "assigned",
+      "proposedGameThemes": [
+        "Friday Frenzy"
+      ],
+      "themeProposalState": "Suggested compatibility, not a schedule or approved live assignment"
     },
     {
       "id": "ideas-8",
@@ -8585,7 +8639,10 @@
       "proposedParticipation": [
         "Individuals"
       ],
-      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration",
+      "proposedThemeAssignment": "standalone",
+      "proposedGameThemes": null,
+      "themeProposalState": "Suggested compatibility, not a schedule or approved live assignment"
     },
     {
       "id": "ideas-12",
@@ -8685,7 +8742,10 @@
       "proposedParticipation": [
         "Individuals"
       ],
-      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration",
+      "proposedThemeAssignment": "standalone",
+      "proposedGameThemes": null,
+      "themeProposalState": "Suggested compatibility, not a schedule or approved live assignment"
     },
     {
       "id": "ideas-14",
@@ -8735,7 +8795,10 @@
       "proposedParticipation": [
         "Individuals"
       ],
-      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration",
+      "proposedThemeAssignment": "standalone",
+      "proposedGameThemes": null,
+      "themeProposalState": "Suggested compatibility, not a schedule or approved live assignment"
     },
     {
       "id": "ideas-15",
@@ -8890,7 +8953,12 @@
       "proposedParticipation": [
         "Individuals"
       ],
-      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration",
+      "proposedThemeAssignment": "assigned",
+      "proposedGameThemes": [
+        "Mystery Monday"
+      ],
+      "themeProposalState": "Suggested compatibility, not a schedule or approved live assignment"
     },
     {
       "id": "ideas-18",
@@ -8999,7 +9067,10 @@
       "proposedParticipation": [
         "Individuals"
       ],
-      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration",
+      "proposedThemeAssignment": "standalone",
+      "proposedGameThemes": null,
+      "themeProposalState": "Suggested compatibility, not a schedule or approved live assignment"
     },
     {
       "id": "ideas-20",
@@ -9049,7 +9120,10 @@
       "proposedParticipation": [
         "Individuals"
       ],
-      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration",
+      "proposedThemeAssignment": "standalone",
+      "proposedGameThemes": null,
+      "themeProposalState": "Suggested compatibility, not a schedule or approved live assignment"
     },
     {
       "id": "ideas-21",
@@ -9108,7 +9182,12 @@
       "proposedParticipation": [
         "Individuals"
       ],
-      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration",
+      "proposedThemeAssignment": "assigned",
+      "proposedGameThemes": [
+        "Mingle Monday"
+      ],
+      "themeProposalState": "Suggested compatibility, not a schedule or approved live assignment"
     },
     {
       "id": "ideas-22",
@@ -9158,7 +9237,13 @@
       "proposedParticipation": [
         "Individuals"
       ],
-      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration",
+      "proposedThemeAssignment": "assigned",
+      "proposedGameThemes": [
+        "Teaser Tuesday",
+        "Friday Frenzy"
+      ],
+      "themeProposalState": "Suggested compatibility, not a schedule or approved live assignment"
     },
     {
       "id": "ideas-23",
@@ -9259,7 +9344,10 @@
       "proposedParticipation": [
         "Individuals"
       ],
-      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration",
+      "proposedThemeAssignment": "standalone",
+      "proposedGameThemes": null,
+      "themeProposalState": "Suggested compatibility, not a schedule or approved live assignment"
     },
     {
       "id": "ideas-25",
