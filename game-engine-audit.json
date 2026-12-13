@@ -427,5 +427,47 @@
       "Horse Racing"
     ]
   },
-  "sourceCheckDate": "2026-12-13"
+  "sourceCheckDate": "2026-12-13",
+  "importContracts": {
+    "lockin": {
+      "source": "game-format-builder.html",
+      "entry": "Direct ChatGPT JSON panel",
+      "example": {
+        "game": "lockin",
+        "variant": "Select exact existing builder option",
+        "title": "Unique title",
+        "theme": "pineapple",
+        "answer": "Correct answer",
+        "items": [
+          "Clue 1",
+          "Clue 2"
+        ]
+      },
+      "constraints": [
+        "One to six nonempty string clues",
+        "Answer required",
+        "Variant must exactly match an existing selector option"
+      ],
+      "state": "Source checked; runtime not tested"
+    },
+    "wordplay": {
+      "source": "game-format-builder.html?mode=word",
+      "entry": "Direct ChatGPT JSON panel",
+      "example": {
+        "game": "wordplay",
+        "variant": "Select exact existing builder option",
+        "title": "Unique title",
+        "theme": "pineapple",
+        "items": [
+          "Puzzle | Answer"
+        ]
+      },
+      "constraints": [
+        "Nonempty array of nonempty strings",
+        "Each item contains | separating puzzle and answer",
+        "Variant must exactly match an existing selector option"
+      ],
+      "state": "Source checked; runtime not tested"
+    }
+  }
 }
