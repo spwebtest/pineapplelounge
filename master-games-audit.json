@@ -140,6 +140,12 @@
       "artworkReview": {
         "state": "Assigned storage file; visual verification pending",
         "alternatives": []
+      },
+      "importReference": {
+        "contract": "lockin",
+        "variant": "Mystery Member",
+        "source": "game-engine-audit.json",
+        "state": "Mapped to source-checked format; import not runtime tested"
       }
     },
     {
@@ -651,6 +657,12 @@
       "artworkReview": {
         "state": "Assigned storage file; visual verification pending",
         "alternatives": []
+      },
+      "importReference": {
+        "contract": "lockin",
+        "variant": "Where’s Scotty?",
+        "source": "game-engine-audit.json",
+        "state": "Mapped to source-checked format; import not runtime tested"
       }
     },
     {
@@ -3861,6 +3873,12 @@
       "artworkReview": {
         "state": "Assigned storage file; visual verification pending",
         "alternatives": []
+      },
+      "importReference": {
+        "contract": "fortunes",
+        "variant": "Individual",
+        "source": "game-engine-audit.json",
+        "state": "Mapped to source-checked format; import not runtime tested"
       }
     },
     {
@@ -3941,6 +3959,12 @@
       "artworkReview": {
         "state": "Assigned storage file; visual verification pending",
         "alternatives": []
+      },
+      "importReference": {
+        "contract": "catchphrase",
+        "variant": "Normal round",
+        "source": "game-engine-audit.json",
+        "state": "Mapped to source-checked format; import not runtime tested"
       }
     },
     {
@@ -4476,6 +4500,12 @@
       "artworkReview": {
         "state": "Assigned storage file; visual verification pending",
         "alternatives": []
+      },
+      "importReference": {
+        "contract": "memory",
+        "variant": "Memory Mayhem",
+        "source": "game-engine-audit.json",
+        "state": "Mapped to source-checked format; import not runtime tested"
       }
     },
     {
@@ -4553,6 +4583,12 @@
       "artworkReview": {
         "state": "Assigned storage file; visual verification pending",
         "alternatives": []
+      },
+      "importReference": {
+        "contract": "memory",
+        "variant": "What's Missing?",
+        "source": "game-engine-audit.json",
+        "state": "Mapped to source-checked format; import not runtime tested"
       }
     },
     {
@@ -4958,6 +4994,12 @@
       "artworkReview": {
         "state": "No matched poster in audited slots; inbox review pending",
         "alternatives": []
+      },
+      "importReference": {
+        "contract": "lockin",
+        "variant": "Guess the Movie",
+        "source": "game-engine-audit.json",
+        "state": "Mapped to source-checked format; import not runtime tested"
       }
     },
     {
@@ -5370,6 +5412,12 @@
       "artworkReview": {
         "state": "No matched poster in audited slots; inbox review pending",
         "alternatives": []
+      },
+      "importReference": {
+        "contract": "lockin",
+        "variant": "Guess the Celebrity",
+        "source": "game-engine-audit.json",
+        "state": "Mapped to source-checked format; import not runtime tested"
       }
     },
     {
@@ -8268,6 +8316,12 @@
       "artworkReview": {
         "state": "No matched poster in audited slots; inbox review pending",
         "alternatives": []
+      },
+      "importReference": {
+        "contract": "wordle",
+        "variant": "5 letters",
+        "source": "game-engine-audit.json",
+        "state": "Mapped to source-checked format; import not runtime tested"
       }
     },
     {
@@ -8353,6 +8407,12 @@
       "artworkReview": {
         "state": "Assigned storage file; visual verification pending",
         "alternatives": []
+      },
+      "importReference": {
+        "contract": "ladder",
+        "variant": "Classic",
+        "source": "game-engine-audit.json",
+        "state": "Mapped to source-checked format; import not runtime tested"
       }
     },
     {
@@ -8415,6 +8475,12 @@
       "artworkReview": {
         "state": "No matched poster in audited slots; inbox review pending",
         "alternatives": []
+      },
+      "importReference": {
+        "contract": "wordplay",
+        "variant": "Word Scramble",
+        "source": "game-engine-audit.json",
+        "state": "Mapped to source-checked format; import not runtime tested"
       }
     },
     {
@@ -8477,6 +8543,12 @@
       "artworkReview": {
         "state": "No matched poster in audited slots; inbox review pending",
         "alternatives": []
+      },
+      "importReference": {
+        "contract": "wordplay",
+        "variant": "Missing Letters",
+        "source": "game-engine-audit.json",
+        "state": "Mapped to source-checked format; import not runtime tested"
       }
     },
     {
