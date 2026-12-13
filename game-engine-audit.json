@@ -123,31 +123,95 @@
     },
     {
       "name": "Fortunes",
-      "route": "pineapple-fortunes.html"
+      "route": "pineapple-fortunes.html",
+      "sourceCheck": {
+        "path": "pineapple-fortunes.html",
+        "sha": "62035206bf78d030a7a0f863bf621457d1227067",
+        "scripts": [
+          "game-media-storage.js?v=20261206-4",
+          "prepared-game-library.js?v=5",
+          "https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js",
+          "presentation-share.js?v=2"
+        ],
+        "state": "Source page retrieved; runtime not tested"
+      }
     },
     {
       "name": "Catchphrase",
-      "route": "pineapple-catchphrase.html"
+      "route": "pineapple-catchphrase.html",
+      "sourceCheck": {
+        "path": "pineapple-catchphrase.html",
+        "sha": "1c8bcb61de11f837c5a73c9e25c0504e4cf42d9a",
+        "scripts": [
+          "game-media-storage.js?v=20261206-4",
+          "prepared-game-library.js?v=4",
+          "https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js",
+          "presentation-share.js?v=2"
+        ],
+        "state": "Source page retrieved; runtime not tested"
+      }
     },
     {
       "name": "Polo",
-      "route": "polo-game-host.html"
+      "route": "polo-game-host.html",
+      "sourceCheck": {
+        "path": "polo-game-host.html",
+        "sha": "4fcbbaa39c4094dcb53a68aea7be2c8562696472",
+        "scripts": [
+          "game-media-storage.js?v=20261206-4",
+          "https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js",
+          "presentation-share.js?v=2"
+        ],
+        "state": "Source page retrieved; runtime not tested"
+      }
     },
     {
       "name": "Versus",
-      "route": "versus-game-host.html"
+      "route": "versus-game-host.html",
+      "sourceCheck": {
+        "path": "versus-game-host.html",
+        "sha": "f2acd3f50947cfbec70336bbb494035850551961",
+        "scripts": [
+          "game-media-storage.js?v=20261206-4",
+          "https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js",
+          "presentation-share.js?v=2"
+        ],
+        "state": "Source page retrieved; runtime not tested"
+      }
     },
     {
       "name": "Match",
-      "route": "pineapple-match-lab.html"
+      "route": "pineapple-match-lab.html",
+      "sourceCheck": {
+        "path": "pineapple-match-lab.html",
+        "sha": "365a3b592893e100da35bb38be6ffa95c5d2db18",
+        "scripts": [
+          "game-media-storage.js?v=20261206-5"
+        ],
+        "state": "Source page retrieved; runtime not tested"
+      }
     },
     {
       "name": "Size Matters",
-      "route": "size-matters-host.html"
+      "route": "size-matters-host.html",
+      "sourceCheck": {
+        "path": "size-matters-host.html",
+        "sha": "7ab4f1fe4da7892859824831445c49711b4bd7e5",
+        "scripts": [],
+        "state": "Source page retrieved; runtime not tested"
+      }
     },
     {
       "name": "Dice",
-      "route": "roll-the-dice.html"
+      "route": "roll-the-dice.html",
+      "sourceCheck": {
+        "path": "roll-the-dice.html",
+        "sha": "255ae8853c2f6c3fcbf010d4d08f5f30f6981727",
+        "scripts": [
+          "game-media-storage.js?v=20261206-5"
+        ],
+        "state": "Source page retrieved; runtime not tested"
+      }
     }
   ],
   "consolidation": [
