@@ -3553,6 +3553,12 @@
       "artworkReview": {
         "state": "Assigned storage file; visual verification pending",
         "alternatives": []
+      },
+      "importReference": {
+        "contract": "square",
+        "variant": "Mystery Celebrity",
+        "source": "game-engine-audit.json",
+        "state": "Mapped to source-checked format; import not runtime tested"
       }
     },
     {
@@ -4726,6 +4732,12 @@
       "artworkReview": {
         "state": "Assigned storage file; visual verification pending",
         "alternatives": []
+      },
+      "importReference": {
+        "contract": "code",
+        "variant": "4 digits",
+        "source": "game-engine-audit.json",
+        "state": "Mapped to source-checked format; import not runtime tested"
       }
     },
     {
@@ -5484,6 +5496,12 @@
       "artworkReview": {
         "state": "No matched poster in audited slots; inbox review pending",
         "alternatives": []
+      },
+      "importReference": {
+        "contract": "square",
+        "variant": "Custom Picture Reveal",
+        "source": "game-engine-audit.json",
+        "state": "Mapped to source-checked format; import not runtime tested"
       }
     },
     {
