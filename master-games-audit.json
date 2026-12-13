@@ -348,7 +348,9 @@
         "Low maintenance"
       ],
       "participationEvidence": null,
-      "rulesState": "New draft — awaiting approval"
+      "rulesState": "New draft — awaiting approval",
+      "proposedFamily": "Mystery & Reveal",
+      "familyReview": "Suggested from game mechanics; not approved"
     },
     {
       "id": "data-7",
@@ -411,7 +413,9 @@
         "verification": "storage contents not checked",
         "match": "exact normalized name"
       },
-      "rulesState": "New draft — awaiting approval"
+      "rulesState": "New draft — awaiting approval",
+      "proposedFamily": "Mystery & Reveal",
+      "familyReview": "Suggested from game mechanics; not approved"
     },
     {
       "id": "data-8",
@@ -524,7 +528,9 @@
           "source": "published game_catalogue",
           "text": "1. Post a location guess in the group.\n2. The host gives hot or cold feedback based on how close your guess is to the mystery location.\n3. Use the feedback from previous guesses to narrow down the search.\n4. Keep guessing until the mystery location is found, following any round-specific instructions from the host."
         }
-      ]
+      ],
+      "proposedFamily": "Mystery & Reveal",
+      "familyReview": "Suggested from game mechanics; not approved"
     },
     {
       "id": "data-10",
@@ -602,7 +608,9 @@
         "readiness": "family-level ready decision",
         "notes": "Lock-In family accepted ready; six-clue maximum reported; individual variant not separately verified.",
         "verification": "historical decision; current deployment not retested"
-      }
+      },
+      "proposedFamily": "Mystery & Reveal",
+      "familyReview": "Suggested from game mechanics; not approved"
     },
     {
       "id": "data-11",
@@ -795,7 +803,9 @@
       "participationEvidence": null,
       "supportingTools": [
         "roll-the-dice"
-      ]
+      ],
+      "proposedFamily": "Creative Answers",
+      "familyReview": "Suggested from game mechanics; not approved"
     },
     {
       "id": "data-15",
@@ -850,7 +860,9 @@
         "Low maintenance"
       ],
       "participationEvidence": null,
-      "rulesState": "New draft — awaiting approval"
+      "rulesState": "New draft — awaiting approval",
+      "proposedFamily": "Compatibility Games",
+      "familyReview": "Suggested from game mechanics; not approved"
     },
     {
       "id": "data-16",
@@ -1037,7 +1049,9 @@
       "hostingOptions": [
         "Self-running"
       ],
-      "participationEvidence": null
+      "participationEvidence": null,
+      "proposedFamily": "Compatibility Games",
+      "familyReview": "Suggested from game mechanics; not approved"
     },
     {
       "id": "data-20",
@@ -1098,7 +1112,9 @@
       "hostingOptions": [
         "Self-running"
       ],
-      "participationEvidence": null
+      "participationEvidence": null,
+      "proposedFamily": "Creative Answers",
+      "familyReview": "Suggested from game mechanics; not approved"
     },
     {
       "id": "data-21",
@@ -1287,7 +1303,9 @@
         "Low maintenance"
       ],
       "participationEvidence": null,
-      "rulesState": "New draft — awaiting approval"
+      "rulesState": "New draft — awaiting approval",
+      "proposedFamily": "Word Games",
+      "familyReview": "Suggested from game mechanics; not approved"
     },
     {
       "id": "data-25",
@@ -1351,7 +1369,9 @@
       "proposedGameThemes": [
         "Friday Frenzy"
       ],
-      "proposedThemeAssignment": "assigned"
+      "proposedThemeAssignment": "assigned",
+      "proposedFamily": "Group Challenges",
+      "familyReview": "Suggested from game mechanics; not approved"
     },
     {
       "id": "data-26",
@@ -1458,7 +1478,9 @@
       "hostingOptions": [
         "Self-running"
       ],
-      "participationEvidence": null
+      "participationEvidence": null,
+      "proposedFamily": "Group Challenges",
+      "familyReview": "Suggested from game mechanics; not approved"
     },
     {
       "id": "data-28",
@@ -1564,7 +1586,9 @@
       ],
       "participationEvidence": null,
       "proposedThemeAssignment": "standalone",
-      "rulesState": "New draft — awaiting approval"
+      "rulesState": "New draft — awaiting approval",
+      "proposedFamily": "Group Challenges",
+      "familyReview": "Suggested from game mechanics; not approved"
     },
     {
       "id": "data-30",
@@ -1657,7 +1681,9 @@
         "Self-running"
       ],
       "participationEvidence": null,
-      "rulesState": "New draft — awaiting approval"
+      "rulesState": "New draft — awaiting approval",
+      "proposedFamily": "Creative Answers",
+      "familyReview": "Suggested from game mechanics; not approved"
     },
     {
       "id": "data-32",
@@ -1833,7 +1859,9 @@
       "proposedGameThemes": [
         "Sunday Roast"
       ],
-      "proposedThemeAssignment": "assigned"
+      "proposedThemeAssignment": "assigned",
+      "proposedFamily": "Creative Answers",
+      "familyReview": "Suggested from game mechanics; not approved"
     },
     {
       "id": "data-35",
@@ -1942,7 +1970,9 @@
         "Mingle Monday"
       ],
       "proposedThemeAssignment": "assigned",
-      "rulesState": "New draft — awaiting approval"
+      "rulesState": "New draft — awaiting approval",
+      "proposedFamily": "Creative Answers",
+      "familyReview": "Suggested from game mechanics; not approved"
     },
     {
       "id": "data-37",
@@ -2243,7 +2273,9 @@
       "hostingOptions": [
         "Low maintenance"
       ],
-      "participationEvidence": null
+      "participationEvidence": null,
+      "proposedFamily": "Mystery & Reveal",
+      "familyReview": "Suggested from game mechanics; not approved"
     },
     {
       "id": "data-44",
@@ -2769,7 +2801,9 @@
         "Low maintenance"
       ],
       "participationEvidence": null,
-      "rulesState": "New draft — awaiting approval"
+      "rulesState": "New draft — awaiting approval",
+      "proposedFamily": "Word Games",
+      "familyReview": "Suggested from game mechanics; not approved"
     },
     {
       "id": "data-55",
@@ -2815,7 +2849,9 @@
         "Low maintenance"
       ],
       "participationEvidence": null,
-      "rulesState": "New draft — awaiting approval"
+      "rulesState": "New draft — awaiting approval",
+      "proposedFamily": "Visual Detective",
+      "familyReview": "Suggested from game mechanics; not approved"
     },
     {
       "id": "data-56",
@@ -2872,7 +2908,9 @@
         "Teaser Tuesday"
       ],
       "proposedThemeAssignment": "assigned",
-      "rulesState": "New draft — awaiting approval"
+      "rulesState": "New draft — awaiting approval",
+      "proposedFamily": "Connections",
+      "familyReview": "Suggested from game mechanics; not approved"
     },
     {
       "id": "data-57",
@@ -2980,7 +3018,9 @@
         "Self-running"
       ],
       "participationEvidence": null,
-      "rulesState": "New draft — awaiting approval"
+      "rulesState": "New draft — awaiting approval",
+      "proposedFamily": "Creative Answers",
+      "familyReview": "Suggested from game mechanics; not approved"
     },
     {
       "id": "data-59",
@@ -3030,7 +3070,9 @@
         "verification": "storage contents not checked",
         "match": "exact normalized name"
       },
-      "rulesState": "New draft — awaiting approval"
+      "rulesState": "New draft — awaiting approval",
+      "proposedFamily": "Mystery & Reveal",
+      "familyReview": "Suggested from game mechanics; not approved"
     },
     {
       "id": "data-60",
@@ -3133,7 +3175,9 @@
         "Teaser Tuesday"
       ],
       "proposedThemeAssignment": "assigned",
-      "rulesState": "New draft — awaiting approval"
+      "rulesState": "New draft — awaiting approval",
+      "proposedFamily": "Logic & Puzzle Games",
+      "familyReview": "Suggested from game mechanics; not approved"
     },
     {
       "id": "data-62",
@@ -3190,7 +3234,9 @@
         "Low maintenance"
       ],
       "participationEvidence": null,
-      "rulesState": "New draft — awaiting approval"
+      "rulesState": "New draft — awaiting approval",
+      "proposedFamily": "Mystery & Reveal",
+      "familyReview": "Suggested from game mechanics; not approved"
     },
     {
       "id": "data-63",
@@ -3258,7 +3304,9 @@
         "notes": "Historical September specification £500,000 top prize; verify edition-specific amounts. November host requirements: fixed pasteable/savable box allocations with random default, separate public casual play and unlisted host version. Christmas edition Noel or No Noel has special events; verify edition rules separately.",
         "verification": "historical requirements; current gameplay not verified"
       },
-      "rulesState": "Recovered historical core rules — edition review required"
+      "rulesState": "Recovered historical core rules — edition review required",
+      "proposedFamily": "Random Selection",
+      "familyReview": "Suggested from game mechanics; not approved"
     },
     {
       "id": "data-64",
@@ -3326,7 +3374,9 @@
         "notes": "Elimination game; infected Polo discussed as separate variant. Full elimination and selection rules require recovery.",
         "verification": "historical requirements; current gameplay not verified"
       },
-      "rulesState": "New draft — awaiting approval"
+      "rulesState": "New draft — awaiting approval",
+      "proposedFamily": "Random Selection",
+      "familyReview": "Suggested from game mechanics; not approved"
     },
     {
       "id": "data-65",
@@ -3543,7 +3593,9 @@
         "notes": "Accepted ready in batch 1; full player rules not recovered in this pass.",
         "verification": "historical decision; current deployment not retested"
       },
-      "rulesState": "New draft — awaiting approval"
+      "rulesState": "New draft — awaiting approval",
+      "proposedFamily": "Visual Detective",
+      "familyReview": "Suggested from game mechanics; not approved"
     },
     {
       "id": "data-68",
@@ -3601,7 +3653,9 @@
         "notes": "November 25 event had approximately 30 qualifiers; 50/50 and Ask a Friend lifelines. Qualification and ladder progression rules require review.",
         "verification": "historical requirements; current gameplay not verified"
       },
-      "rulesState": "New draft — awaiting approval"
+      "rulesState": "New draft — awaiting approval",
+      "proposedFamily": "Logic & Puzzle Games",
+      "familyReview": "Suggested from game mechanics; not approved"
     },
     {
       "id": "data-69",
@@ -3652,7 +3706,9 @@
         "Live hosted"
       ],
       "participationEvidence": null,
-      "rulesState": "New draft — awaiting approval"
+      "rulesState": "New draft — awaiting approval",
+      "proposedFamily": "Compatibility Games",
+      "familyReview": "Suggested from game mechanics; not approved"
     },
     {
       "id": "data-70",
@@ -3749,7 +3805,9 @@
         "Live hosted"
       ],
       "participationEvidence": null,
-      "rulesState": "New draft — awaiting approval"
+      "rulesState": "New draft — awaiting approval",
+      "proposedFamily": "Adventure & Decision Games",
+      "familyReview": "Suggested from game mechanics; not approved"
     },
     {
       "id": "data-72",
@@ -3802,7 +3860,9 @@
         "Live hosted"
       ],
       "participationEvidence": null,
-      "rulesState": "New draft — awaiting approval"
+      "rulesState": "New draft — awaiting approval",
+      "proposedFamily": "Group Challenges",
+      "familyReview": "Suggested from game mechanics; not approved"
     },
     {
       "id": "data-73",
@@ -3866,7 +3926,9 @@
         "notes": "Pineapple Park reboot: portrait recording, shorter dynamic race, manual start, horse/player avatars, announcer and results board. Fictional odds calculator and owner feature discussed separately. Race and sweepstake allocation should remain distinct concepts.",
         "verification": "historical requirements; current gameplay not verified"
       },
-      "rulesState": "New draft — awaiting approval"
+      "rulesState": "New draft — awaiting approval",
+      "proposedFamily": "Random Selection",
+      "familyReview": "Suggested from game mechanics; not approved"
     },
     {
       "id": "data-74",
@@ -3917,7 +3979,9 @@
         "Live hosted"
       ],
       "participationEvidence": null,
-      "rulesState": "New draft — awaiting approval"
+      "rulesState": "New draft — awaiting approval",
+      "proposedFamily": "Group Challenges",
+      "familyReview": "Suggested from game mechanics; not approved"
     },
     {
       "id": "data-75",
@@ -4177,7 +4241,9 @@
         "verification": "storage contents not checked",
         "match": "proposed alias"
       },
-      "rulesState": "New draft — awaiting approval"
+      "rulesState": "New draft — awaiting approval",
+      "proposedFamily": "Connections",
+      "familyReview": "Suggested from game mechanics; not approved"
     },
     {
       "id": "data-79",
@@ -4233,7 +4299,9 @@
         "Low maintenance"
       ],
       "participationEvidence": null,
-      "rulesState": "New draft — awaiting approval"
+      "rulesState": "New draft — awaiting approval",
+      "proposedFamily": "Group Challenges",
+      "familyReview": "Suggested from game mechanics; not approved"
     },
     {
       "id": "data-80",
@@ -4288,7 +4356,9 @@
         "Self-running"
       ],
       "participationEvidence": null,
-      "rulesState": "New draft — awaiting approval"
+      "rulesState": "New draft — awaiting approval",
+      "proposedFamily": "Word Games",
+      "familyReview": "Suggested from game mechanics; not approved"
     },
     {
       "id": "data-81",
@@ -4335,7 +4405,9 @@
         "Self-running"
       ],
       "participationEvidence": null,
-      "rulesState": "New draft — awaiting approval"
+      "rulesState": "New draft — awaiting approval",
+      "proposedFamily": "Creative Answers",
+      "familyReview": "Suggested from game mechanics; not approved"
     },
     {
       "id": "data-82",
@@ -4777,7 +4849,9 @@
         "notes": "Accepted ready in batch 1; shared artwork and separate game layout; full rules not recovered.",
         "verification": "historical decision; current deployment not retested"
       },
-      "rulesState": "New draft — awaiting approval"
+      "rulesState": "New draft — awaiting approval",
+      "proposedFamily": "Mystery & Reveal",
+      "familyReview": "Suggested from game mechanics; not approved"
     },
     {
       "id": "data-90",
@@ -4865,7 +4939,9 @@
       "hostingOptions": null,
       "participationEvidence": null,
       "proposedThemeAssignment": "standalone",
-      "rulesState": "New draft — awaiting approval"
+      "rulesState": "New draft — awaiting approval",
+      "proposedFamily": "Adventure & Decision Games",
+      "familyReview": "Suggested from game mechanics; not approved"
     },
     {
       "id": "data-92",
@@ -4914,7 +4990,9 @@
       "hostingCategory": null,
       "hostingOptions": null,
       "participationEvidence": null,
-      "rulesState": "New draft — awaiting approval"
+      "rulesState": "New draft — awaiting approval",
+      "proposedFamily": "Creative Answers",
+      "familyReview": "Suggested from game mechanics; not approved"
     },
     {
       "id": "data-93",
@@ -5087,7 +5165,9 @@
         "Sunday Roast"
       ],
       "proposedThemeAssignment": "assigned",
-      "rulesState": "New draft — awaiting approval"
+      "rulesState": "New draft — awaiting approval",
+      "proposedFamily": "Spot the Lie",
+      "familyReview": "Suggested from game mechanics; not approved"
     },
     {
       "id": "data-97",
@@ -5169,7 +5249,9 @@
       "hostingCategory": null,
       "hostingOptions": null,
       "participationEvidence": null,
-      "rulesState": "New draft — awaiting approval"
+      "rulesState": "New draft — awaiting approval",
+      "proposedFamily": "Mystery & Reveal",
+      "familyReview": "Suggested from game mechanics; not approved"
     },
     {
       "id": "data-99",
@@ -5209,7 +5291,9 @@
       "hostingCategory": null,
       "hostingOptions": null,
       "participationEvidence": null,
-      "rulesState": "New draft — awaiting approval"
+      "rulesState": "New draft — awaiting approval",
+      "proposedFamily": "Visual Detective",
+      "familyReview": "Suggested from game mechanics; not approved"
     },
     {
       "id": "data-100",
@@ -5249,7 +5333,9 @@
       "hostingCategory": null,
       "hostingOptions": null,
       "participationEvidence": null,
-      "rulesState": "New draft — awaiting approval"
+      "rulesState": "New draft — awaiting approval",
+      "proposedFamily": "Mystery & Reveal",
+      "familyReview": "Suggested from game mechanics; not approved"
     },
     {
       "id": "data-101",
@@ -5296,7 +5382,9 @@
       "hostingCategory": null,
       "hostingOptions": null,
       "participationEvidence": null,
-      "rulesState": "New draft — awaiting approval"
+      "rulesState": "New draft — awaiting approval",
+      "proposedFamily": "Compatibility Games",
+      "familyReview": "Suggested from game mechanics; not approved"
     },
     {
       "id": "data-102",
@@ -5422,7 +5510,9 @@
         "Find the Lie Friday"
       ],
       "proposedThemeAssignment": "assigned",
-      "rulesState": "New draft — awaiting approval"
+      "rulesState": "New draft — awaiting approval",
+      "proposedFamily": "Spot the Lie",
+      "familyReview": "Suggested from game mechanics; not approved"
     },
     {
       "id": "data-105",
@@ -5511,7 +5601,9 @@
       "hostingCategory": null,
       "hostingOptions": null,
       "participationEvidence": null,
-      "rulesState": "New draft — awaiting approval"
+      "rulesState": "New draft — awaiting approval",
+      "proposedFamily": "Creative Answers",
+      "familyReview": "Suggested from game mechanics; not approved"
     },
     {
       "id": "data-107",
@@ -5647,7 +5739,9 @@
         "Mingle Monday"
       ],
       "proposedThemeAssignment": "assigned",
-      "rulesState": "New draft — awaiting approval"
+      "rulesState": "New draft — awaiting approval",
+      "proposedFamily": "Survey Games",
+      "familyReview": "Suggested from game mechanics; not approved"
     },
     {
       "id": "data-110",
@@ -5769,7 +5863,9 @@
       "hostingCategory": null,
       "hostingOptions": null,
       "participationEvidence": null,
-      "rulesState": "New draft — awaiting approval"
+      "rulesState": "New draft — awaiting approval",
+      "proposedFamily": "Creative Answers",
+      "familyReview": "Suggested from game mechanics; not approved"
     },
     {
       "id": "data-113",
@@ -5811,7 +5907,9 @@
         "Mingle Monday"
       ],
       "proposedThemeAssignment": "assigned",
-      "rulesState": "New draft — awaiting approval"
+      "rulesState": "New draft — awaiting approval",
+      "proposedFamily": "Survey Games",
+      "familyReview": "Suggested from game mechanics; not approved"
     },
     {
       "id": "data-114",
@@ -5853,7 +5951,9 @@
         "What’s That Wednesday"
       ],
       "proposedThemeAssignment": "assigned",
-      "rulesState": "New draft — awaiting approval"
+      "rulesState": "New draft — awaiting approval",
+      "proposedFamily": "Visual Detective",
+      "familyReview": "Suggested from game mechanics; not approved"
     },
     {
       "id": "data-115",
@@ -5895,7 +5995,9 @@
         "Find the Lie Friday"
       ],
       "proposedThemeAssignment": "assigned",
-      "rulesState": "New draft — awaiting approval"
+      "rulesState": "New draft — awaiting approval",
+      "proposedFamily": "Spot the Lie",
+      "familyReview": "Suggested from game mechanics; not approved"
     },
     {
       "id": "data-116",
@@ -5933,7 +6035,9 @@
       "hostingCategory": null,
       "hostingOptions": null,
       "participationEvidence": null,
-      "rulesState": "New draft — awaiting approval"
+      "rulesState": "New draft — awaiting approval",
+      "proposedFamily": "Logic & Puzzle Games",
+      "familyReview": "Suggested from game mechanics; not approved"
     },
     {
       "id": "data-117",
@@ -5982,7 +6086,9 @@
       "hostingCategory": null,
       "hostingOptions": null,
       "participationEvidence": null,
-      "rulesState": "New draft — awaiting approval"
+      "rulesState": "New draft — awaiting approval",
+      "proposedFamily": "True or False",
+      "familyReview": "Suggested from game mechanics; not approved"
     },
     {
       "id": "data-118",
@@ -6199,7 +6305,9 @@
         "Friday Frenzy"
       ],
       "proposedThemeAssignment": "assigned",
-      "rulesState": "New draft — awaiting approval"
+      "rulesState": "New draft — awaiting approval",
+      "proposedFamily": "Logic & Puzzle Games",
+      "familyReview": "Suggested from game mechanics; not approved"
     },
     {
       "id": "data-123",
@@ -6241,7 +6349,9 @@
         "Friday Frenzy"
       ],
       "proposedThemeAssignment": "assigned",
-      "rulesState": "New draft — awaiting approval"
+      "rulesState": "New draft — awaiting approval",
+      "proposedFamily": "Logic & Puzzle Games",
+      "familyReview": "Suggested from game mechanics; not approved"
     },
     {
       "id": "data-124",
@@ -6506,7 +6616,9 @@
         "Friday Frenzy"
       ],
       "proposedThemeAssignment": "assigned",
-      "rulesState": "New draft — awaiting approval"
+      "rulesState": "New draft — awaiting approval",
+      "proposedFamily": "Logic & Puzzle Games",
+      "familyReview": "Suggested from game mechanics; not approved"
     },
     {
       "id": "data-130",
@@ -6672,7 +6784,9 @@
         "Friday Frenzy"
       ],
       "proposedThemeAssignment": "assigned",
-      "rulesState": "New draft — awaiting approval"
+      "rulesState": "New draft — awaiting approval",
+      "proposedFamily": "Logic & Puzzle Games",
+      "familyReview": "Suggested from game mechanics; not approved"
     },
     {
       "id": "data-134",
@@ -7091,7 +7205,9 @@
       "proposedGameThemes": [
         "Showdown Saturday"
       ],
-      "proposedThemeAssignment": "assigned"
+      "proposedThemeAssignment": "assigned",
+      "proposedFamily": "Survey Games",
+      "familyReview": "Suggested from game mechanics; not approved"
     },
     {
       "id": "ideas-2",
@@ -7130,7 +7246,9 @@
       "classificationSource": "admin.html existing mappings",
       "hostingCategory": null,
       "hostingOptions": null,
-      "participationEvidence": null
+      "participationEvidence": null,
+      "proposedFamily": "Survey Games",
+      "familyReview": "Suggested from game mechanics; not approved"
     },
     {
       "id": "ideas-3",
@@ -7206,7 +7324,9 @@
       "classificationSource": "admin.html existing mappings",
       "hostingCategory": null,
       "hostingOptions": null,
-      "participationEvidence": null
+      "participationEvidence": null,
+      "proposedFamily": "Connections",
+      "familyReview": "Suggested from game mechanics; not approved"
     },
     {
       "id": "ideas-5",
@@ -7244,7 +7364,9 @@
       "hostingCategory": null,
       "hostingOptions": null,
       "participationEvidence": null,
-      "proposedThemeAssignment": "alias"
+      "proposedThemeAssignment": "alias",
+      "proposedFamily": "Estimation Games",
+      "familyReview": "Suggested from game mechanics; not approved"
     },
     {
       "id": "ideas-6",
@@ -7331,7 +7453,9 @@
       "classificationSource": "admin.html existing mappings",
       "hostingCategory": null,
       "hostingOptions": null,
-      "participationEvidence": null
+      "participationEvidence": null,
+      "proposedFamily": "Group Challenges",
+      "familyReview": "Suggested from game mechanics; not approved"
     },
     {
       "id": "ideas-8",
@@ -7409,7 +7533,9 @@
       "classificationSource": "admin.html existing mappings",
       "hostingCategory": null,
       "hostingOptions": null,
-      "participationEvidence": null
+      "participationEvidence": null,
+      "proposedFamily": "Group Challenges",
+      "familyReview": "Suggested from game mechanics; not approved"
     },
     {
       "id": "ideas-10",
@@ -7448,7 +7574,9 @@
       "classificationSource": "admin.html existing mappings",
       "hostingCategory": null,
       "hostingOptions": null,
-      "participationEvidence": null
+      "participationEvidence": null,
+      "proposedFamily": "Mystery & Reveal",
+      "familyReview": "Suggested from game mechanics; not approved"
     },
     {
       "id": "ideas-11",
@@ -7485,7 +7613,9 @@
       "classificationSource": "admin.html existing mappings",
       "hostingCategory": null,
       "hostingOptions": null,
-      "participationEvidence": null
+      "participationEvidence": null,
+      "proposedFamily": "Spot the Lie",
+      "familyReview": "Suggested from game mechanics; not approved"
     },
     {
       "id": "ideas-12",
@@ -7522,7 +7652,9 @@
       "classificationSource": "admin.html existing mappings",
       "hostingCategory": null,
       "hostingOptions": null,
-      "participationEvidence": null
+      "participationEvidence": null,
+      "proposedFamily": "Adventure & Decision Games",
+      "familyReview": "Suggested from game mechanics; not approved"
     },
     {
       "id": "ideas-13",
@@ -7559,7 +7691,9 @@
       "classificationSource": "admin.html existing mappings",
       "hostingCategory": null,
       "hostingOptions": null,
-      "participationEvidence": null
+      "participationEvidence": null,
+      "proposedFamily": "Adventure & Decision Games",
+      "familyReview": "Suggested from game mechanics; not approved"
     },
     {
       "id": "ideas-14",
@@ -7596,7 +7730,9 @@
       "classificationSource": "admin.html existing mappings",
       "hostingCategory": null,
       "hostingOptions": null,
-      "participationEvidence": null
+      "participationEvidence": null,
+      "proposedFamily": "Group Challenges",
+      "familyReview": "Suggested from game mechanics; not approved"
     },
     {
       "id": "ideas-15",
@@ -7637,7 +7773,9 @@
       "proposedGameThemes": [
         "Showdown Saturday"
       ],
-      "proposedThemeAssignment": "assigned"
+      "proposedThemeAssignment": "assigned",
+      "proposedFamily": "Survey Games",
+      "familyReview": "Suggested from game mechanics; not approved"
     },
     {
       "id": "ideas-16",
@@ -7674,7 +7812,9 @@
       "classificationSource": "admin.html existing mappings",
       "hostingCategory": null,
       "hostingOptions": null,
-      "participationEvidence": "Teams solve challenges to unlock a vault."
+      "participationEvidence": "Teams solve challenges to unlock a vault.",
+      "proposedFamily": "Adventure & Decision Games",
+      "familyReview": "Suggested from game mechanics; not approved"
     },
     {
       "id": "ideas-17",
@@ -7711,7 +7851,9 @@
       "classificationSource": "admin.html existing mappings",
       "hostingCategory": null,
       "hostingOptions": null,
-      "participationEvidence": null
+      "participationEvidence": null,
+      "proposedFamily": "Adventure & Decision Games",
+      "familyReview": "Suggested from game mechanics; not approved"
     },
     {
       "id": "ideas-18",
@@ -7757,7 +7899,9 @@
       "classificationSource": "admin.html existing mappings",
       "hostingCategory": null,
       "hostingOptions": null,
-      "participationEvidence": null
+      "participationEvidence": null,
+      "proposedFamily": "Spot the Lie",
+      "familyReview": "Suggested from game mechanics; not approved"
     },
     {
       "id": "ideas-19",
@@ -7794,7 +7938,9 @@
       "classificationSource": "admin.html existing mappings",
       "hostingCategory": null,
       "hostingOptions": null,
-      "participationEvidence": null
+      "participationEvidence": null,
+      "proposedFamily": "Group Challenges",
+      "familyReview": "Suggested from game mechanics; not approved"
     },
     {
       "id": "ideas-20",
@@ -7831,7 +7977,9 @@
       "classificationSource": "admin.html existing mappings",
       "hostingCategory": null,
       "hostingOptions": null,
-      "participationEvidence": null
+      "participationEvidence": null,
+      "proposedFamily": "Group Challenges",
+      "familyReview": "Suggested from game mechanics; not approved"
     },
     {
       "id": "ideas-21",
@@ -7877,7 +8025,9 @@
       "classificationSource": "admin.html existing mappings",
       "hostingCategory": null,
       "hostingOptions": null,
-      "participationEvidence": null
+      "participationEvidence": null,
+      "proposedFamily": "Group Challenges",
+      "familyReview": "Suggested from game mechanics; not approved"
     },
     {
       "id": "ideas-22",
@@ -7914,7 +8064,9 @@
       "classificationSource": "admin.html existing mappings",
       "hostingCategory": null,
       "hostingOptions": null,
-      "participationEvidence": null
+      "participationEvidence": null,
+      "proposedFamily": "Logic & Puzzle Games",
+      "familyReview": "Suggested from game mechanics; not approved"
     },
     {
       "id": "ideas-23",
@@ -7951,7 +8103,9 @@
       "classificationSource": "admin.html existing mappings",
       "hostingCategory": null,
       "hostingOptions": null,
-      "participationEvidence": null
+      "participationEvidence": null,
+      "proposedFamily": "Adventure & Decision Games",
+      "familyReview": "Suggested from game mechanics; not approved"
     },
     {
       "id": "ideas-24",
@@ -7988,7 +8142,9 @@
       "classificationSource": "admin.html existing mappings",
       "hostingCategory": null,
       "hostingOptions": null,
-      "participationEvidence": null
+      "participationEvidence": null,
+      "proposedFamily": "Group Challenges",
+      "familyReview": "Suggested from game mechanics; not approved"
     },
     {
       "id": "ideas-25",
@@ -8027,7 +8183,9 @@
       "classificationSource": "admin.html existing mappings",
       "hostingCategory": null,
       "hostingOptions": null,
-      "participationEvidence": null
+      "participationEvidence": null,
+      "proposedFamily": "Spot the Lie",
+      "familyReview": "Suggested from game mechanics; not approved"
     },
     {
       "id": "ideas-26",
@@ -8068,7 +8226,9 @@
       "proposedGameThemes": [
         "Friday Frenzy"
       ],
-      "proposedThemeAssignment": "assigned"
+      "proposedThemeAssignment": "assigned",
+      "proposedFamily": "Group Challenges",
+      "familyReview": "Suggested from game mechanics; not approved"
     },
     {
       "id": "ideas-27",
@@ -8109,7 +8269,9 @@
       "proposedGameThemes": [
         "Friday Frenzy"
       ],
-      "proposedThemeAssignment": "assigned"
+      "proposedThemeAssignment": "assigned",
+      "proposedFamily": "Word Games",
+      "familyReview": "Suggested from game mechanics; not approved"
     },
     {
       "id": "ideas-28",
@@ -8148,7 +8310,9 @@
       "classificationSource": "admin.html existing mappings",
       "hostingCategory": null,
       "hostingOptions": null,
-      "participationEvidence": null
+      "participationEvidence": null,
+      "proposedFamily": "Group Challenges",
+      "familyReview": "Suggested from game mechanics; not approved"
     },
     {
       "id": "ideas-29",
@@ -8189,7 +8353,9 @@
       "proposedGameThemes": [
         "Mystery Monday"
       ],
-      "proposedThemeAssignment": "assigned"
+      "proposedThemeAssignment": "assigned",
+      "proposedFamily": "Random Selection",
+      "familyReview": "Suggested from game mechanics; not approved"
     },
     {
       "id": "ideas-30",
@@ -8228,7 +8394,9 @@
       "classificationSource": "admin.html existing mappings",
       "hostingCategory": null,
       "hostingOptions": null,
-      "participationEvidence": null
+      "participationEvidence": null,
+      "proposedFamily": "Visual Detective",
+      "familyReview": "Suggested from game mechanics; not approved"
     },
     {
       "id": "ideas-31",
@@ -8269,7 +8437,9 @@
       "proposedGameThemes": [
         "Teaser Tuesday"
       ],
-      "proposedThemeAssignment": "assigned"
+      "proposedThemeAssignment": "assigned",
+      "proposedFamily": "Visual Detective",
+      "familyReview": "Suggested from game mechanics; not approved"
     },
     {
       "id": "ideas-32",
@@ -8310,7 +8480,9 @@
       "proposedGameThemes": [
         "Teaser Tuesday"
       ],
-      "proposedThemeAssignment": "assigned"
+      "proposedThemeAssignment": "assigned",
+      "proposedFamily": "Word Games",
+      "familyReview": "Suggested from game mechanics; not approved"
     },
     {
       "id": "ideas-33",
@@ -8349,7 +8521,9 @@
       "classificationSource": "admin.html existing mappings",
       "hostingCategory": null,
       "hostingOptions": null,
-      "participationEvidence": null
+      "participationEvidence": null,
+      "proposedFamily": "Word Games",
+      "familyReview": "Suggested from game mechanics; not approved"
     },
     {
       "id": "ideas-34",
@@ -8390,7 +8564,9 @@
       "proposedGameThemes": [
         "Teaser Tuesday"
       ],
-      "proposedThemeAssignment": "assigned"
+      "proposedThemeAssignment": "assigned",
+      "proposedFamily": "Connections",
+      "familyReview": "Suggested from game mechanics; not approved"
     },
     {
       "id": "ideas-35",
@@ -8429,7 +8605,9 @@
       "classificationSource": "admin.html existing mappings",
       "hostingCategory": null,
       "hostingOptions": null,
-      "participationEvidence": null
+      "participationEvidence": null,
+      "proposedFamily": "Word Games",
+      "familyReview": "Suggested from game mechanics; not approved"
     },
     {
       "id": "ideas-36",
@@ -8468,7 +8646,9 @@
       "classificationSource": "admin.html existing mappings",
       "hostingCategory": null,
       "hostingOptions": null,
-      "participationEvidence": null
+      "participationEvidence": null,
+      "proposedFamily": "Word Games",
+      "familyReview": "Suggested from game mechanics; not approved"
     },
     {
       "id": "ideas-37",
@@ -8509,7 +8689,9 @@
       "proposedGameThemes": [
         "Teaser Tuesday"
       ],
-      "proposedThemeAssignment": "assigned"
+      "proposedThemeAssignment": "assigned",
+      "proposedFamily": "Logic & Puzzle Games",
+      "familyReview": "Suggested from game mechanics; not approved"
     },
     {
       "id": "ideas-38",
