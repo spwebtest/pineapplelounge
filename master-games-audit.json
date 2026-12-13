@@ -343,8 +343,13 @@
       "name": "The Missing Notes",
       "kind": "game-candidate",
       "description": "Reveal piano-note clues; batch releases or live host controls.",
-      "rules": null,
-      "prompt": null,
+      "rules": "Listen to or view the piano-note clue and guess the tune. Host releases clues individually or in batches and reveals answers after guesses.",
+      "prompt": {
+        "type": "standalone text prompt",
+        "text": "Suggest ten recognisable songs for piano-note clues, with title, artist, difficulty and clue plan. Do not claim to supply playable audio.",
+        "state": "New draft — awaiting approval",
+        "source": "December 13 catalogue completion pass"
+      },
       "artwork": {
         "state": "storage files present",
         "slots": [
@@ -393,7 +398,8 @@
         "source": "game-media-lab.html",
         "verification": "storage contents not checked",
         "match": "exact normalized name"
-      }
+      },
+      "rulesState": "New draft — awaiting approval"
     },
     {
       "id": "data-8",
@@ -2913,8 +2919,13 @@
       "name": "One Word",
       "kind": "game-candidate",
       "description": "Standalone word game; see archive.",
-      "rules": null,
-      "prompt": null,
+      "rules": "Answer the host's question using exactly one word. Host may invite others to respond; no compulsory scoring.",
+      "prompt": {
+        "type": "standalone text prompt",
+        "text": "Create twelve varied social questions answerable in one word, with no compulsory personal disclosure.",
+        "state": "New draft — awaiting approval",
+        "source": "December 13 catalogue completion pass"
+      },
       "artwork": null,
       "demoImages": null,
       "demoVideo": null,
@@ -2946,7 +2957,8 @@
       "hostingOptions": [
         "Low maintenance"
       ],
-      "participationEvidence": null
+      "participationEvidence": null,
+      "rulesState": "New draft — awaiting approval"
     },
     {
       "id": "data-61",
@@ -3947,8 +3959,13 @@
       "name": "Double Trouble",
       "kind": "game-candidate",
       "description": "Match every item in two shuffled lists.",
-      "rules": null,
-      "prompt": null,
+      "rules": "Match each item in list A to its corresponding item in shuffled list B. Reveal the correct pairs after submissions.",
+      "prompt": {
+        "type": "standalone text prompt",
+        "text": "Create five matching rounds with six unique pairs each, shuffle the second list and provide a private answer key. Avoid ambiguous matches.",
+        "state": "New draft — awaiting approval",
+        "source": "December 13 catalogue completion pass"
+      },
       "artwork": {
         "state": "storage files present",
         "slots": [
@@ -3990,15 +4007,21 @@
       "hostingOptions": [
         "Low maintenance"
       ],
-      "participationEvidence": null
+      "participationEvidence": null,
+      "rulesState": "New draft — awaiting approval"
     },
     {
       "id": "data-80",
       "name": "The Forbidden Word",
       "kind": "game-candidate",
       "description": "Avoid the announced word in normal chat and catch each other using it; no compulsory scores.",
-      "rules": null,
-      "prompt": null,
+      "rules": "Avoid the announced word during normal chat for the stated period. Players can point out accidental uses; no compulsory scoring.",
+      "prompt": {
+        "type": "standalone text prompt",
+        "text": "Suggest ten common but avoidable words with a suggested duration and a friendly announcement for each.",
+        "state": "New draft — awaiting approval",
+        "source": "December 13 catalogue completion pass"
+      },
       "artwork": {
         "state": "storage files present",
         "slots": [
@@ -4039,7 +4062,8 @@
       "hostingOptions": [
         "Self-running"
       ],
-      "participationEvidence": null
+      "participationEvidence": null,
+      "rulesState": "New draft — awaiting approval"
     },
     {
       "id": "data-81",
@@ -6050,8 +6074,13 @@
       "name": "Spot the Lie Sunday",
       "kind": "game-candidate",
       "description": "Two truths and one lie",
-      "rules": null,
-      "prompt": null,
+      "rules": "Read three statements, two true and one false. Identify the false statement before the reveal.",
+      "prompt": {
+        "type": "standalone text prompt",
+        "text": "Create ten two-truths-and-a-lie rounds on a chosen topic, with the false statement identified privately and explanations. Flag facts needing verification.",
+        "state": "New draft — awaiting approval",
+        "source": "December 13 catalogue completion pass"
+      },
       "artwork": null,
       "demoImages": null,
       "demoVideo": null,
@@ -6077,7 +6106,8 @@
       "classificationSource": "admin.html existing mappings",
       "hostingCategory": null,
       "hostingOptions": null,
-      "participationEvidence": null
+      "participationEvidence": null,
+      "rulesState": "New draft — awaiting approval"
     },
     {
       "id": "data-133",
@@ -6192,8 +6222,13 @@
       "name": "Wordle",
       "kind": "game-candidate",
       "description": "Guess a hidden word using letter-position feedback.",
-      "rules": null,
-      "prompt": null,
+      "rules": "Guess the hidden word in six attempts. Green means correct position, yellow means correct letter elsewhere, grey means no remaining match. Host reveals the answer after the final attempt.",
+      "prompt": {
+        "type": "standalone text prompt",
+        "text": "Create five Wordle puzzles of a specified length (5 or 6). Use common valid words; supply a private answer list and difficulty.",
+        "state": "New draft — awaiting approval",
+        "source": "December 13 catalogue completion pass"
+      },
       "artwork": null,
       "demoImages": {
         "state": "storage files present",
@@ -6250,15 +6285,21 @@
         "readiness": "user accepted Ready on 7 December 2026",
         "notes": "Accepted host format: 5 or 6 letters, six guesses, private host word, repeated-letter colouring, undo/reveal/new game. FROST test; user confirmed demo-saving and screenshots worked on 7 December.",
         "verification": "historical decision; current deployment not retested"
-      }
+      },
+      "rulesState": "New draft — awaiting approval"
     },
     {
       "id": "data-137",
       "name": "Word Ladder",
       "kind": "game-candidate",
       "description": "Change one letter at a time to connect two words.",
-      "rules": null,
-      "prompt": null,
+      "rules": "Change exactly one letter per step, keeping the same length and making a valid word each time. Reach the target; accept alternative valid paths.",
+      "prompt": {
+        "type": "standalone text prompt",
+        "text": "Create five word ladders with start, target, minimum or intended steps and a verified solution path. Check every adjacent pair differs by exactly one letter.",
+        "state": "New draft — awaiting approval",
+        "source": "December 13 catalogue completion pass"
+      },
       "artwork": {
         "state": "storage files present",
         "slots": [
@@ -6320,15 +6361,21 @@
         "readiness": "user accepted Ready on 7 December 2026",
         "notes": "Classic and reverse formats, configurable lengths and steps. Historical example COLD → CORD → CARD → WARD → WARM.",
         "verification": "historical decision; current deployment not retested"
-      }
+      },
+      "rulesState": "New draft — awaiting approval"
     },
     {
       "id": "data-138",
       "name": "Word Scramble",
       "kind": "game-candidate",
       "description": "Unscramble letters to identify a word or phrase.",
-      "rules": null,
-      "prompt": null,
+      "rules": "Unscramble the posted letters into the intended word or phrase. Host specifies category and attempts; reveal after the round.",
+      "prompt": {
+        "type": "standalone text prompt",
+        "text": "Create ten themed scrambles with exact letter multisets, difficulty and private answers. Check every scramble against its answer.",
+        "state": "New draft — awaiting approval",
+        "source": "December 13 catalogue completion pass"
+      },
       "artwork": null,
       "demoImages": null,
       "demoVideo": null,
@@ -6367,7 +6414,8 @@
         "source": "game-media-lab.html",
         "verification": "storage contents not checked",
         "match": "exact normalized name"
-      }
+      },
+      "rulesState": "New draft — awaiting approval"
     },
     {
       "id": "data-139",
@@ -6422,7 +6470,12 @@
       "kind": "game-candidate",
       "description": "Predict whether the next value is higher or lower.",
       "rules": "Choose before reveal; one point per correct answer.",
-      "prompt": null,
+      "prompt": {
+        "type": "standalone text prompt",
+        "text": "Create ten higher-or-lower comparisons with values, units, sources or verification notes and private answers. Avoid ties.",
+        "state": "New draft — awaiting approval",
+        "source": "December 13 catalogue completion pass"
+      },
       "artwork": null,
       "demoImages": null,
       "demoVideo": null,
@@ -6560,7 +6613,12 @@
       "kind": "game-candidate",
       "description": "Identify the item that does not belong.",
       "rules": "Choose and explain the odd item.",
-      "prompt": null,
+      "prompt": {
+        "type": "standalone text prompt",
+        "text": "Create ten sets of four items with one intended odd item, an explanation and any defensible alternative answers.",
+        "state": "New draft — awaiting approval",
+        "source": "December 13 catalogue completion pass"
+      },
       "artwork": null,
       "demoImages": null,
       "demoVideo": null,
@@ -7346,7 +7404,12 @@
       "kind": "game-candidate",
       "description": "Name things in a category until someone runs out.",
       "rules": "No repeated answers.",
-      "prompt": null,
+      "prompt": {
+        "type": "standalone text prompt",
+        "text": "Suggest twelve categories with plenty of valid answers and a private example list; avoid categories with unclear boundaries.",
+        "state": "New draft — awaiting approval",
+        "source": "December 13 catalogue completion pass"
+      },
       "artwork": null,
       "demoImages": null,
       "demoVideo": null,
@@ -7486,7 +7549,12 @@
       "kind": "game-candidate",
       "description": "Guess a film, song or phrase from emojis. Example: 🦁👑 = The Lion King.",
       "rules": "Post emojis and category only. One guess per player or host-defined attempts; reveal accepted answers later.",
-      "prompt": null,
+      "prompt": {
+        "type": "standalone text prompt",
+        "text": "Create ten emoji clues for a specified category and difficulty, with private answers and acceptable alternatives.",
+        "state": "New draft — awaiting approval",
+        "source": "December 13 catalogue completion pass"
+      },
       "artwork": null,
       "demoImages": null,
       "demoVideo": null,
@@ -7558,7 +7626,12 @@
       "kind": "game-candidate",
       "description": "Find a word that completes two compounds. Example: SNOW ___ ROOM = BALL.",
       "rules": "The same word must join the left word and precede the right word. Accept any valid alternative; reveal intended answer.",
-      "prompt": null,
+      "prompt": {
+        "type": "standalone text prompt",
+        "text": "Create ten word bridges where the same word completes both compounds or common phrases. Verify both combinations and list alternatives.",
+        "state": "New draft — awaiting approval",
+        "source": "December 13 catalogue completion pass"
+      },
       "artwork": null,
       "demoImages": null,
       "demoVideo": null,
