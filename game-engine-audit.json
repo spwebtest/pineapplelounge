@@ -468,6 +468,225 @@
         "Variant must exactly match an existing selector option"
       ],
       "state": "Source checked; runtime not tested"
+    },
+    "wordle": {
+      "source": "community-planning.html",
+      "entry": "Prepared game builder validation",
+      "state": "Source checked; runtime not tested",
+      "theme": [
+        "pineapple",
+        "christmas",
+        "birthday"
+      ],
+      "difficulty": [
+        "Easy",
+        "Medium",
+        "Hard",
+        "Expert"
+      ],
+      "variants": [
+        "5 letters",
+        "6 letters"
+      ],
+      "example": {
+        "game": "wordle",
+        "variant": "5 letters",
+        "theme": "pineapple",
+        "answer": "APPLE",
+        "hidden": 0
+      },
+      "constraints": [
+        "A–Z answer matching variant length",
+        "hidden must be numeric 0, 5 or 10"
+      ]
+    },
+    "ladder": {
+      "source": "community-planning.html",
+      "entry": "Prepared game builder validation",
+      "state": "Source checked; runtime not tested",
+      "theme": [
+        "pineapple",
+        "christmas",
+        "birthday"
+      ],
+      "difficulty": [
+        "Easy",
+        "Medium",
+        "Hard",
+        "Expert"
+      ],
+      "variants": [
+        "Classic",
+        "Reverse"
+      ],
+      "example": {
+        "game": "ladder",
+        "variant": "Classic",
+        "theme": "pineapple",
+        "words": [
+          "COLD",
+          "CORD",
+          "CARD",
+          "WARD",
+          "WARM"
+        ]
+      },
+      "constraints": [
+        "3–18 words; 3–8 letters each",
+        "Same length; exactly one letter changes per step"
+      ]
+    },
+    "memory": {
+      "source": "community-planning.html",
+      "entry": "Prepared game builder validation",
+      "state": "Source checked; runtime not tested",
+      "theme": [
+        "pineapple",
+        "christmas",
+        "birthday"
+      ],
+      "difficulty": [
+        "Easy",
+        "Medium",
+        "Hard",
+        "Expert"
+      ],
+      "variants": [
+        "Memory Mayhem",
+        "What's Missing?",
+        "Spot the Difference"
+      ],
+      "example": {
+        "game": "memory",
+        "variant": "What's Missing?",
+        "theme": "pineapple",
+        "seconds": 15,
+        "items": [
+          "Apple",
+          "Clock",
+          "Book"
+        ],
+        "missing": [
+          2
+        ]
+      },
+      "constraints": [
+        "Integer seconds 3–120",
+        "Objects required except Spot the Difference",
+        "Missing indices are one-based; at least one object remains"
+      ]
+    },
+    "fortunes": {
+      "source": "community-planning.html",
+      "entry": "Prepared game builder validation",
+      "state": "Source checked; runtime not tested",
+      "theme": [
+        "pineapple",
+        "christmas",
+        "birthday"
+      ],
+      "difficulty": [
+        "Easy",
+        "Medium",
+        "Hard",
+        "Expert"
+      ],
+      "variants": [
+        "Individual",
+        "Teams"
+      ],
+      "constraints": [
+        "1–20 string rounds",
+        "Question | Answer: points, up to eight answers per round",
+        "Points are integers; do not invent survey evidence"
+      ]
+    },
+    "catchphrase": {
+      "source": "community-planning.html",
+      "entry": "Prepared game builder validation",
+      "state": "Source checked; runtime not tested",
+      "theme": [
+        "pineapple",
+        "christmas",
+        "birthday"
+      ],
+      "difficulty": [
+        "Easy",
+        "Medium",
+        "Hard",
+        "Expert"
+      ],
+      "variants": [
+        "Normal round",
+        "9-square bonus"
+      ],
+      "constraints": [
+        "1–30 strings, max 180 characters each",
+        "Exactly one | separating emoji clue and answer"
+      ]
+    },
+    "square": {
+      "source": "community-planning.html",
+      "entry": "Prepared game builder validation",
+      "state": "Source checked; runtime not tested",
+      "theme": [
+        "pineapple",
+        "christmas",
+        "birthday"
+      ],
+      "difficulty": [
+        "Easy",
+        "Medium",
+        "Hard",
+        "Expert"
+      ],
+      "variants": [
+        "Mystery Member",
+        "Mystery Celebrity",
+        "Where's Scotty",
+        "Guess the Movie",
+        "Custom Picture Reveal"
+      ],
+      "constraints": [
+        "grid string: 9,12,16,20,24,36",
+        "shape Landscape, Square or Portrait",
+        "answer string max 100 characters; pictureNote string"
+      ]
+    },
+    "code": {
+      "source": "community-planning.html",
+      "entry": "Prepared game builder validation",
+      "state": "Source checked; runtime not tested",
+      "theme": [
+        "pineapple",
+        "christmas",
+        "birthday"
+      ],
+      "difficulty": [
+        "Easy",
+        "Medium",
+        "Hard",
+        "Expert"
+      ],
+      "variants": [
+        "4 digits",
+        "5 digits",
+        "6 digits"
+      ],
+      "constraints": [
+        "Answer string of exact digit length",
+        "Up to 12 clue strings: digits | description"
+      ]
+    },
+    "screenshot": {
+      "source": "screenshot-game-host.html",
+      "entry": "Prepared session import",
+      "constraints": [
+        "game screenshot",
+        "Variant must match existing sample",
+        "1–8 items with question and answer strings"
+      ],
+      "state": "Host receiver source checked; bulk validator not yet reconciled"
     }
   }
 }
