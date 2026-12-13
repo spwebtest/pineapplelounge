@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "asOf": "2026-12-13",
-  "note": "Null means unverified, not missing. Source records retained; candidate identities and variants require reconciliation. Idea rules are draft source text, not approved rules.",
+  "note": "Null means unverified, not missing. Source records retained; candidate identities and variants require reconciliation. Idea rules are draft source text, not approved rules. Existing prompt generator references and static guides recovered; live catalogue rules remain unverified.",
   "themes": [
     "Mystery Monday",
     "Mingle Monday",
@@ -88,8 +88,13 @@
       "name": "Mingle Monday",
       "kind": "theme-reference",
       "description": "Member-led social activities: Ask & Pass, Find Your Match, Pick Me, Two Truths & a Lie, Connections, First Impressions, Would We Get Along?, Never Have I Ever, Ask Me Anything, Perfect Pair.",
-      "rules": null,
-      "prompt": null,
+      "rules": "Answer a question, then invite others to answer or ask another question. Participation is optional.",
+      "prompt": {
+        "source": "game-prompt-maker.html",
+        "game": "Mingle Monday",
+        "type": "parameterised existing generator",
+        "url": "game-prompt-maker.html?game=Mingle%20Monday"
+      },
       "artwork": null,
       "demoImages": null,
       "demoVideo": null,
@@ -106,7 +111,14 @@
         "section": "data",
         "index": 2
       },
-      "verification": "repository snapshot; other content not yet checked"
+      "verification": "repository snapshot; other content not yet checked",
+      "ruleSources": [
+        {
+          "source": "game-prompt-maker.html",
+          "text": "Answer a question, then invite others to answer or ask another question. Participation is optional."
+        }
+      ],
+      "rulesState": "existing repository rules"
     },
     {
       "id": "data-3",
@@ -338,8 +350,13 @@
       "name": "Transform Thursday",
       "kind": "theme-reference",
       "description": "Post a theme for member-led funny AI photo transformations.",
-      "rules": null,
-      "prompt": null,
+      "rules": "Share a photo transformation using your own photo or one you have permission to use. Members can join throughout the day.",
+      "prompt": {
+        "source": "game-prompt-maker.html",
+        "game": "Transform Thursday",
+        "type": "parameterised existing generator",
+        "url": "game-prompt-maker.html?game=Transform%20Thursday"
+      },
       "artwork": null,
       "demoImages": null,
       "demoVideo": null,
@@ -356,7 +373,14 @@
         "section": "data",
         "index": 12
       },
-      "verification": "repository snapshot; other content not yet checked"
+      "verification": "repository snapshot; other content not yet checked",
+      "ruleSources": [
+        {
+          "source": "game-prompt-maker.html",
+          "text": "Share a photo transformation using your own photo or one you have permission to use. Members can join throughout the day."
+        }
+      ],
+      "rulesState": "existing repository rules"
     },
     {
       "id": "data-13",
@@ -388,8 +412,13 @@
       "name": "Truth or Dare",
       "kind": "game-candidate",
       "description": "Voluntary member-led challenges; option to pass.",
-      "rules": null,
-      "prompt": null,
+      "rules": "Choose truth or a safe voluntary dare; anyone can pass.",
+      "prompt": {
+        "source": "game-prompt-maker.html",
+        "game": "Truth or Dare",
+        "type": "parameterised existing generator",
+        "url": "game-prompt-maker.html?game=Truth%20or%20Dare"
+      },
       "artwork": null,
       "demoImages": null,
       "demoVideo": null,
@@ -406,7 +435,14 @@
         "section": "data",
         "index": 14
       },
-      "verification": "repository snapshot; other content not yet checked"
+      "verification": "repository snapshot; other content not yet checked",
+      "ruleSources": [
+        {
+          "source": "game-prompt-maker.html",
+          "text": "Choose truth or a safe voluntary dare; anyone can pass."
+        }
+      ],
+      "rulesState": "existing repository rules"
     },
     {
       "id": "data-15",
@@ -438,8 +474,13 @@
       "name": "Thank GIF It’s Friday",
       "kind": "theme-reference",
       "description": "Reply to prompts with GIFs.",
-      "rules": null,
-      "prompt": null,
+      "rules": "Reply using a GIF. Members can add their own questions throughout the day.",
+      "prompt": {
+        "source": "game-prompt-maker.html",
+        "game": "Thank GIF It’s Friday",
+        "type": "parameterised existing generator",
+        "url": "game-prompt-maker.html?game=Thank%20GIF%20It%E2%80%99s%20Friday"
+      },
       "artwork": null,
       "demoImages": null,
       "demoVideo": null,
@@ -456,7 +497,14 @@
         "section": "data",
         "index": 16
       },
-      "verification": "repository snapshot; other content not yet checked"
+      "verification": "repository snapshot; other content not yet checked",
+      "ruleSources": [
+        {
+          "source": "game-prompt-maker.html",
+          "text": "Reply using a GIF. Members can add their own questions throughout the day."
+        }
+      ],
+      "rulesState": "existing repository rules"
     },
     {
       "id": "data-17",
@@ -513,8 +561,13 @@
       "name": "Friday Flirt-Off",
       "kind": "game-candidate",
       "description": "Members share funny chat-up lines and react.",
-      "rules": null,
-      "prompt": null,
+      "rules": "Share a playful chat-up line; keep it respectful and do not target unwilling members.",
+      "prompt": {
+        "source": "game-prompt-maker.html",
+        "game": "Friday Flirt-Off",
+        "type": "parameterised existing generator",
+        "url": "game-prompt-maker.html?game=Friday%20Flirt-Off"
+      },
       "artwork": null,
       "demoImages": null,
       "demoVideo": null,
@@ -531,15 +584,27 @@
         "section": "data",
         "index": 19
       },
-      "verification": "repository snapshot; other content not yet checked"
+      "verification": "repository snapshot; other content not yet checked",
+      "ruleSources": [
+        {
+          "source": "game-prompt-maker.html",
+          "text": "Share a playful chat-up line; keep it respectful and do not target unwilling members."
+        }
+      ],
+      "rulesState": "existing repository rules"
     },
     {
       "id": "data-20",
       "name": "Friday Fill in the Blank",
       "kind": "game-candidate",
       "description": "Complete funny sentences; members set new prompts.",
-      "rules": null,
-      "prompt": null,
+      "rules": "Complete the sentence and invite others to add their own answers.",
+      "prompt": {
+        "source": "game-prompt-maker.html",
+        "game": "Friday Fill in the Blank",
+        "type": "parameterised existing generator",
+        "url": "game-prompt-maker.html?game=Friday%20Fill%20in%20the%20Blank"
+      },
       "artwork": null,
       "demoImages": null,
       "demoVideo": null,
@@ -556,7 +621,14 @@
         "section": "data",
         "index": 20
       },
-      "verification": "repository snapshot; other content not yet checked"
+      "verification": "repository snapshot; other content not yet checked",
+      "ruleSources": [
+        {
+          "source": "game-prompt-maker.html",
+          "text": "Complete the sentence and invite others to add their own answers."
+        }
+      ],
+      "rulesState": "existing repository rules"
     },
     {
       "id": "data-21",
@@ -613,8 +685,13 @@
       "name": "Snap It Saturday",
       "kind": "theme-reference",
       "description": "Photograph objects matching clues; members set subsequent challenges.",
-      "rules": null,
-      "prompt": null,
+      "rules": "Share your own photo matching the challenge. Members can suggest the next challenge.",
+      "prompt": {
+        "source": "game-prompt-maker.html",
+        "game": "Snap It Saturday",
+        "type": "parameterised existing generator",
+        "url": "game-prompt-maker.html?game=Snap%20It%20Saturday"
+      },
       "artwork": null,
       "demoImages": null,
       "demoVideo": null,
@@ -631,7 +708,14 @@
         "section": "data",
         "index": 23
       },
-      "verification": "repository snapshot; other content not yet checked"
+      "verification": "repository snapshot; other content not yet checked",
+      "ruleSources": [
+        {
+          "source": "game-prompt-maker.html",
+          "text": "Share your own photo matching the challenge. Members can suggest the next challenge."
+        }
+      ],
+      "rulesState": "existing repository rules"
     },
     {
       "id": "data-24",
@@ -663,8 +747,13 @@
       "name": "Saturday Six",
       "kind": "game-candidate",
       "description": "Find six valid answers; first successful member sets next challenge.",
-      "rules": null,
-      "prompt": null,
+      "rules": "Name six things matching the category; the first successful player can set the next challenge.",
+      "prompt": {
+        "source": "game-prompt-maker.html",
+        "game": "Saturday Six",
+        "type": "parameterised existing generator",
+        "url": "game-prompt-maker.html?game=Saturday%20Six"
+      },
       "artwork": null,
       "demoImages": null,
       "demoVideo": null,
@@ -681,7 +770,14 @@
         "section": "data",
         "index": 25
       },
-      "verification": "repository snapshot; other content not yet checked"
+      "verification": "repository snapshot; other content not yet checked",
+      "ruleSources": [
+        {
+          "source": "game-prompt-maker.html",
+          "text": "Name six things matching the category; the first successful player can set the next challenge."
+        }
+      ],
+      "rulesState": "existing repository rules"
     },
     {
       "id": "data-26",
@@ -713,8 +809,13 @@
       "name": "Saturday Scavenger Hunt",
       "kind": "game-candidate",
       "description": "All-day checklist of objects to photograph.",
-      "rules": null,
-      "prompt": null,
+      "rules": "Find and photograph the listed objects during the day; only share photos you have permission to post.",
+      "prompt": {
+        "source": "game-prompt-maker.html",
+        "game": "Saturday Scavenger Hunt",
+        "type": "parameterised existing generator",
+        "url": "game-prompt-maker.html?game=Saturday%20Scavenger%20Hunt"
+      },
       "artwork": null,
       "demoImages": null,
       "demoVideo": null,
@@ -731,7 +832,14 @@
         "section": "data",
         "index": 27
       },
-      "verification": "repository snapshot; other content not yet checked"
+      "verification": "repository snapshot; other content not yet checked",
+      "ruleSources": [
+        {
+          "source": "game-prompt-maker.html",
+          "text": "Find and photograph the listed objects during the day; only share photos you have permission to post."
+        }
+      ],
+      "rulesState": "existing repository rules"
     },
     {
       "id": "data-28",
@@ -838,8 +946,13 @@
       "name": "Sunday Caption Club",
       "kind": "game-candidate",
       "description": "Members caption amusing pictures and submit new pictures.",
-      "rules": null,
-      "prompt": null,
+      "rules": "Share a funny caption for a photo posted with permission.",
+      "prompt": {
+        "source": "game-prompt-maker.html",
+        "game": "Sunday Caption Club",
+        "type": "parameterised existing generator",
+        "url": "game-prompt-maker.html?game=Sunday%20Caption%20Club"
+      },
       "artwork": null,
       "demoImages": null,
       "demoVideo": null,
@@ -856,15 +969,27 @@
         "section": "data",
         "index": 32
       },
-      "verification": "repository snapshot; other content not yet checked"
+      "verification": "repository snapshot; other content not yet checked",
+      "ruleSources": [
+        {
+          "source": "game-prompt-maker.html",
+          "text": "Share a funny caption for a photo posted with permission."
+        }
+      ],
+      "rulesState": "existing repository rules"
     },
     {
       "id": "data-33",
       "name": "Sunday Storytime",
       "kind": "theme-reference",
       "description": "Two formats: continue a ridiculous story one sentence at a time; or **Pineapple Drama (soap opera)** — invent fictional storylines, tag willing members as characters, and let them continue, add twists or start new plots. No host needed. [Rules](PINEAPPLE_GAME_RULES.md#sunday-storytime).",
-      "rules": null,
-      "prompt": null,
+      "rules": "Add one sentence to the fictional story and let the next member continue.",
+      "prompt": {
+        "source": "game-prompt-maker.html",
+        "game": "Sunday Storytime",
+        "type": "parameterised existing generator",
+        "url": "game-prompt-maker.html?game=Sunday%20Storytime"
+      },
       "artwork": null,
       "demoImages": null,
       "demoVideo": null,
@@ -881,15 +1006,27 @@
         "section": "data",
         "index": 33
       },
-      "verification": "repository snapshot; other content not yet checked"
+      "verification": "repository snapshot; other content not yet checked",
+      "ruleSources": [
+        {
+          "source": "game-prompt-maker.html",
+          "text": "Add one sentence to the fictional story and let the next member continue."
+        }
+      ],
+      "rulesState": "existing repository rules"
     },
     {
       "id": "data-34",
       "name": "Sunday Swap",
       "kind": "game-candidate",
       "description": "Replace one word in famous titles with the chosen word.",
-      "rules": null,
-      "prompt": null,
+      "rules": "Replace one word in a famous title with the chosen word.",
+      "prompt": {
+        "source": "game-prompt-maker.html",
+        "game": "Sunday Swap",
+        "type": "parameterised existing generator",
+        "url": "game-prompt-maker.html?game=Sunday%20Swap"
+      },
       "artwork": null,
       "demoImages": null,
       "demoVideo": null,
@@ -906,15 +1043,27 @@
         "section": "data",
         "index": 34
       },
-      "verification": "repository snapshot; other content not yet checked"
+      "verification": "repository snapshot; other content not yet checked",
+      "ruleSources": [
+        {
+          "source": "game-prompt-maker.html",
+          "text": "Replace one word in a famous title with the chosen word."
+        }
+      ],
+      "rulesState": "existing repository rules"
     },
     {
       "id": "data-35",
       "name": "Sunday Excuses",
       "kind": "game-candidate",
       "description": "Invent funny excuses for ridiculous situations; members set new scenarios.",
-      "rules": null,
-      "prompt": null,
+      "rules": "Invent a funny excuse for the scenario, then suggest another scenario.",
+      "prompt": {
+        "source": "game-prompt-maker.html",
+        "game": "Sunday Excuses",
+        "type": "parameterised existing generator",
+        "url": "game-prompt-maker.html?game=Sunday%20Excuses"
+      },
       "artwork": null,
       "demoImages": null,
       "demoVideo": null,
@@ -931,7 +1080,14 @@
         "section": "data",
         "index": 35
       },
-      "verification": "repository snapshot; other content not yet checked"
+      "verification": "repository snapshot; other content not yet checked",
+      "ruleSources": [
+        {
+          "source": "game-prompt-maker.html",
+          "text": "Invent a funny excuse for the scenario, then suggest another scenario."
+        }
+      ],
+      "rulesState": "existing repository rules"
     },
     {
       "id": "data-36",
@@ -1113,8 +1269,13 @@
       "name": "Rewind Friday",
       "kind": "game-candidate",
       "description": "Guess songs from unchanged lyrics in reverse word order or films from backwards storylines; optional reversed audio.",
-      "rules": null,
-      "prompt": null,
+      "rules": "Guess the film or song from a reversed description; host reveals the answer later.",
+      "prompt": {
+        "source": "game-prompt-maker.html",
+        "game": "Rewind Friday",
+        "type": "parameterised existing generator",
+        "url": "game-prompt-maker.html?game=Rewind%20Friday"
+      },
       "artwork": null,
       "demoImages": null,
       "demoVideo": null,
@@ -1131,7 +1292,14 @@
         "section": "data",
         "index": 43
       },
-      "verification": "repository snapshot; other content not yet checked"
+      "verification": "repository snapshot; other content not yet checked",
+      "ruleSources": [
+        {
+          "source": "game-prompt-maker.html",
+          "text": "Guess the film or song from a reversed description; host reveals the answer later."
+        }
+      ],
+      "rulesState": "existing repository rules"
     },
     {
       "id": "data-44",
@@ -1288,8 +1456,13 @@
       "name": "Size Matters",
       "kind": "game-candidate",
       "description": "Guess two mystery objects through playful questions without direct size questions.",
-      "rules": null,
-      "prompt": null,
+      "rules": "Guess the requested measurement or quantity. Host reveals the answer later.",
+      "prompt": {
+        "source": "game-prompt-maker.html",
+        "game": "Size Matters",
+        "type": "parameterised existing generator",
+        "url": "game-prompt-maker.html?game=Size%20Matters"
+      },
       "artwork": null,
       "demoImages": null,
       "demoVideo": null,
@@ -1306,15 +1479,27 @@
         "section": "data",
         "index": 50
       },
-      "verification": "repository snapshot; other content not yet checked"
+      "verification": "repository snapshot; other content not yet checked",
+      "ruleSources": [
+        {
+          "source": "game-prompt-maker.html",
+          "text": "Guess the requested measurement or quantity. Host reveals the answer later."
+        }
+      ],
+      "rulesState": "existing repository rules"
     },
     {
       "id": "data-51",
       "name": "Filth or Innocent?",
       "kind": "game-candidate",
       "description": "Cheeky choice or poll.",
-      "rules": null,
-      "prompt": null,
+      "rules": "Guess the innocent answer to a cheekily worded clue.",
+      "prompt": {
+        "source": "game-prompt-maker.html",
+        "game": "Filth or Innocent?",
+        "type": "parameterised existing generator",
+        "url": "game-prompt-maker.html?game=Filth%20or%20Innocent%3F"
+      },
       "artwork": null,
       "demoImages": null,
       "demoVideo": null,
@@ -1331,7 +1516,14 @@
         "section": "data",
         "index": 51
       },
-      "verification": "repository snapshot; other content not yet checked"
+      "verification": "repository snapshot; other content not yet checked",
+      "ruleSources": [
+        {
+          "source": "game-prompt-maker.html",
+          "text": "Guess the innocent answer to a cheekily worded clue."
+        }
+      ],
+      "rulesState": "existing repository rules"
     },
     {
       "id": "data-52",
@@ -2988,8 +3180,13 @@
       "name": "One Word Friday",
       "kind": "game-candidate",
       "description": "Answer questions in just one word",
-      "rules": null,
-      "prompt": null,
+      "rules": "Answer using one word only, then invite others to answer.",
+      "prompt": {
+        "source": "game-prompt-maker.html",
+        "game": "One Word Friday",
+        "type": "parameterised existing generator",
+        "url": "game-prompt-maker.html?game=One%20Word%20Friday"
+      },
       "artwork": null,
       "demoImages": null,
       "demoVideo": null,
@@ -3006,7 +3203,14 @@
         "section": "data",
         "index": 118
       },
-      "verification": "repository snapshot; other content not yet checked"
+      "verification": "repository snapshot; other content not yet checked",
+      "ruleSources": [
+        {
+          "source": "game-prompt-maker.html",
+          "text": "Answer using one word only, then invite others to answer."
+        }
+      ],
+      "rulesState": "existing repository rules"
     },
     {
       "id": "data-119",
@@ -4657,6 +4861,89 @@
         "index": 44
       },
       "verification": "repository snapshot; other content not yet checked"
+    }
+  ],
+  "variantGroups": [
+    {
+      "canonical": "The Closest Wins",
+      "aliases": [
+        "Closest Wins"
+      ],
+      "variants": [],
+      "note": "Explicit reuse in master catalogue."
+    },
+    {
+      "canonical": "Filth or Innocent?",
+      "aliases": [],
+      "variants": [
+        "Filth or Innocent Friday"
+      ],
+      "note": "Weekday edition; preserve separate prompts."
+    },
+    {
+      "canonical": "One Word",
+      "aliases": [],
+      "variants": [
+        "One Word Friday"
+      ],
+      "note": "Weekday edition; preserve separate status."
+    },
+    {
+      "canonical": "Pineapple Fortunes",
+      "aliases": [],
+      "variants": [
+        "Family Fortunes Friday",
+        "Survey Says Saturday",
+        "Survey Says Sunday"
+      ],
+      "note": "Shared survey mechanics; different hosting formats."
+    },
+    {
+      "canonical": "Saturday Sweepstake",
+      "aliases": [],
+      "variants": [
+        "Sweepstake Saturday",
+        "Horse Racing / Sweepstake"
+      ],
+      "note": "Allocation and virtual race differ; not exact duplicates."
+    },
+    {
+      "canonical": "Mystery Monday",
+      "aliases": [],
+      "variants": [
+        "Mystery Member",
+        "Celebrity Lock-In",
+        "Mystery Celebrity",
+        "Mystery Object",
+        "Mystery Location",
+        "Guess the Movie — Lock In or Pass"
+      ],
+      "note": "Shared reveal mechanics; distinct subjects and rules."
+    },
+    {
+      "canonical": "Wrong ’Un Sunday",
+      "aliases": [],
+      "variants": [
+        "Wrong ’Un Monday",
+        "Wrong ’Un / What a Wrong ’Un / Wrong ’Un Monday"
+      ],
+      "note": "Historical headings retained; rules need confirmation."
+    },
+    {
+      "canonical": "Pineapple Murder Mystery",
+      "aliases": [],
+      "variants": [
+        "Murder Mystery"
+      ],
+      "note": "Historical reference retained as heading."
+    },
+    {
+      "canonical": "Square Reveal",
+      "aliases": [],
+      "variants": [
+        "Celebrity Guess by Squares"
+      ],
+      "note": "Related editions; retain separate records."
     }
   ]
 }
