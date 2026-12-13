@@ -31,12 +31,12 @@ body{background:radial-gradient(ellipse at top,#38205c 0%,transparent 48%),#1710
 function compactGames(){
 const panel=document.getElementById('advancedGameFilters'),grid=document.getElementById('unifiedGames'),nav=document.querySelector('.simple-game-nav');
 if(!panel||!grid||!nav||panel.dataset.compact)return;
-panel.dataset.compact='yes';panel.open=false;
+panel.dataset.compact='yes';panel.open=true;
 const body=grid.closest('.hub-body'),index=document.getElementById('masterIndexFilters');
-const group=(name)=>{const d=document.createElement('details');d.className='filter-group';const h=document.createElement('summary');h.textContent=name;d.append(h);panel.append(d);return d};
+const group=(name)=>{const d=document.createElement('details');d.className='filter-group';d.open=true;const h=document.createElement('summary');h.textContent=name;d.append(h);panel.append(d);return d};
 const type=group('Game type & audience'),format=group('Game format'),hosting=group('Hosting'),schedule=group('Schedule'),content=group('Content & themes'),duration=group('Duration'),status=group('Status & availability');
 const moreNav=document.createElement('div');moreNav.className='simple-game-nav';type.append(moreNav);
-for(const b of [...nav.querySelectorAll('button')]){if(!['Play Games','Full catalogue','Development & Testing','Suggestions'].includes(b.textContent.trim()))moreNav.append(b)}
+moreNav.hidden=true; // Keep all existing game navigation in its original section.
 // Preserve existing navigation listeners, including special host and PinePal views.
 const quick=body.querySelector('[aria-label="Quick game filters"]');if(quick)hosting.append(quick);
 const controls=[...body.querySelectorAll('select')].filter(e=>!e.closest('#unifiedGames')&&(e.closest('#advancedGameFilters')||e.closest('.compact-game-filters')||e===document.getElementById('unifiedStatus')||e===document.getElementById('gameTheme')||e===document.getElementById('gameBrowseMode')||e.parentElement===index||['weekday','Day theme'].includes(e.getAttribute('aria-label'))));
@@ -55,4 +55,41 @@ for(const e of [...panel.querySelectorAll(':scope > .game-filters')])if(!e.query
 refresh();
 }
 if(document.readyState==='complete')compactGames();else window.addEventListener('load',compactGames,{once:true});
-})();</script><script>(()=>{function tidy(){const links=[...document.querySelectorAll('a[href]')];const arts=links.filter(a=>a.getAttribute('href').startsWith('game-artwork-library.html'));const primary=arts.find(a=>a.classList.contains('tile'))||arts[0];if(primary){for(const a of arts){if(a!==primary)a.hidden=true}primary.href='game-artwork-library.html?v=20261212-33';const label=primary.querySelector('strong');if(label)label.textContent='Artwork Manager';}const media=links.filter(a=>a.getAttribute('href').startsWith('game-media-lab.html'));const keep=media.find(a=>a.classList.contains('tile'))||media[0];for(const a of media){if(a!==keep)a.hidden=true;else{const t=a.querySelector('strong');if(t)t.textContent='Audio, Video & Media Tools';const d=a.querySelector('small');if(d)d.textContent='Audio clips, sounds, videos and testing';}}}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',tidy);else tidy();window.addEventListener('load',tidy);})();</script><style>a[hidden]{display:none!important}</style></body></html>
+})();</script><script>(()=>{function tidy(){const links=[...document.querySelectorAll('a[href]')];const arts=links.filter(a=>a.getAttribute('href').startsWith('game-artwork-library.html'));const primary=arts.find(a=>a.classList.contains('tile'))||arts[0];if(primary){for(const a of arts){if(a!==primary)a.hidden=true}primary.href='game-artwork-library.html?v=20261212-33';const label=primary.querySelector('strong');if(label)label.textContent='Artwork Manager';}const media=links.filter(a=>a.getAttribute('href').startsWith('game-media-lab.html'));const keep=media.find(a=>a.classList.contains('tile'))||media[0];for(const a of media){if(a!==keep)a.hidden=true;else{const t=a.querySelector('strong');if(t)t.textContent='Audio, Video & Media Tools';const d=a.querySelector('small');if(d)d.textContent='Audio clips, sounds, videos and testing';}}}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',tidy);else tidy();window.addEventListener('load',tidy);})();</script><style>a[hidden]{display:none!important}</style><style>
+#dashboard .simple-game-nav{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+#dashboard .simple-game-nav button{min-height:40px;padding:6px 4px;font-size:11px;line-height:1.2}
+#advancedGameFilters{display:block;padding:8px}
+#advancedGameFilters .filter-group{padding:5px;margin:5px 0}
+#advancedGameFilters .filter-group>summary{font-size:12px;padding:4px}
+#advancedGameFilters .filter-group select{font-size:13px;min-height:36px;margin:4px 0}
+#advancedGameFilters .filter-group:has(select:not([hidden])){display:block}
+#gameViewSwitch{display:flex;gap:6px;margin:8px 0;align-items:center}
+#gameViewSwitch button{background:#30263e;color:white;border:1px solid #8b75ad;padding:8px 14px}
+#gameViewSwitch button[aria-pressed=true]{background:#ffd43b;color:#211020}
+#unifiedGames.card-view{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#unifiedGames.card-view>.tile,#unifiedGames.card-view>.game-theme-wrap{grid-column:auto;min-width:0}
+#unifiedGames.card-view a.tile{display:flex;flex-direction:column;align-items:stretch;text-align:left;gap:5px}
+#unifiedGames.card-view .theme-editor{margin-left:0!important}
+#unifiedGames.card-view .game-theme-label{display:block!important}
+#unifiedGames.card-view details.tile>summary:after{float:none;display:block}
+#unifiedGames .admin-game-art{display:none}
+#unifiedGames.card-view .admin-game-art{display:flex;aspect-ratio:16/9;align-items:center;justify-content:center;background:#21152f;border-radius:7px;overflow:hidden;font-size:11px;color:#eee;text-align:center;margin-bottom:5px}
+.admin-game-art img{width:100%;height:100%;object-fit:contain}
+#unifiedGames.card-view details.tile>.admin-card-desc{display:block;color:#eee;font-size:12px;margin:5px 0}
+.admin-card-desc{display:none}
+</style><script src="game-media-storage.js?v=75"></script><script>
+(()=>{function init(){const grid=document.getElementById('unifiedGames');if(!grid||document.getElementById('gameViewSwitch'))return;
+const bar=document.createElement('div');bar.id='gameViewSwitch';grid.before(bar);
+const norm=s=>String(s).toLowerCase().replace(/[^a-z0-9]/g,'');
+const slug=s=>String(s).toLowerCase().replace(/[’']/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+const ids=new Map([["Mystery Monday","lock-in-mystery-monday"],["Mystery Member","lock-in-mystery-member"],["Guess the Movie","lock-in-movie"],["Guess the Song","lock-in-song"],["Guess the Celebrity","lock-in-celebrity"],["Where’s Scotty?","lock-in-scotty"],["Custom Lock-In","lock-in-custom"],["Word Scramble","word-scramble"],["Missing Letters","missing-letters"],["Word Play Ladder","word-ladder"],["Wordle – Guess the Word","wordle"],["Memory Mayhem","memory-mayhem"],["What’s Missing?","whats-missing"],["Spot the Difference","spot-the-difference"],["Code Cracker","code-cracker"],["Where’s Scotty – Hot & Cold","wheres-scotty-hot-cold"],["Who Am I?","who-am-i"],["Wheel of Misfortune","wheel-of-misfortune"],["Deal or No Deal Classic","deal-or-no-deal"],["Deal or No Deal Chaos","deal-or-no-deal-chaos"],["Deal or No Deal Battle","deal-or-no-deal-battle"],["Noel or No Noel Classic","noel-or-no-noel"],["Noel or No Noel Chaos","noel-or-no-noel-chaos"],["Pineapple Fortunes","pineapple-fortunes"],["Pineapple Catchphrase","pineapple-catchphrase"],["The Missing Notes","the-missing-notes"],["Polo – Kiss or Miss","polo-game"],["Versus Battle","versus-game"],["Horse Racing","horse-race"],["Thank GIF It’s Friday","thank-gif-its-friday"],["Roll the Dice","roll-the-dice"],["Transformation Thursday","transformation-thursday"],["Pineapple Match","pineapple-match"],["Pineapple Wheel","pineapple-wheel"],["Insult Generator","insult-generator"]].map(([n,id])=>[norm(n),id]));
+for(const [n,id] of Object.entries({throwthedicethursday:'roll-the-dice',transformthursday:'transformation-thursday',polokissormiss:'polo-game',wheresscottyhotorcold:'wheres-scotty-hot-cold'}))ids.set(n,id);
+let mode='list';try{mode=localStorage.getItem('pine.admin.gameView')||'list'}catch{}
+const buttons=['list','card'].map(v=>{const b=document.createElement('button');b.type='button';b.textContent=v==='list'?'☰ List':'▦ Cards';b.onclick=()=>set(v);bar.append(b);return b});
+let observer;const cache=new Map();let catalogue;
+async function load(el){const name=el.dataset.title;let id=ids.get(norm(name));try{catalogue ||= PineMedia.catalogue().catch(()=>[]);const rows=await catalogue;id ||= rows.find(r=>norm(r.title||r.name||r.game_name||'')===norm(name))?.game_id||slug(name);if(!id)throw Error();if(!cache.has(id))cache.set(id,(async()=>{for(const cue of ['thumbnail','thumbnail-christmas','thumbnail-alternative']){try{return await PineMedia.url(id,cue)}catch{}}return null})());const url=await cache.get(id);if(!url){el.textContent='Artwork unavailable';return}const img=document.createElement('img');img.alt=name+' artwork';img.loading='lazy';img.onerror=()=>{el.textContent='Artwork unavailable'};img.src=url;el.replaceChildren(img)}catch{el.textContent='Artwork unavailable'}}
+function prepare(){if(!observer)observer=new IntersectionObserver(entries=>{for(const e of entries)if(e.isIntersecting&&mode==='card'){observer.unobserve(e.target);load(e.target)}},{rootMargin:'100px'});for(const surface of grid.children){const tile=surface.matches('.tile')?surface:surface.querySelector('a.tile');if(!tile||tile.querySelector('.admin-game-art'))continue;const heading=tile.querySelector('strong,summary');if(!heading)continue;const name=heading.dataset.originalTitle||heading.textContent.trim();const art=document.createElement('div');art.className='admin-game-art';art.dataset.title=name;art.textContent='Loading artwork…';if(tile.tagName==='DETAILS'){heading.after(art);const p=[...tile.querySelectorAll(':scope > p')].find(x=>!/^Decision:|^Status:/.test(x.textContent));if(p){const desc=document.createElement('div');desc.className='admin-card-desc';desc.textContent=p.textContent;art.after(desc)}}else tile.prepend(art);observer.observe(art)}}
+function set(v){mode=v;grid.classList.toggle('card-view',v==='card');buttons.forEach((b,i)=>b.setAttribute('aria-pressed',String(['list','card'][i]===v)));try{localStorage.setItem('pine.admin.gameView',v)}catch{}if(v==='card')prepare()}
+set(mode);
+}if(document.readyState==='complete')init();else window.addEventListener('load',init,{once:true})})();
+</script></body></html>
