@@ -9,7 +9,8 @@
         "Fibbing Friday",
         "Spot the Porky Saturday",
         "Spot the Lie Sunday",
-        "Whopper Wednesday"
+        "Whopper Wednesday",
+        "Make It Up Monday"
       ]
     },
     {
@@ -61,7 +62,6 @@
       "decision": "Shared builder",
       "games": [
         "The Closest Wins",
-        "Size Matters",
         "Higher or Lower",
         "Price Is Right"
       ]
@@ -70,7 +70,6 @@
       "name": "Creative Answers",
       "decision": "Shared builder",
       "games": [
-        "Make It Up Monday",
         "Sunday Excuses",
         "Sunday Caption Club",
         "Sell It Saturday",
@@ -160,5 +159,27 @@
     }
   ],
   "preserveIndividualStatuses": true,
-  "implementation": "Planned; not yet integrated"
+  "implementation": "Mixed: existing engines and new development prototypes; runtime and catalogue mapping review pending",
+  "review": {
+    "date": "2026-12-13",
+    "catalogueCount": 168,
+    "normalizedDuplicateNames": [],
+    "notes": [
+      "Keep themed variants distinct; do not delete aliases without checking saved content.",
+      "Make It Up Monday is described as spot the lie in master catalogue, not creative answers; move roadmap mapping only.",
+      "Size Matters is mystery-object guessing in catalogue, not numerical estimation; preserve its dedicated host.",
+      "Survey games reuse Fortunes or poll/prediction depending on rules; no new engine needed yet.",
+      "Compatibility remains PinePals; no changes.",
+      "New strategy modes share a host page; do not treat manual scoring as completed game mechanics."
+    ],
+    "newDevelopmentFamilies": [
+      "Risk & Strategy",
+      "Bluffing & Mystery",
+      "Creative & Social",
+      "Estimation & Connections",
+      "Versus & Showdown",
+      "Quizzes & Game Shows"
+    ],
+    "runtime": "Not verified"
+  }
 }
