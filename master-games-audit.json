@@ -3055,7 +3055,7 @@
       "name": "Deal or No Deal",
       "kind": "game-candidate",
       "description": "Hosted banker and boxes game.",
-      "rules": null,
+      "rules": "Select a personal box from 22 numbered boxes. Open other boxes to eliminate hidden prize values. Consider Banker offers and choose Deal or No Deal. At the final two boxes, keep or swap.",
       "prompt": null,
       "artwork": {
         "state": "storage files present",
@@ -3105,7 +3105,13 @@
       "implementationReference": {
         "page": "deal-or-no-deal-editions.html",
         "verification": "repository page inspected; live gameplay not tested"
-      }
+      },
+      "historyEvidence": {
+        "source": "ChatGPT discussions 25 September and 28 November 2026",
+        "notes": "Historical September specification £500,000 top prize; verify edition-specific amounts. November host requirements: fixed pasteable/savable box allocations with random default, separate public casual play and unlisted host version. Christmas edition Noel or No Noel has special events; verify edition rules separately.",
+        "verification": "historical requirements; current gameplay not verified"
+      },
+      "rulesState": "Recovered historical core rules — edition review required"
     },
     {
       "id": "data-64",
@@ -3162,6 +3168,11 @@
       "implementationReference": {
         "page": "polo-game-host.html",
         "verification": "repository page inspected; live gameplay not tested"
+      },
+      "historyEvidence": {
+        "source": "Pineapple project historical summary",
+        "notes": "Elimination game; infected Polo discussed as separate variant. Full elimination and selection rules require recovery.",
+        "verification": "historical requirements; current gameplay not verified"
       }
     },
     {
@@ -3224,6 +3235,11 @@
         "text": "Host-controlled spins. Timer alerts every two minutes; no automatic spins. Special spaces are removed after use, except Back in the Game remains until a player is returned. Elimination Power is a one-use ability; Taking You Out lets its eliminated holder choose another surviving player. Golden Pass protects against Taking You Out.",
         "source": "wheel-of-misfortune.html",
         "state": "partial operational guidance, not complete player rules"
+      },
+      "historyEvidence": {
+        "source": "Pineapple project historical summary",
+        "notes": "Golden Pass, Back in the Game and Elimination Power retained; Safe Spin removed. Host elimination, avatar overlays and winner celebration discussed. Verify current power mechanics against implementation.",
+        "verification": "historical requirements; current gameplay not verified"
       }
     },
     {
@@ -3403,7 +3419,12 @@
       "hostingOptions": [
         "Live hosted"
       ],
-      "participationEvidence": null
+      "participationEvidence": null,
+      "historyEvidence": {
+        "source": "Pineapple project historical summary",
+        "notes": "November 25 event had approximately 30 qualifiers; 50/50 and Ask a Friend lifelines. Qualification and ladder progression rules require review.",
+        "verification": "historical requirements; current gameplay not verified"
+      }
     },
     {
       "id": "data-69",
@@ -3633,6 +3654,11 @@
         "text": "Host selects horses or enters custom names, assigns PinePal avatars manually or randomly, and exports completed races for the Racing Post; test races should not be published.",
         "source": "horse-race.html",
         "state": "partial operational guidance, not complete player rules"
+      },
+      "historyEvidence": {
+        "source": "Pineapple project discussions 11–12 December 2026",
+        "notes": "Pineapple Park reboot: portrait recording, shorter dynamic race, manual start, horse/player avatars, announcer and results board. Fictional odds calculator and owner feature discussed separately. Race and sweepstake allocation should remain distinct concepts.",
+        "verification": "historical requirements; current gameplay not verified"
       }
     },
     {
@@ -8640,6 +8666,7 @@
   "historyRecovery": {
     "scope": "first batch of historical readiness and test evidence",
     "workflow": "Choose game, variation, theme and difficulty; copy creation prompt, generate JSON, import, validate, save and host. Historical workflow; current schema and implementation not reverified.",
-    "originalImagesRecovered": 0
+    "originalImagesRecovered": 0,
+    "secondBatch": "Five live game records; core Deal or No Deal rules recovered; other mechanics recorded as partial evidence."
   }
 }
