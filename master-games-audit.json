@@ -3658,6 +3658,11 @@
             "game": "the-polo-game-kiss-or-miss",
             "cue": "thumbnail",
             "files": 1
+          },
+          {
+            "game": "polo-game",
+            "cue": "thumbnail",
+            "files": 1
           }
         ]
       },
@@ -3713,8 +3718,19 @@
       ],
       "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration",
       "artworkReview": {
-        "state": "Assigned storage file; visual verification pending",
-        "alternatives": []
+        "state": "Two named slots for the same game; compare posters visually before choosing",
+        "alternatives": [
+          {
+            "game": "the-polo-game-kiss-or-miss",
+            "cue": "thumbnail",
+            "files": 1
+          },
+          {
+            "game": "polo-game",
+            "cue": "thumbnail",
+            "files": 1
+          }
+        ]
       }
     },
     {
@@ -11839,13 +11855,7 @@
       "date": "2026-12-13",
       "assigned": 61,
       "unmatched": 96,
-      "unmatchedIndividualSlots": [
-        {
-          "game": "polo-game",
-          "cue": "thumbnail",
-          "files": 1
-        }
-      ],
+      "unmatchedIndividualSlots": [],
       "duplicateOrAlternativeSlots": [
         {
           "game": "brothers-from-another-mother",
@@ -11873,7 +11883,25 @@
           "files": 2
         }
       ],
-      "note": "Multiple files are not necessarily different posters. No files moved or deleted; daily photo and umbrella artwork excluded."
+      "note": "Multiple files are not necessarily different posters. No files moved or deleted; daily photo and umbrella artwork excluded.",
+      "aliasReview": [
+        {
+          "game": "The Polo Game – Kiss or Miss",
+          "slots": [
+            {
+              "game": "the-polo-game-kiss-or-miss",
+              "cue": "thumbnail",
+              "files": 1
+            },
+            {
+              "game": "polo-game",
+              "cue": "thumbnail",
+              "files": 1
+            }
+          ],
+          "state": "Catalogue and registered host slot matched; visual comparison pending"
+        }
+      ]
     }
   },
   "historyRecovery": {
