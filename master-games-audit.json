@@ -1336,8 +1336,13 @@
       "name": "Saturday Survival",
       "kind": "game-candidate",
       "description": "Mixed elimination rounds until one remains.",
-      "rules": null,
-      "prompt": null,
+      "rules": "Host announces rounds and scoring before play. Participants advance according to the stated results; ties use an announced tiebreaker.",
+      "prompt": {
+        "type": "standalone text prompt",
+        "text": "Create a Saturday Survival event plan with participant count, rounds, scoring or bracket, tie handling, host checklist and reusable results template. Use existing games where appropriate.",
+        "state": "New draft — awaiting approval",
+        "source": "December 13 catalogue completion pass"
+      },
       "artwork": null,
       "demoImages": null,
       "demoVideo": null,
@@ -1369,7 +1374,8 @@
       "hostingOptions": [
         "Live hosted"
       ],
-      "participationEvidence": null
+      "participationEvidence": null,
+      "rulesState": "New draft — awaiting approval"
     },
     {
       "id": "data-27",
@@ -2815,8 +2821,13 @@
       "name": "Real or Ridiculous?",
       "kind": "game-candidate",
       "description": "Vote real or ridiculous on a verified claim.",
-      "rules": null,
-      "prompt": null,
+      "rules": "Vote whether the claim is real or invented before the reveal.",
+      "prompt": {
+        "type": "standalone text prompt",
+        "text": "Create twelve real-or-invented claims with a private answer, explanation and verification notes for true claims.",
+        "state": "New draft — awaiting approval",
+        "source": "December 13 catalogue completion pass"
+      },
       "artwork": {
         "state": "storage files present",
         "slots": [
@@ -2857,7 +2868,8 @@
       "hostingOptions": [
         "Low maintenance"
       ],
-      "participationEvidence": null
+      "participationEvidence": null,
+      "rulesState": "New draft — awaiting approval"
     },
     {
       "id": "data-58",
@@ -3969,8 +3981,13 @@
       "name": "Crack the Code",
       "kind": "game-candidate",
       "description": "Work together on puzzles revealing digits or letters of a secret code.",
-      "rules": null,
-      "prompt": null,
+      "rules": "Solve the host's puzzles to unlock successive stages. Submit the final code or solution before the deadline.",
+      "prompt": {
+        "type": "standalone text prompt",
+        "text": "Create a themed sequence for Crack the Code with six interconnected puzzles, hints, exact solutions, final code and a host-only answer key. Verify that all clues lead to the intended solution.",
+        "state": "New draft — awaiting approval",
+        "source": "December 13 catalogue completion pass"
+      },
       "artwork": {
         "state": "storage files present",
         "slots": [
@@ -4018,7 +4035,8 @@
         "source": "game-media-lab.html",
         "verification": "storage contents not checked",
         "match": "proposed alias"
-      }
+      },
+      "rulesState": "New draft — awaiting approval"
     },
     {
       "id": "data-79",
@@ -4870,8 +4888,13 @@
       "name": "Make It Up Monday",
       "kind": "game-candidate",
       "description": "Spot the lie among three statements",
-      "rules": null,
-      "prompt": null,
+      "rules": "Host posts three statements, two true and one false. Vote for the false statement before the reveal.",
+      "prompt": {
+        "type": "standalone text prompt",
+        "text": "Create ten two-truths-and-one-lie rounds with three plausible statements, private answer and explanations. Include verification notes for factual claims.",
+        "state": "New draft — awaiting approval",
+        "source": "December 13 catalogue completion pass"
+      },
       "artwork": null,
       "demoImages": null,
       "demoVideo": null,
@@ -4899,7 +4922,8 @@
       "proposedGameThemes": [
         "Sunday Roast"
       ],
-      "proposedThemeAssignment": "assigned"
+      "proposedThemeAssignment": "assigned",
+      "rulesState": "New draft — awaiting approval"
     },
     {
       "id": "data-97",
@@ -5169,8 +5193,13 @@
       "name": "Truth or Trash Tuesday",
       "kind": "game-candidate",
       "description": "Vote for the false statement",
-      "rules": null,
-      "prompt": null,
+      "rules": "Host posts three statements, two true and one false. Vote for the false statement before the reveal.",
+      "prompt": {
+        "type": "standalone text prompt",
+        "text": "Create ten two-truths-and-one-lie rounds with three plausible statements, private answer and explanations. Include verification notes for factual claims.",
+        "state": "New draft — awaiting approval",
+        "source": "December 13 catalogue completion pass"
+      },
       "artwork": null,
       "demoImages": null,
       "demoVideo": null,
@@ -5198,7 +5227,8 @@
       "proposedGameThemes": [
         "Find the Lie Friday"
       ],
-      "proposedThemeAssignment": "assigned"
+      "proposedThemeAssignment": "assigned",
+      "rulesState": "New draft — awaiting approval"
     },
     {
       "id": "data-105",
@@ -5400,8 +5430,13 @@
       "name": "Whopper Wednesday",
       "kind": "game-candidate",
       "description": "Find the lie among three statements",
-      "rules": null,
-      "prompt": null,
+      "rules": "Host posts three statements, two true and one false. Vote for the false statement before the reveal.",
+      "prompt": {
+        "type": "standalone text prompt",
+        "text": "Create ten two-truths-and-one-lie rounds with three plausible statements, private answer and explanations. Include verification notes for factual claims.",
+        "state": "New draft — awaiting approval",
+        "source": "December 13 catalogue completion pass"
+      },
       "artwork": null,
       "demoImages": null,
       "demoVideo": null,
@@ -5429,7 +5464,8 @@
       "proposedGameThemes": [
         "Find the Lie Friday"
       ],
-      "proposedThemeAssignment": "assigned"
+      "proposedThemeAssignment": "assigned",
+      "rulesState": "New draft — awaiting approval"
     },
     {
       "id": "data-111",
@@ -5582,8 +5618,13 @@
       "name": "Truth or Twaddle Thursday",
       "kind": "game-candidate",
       "description": "Find the false claim",
-      "rules": null,
-      "prompt": null,
+      "rules": "Host posts three statements, two true and one false. Vote for the false statement before the reveal.",
+      "prompt": {
+        "type": "standalone text prompt",
+        "text": "Create ten two-truths-and-one-lie rounds with three plausible statements, private answer and explanations. Include verification notes for factual claims.",
+        "state": "New draft — awaiting approval",
+        "source": "December 13 catalogue completion pass"
+      },
       "artwork": null,
       "demoImages": null,
       "demoVideo": null,
@@ -5611,7 +5652,8 @@
       "proposedGameThemes": [
         "Find the Lie Friday"
       ],
-      "proposedThemeAssignment": "assigned"
+      "proposedThemeAssignment": "assigned",
+      "rulesState": "New draft — awaiting approval"
     },
     {
       "id": "data-116",
@@ -5822,8 +5864,13 @@
       "name": "Fibbing Friday",
       "kind": "game-candidate",
       "description": "Find the lie in a three-statement poll",
-      "rules": null,
-      "prompt": null,
+      "rules": "Host posts three statements, two true and one false. Vote for the false statement before the reveal.",
+      "prompt": {
+        "type": "standalone text prompt",
+        "text": "Create ten two-truths-and-one-lie rounds with three plausible statements, private answer and explanations. Include verification notes for factual claims.",
+        "state": "New draft — awaiting approval",
+        "source": "December 13 catalogue completion pass"
+      },
       "artwork": null,
       "demoImages": null,
       "demoVideo": null,
@@ -5849,7 +5896,8 @@
       "classificationSource": "admin.html existing mappings",
       "hostingCategory": null,
       "hostingOptions": null,
-      "participationEvidence": null
+      "participationEvidence": null,
+      "rulesState": "New draft — awaiting approval"
     },
     {
       "id": "data-122",
@@ -6105,8 +6153,13 @@
       "name": "Spot the Porky Saturday",
       "kind": "game-candidate",
       "description": "Vote for the made-up statement",
-      "rules": null,
-      "prompt": null,
+      "rules": "Host posts three statements, two true and one false. Vote for the false statement before the reveal.",
+      "prompt": {
+        "type": "standalone text prompt",
+        "text": "Create ten two-truths-and-one-lie rounds with three plausible statements, private answer and explanations. Include verification notes for factual claims.",
+        "state": "New draft — awaiting approval",
+        "source": "December 13 catalogue completion pass"
+      },
       "artwork": null,
       "demoImages": null,
       "demoVideo": null,
@@ -6132,7 +6185,8 @@
       "classificationSource": "admin.html existing mappings",
       "hostingCategory": null,
       "hostingOptions": null,
-      "participationEvidence": null
+      "participationEvidence": null,
+      "rulesState": "New draft — awaiting approval"
     },
     {
       "id": "data-129",
@@ -6371,8 +6425,13 @@
       "name": "Race Around the World",
       "kind": "game-candidate",
       "description": "Travel through branching international checkpoints with virtual money, time and hidden consequences.",
-      "rules": null,
-      "prompt": null,
+      "rules": "Choose one available action at each checkpoint before the host reveals its consequences. Track virtual resources and progress toward the stated goal. Host announces finish conditions before play.",
+      "prompt": {
+        "type": "standalone text prompt",
+        "text": "Create a branching adventure for Race Around the World using its stated premise: Travel through branching international checkpoints with virtual money, time and hidden consequences.. Include starting resources, eight checkpoints, 2–3 choices each, hidden consequences, resource changes, recovery paths and clear win conditions. Keep host outcomes separate and check that at least one route is achievable.",
+        "state": "New draft — awaiting approval",
+        "source": "December 13 catalogue completion pass"
+      },
       "artwork": null,
       "demoImages": null,
       "demoVideo": null,
@@ -6400,7 +6459,8 @@
       "hostingOptions": [
         "Live hosted"
       ],
-      "participationEvidence": null
+      "participationEvidence": null,
+      "rulesState": "New draft — awaiting approval"
     },
     {
       "id": "data-136",
@@ -6782,7 +6842,12 @@
       "kind": "game-candidate",
       "description": "Choose a mystery door.",
       "rules": "Choose one door and accept its outcome.",
-      "prompt": null,
+      "prompt": {
+        "type": "standalone text prompt",
+        "text": "Create a Pick Your Fate round pack using virtual points only. Premise: Choose a mystery door.. Include starting balances where relevant, choices, hidden outcomes, limits, tie rules and a host-only outcome table. No real stakes.",
+        "state": "New draft — awaiting approval",
+        "source": "December 13 catalogue completion pass"
+      },
       "artwork": null,
       "demoImages": null,
       "demoVideo": null,
@@ -6932,7 +6997,12 @@
       "kind": "game-candidate",
       "description": "Mark matching prompts on a grid.",
       "rules": "First valid line wins.",
-      "prompt": null,
+      "prompt": {
+        "type": "standalone text prompt",
+        "text": "Create a themed bingo grid and matching call list, with clear winning patterns and a host verification checklist.",
+        "state": "New draft — awaiting approval",
+        "source": "December 13 catalogue completion pass"
+      },
       "artwork": {
         "state": "storage files present",
         "slots": [
@@ -7012,7 +7082,12 @@
       "kind": "game-candidate",
       "description": "Vote through a knockout bracket.",
       "rules": "Each poll winner advances.",
-      "prompt": null,
+      "prompt": {
+        "type": "standalone text prompt",
+        "text": "Create a Battle of the Best event plan with participant count, rounds, scoring or bracket, tie handling, host checklist and reusable results template. Use existing games where appropriate.",
+        "state": "New draft — awaiting approval",
+        "source": "December 13 catalogue completion pass"
+      },
       "artwork": null,
       "demoImages": null,
       "demoVideo": null,
@@ -7080,7 +7155,12 @@
       "kind": "game-candidate",
       "description": "Find the player with a different secret prompt.",
       "rules": "Discuss without revealing prompts; vote for imposter.",
-      "prompt": null,
+      "prompt": {
+        "type": "standalone text prompt",
+        "text": "Design a voluntary Pineapple Imposter session with private role cards, balanced role allocation, discussion rounds, voting, tie rules and explicit win conditions. Keep secret roles separate from public instructions.",
+        "state": "New draft — awaiting approval",
+        "source": "December 13 catalogue completion pass"
+      },
       "artwork": null,
       "demoImages": null,
       "demoVideo": null,
@@ -7112,7 +7192,12 @@
       "kind": "game-candidate",
       "description": "Bid virtual money on mystery prizes.",
       "rules": "Highest valid bid wins.",
-      "prompt": null,
+      "prompt": {
+        "type": "standalone text prompt",
+        "text": "Create a Pineapple Auction round pack using virtual points only. Premise: Bid virtual money on mystery prizes.. Include starting balances where relevant, choices, hidden outcomes, limits, tie rules and a host-only outcome table. No real stakes.",
+        "state": "New draft — awaiting approval",
+        "source": "December 13 catalogue completion pass"
+      },
       "artwork": null,
       "demoImages": null,
       "demoVideo": null,
@@ -7144,7 +7229,12 @@
       "kind": "game-candidate",
       "description": "Bank points or risk them for more.",
       "rules": "Choose before the outcome is revealed.",
-      "prompt": null,
+      "prompt": {
+        "type": "standalone text prompt",
+        "text": "Create a Risk It round pack using virtual points only. Premise: Bank points or risk them for more.. Include starting balances where relevant, choices, hidden outcomes, limits, tie rules and a host-only outcome table. No real stakes.",
+        "state": "New draft — awaiting approval",
+        "source": "December 13 catalogue completion pass"
+      },
       "artwork": null,
       "demoImages": null,
       "demoVideo": null,
@@ -7176,7 +7266,12 @@
       "kind": "game-candidate",
       "description": "Complete secret challenges throughout the day.",
       "rules": "Only voluntary, group-appropriate challenges.",
-      "prompt": null,
+      "prompt": {
+        "type": "standalone text prompt",
+        "text": "Create twelve optional, friendly challenges for Secret Missions, with clear completion criteria, easy alternatives and a pass option. Avoid private messaging without permission, personal disclosure or unsafe tasks.",
+        "state": "New draft — awaiting approval",
+        "source": "December 13 catalogue completion pass"
+      },
       "artwork": null,
       "demoImages": null,
       "demoVideo": null,
@@ -7249,7 +7344,12 @@
       "kind": "game-candidate",
       "description": "Teams solve challenges to unlock a vault.",
       "rules": "Solve challenges to unlock the final vault.",
-      "prompt": null,
+      "prompt": {
+        "type": "standalone text prompt",
+        "text": "Create a themed sequence for Pineapple Heist with six interconnected puzzles, hints, exact solutions, final code and a host-only answer key. Verify that all clues lead to the intended solution.",
+        "state": "New draft — awaiting approval",
+        "source": "December 13 catalogue completion pass"
+      },
       "artwork": null,
       "demoImages": null,
       "demoVideo": null,
@@ -7281,7 +7381,12 @@
       "kind": "game-candidate",
       "description": "Follow clues released throughout the day.",
       "rules": "Solve clues to reach the final answer.",
-      "prompt": null,
+      "prompt": {
+        "type": "standalone text prompt",
+        "text": "Create eight sequential treasure-hunt clues with a final answer, release schedule, hints and verified solution path. Use virtual or safe public locations only.",
+        "state": "New draft — awaiting approval",
+        "source": "December 13 catalogue completion pass"
+      },
       "artwork": null,
       "demoImages": null,
       "demoVideo": null,
@@ -7313,7 +7418,12 @@
       "kind": "game-candidate",
       "description": "Discover hidden opposing roles.",
       "rules": "Keep assigned roles secret.",
-      "prompt": null,
+      "prompt": {
+        "type": "standalone text prompt",
+        "text": "Design a voluntary Pineapple Traitors session with private role cards, balanced role allocation, discussion rounds, voting, tie rules and explicit win conditions. Keep secret roles separate from public instructions.",
+        "state": "New draft — awaiting approval",
+        "source": "December 13 catalogue completion pass"
+      },
       "artwork": {
         "state": "storage files present",
         "slots": [
@@ -7354,7 +7464,12 @@
       "kind": "game-candidate",
       "description": "Complete daily challenges to maintain a streak.",
       "rules": "One qualifying completion per day.",
-      "prompt": null,
+      "prompt": {
+        "type": "standalone text prompt",
+        "text": "Create twelve optional, friendly challenges for Daily Streak, with clear completion criteria, easy alternatives and a pass option. Avoid private messaging without permission, personal disclosure or unsafe tasks.",
+        "state": "New draft — awaiting approval",
+        "source": "December 13 catalogue completion pass"
+      },
       "artwork": null,
       "demoImages": null,
       "demoVideo": null,
@@ -7386,7 +7501,12 @@
       "kind": "game-candidate",
       "description": "Weekly competitions with ongoing rankings.",
       "rules": "Score according to each event's rules.",
-      "prompt": null,
+      "prompt": {
+        "type": "standalone text prompt",
+        "text": "Create a Pineapple League event plan with participant count, rounds, scoring or bracket, tie handling, host checklist and reusable results template. Use existing games where appropriate.",
+        "state": "New draft — awaiting approval",
+        "source": "December 13 catalogue completion pass"
+      },
       "artwork": null,
       "demoImages": null,
       "demoVideo": null,
@@ -7418,7 +7538,12 @@
       "kind": "game-candidate",
       "description": "Complete a challenge and nominate the next player.",
       "rules": "Participation is voluntary.",
-      "prompt": null,
+      "prompt": {
+        "type": "standalone text prompt",
+        "text": "Create twelve optional, friendly challenges for Pass the Pineapple, with clear completion criteria, easy alternatives and a pass option. Avoid private messaging without permission, personal disclosure or unsafe tasks.",
+        "state": "New draft — awaiting approval",
+        "source": "December 13 catalogue completion pass"
+      },
       "artwork": {
         "state": "storage files present",
         "slots": [
@@ -7459,7 +7584,12 @@
       "kind": "game-candidate",
       "description": "Answer progressively harder logic questions.",
       "rules": "Answer before each reveal.",
-      "prompt": null,
+      "prompt": {
+        "type": "standalone text prompt",
+        "text": "Create twelve progressively harder puzzles with suggested time limits, private solutions and clear scoring. Do not claim measured population success rates.",
+        "state": "New draft — awaiting approval",
+        "source": "December 13 catalogue completion pass"
+      },
       "artwork": null,
       "demoImages": null,
       "demoVideo": null,
@@ -7491,7 +7621,12 @@
       "kind": "game-candidate",
       "description": "Solve interconnected puzzles to escape.",
       "rules": "Unlock each stage through correct answers.",
-      "prompt": null,
+      "prompt": {
+        "type": "standalone text prompt",
+        "text": "Create a themed sequence for Pineapple Escape Room with six interconnected puzzles, hints, exact solutions, final code and a host-only answer key. Verify that all clues lead to the intended solution.",
+        "state": "New draft — awaiting approval",
+        "source": "December 13 catalogue completion pass"
+      },
       "artwork": null,
       "demoImages": null,
       "demoVideo": null,
@@ -7523,7 +7658,12 @@
       "kind": "game-candidate",
       "description": "Select items or people to build the best lineup.",
       "rules": "Each selection can be made once.",
-      "prompt": null,
+      "prompt": {
+        "type": "standalone text prompt",
+        "text": "Create a draft challenge with a pool of twenty fictional or non-personal items, roster limits, alternating picks and clear judging criteria.",
+        "state": "New draft — awaiting approval",
+        "source": "December 13 catalogue completion pass"
+      },
       "artwork": null,
       "demoImages": null,
       "demoVideo": null,
@@ -7594,7 +7734,12 @@
       "kind": "game-candidate",
       "description": "Complete challenges before time expires.",
       "rules": "Only answers within the time limit count.",
-      "prompt": null,
+      "prompt": {
+        "type": "standalone text prompt",
+        "text": "Create twelve progressively harder puzzles with suggested time limits, private solutions and clear scoring. Do not claim measured population success rates.",
+        "state": "New draft — awaiting approval",
+        "source": "December 13 catalogue completion pass"
+      },
       "artwork": null,
       "demoImages": null,
       "demoVideo": null,
@@ -7671,7 +7816,12 @@
       "kind": "game-candidate",
       "description": "Knockout competitions using existing games.",
       "rules": "Winners advance according to event rules.",
-      "prompt": null,
+      "prompt": {
+        "type": "standalone text prompt",
+        "text": "Create a Pineapple Tournament event plan with participant count, rounds, scoring or bracket, tie handling, host checklist and reusable results template. Use existing games where appropriate.",
+        "state": "New draft — awaiting approval",
+        "source": "December 13 catalogue completion pass"
+      },
       "artwork": null,
       "demoImages": null,
       "demoVideo": null,
@@ -7705,7 +7855,12 @@
       "kind": "game-candidate",
       "description": "Choose a mystery reward, challenge or penalty.",
       "rules": "Reveal only after a choice is locked.",
-      "prompt": null,
+      "prompt": {
+        "type": "standalone text prompt",
+        "text": "Create a Mystery Box round pack using virtual points only. Premise: Choose a mystery reward, challenge or penalty.. Include starting balances where relevant, choices, hidden outcomes, limits, tie rules and a host-only outcome table. No real stakes.",
+        "state": "New draft — awaiting approval",
+        "source": "December 13 catalogue completion pass"
+      },
       "artwork": null,
       "demoImages": null,
       "demoVideo": null,
@@ -8036,7 +8191,12 @@
       "kind": "game-candidate",
       "description": "Gather supplies, explore, build shelter and escape.",
       "rules": "Lock choices before reveal; progress toward the scenario goal.",
-      "prompt": null,
+      "prompt": {
+        "type": "standalone text prompt",
+        "text": "Create a branching adventure for Escape the Island using its stated premise: Gather supplies, explore, build shelter and escape.. Include starting resources, eight checkpoints, 2–3 choices each, hidden consequences, resource changes, recovery paths and clear win conditions. Keep host outcomes separate and check that at least one route is achievable.",
+        "state": "New draft — awaiting approval",
+        "source": "December 13 catalogue completion pass"
+      },
       "artwork": null,
       "demoImages": null,
       "demoVideo": null,
@@ -8069,7 +8229,12 @@
       "kind": "game-candidate",
       "description": "Choose paths, collect treasure and avoid traps.",
       "rules": "Lock choices before reveal; progress toward the scenario goal.",
-      "prompt": null,
+      "prompt": {
+        "type": "standalone text prompt",
+        "text": "Create a branching adventure for The Great Treasure Hunt using its stated premise: Choose paths, collect treasure and avoid traps.. Include starting resources, eight checkpoints, 2–3 choices each, hidden consequences, resource changes, recovery paths and clear win conditions. Keep host outcomes separate and check that at least one route is achievable.",
+        "state": "New draft — awaiting approval",
+        "source": "December 13 catalogue completion pass"
+      },
       "artwork": null,
       "demoImages": null,
       "demoVideo": null,
@@ -8102,7 +8267,12 @@
       "kind": "game-candidate",
       "description": "Explore rooms, collect keys and escape before rivals.",
       "rules": "Lock choices before reveal; progress toward the scenario goal.",
-      "prompt": null,
+      "prompt": {
+        "type": "standalone text prompt",
+        "text": "Create a branching adventure for Escape the Haunted Mansion using its stated premise: Explore rooms, collect keys and escape before rivals.. Include starting resources, eight checkpoints, 2–3 choices each, hidden consequences, resource changes, recovery paths and clear win conditions. Keep host outcomes separate and check that at least one route is achievable.",
+        "state": "New draft — awaiting approval",
+        "source": "December 13 catalogue completion pass"
+      },
       "artwork": null,
       "demoImages": null,
       "demoVideo": null,
@@ -8135,7 +8305,12 @@
       "kind": "game-candidate",
       "description": "Manage stamina, equipment and weather to reach the summit.",
       "rules": "Lock choices before reveal; progress toward the scenario goal.",
-      "prompt": null,
+      "prompt": {
+        "type": "standalone text prompt",
+        "text": "Create a branching adventure for Race to the Summit using its stated premise: Manage stamina, equipment and weather to reach the summit.. Include starting resources, eight checkpoints, 2–3 choices each, hidden consequences, resource changes, recovery paths and clear win conditions. Keep host outcomes separate and check that at least one route is achievable.",
+        "state": "New draft — awaiting approval",
+        "source": "December 13 catalogue completion pass"
+      },
       "artwork": null,
       "demoImages": null,
       "demoVideo": null,
@@ -8168,7 +8343,12 @@
       "kind": "game-candidate",
       "description": "Visit ports, manage money and avoid missing the ship.",
       "rules": "Lock choices before reveal; progress toward the scenario goal.",
-      "prompt": null,
+      "prompt": {
+        "type": "standalone text prompt",
+        "text": "Create a branching adventure for Cruise Ship Chaos using its stated premise: Visit ports, manage money and avoid missing the ship.. Include starting resources, eight checkpoints, 2–3 choices each, hidden consequences, resource changes, recovery paths and clear win conditions. Keep host outcomes separate and check that at least one route is achievable.",
+        "state": "New draft — awaiting approval",
+        "source": "December 13 catalogue completion pass"
+      },
       "artwork": null,
       "demoImages": null,
       "demoVideo": null,
@@ -8201,7 +8381,12 @@
       "kind": "game-candidate",
       "description": "Travel between planets, manage fuel and encounter surprises.",
       "rules": "Lock choices before reveal; progress toward the scenario goal.",
-      "prompt": null,
+      "prompt": {
+        "type": "standalone text prompt",
+        "text": "Create a branching adventure for Race Through Space using its stated premise: Travel between planets, manage fuel and encounter surprises.. Include starting resources, eight checkpoints, 2–3 choices each, hidden consequences, resource changes, recovery paths and clear win conditions. Keep host outcomes separate and check that at least one route is achievable.",
+        "state": "New draft — awaiting approval",
+        "source": "December 13 catalogue completion pass"
+      },
       "artwork": null,
       "demoImages": null,
       "demoVideo": null,
@@ -8234,7 +8419,12 @@
       "kind": "game-candidate",
       "description": "Travel through historical periods and recover time machine parts.",
       "rules": "Lock choices before reveal; progress toward the scenario goal.",
-      "prompt": null,
+      "prompt": {
+        "type": "standalone text prompt",
+        "text": "Create a branching adventure for Lost in Time using its stated premise: Travel through historical periods and recover time machine parts.. Include starting resources, eight checkpoints, 2–3 choices each, hidden consequences, resource changes, recovery paths and clear win conditions. Keep host outcomes separate and check that at least one route is achievable.",
+        "state": "New draft — awaiting approval",
+        "source": "December 13 catalogue completion pass"
+      },
       "artwork": null,
       "demoImages": null,
       "demoVideo": null,
