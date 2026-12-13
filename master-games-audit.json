@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "asOf": "2026-12-13",
-  "note": "Null means unverified, not missing. Source records retained; candidate identities and variants require reconciliation. Idea rules are draft source text, not approved rules. Existing prompt generator references and static guides recovered; live catalogue rules remain unverified. Existing Admin Hub classifications copied; unmatched mappings remain unreviewed. Round structure, duration and hosting options recovered from existing Admin Hub index; multiple values preserved. Participation evidence is not a verified classification. Proposed theme assignments are separate from existing classifications and require review; no live filters changed. User confirmed Roll the Dice is a supporting tool, not a separate game; Truth or Dare remains an individual game.",
+  "note": "Null means unverified, not missing. Source records retained; candidate identities and variants require reconciliation. Idea rules are draft source text, not approved rules. Existing prompt generator references and static guides recovered; live catalogue rules remain unverified. Existing Admin Hub classifications copied; unmatched mappings remain unreviewed. Round structure, duration and hosting options recovered from existing Admin Hub index; multiple values preserved. Participation evidence is not a verified classification. Proposed theme assignments are separate from existing classifications and require review; no live filters changed. User confirmed Roll the Dice is a supporting tool, not a separate game; Truth or Dare remains an individual game. Published live catalogue checked; exact unique title matches only.",
   "themes": [
     "Mystery Monday",
     "Mingle Monday",
@@ -486,7 +486,7 @@
       "name": "Where’s Scotty Lock-In",
       "kind": "game-candidate",
       "description": "Progressive location clues with private locked guess.",
-      "rules": null,
+      "rules": "1. Watch for each new clue or image reveal.\n2. When you think you know the location, message the host to lock in your answer.\n3. Keep your answer out of the group chat.\n4. Once locked in, your answer is final.\n5. Try to identify the location with as few clues as possible.",
       "prompt": null,
       "artwork": null,
       "demoImages": null,
@@ -525,7 +525,19 @@
         "source": "game-media-lab.html",
         "verification": "storage contents not checked",
         "match": "proposed alias"
-      }
+      },
+      "liveCatalogue": {
+        "gameId": "lock-in-scotty",
+        "readiness": "Testing",
+        "source": "published game_catalogue"
+      },
+      "rulesState": "published catalogue rules",
+      "ruleSources": [
+        {
+          "source": "published game_catalogue",
+          "text": "1. Watch for each new clue or image reveal.\n2. When you think you know the location, message the host to lock in your answer.\n3. Keep your answer out of the group chat.\n4. Once locked in, your answer is final.\n5. Try to identify the location with as few clues as possible."
+        }
+      ]
     },
     {
       "id": "data-11",
