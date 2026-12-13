@@ -132,7 +132,11 @@
         "verification": "storage contents not checked",
         "match": "exact normalized name"
       },
-      "rulesState": "New draft — awaiting approval"
+      "rulesState": "New draft — awaiting approval",
+      "proposedParticipation": [
+        "Individuals"
+      ],
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
     },
     {
       "id": "data-2",
@@ -350,7 +354,11 @@
       "participationEvidence": null,
       "rulesState": "New draft — awaiting approval",
       "proposedFamily": "Mystery & Reveal",
-      "familyReview": "Suggested from game mechanics; not approved"
+      "familyReview": "Suggested from game mechanics; not approved",
+      "proposedParticipation": [
+        "Individuals"
+      ],
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
     },
     {
       "id": "data-7",
@@ -415,7 +423,12 @@
       },
       "rulesState": "New draft — awaiting approval",
       "proposedFamily": "Mystery & Reveal",
-      "familyReview": "Suggested from game mechanics; not approved"
+      "familyReview": "Suggested from game mechanics; not approved",
+      "proposedHosting": "Low maintenance",
+      "proposedParticipation": [
+        "Individuals"
+      ],
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
     },
     {
       "id": "data-8",
@@ -530,7 +543,11 @@
         }
       ],
       "proposedFamily": "Mystery & Reveal",
-      "familyReview": "Suggested from game mechanics; not approved"
+      "familyReview": "Suggested from game mechanics; not approved",
+      "proposedParticipation": [
+        "Individuals"
+      ],
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
     },
     {
       "id": "data-10",
@@ -610,7 +627,11 @@
         "verification": "historical decision; current deployment not retested"
       },
       "proposedFamily": "Mystery & Reveal",
-      "familyReview": "Suggested from game mechanics; not approved"
+      "familyReview": "Suggested from game mechanics; not approved",
+      "proposedParticipation": [
+        "Individuals"
+      ],
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
     },
     {
       "id": "data-11",
@@ -805,7 +826,11 @@
         "roll-the-dice"
       ],
       "proposedFamily": "Creative Answers",
-      "familyReview": "Suggested from game mechanics; not approved"
+      "familyReview": "Suggested from game mechanics; not approved",
+      "proposedParticipation": [
+        "Individuals"
+      ],
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
     },
     {
       "id": "data-15",
@@ -862,7 +887,11 @@
       "participationEvidence": null,
       "rulesState": "New draft — awaiting approval",
       "proposedFamily": "Compatibility Games",
-      "familyReview": "Suggested from game mechanics; not approved"
+      "familyReview": "Suggested from game mechanics; not approved",
+      "proposedParticipation": [
+        "Individuals"
+      ],
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
     },
     {
       "id": "data-16",
@@ -1051,7 +1080,11 @@
       ],
       "participationEvidence": null,
       "proposedFamily": "Compatibility Games",
-      "familyReview": "Suggested from game mechanics; not approved"
+      "familyReview": "Suggested from game mechanics; not approved",
+      "proposedParticipation": [
+        "Individuals"
+      ],
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
     },
     {
       "id": "data-20",
@@ -1114,7 +1147,11 @@
       ],
       "participationEvidence": null,
       "proposedFamily": "Creative Answers",
-      "familyReview": "Suggested from game mechanics; not approved"
+      "familyReview": "Suggested from game mechanics; not approved",
+      "proposedParticipation": [
+        "Individuals"
+      ],
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
     },
     {
       "id": "data-21",
@@ -1305,7 +1342,11 @@
       "participationEvidence": null,
       "rulesState": "New draft — awaiting approval",
       "proposedFamily": "Word Games",
-      "familyReview": "Suggested from game mechanics; not approved"
+      "familyReview": "Suggested from game mechanics; not approved",
+      "proposedParticipation": [
+        "Individuals"
+      ],
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
     },
     {
       "id": "data-25",
@@ -1371,7 +1412,11 @@
       ],
       "proposedThemeAssignment": "assigned",
       "proposedFamily": "Group Challenges",
-      "familyReview": "Suggested from game mechanics; not approved"
+      "familyReview": "Suggested from game mechanics; not approved",
+      "proposedParticipation": [
+        "Individuals"
+      ],
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
     },
     {
       "id": "data-26",
@@ -1417,7 +1462,11 @@
         "Live hosted"
       ],
       "participationEvidence": null,
-      "rulesState": "New draft — awaiting approval"
+      "rulesState": "New draft — awaiting approval",
+      "proposedParticipation": [
+        "Individuals"
+      ],
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
     },
     {
       "id": "data-27",
@@ -1480,7 +1529,11 @@
       ],
       "participationEvidence": null,
       "proposedFamily": "Group Challenges",
-      "familyReview": "Suggested from game mechanics; not approved"
+      "familyReview": "Suggested from game mechanics; not approved",
+      "proposedParticipation": [
+        "Individuals"
+      ],
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
     },
     {
       "id": "data-28",
@@ -1532,7 +1585,14 @@
       ],
       "participationEvidence": null,
       "proposedThemeAssignment": "standalone",
-      "rulesState": "New draft — awaiting approval"
+      "rulesState": "New draft — awaiting approval",
+      "proposedRoundStructure": [
+        "Multiple Rounds"
+      ],
+      "proposedParticipation": [
+        "Individuals"
+      ],
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
     },
     {
       "id": "data-29",
@@ -1588,7 +1648,11 @@
       "proposedThemeAssignment": "standalone",
       "rulesState": "New draft — awaiting approval",
       "proposedFamily": "Group Challenges",
-      "familyReview": "Suggested from game mechanics; not approved"
+      "familyReview": "Suggested from game mechanics; not approved",
+      "proposedParticipation": [
+        "Individuals"
+      ],
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
     },
     {
       "id": "data-30",
@@ -1683,7 +1747,14 @@
       "participationEvidence": null,
       "rulesState": "New draft — awaiting approval",
       "proposedFamily": "Creative Answers",
-      "familyReview": "Suggested from game mechanics; not approved"
+      "familyReview": "Suggested from game mechanics; not approved",
+      "proposedRoundStructure": [
+        "Single Round"
+      ],
+      "proposedParticipation": [
+        "Individuals"
+      ],
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
     },
     {
       "id": "data-32",
@@ -1744,7 +1815,11 @@
       "hostingOptions": [
         "Self-running"
       ],
-      "participationEvidence": null
+      "participationEvidence": null,
+      "proposedParticipation": [
+        "Individuals"
+      ],
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
     },
     {
       "id": "data-33",
@@ -1861,7 +1936,11 @@
       ],
       "proposedThemeAssignment": "assigned",
       "proposedFamily": "Creative Answers",
-      "familyReview": "Suggested from game mechanics; not approved"
+      "familyReview": "Suggested from game mechanics; not approved",
+      "proposedParticipation": [
+        "Individuals"
+      ],
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
     },
     {
       "id": "data-35",
@@ -1922,7 +2001,11 @@
       "hostingOptions": [
         "Self-running"
       ],
-      "participationEvidence": null
+      "participationEvidence": null,
+      "proposedParticipation": [
+        "Individuals"
+      ],
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
     },
     {
       "id": "data-36",
@@ -1972,7 +2055,11 @@
       "proposedThemeAssignment": "assigned",
       "rulesState": "New draft — awaiting approval",
       "proposedFamily": "Creative Answers",
-      "familyReview": "Suggested from game mechanics; not approved"
+      "familyReview": "Suggested from game mechanics; not approved",
+      "proposedParticipation": [
+        "Individuals"
+      ],
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
     },
     {
       "id": "data-37",
@@ -2275,7 +2362,11 @@
       ],
       "participationEvidence": null,
       "proposedFamily": "Mystery & Reveal",
-      "familyReview": "Suggested from game mechanics; not approved"
+      "familyReview": "Suggested from game mechanics; not approved",
+      "proposedParticipation": [
+        "Individuals"
+      ],
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
     },
     {
       "id": "data-44",
@@ -2532,7 +2623,11 @@
         "Teaser Tuesday"
       ],
       "proposedThemeAssignment": "assigned",
-      "rulesState": "New draft — awaiting approval"
+      "rulesState": "New draft — awaiting approval",
+      "proposedParticipation": [
+        "Individuals"
+      ],
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
     },
     {
       "id": "data-50",
@@ -2593,7 +2688,11 @@
       "hostingOptions": [
         "Low maintenance"
       ],
-      "participationEvidence": null
+      "participationEvidence": null,
+      "proposedParticipation": [
+        "Individuals"
+      ],
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
     },
     {
       "id": "data-51",
@@ -2645,7 +2744,11 @@
       "hostingOptions": [
         "Low maintenance"
       ],
-      "participationEvidence": null
+      "participationEvidence": null,
+      "proposedParticipation": [
+        "Individuals"
+      ],
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
     },
     {
       "id": "data-52",
@@ -2700,7 +2803,11 @@
         "Low maintenance"
       ],
       "participationEvidence": null,
-      "rulesState": "New draft — awaiting approval"
+      "rulesState": "New draft — awaiting approval",
+      "proposedParticipation": [
+        "Individuals"
+      ],
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
     },
     {
       "id": "data-53",
@@ -2755,7 +2862,11 @@
         "Low maintenance"
       ],
       "participationEvidence": null,
-      "rulesState": "New draft — awaiting approval"
+      "rulesState": "New draft — awaiting approval",
+      "proposedParticipation": [
+        "Individuals"
+      ],
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
     },
     {
       "id": "data-54",
@@ -2803,7 +2914,11 @@
       "participationEvidence": null,
       "rulesState": "New draft — awaiting approval",
       "proposedFamily": "Word Games",
-      "familyReview": "Suggested from game mechanics; not approved"
+      "familyReview": "Suggested from game mechanics; not approved",
+      "proposedParticipation": [
+        "Individuals"
+      ],
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
     },
     {
       "id": "data-55",
@@ -2851,7 +2966,11 @@
       "participationEvidence": null,
       "rulesState": "New draft — awaiting approval",
       "proposedFamily": "Visual Detective",
-      "familyReview": "Suggested from game mechanics; not approved"
+      "familyReview": "Suggested from game mechanics; not approved",
+      "proposedParticipation": [
+        "Individuals"
+      ],
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
     },
     {
       "id": "data-56",
@@ -2910,7 +3029,11 @@
       "proposedThemeAssignment": "assigned",
       "rulesState": "New draft — awaiting approval",
       "proposedFamily": "Connections",
-      "familyReview": "Suggested from game mechanics; not approved"
+      "familyReview": "Suggested from game mechanics; not approved",
+      "proposedParticipation": [
+        "Individuals"
+      ],
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
     },
     {
       "id": "data-57",
@@ -2965,7 +3088,11 @@
         "Low maintenance"
       ],
       "participationEvidence": null,
-      "rulesState": "New draft — awaiting approval"
+      "rulesState": "New draft — awaiting approval",
+      "proposedParticipation": [
+        "Individuals"
+      ],
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
     },
     {
       "id": "data-58",
@@ -3020,7 +3147,14 @@
       "participationEvidence": null,
       "rulesState": "New draft — awaiting approval",
       "proposedFamily": "Creative Answers",
-      "familyReview": "Suggested from game mechanics; not approved"
+      "familyReview": "Suggested from game mechanics; not approved",
+      "proposedRoundStructure": [
+        "Single Round"
+      ],
+      "proposedParticipation": [
+        "Individuals"
+      ],
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
     },
     {
       "id": "data-59",
@@ -3072,7 +3206,14 @@
       },
       "rulesState": "New draft — awaiting approval",
       "proposedFamily": "Mystery & Reveal",
-      "familyReview": "Suggested from game mechanics; not approved"
+      "familyReview": "Suggested from game mechanics; not approved",
+      "proposedRoundStructure": [
+        "Multiple Rounds"
+      ],
+      "proposedParticipation": [
+        "Individuals"
+      ],
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
     },
     {
       "id": "data-60",
@@ -3118,7 +3259,11 @@
         "Low maintenance"
       ],
       "participationEvidence": null,
-      "rulesState": "New draft — awaiting approval"
+      "rulesState": "New draft — awaiting approval",
+      "proposedParticipation": [
+        "Individuals"
+      ],
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
     },
     {
       "id": "data-61",
@@ -3177,7 +3322,11 @@
       "proposedThemeAssignment": "assigned",
       "rulesState": "New draft — awaiting approval",
       "proposedFamily": "Logic & Puzzle Games",
-      "familyReview": "Suggested from game mechanics; not approved"
+      "familyReview": "Suggested from game mechanics; not approved",
+      "proposedParticipation": [
+        "Individuals"
+      ],
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
     },
     {
       "id": "data-62",
@@ -3236,7 +3385,11 @@
       "participationEvidence": null,
       "rulesState": "New draft — awaiting approval",
       "proposedFamily": "Mystery & Reveal",
-      "familyReview": "Suggested from game mechanics; not approved"
+      "familyReview": "Suggested from game mechanics; not approved",
+      "proposedParticipation": [
+        "Individuals"
+      ],
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
     },
     {
       "id": "data-63",
@@ -3306,7 +3459,11 @@
       },
       "rulesState": "Recovered historical core rules — edition review required",
       "proposedFamily": "Random Selection",
-      "familyReview": "Suggested from game mechanics; not approved"
+      "familyReview": "Suggested from game mechanics; not approved",
+      "proposedParticipation": [
+        "Individuals"
+      ],
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
     },
     {
       "id": "data-64",
@@ -3376,7 +3533,11 @@
       },
       "rulesState": "New draft — awaiting approval",
       "proposedFamily": "Random Selection",
-      "familyReview": "Suggested from game mechanics; not approved"
+      "familyReview": "Suggested from game mechanics; not approved",
+      "proposedParticipation": [
+        "Individuals"
+      ],
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
     },
     {
       "id": "data-65",
@@ -3449,7 +3610,11 @@
         "notes": "Golden Pass, Back in the Game and Elimination Power retained; Safe Spin removed. Host elimination, avatar overlays and winner celebration discussed. Verify current power mechanics against implementation.",
         "verification": "historical requirements; current gameplay not verified"
       },
-      "rulesState": "New draft — awaiting approval"
+      "rulesState": "New draft — awaiting approval",
+      "proposedParticipation": [
+        "Individuals"
+      ],
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
     },
     {
       "id": "data-66",
@@ -3523,7 +3688,12 @@
         "notes": "Accepted ready in batch 1; full player rules not recovered in this pass.",
         "verification": "historical decision; current deployment not retested"
       },
-      "rulesState": "New draft — awaiting approval"
+      "rulesState": "New draft — awaiting approval",
+      "proposedParticipation": [
+        "Individuals",
+        "Teams"
+      ],
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
     },
     {
       "id": "data-67",
@@ -3595,7 +3765,11 @@
       },
       "rulesState": "New draft — awaiting approval",
       "proposedFamily": "Visual Detective",
-      "familyReview": "Suggested from game mechanics; not approved"
+      "familyReview": "Suggested from game mechanics; not approved",
+      "proposedParticipation": [
+        "Individuals"
+      ],
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
     },
     {
       "id": "data-68",
@@ -3655,7 +3829,11 @@
       },
       "rulesState": "New draft — awaiting approval",
       "proposedFamily": "Logic & Puzzle Games",
-      "familyReview": "Suggested from game mechanics; not approved"
+      "familyReview": "Suggested from game mechanics; not approved",
+      "proposedParticipation": [
+        "Individuals"
+      ],
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
     },
     {
       "id": "data-69",
@@ -3708,7 +3886,14 @@
       "participationEvidence": null,
       "rulesState": "New draft — awaiting approval",
       "proposedFamily": "Compatibility Games",
-      "familyReview": "Suggested from game mechanics; not approved"
+      "familyReview": "Suggested from game mechanics; not approved",
+      "proposedRoundStructure": [
+        "Progressive"
+      ],
+      "proposedParticipation": [
+        "Individuals"
+      ],
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
     },
     {
       "id": "data-70",
@@ -3761,7 +3946,14 @@
         "Live hosted"
       ],
       "participationEvidence": "Couples compare answers.",
-      "rulesState": "New draft — awaiting approval"
+      "rulesState": "New draft — awaiting approval",
+      "proposedRoundStructure": [
+        "Progressive"
+      ],
+      "proposedParticipation": [
+        "Couples"
+      ],
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
     },
     {
       "id": "data-71",
@@ -3807,7 +3999,11 @@
       "participationEvidence": null,
       "rulesState": "New draft — awaiting approval",
       "proposedFamily": "Adventure & Decision Games",
-      "familyReview": "Suggested from game mechanics; not approved"
+      "familyReview": "Suggested from game mechanics; not approved",
+      "proposedParticipation": [
+        "Individuals"
+      ],
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
     },
     {
       "id": "data-72",
@@ -3862,7 +4058,11 @@
       "participationEvidence": null,
       "rulesState": "New draft — awaiting approval",
       "proposedFamily": "Group Challenges",
-      "familyReview": "Suggested from game mechanics; not approved"
+      "familyReview": "Suggested from game mechanics; not approved",
+      "proposedParticipation": [
+        "Individuals"
+      ],
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
     },
     {
       "id": "data-73",
@@ -3928,7 +4128,11 @@
       },
       "rulesState": "New draft — awaiting approval",
       "proposedFamily": "Random Selection",
-      "familyReview": "Suggested from game mechanics; not approved"
+      "familyReview": "Suggested from game mechanics; not approved",
+      "proposedParticipation": [
+        "Individuals"
+      ],
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
     },
     {
       "id": "data-74",
@@ -3981,7 +4185,14 @@
       "participationEvidence": null,
       "rulesState": "New draft — awaiting approval",
       "proposedFamily": "Group Challenges",
-      "familyReview": "Suggested from game mechanics; not approved"
+      "familyReview": "Suggested from game mechanics; not approved",
+      "proposedRoundStructure": [
+        "Progressive"
+      ],
+      "proposedParticipation": [
+        "Individuals"
+      ],
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
     },
     {
       "id": "data-75",
@@ -4054,7 +4265,11 @@
         "notes": "Historical test: eight items, 15 seconds; loading, timer, theme, header and screenshots reported passed; disappearance unconfirmed.",
         "verification": "historical decision; current deployment not retested"
       },
-      "rulesState": "New draft — awaiting approval"
+      "rulesState": "New draft — awaiting approval",
+      "proposedParticipation": [
+        "Individuals"
+      ],
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
     },
     {
       "id": "data-76",
@@ -4123,7 +4338,11 @@
         "notes": "Historical test removes Ribbon and Snowflake from memory puzzle.",
         "verification": "historical decision; current deployment not retested"
       },
-      "rulesState": "New draft — awaiting approval"
+      "rulesState": "New draft — awaiting approval",
+      "proposedParticipation": [
+        "Individuals"
+      ],
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
     },
     {
       "id": "data-77",
@@ -4179,7 +4398,11 @@
         "Self-running"
       ],
       "participationEvidence": null,
-      "rulesState": "New draft — awaiting approval"
+      "rulesState": "New draft — awaiting approval",
+      "proposedParticipation": [
+        "Individuals"
+      ],
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
     },
     {
       "id": "data-78",
@@ -4243,7 +4466,12 @@
       },
       "rulesState": "New draft — awaiting approval",
       "proposedFamily": "Connections",
-      "familyReview": "Suggested from game mechanics; not approved"
+      "familyReview": "Suggested from game mechanics; not approved",
+      "proposedParticipation": [
+        "Individuals",
+        "Teams"
+      ],
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
     },
     {
       "id": "data-79",
@@ -4301,7 +4529,11 @@
       "participationEvidence": null,
       "rulesState": "New draft — awaiting approval",
       "proposedFamily": "Group Challenges",
-      "familyReview": "Suggested from game mechanics; not approved"
+      "familyReview": "Suggested from game mechanics; not approved",
+      "proposedParticipation": [
+        "Individuals"
+      ],
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
     },
     {
       "id": "data-80",
@@ -4358,7 +4590,11 @@
       "participationEvidence": null,
       "rulesState": "New draft — awaiting approval",
       "proposedFamily": "Word Games",
-      "familyReview": "Suggested from game mechanics; not approved"
+      "familyReview": "Suggested from game mechanics; not approved",
+      "proposedParticipation": [
+        "Individuals"
+      ],
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
     },
     {
       "id": "data-81",
@@ -4407,7 +4643,11 @@
       "participationEvidence": null,
       "rulesState": "New draft — awaiting approval",
       "proposedFamily": "Creative Answers",
-      "familyReview": "Suggested from game mechanics; not approved"
+      "familyReview": "Suggested from game mechanics; not approved",
+      "proposedParticipation": [
+        "Individuals"
+      ],
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
     },
     {
       "id": "data-82",
@@ -4479,7 +4719,11 @@
         "readiness": "family-level ready decision",
         "notes": "Lock-In family accepted ready; six-clue maximum reported; individual variant not separately verified.",
         "verification": "historical decision; current deployment not retested"
-      }
+      },
+      "proposedParticipation": [
+        "Individuals"
+      ],
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
     },
     {
       "id": "data-83",
@@ -4530,7 +4774,17 @@
         "Low maintenance"
       ],
       "participationEvidence": null,
-      "rulesState": "New draft — awaiting approval"
+      "rulesState": "New draft — awaiting approval",
+      "proposedRoundStructure": [
+        "Multiple Rounds"
+      ],
+      "proposedDuration": [
+        "5–15 mins"
+      ],
+      "proposedParticipation": [
+        "Individuals"
+      ],
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
     },
     {
       "id": "data-84",
@@ -4581,7 +4835,17 @@
         "Low maintenance"
       ],
       "participationEvidence": null,
-      "rulesState": "New draft — awaiting approval"
+      "rulesState": "New draft — awaiting approval",
+      "proposedRoundStructure": [
+        "Multiple Rounds"
+      ],
+      "proposedDuration": [
+        "5–15 mins"
+      ],
+      "proposedParticipation": [
+        "Individuals"
+      ],
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
     },
     {
       "id": "data-85",
@@ -4632,7 +4896,17 @@
         "Low maintenance"
       ],
       "participationEvidence": null,
-      "rulesState": "New draft — awaiting approval"
+      "rulesState": "New draft — awaiting approval",
+      "proposedRoundStructure": [
+        "Multiple Rounds"
+      ],
+      "proposedDuration": [
+        "5–15 mins"
+      ],
+      "proposedParticipation": [
+        "Individuals"
+      ],
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
     },
     {
       "id": "data-86",
@@ -4683,7 +4957,17 @@
         "Low maintenance"
       ],
       "participationEvidence": null,
-      "rulesState": "New draft — awaiting approval"
+      "rulesState": "New draft — awaiting approval",
+      "proposedRoundStructure": [
+        "Multiple Rounds"
+      ],
+      "proposedDuration": [
+        "5–15 mins"
+      ],
+      "proposedParticipation": [
+        "Individuals"
+      ],
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
     },
     {
       "id": "data-87",
@@ -4734,7 +5018,17 @@
         "Low maintenance"
       ],
       "participationEvidence": null,
-      "rulesState": "New draft — awaiting approval"
+      "rulesState": "New draft — awaiting approval",
+      "proposedRoundStructure": [
+        "Multiple Rounds"
+      ],
+      "proposedDuration": [
+        "5–15 mins"
+      ],
+      "proposedParticipation": [
+        "Individuals"
+      ],
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
     },
     {
       "id": "data-88",
@@ -4800,7 +5094,18 @@
         "readiness": "family-level ready decision",
         "notes": "Lock-In family accepted ready; six-clue maximum reported; individual variant not separately verified.",
         "verification": "historical decision; current deployment not retested"
-      }
+      },
+      "proposedHosting": "Low maintenance",
+      "proposedRoundStructure": [
+        "Progressive"
+      ],
+      "proposedDuration": [
+        "5–15 mins"
+      ],
+      "proposedParticipation": [
+        "Individuals"
+      ],
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
     },
     {
       "id": "data-89",
@@ -4851,7 +5156,18 @@
       },
       "rulesState": "New draft — awaiting approval",
       "proposedFamily": "Mystery & Reveal",
-      "familyReview": "Suggested from game mechanics; not approved"
+      "familyReview": "Suggested from game mechanics; not approved",
+      "proposedHosting": "Low maintenance",
+      "proposedRoundStructure": [
+        "Progressive"
+      ],
+      "proposedDuration": [
+        "5–15 mins"
+      ],
+      "proposedParticipation": [
+        "Individuals"
+      ],
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
     },
     {
       "id": "data-90",
@@ -4891,7 +5207,18 @@
       "hostingCategory": null,
       "hostingOptions": null,
       "participationEvidence": null,
-      "rulesState": "New draft — awaiting approval"
+      "rulesState": "New draft — awaiting approval",
+      "proposedHosting": "Low maintenance",
+      "proposedRoundStructure": [
+        "Progressive"
+      ],
+      "proposedDuration": [
+        "5–15 mins"
+      ],
+      "proposedParticipation": [
+        "Individuals"
+      ],
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
     },
     {
       "id": "data-91",
@@ -4941,7 +5268,18 @@
       "proposedThemeAssignment": "standalone",
       "rulesState": "New draft — awaiting approval",
       "proposedFamily": "Adventure & Decision Games",
-      "familyReview": "Suggested from game mechanics; not approved"
+      "familyReview": "Suggested from game mechanics; not approved",
+      "proposedHosting": "Live hosted",
+      "proposedRoundStructure": [
+        "Progressive"
+      ],
+      "proposedDuration": [
+        "30–60+ mins"
+      ],
+      "proposedParticipation": [
+        "Individuals"
+      ],
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
     },
     {
       "id": "data-92",
@@ -4992,7 +5330,18 @@
       "participationEvidence": null,
       "rulesState": "New draft — awaiting approval",
       "proposedFamily": "Creative Answers",
-      "familyReview": "Suggested from game mechanics; not approved"
+      "familyReview": "Suggested from game mechanics; not approved",
+      "proposedHosting": "Self-running",
+      "proposedRoundStructure": [
+        "Single Round"
+      ],
+      "proposedDuration": [
+        "Throughout the day"
+      ],
+      "proposedParticipation": [
+        "Individuals"
+      ],
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
     },
     {
       "id": "data-93",
@@ -5039,7 +5388,18 @@
       "hostingCategory": null,
       "hostingOptions": null,
       "participationEvidence": null,
-      "rulesState": "New draft — awaiting approval"
+      "rulesState": "New draft — awaiting approval",
+      "proposedHosting": "Low maintenance",
+      "proposedRoundStructure": [
+        "Multiple Rounds"
+      ],
+      "proposedDuration": [
+        "5–15 mins"
+      ],
+      "proposedParticipation": [
+        "Individuals"
+      ],
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
     },
     {
       "id": "data-94",
@@ -5081,7 +5441,18 @@
         "Showdown Saturday"
       ],
       "proposedThemeAssignment": "assigned",
-      "rulesState": "New draft — awaiting approval"
+      "rulesState": "New draft — awaiting approval",
+      "proposedHosting": "Low maintenance",
+      "proposedRoundStructure": [
+        "Multiple Rounds"
+      ],
+      "proposedDuration": [
+        "5–15 mins"
+      ],
+      "proposedParticipation": [
+        "Individuals"
+      ],
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
     },
     {
       "id": "data-95",
@@ -5123,7 +5494,18 @@
         "What’s That Wednesday"
       ],
       "proposedThemeAssignment": "assigned",
-      "rulesState": "New draft — awaiting approval"
+      "rulesState": "New draft — awaiting approval",
+      "proposedHosting": "Low maintenance",
+      "proposedRoundStructure": [
+        "Multiple Rounds"
+      ],
+      "proposedDuration": [
+        "5–15 mins"
+      ],
+      "proposedParticipation": [
+        "Individuals"
+      ],
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
     },
     {
       "id": "data-96",
@@ -5167,7 +5549,18 @@
       "proposedThemeAssignment": "assigned",
       "rulesState": "New draft — awaiting approval",
       "proposedFamily": "Spot the Lie",
-      "familyReview": "Suggested from game mechanics; not approved"
+      "familyReview": "Suggested from game mechanics; not approved",
+      "proposedHosting": "Low maintenance",
+      "proposedRoundStructure": [
+        "Multiple Rounds"
+      ],
+      "proposedDuration": [
+        "5–15 mins"
+      ],
+      "proposedParticipation": [
+        "Individuals"
+      ],
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
     },
     {
       "id": "data-97",
@@ -5209,7 +5602,18 @@
         "Teaser Tuesday"
       ],
       "proposedThemeAssignment": "assigned",
-      "rulesState": "New draft — awaiting approval"
+      "rulesState": "New draft — awaiting approval",
+      "proposedHosting": "Low maintenance",
+      "proposedRoundStructure": [
+        "Multiple Rounds"
+      ],
+      "proposedDuration": [
+        "5–15 mins"
+      ],
+      "proposedParticipation": [
+        "Individuals"
+      ],
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
     },
     {
       "id": "data-98",
@@ -5251,7 +5655,18 @@
       "participationEvidence": null,
       "rulesState": "New draft — awaiting approval",
       "proposedFamily": "Mystery & Reveal",
-      "familyReview": "Suggested from game mechanics; not approved"
+      "familyReview": "Suggested from game mechanics; not approved",
+      "proposedHosting": "Low maintenance",
+      "proposedRoundStructure": [
+        "Multiple Rounds"
+      ],
+      "proposedDuration": [
+        "5–15 mins"
+      ],
+      "proposedParticipation": [
+        "Individuals"
+      ],
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
     },
     {
       "id": "data-99",
@@ -5293,7 +5708,18 @@
       "participationEvidence": null,
       "rulesState": "New draft — awaiting approval",
       "proposedFamily": "Visual Detective",
-      "familyReview": "Suggested from game mechanics; not approved"
+      "familyReview": "Suggested from game mechanics; not approved",
+      "proposedHosting": "Low maintenance",
+      "proposedRoundStructure": [
+        "Multiple Rounds"
+      ],
+      "proposedDuration": [
+        "5–15 mins"
+      ],
+      "proposedParticipation": [
+        "Individuals"
+      ],
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
     },
     {
       "id": "data-100",
@@ -5335,7 +5761,18 @@
       "participationEvidence": null,
       "rulesState": "New draft — awaiting approval",
       "proposedFamily": "Mystery & Reveal",
-      "familyReview": "Suggested from game mechanics; not approved"
+      "familyReview": "Suggested from game mechanics; not approved",
+      "proposedHosting": "Low maintenance",
+      "proposedRoundStructure": [
+        "Multiple Rounds"
+      ],
+      "proposedDuration": [
+        "5–15 mins"
+      ],
+      "proposedParticipation": [
+        "Individuals"
+      ],
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
     },
     {
       "id": "data-101",
@@ -5384,7 +5821,18 @@
       "participationEvidence": null,
       "rulesState": "New draft — awaiting approval",
       "proposedFamily": "Compatibility Games",
-      "familyReview": "Suggested from game mechanics; not approved"
+      "familyReview": "Suggested from game mechanics; not approved",
+      "proposedHosting": "Low maintenance",
+      "proposedRoundStructure": [
+        "Multiple Rounds"
+      ],
+      "proposedDuration": [
+        "5–15 mins"
+      ],
+      "proposedParticipation": [
+        "Individuals"
+      ],
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
     },
     {
       "id": "data-102",
@@ -5426,7 +5874,18 @@
         "Showdown Saturday"
       ],
       "proposedThemeAssignment": "assigned",
-      "rulesState": "New draft — awaiting approval"
+      "rulesState": "New draft — awaiting approval",
+      "proposedHosting": "Low maintenance",
+      "proposedRoundStructure": [
+        "Multiple Rounds"
+      ],
+      "proposedDuration": [
+        "5–15 mins"
+      ],
+      "proposedParticipation": [
+        "Individuals"
+      ],
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
     },
     {
       "id": "data-103",
@@ -5468,7 +5927,18 @@
         "What’s That Wednesday"
       ],
       "proposedThemeAssignment": "assigned",
-      "rulesState": "New draft — awaiting approval"
+      "rulesState": "New draft — awaiting approval",
+      "proposedHosting": "Low maintenance",
+      "proposedRoundStructure": [
+        "Multiple Rounds"
+      ],
+      "proposedDuration": [
+        "5–15 mins"
+      ],
+      "proposedParticipation": [
+        "Individuals"
+      ],
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
     },
     {
       "id": "data-104",
@@ -5512,7 +5982,18 @@
       "proposedThemeAssignment": "assigned",
       "rulesState": "New draft — awaiting approval",
       "proposedFamily": "Spot the Lie",
-      "familyReview": "Suggested from game mechanics; not approved"
+      "familyReview": "Suggested from game mechanics; not approved",
+      "proposedHosting": "Low maintenance",
+      "proposedRoundStructure": [
+        "Multiple Rounds"
+      ],
+      "proposedDuration": [
+        "5–15 mins"
+      ],
+      "proposedParticipation": [
+        "Individuals"
+      ],
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
     },
     {
       "id": "data-105",
@@ -5554,7 +6035,18 @@
         "Mystery Monday"
       ],
       "proposedThemeAssignment": "assigned",
-      "rulesState": "New draft — awaiting approval"
+      "rulesState": "New draft — awaiting approval",
+      "proposedHosting": "Low maintenance",
+      "proposedRoundStructure": [
+        "Multiple Rounds"
+      ],
+      "proposedDuration": [
+        "5–15 mins"
+      ],
+      "proposedParticipation": [
+        "Individuals"
+      ],
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
     },
     {
       "id": "data-106",
@@ -5603,7 +6095,18 @@
       "participationEvidence": null,
       "rulesState": "New draft — awaiting approval",
       "proposedFamily": "Creative Answers",
-      "familyReview": "Suggested from game mechanics; not approved"
+      "familyReview": "Suggested from game mechanics; not approved",
+      "proposedHosting": "Self-running",
+      "proposedRoundStructure": [
+        "Single Round"
+      ],
+      "proposedDuration": [
+        "Throughout the day"
+      ],
+      "proposedParticipation": [
+        "Individuals"
+      ],
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
     },
     {
       "id": "data-107",
@@ -5650,7 +6153,18 @@
       "hostingCategory": null,
       "hostingOptions": null,
       "participationEvidence": null,
-      "rulesState": "New draft — awaiting approval"
+      "rulesState": "New draft — awaiting approval",
+      "proposedHosting": "Low maintenance",
+      "proposedRoundStructure": [
+        "Multiple Rounds"
+      ],
+      "proposedDuration": [
+        "5–15 mins"
+      ],
+      "proposedParticipation": [
+        "Individuals"
+      ],
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
     },
     {
       "id": "data-108",
@@ -5697,7 +6211,18 @@
       "hostingCategory": null,
       "hostingOptions": null,
       "participationEvidence": null,
-      "rulesState": "New draft — awaiting approval"
+      "rulesState": "New draft — awaiting approval",
+      "proposedHosting": "Low maintenance",
+      "proposedRoundStructure": [
+        "Multiple Rounds"
+      ],
+      "proposedDuration": [
+        "5–15 mins"
+      ],
+      "proposedParticipation": [
+        "Individuals"
+      ],
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
     },
     {
       "id": "data-109",
@@ -5741,7 +6266,18 @@
       "proposedThemeAssignment": "assigned",
       "rulesState": "New draft — awaiting approval",
       "proposedFamily": "Survey Games",
-      "familyReview": "Suggested from game mechanics; not approved"
+      "familyReview": "Suggested from game mechanics; not approved",
+      "proposedHosting": "Low maintenance",
+      "proposedRoundStructure": [
+        "Multiple Rounds"
+      ],
+      "proposedDuration": [
+        "5–15 mins"
+      ],
+      "proposedParticipation": [
+        "Individuals"
+      ],
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
     },
     {
       "id": "data-110",
@@ -5783,7 +6319,18 @@
         "Find the Lie Friday"
       ],
       "proposedThemeAssignment": "assigned",
-      "rulesState": "New draft — awaiting approval"
+      "rulesState": "New draft — awaiting approval",
+      "proposedHosting": "Low maintenance",
+      "proposedRoundStructure": [
+        "Multiple Rounds"
+      ],
+      "proposedDuration": [
+        "5–15 mins"
+      ],
+      "proposedParticipation": [
+        "Individuals"
+      ],
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
     },
     {
       "id": "data-111",
@@ -5825,7 +6372,18 @@
         "Teaser Tuesday"
       ],
       "proposedThemeAssignment": "assigned",
-      "rulesState": "New draft — awaiting approval"
+      "rulesState": "New draft — awaiting approval",
+      "proposedHosting": "Low maintenance",
+      "proposedRoundStructure": [
+        "Multiple Rounds"
+      ],
+      "proposedDuration": [
+        "5–15 mins"
+      ],
+      "proposedParticipation": [
+        "Individuals"
+      ],
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
     },
     {
       "id": "data-112",
@@ -5865,7 +6423,18 @@
       "participationEvidence": null,
       "rulesState": "New draft — awaiting approval",
       "proposedFamily": "Creative Answers",
-      "familyReview": "Suggested from game mechanics; not approved"
+      "familyReview": "Suggested from game mechanics; not approved",
+      "proposedHosting": "Self-running",
+      "proposedRoundStructure": [
+        "Single Round"
+      ],
+      "proposedDuration": [
+        "Throughout the day"
+      ],
+      "proposedParticipation": [
+        "Individuals"
+      ],
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
     },
     {
       "id": "data-113",
@@ -5909,7 +6478,18 @@
       "proposedThemeAssignment": "assigned",
       "rulesState": "New draft — awaiting approval",
       "proposedFamily": "Survey Games",
-      "familyReview": "Suggested from game mechanics; not approved"
+      "familyReview": "Suggested from game mechanics; not approved",
+      "proposedHosting": "Low maintenance",
+      "proposedRoundStructure": [
+        "Multiple Rounds"
+      ],
+      "proposedDuration": [
+        "5–15 mins"
+      ],
+      "proposedParticipation": [
+        "Individuals"
+      ],
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
     },
     {
       "id": "data-114",
@@ -5953,7 +6533,18 @@
       "proposedThemeAssignment": "assigned",
       "rulesState": "New draft — awaiting approval",
       "proposedFamily": "Visual Detective",
-      "familyReview": "Suggested from game mechanics; not approved"
+      "familyReview": "Suggested from game mechanics; not approved",
+      "proposedHosting": "Low maintenance",
+      "proposedRoundStructure": [
+        "Multiple Rounds"
+      ],
+      "proposedDuration": [
+        "5–15 mins"
+      ],
+      "proposedParticipation": [
+        "Individuals"
+      ],
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
     },
     {
       "id": "data-115",
@@ -5997,7 +6588,18 @@
       "proposedThemeAssignment": "assigned",
       "rulesState": "New draft — awaiting approval",
       "proposedFamily": "Spot the Lie",
-      "familyReview": "Suggested from game mechanics; not approved"
+      "familyReview": "Suggested from game mechanics; not approved",
+      "proposedHosting": "Low maintenance",
+      "proposedRoundStructure": [
+        "Multiple Rounds"
+      ],
+      "proposedDuration": [
+        "5–15 mins"
+      ],
+      "proposedParticipation": [
+        "Individuals"
+      ],
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
     },
     {
       "id": "data-116",
@@ -6037,7 +6639,18 @@
       "participationEvidence": null,
       "rulesState": "New draft — awaiting approval",
       "proposedFamily": "Logic & Puzzle Games",
-      "familyReview": "Suggested from game mechanics; not approved"
+      "familyReview": "Suggested from game mechanics; not approved",
+      "proposedHosting": "Low maintenance",
+      "proposedRoundStructure": [
+        "Multiple Rounds"
+      ],
+      "proposedDuration": [
+        "5–15 mins"
+      ],
+      "proposedParticipation": [
+        "Individuals"
+      ],
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
     },
     {
       "id": "data-117",
@@ -6088,7 +6701,18 @@
       "participationEvidence": null,
       "rulesState": "New draft — awaiting approval",
       "proposedFamily": "True or False",
-      "familyReview": "Suggested from game mechanics; not approved"
+      "familyReview": "Suggested from game mechanics; not approved",
+      "proposedHosting": "Low maintenance",
+      "proposedRoundStructure": [
+        "Multiple Rounds"
+      ],
+      "proposedDuration": [
+        "5–15 mins"
+      ],
+      "proposedParticipation": [
+        "Individuals"
+      ],
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
     },
     {
       "id": "data-118",
@@ -6143,7 +6767,18 @@
       "classificationSource": "admin.html existing mappings",
       "hostingCategory": null,
       "hostingOptions": null,
-      "participationEvidence": null
+      "participationEvidence": null,
+      "proposedHosting": "Low maintenance",
+      "proposedRoundStructure": [
+        "Multiple Rounds"
+      ],
+      "proposedDuration": [
+        "5–15 mins"
+      ],
+      "proposedParticipation": [
+        "Individuals"
+      ],
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
     },
     {
       "id": "data-119",
@@ -6181,7 +6816,18 @@
       "hostingCategory": null,
       "hostingOptions": null,
       "participationEvidence": null,
-      "rulesState": "New draft — awaiting approval"
+      "rulesState": "New draft — awaiting approval",
+      "proposedHosting": "Low maintenance",
+      "proposedRoundStructure": [
+        "Multiple Rounds"
+      ],
+      "proposedDuration": [
+        "5–15 mins"
+      ],
+      "proposedParticipation": [
+        "Individuals"
+      ],
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
     },
     {
       "id": "data-120",
@@ -6223,7 +6869,18 @@
         "What’s That Wednesday"
       ],
       "proposedThemeAssignment": "assigned",
-      "rulesState": "New draft — awaiting approval"
+      "rulesState": "New draft — awaiting approval",
+      "proposedHosting": "Low maintenance",
+      "proposedRoundStructure": [
+        "Multiple Rounds"
+      ],
+      "proposedDuration": [
+        "5–15 mins"
+      ],
+      "proposedParticipation": [
+        "Individuals"
+      ],
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
     },
     {
       "id": "data-121",
@@ -6263,7 +6920,18 @@
       "hostingCategory": null,
       "hostingOptions": null,
       "participationEvidence": null,
-      "rulesState": "New draft — awaiting approval"
+      "rulesState": "New draft — awaiting approval",
+      "proposedHosting": "Low maintenance",
+      "proposedRoundStructure": [
+        "Multiple Rounds"
+      ],
+      "proposedDuration": [
+        "5–15 mins"
+      ],
+      "proposedParticipation": [
+        "Individuals"
+      ],
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
     },
     {
       "id": "data-122",
@@ -6307,7 +6975,18 @@
       "proposedThemeAssignment": "assigned",
       "rulesState": "New draft — awaiting approval",
       "proposedFamily": "Logic & Puzzle Games",
-      "familyReview": "Suggested from game mechanics; not approved"
+      "familyReview": "Suggested from game mechanics; not approved",
+      "proposedHosting": "Low maintenance",
+      "proposedRoundStructure": [
+        "Multiple Rounds"
+      ],
+      "proposedDuration": [
+        "5–15 mins"
+      ],
+      "proposedParticipation": [
+        "Individuals"
+      ],
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
     },
     {
       "id": "data-123",
@@ -6351,7 +7030,18 @@
       "proposedThemeAssignment": "assigned",
       "rulesState": "New draft — awaiting approval",
       "proposedFamily": "Logic & Puzzle Games",
-      "familyReview": "Suggested from game mechanics; not approved"
+      "familyReview": "Suggested from game mechanics; not approved",
+      "proposedHosting": "Low maintenance",
+      "proposedRoundStructure": [
+        "Multiple Rounds"
+      ],
+      "proposedDuration": [
+        "5–15 mins"
+      ],
+      "proposedParticipation": [
+        "Individuals"
+      ],
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
     },
     {
       "id": "data-124",
@@ -6399,7 +7089,18 @@
       "hostingOptions": null,
       "participationEvidence": null,
       "proposedThemeAssignment": "standalone",
-      "rulesState": "New draft — awaiting approval"
+      "rulesState": "New draft — awaiting approval",
+      "proposedHosting": "Low maintenance",
+      "proposedRoundStructure": [
+        "Multiple Rounds"
+      ],
+      "proposedDuration": [
+        "5–15 mins"
+      ],
+      "proposedParticipation": [
+        "Individuals"
+      ],
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
     },
     {
       "id": "data-125",
@@ -6450,7 +7151,18 @@
         "Sunday Roast"
       ],
       "proposedThemeAssignment": "assigned",
-      "rulesState": "New draft — awaiting approval"
+      "rulesState": "New draft — awaiting approval",
+      "proposedHosting": "Low maintenance",
+      "proposedRoundStructure": [
+        "Multiple Rounds"
+      ],
+      "proposedDuration": [
+        "5–15 mins"
+      ],
+      "proposedParticipation": [
+        "Individuals"
+      ],
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
     },
     {
       "id": "data-126",
@@ -6492,7 +7204,18 @@
         "Showdown Saturday"
       ],
       "proposedThemeAssignment": "assigned",
-      "rulesState": "New draft — awaiting approval"
+      "rulesState": "New draft — awaiting approval",
+      "proposedHosting": "Low maintenance",
+      "proposedRoundStructure": [
+        "Multiple Rounds"
+      ],
+      "proposedDuration": [
+        "5–15 mins"
+      ],
+      "proposedParticipation": [
+        "Individuals"
+      ],
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
     },
     {
       "id": "data-127",
@@ -6534,7 +7257,18 @@
         "What’s That Wednesday"
       ],
       "proposedThemeAssignment": "assigned",
-      "rulesState": "New draft — awaiting approval"
+      "rulesState": "New draft — awaiting approval",
+      "proposedHosting": "Low maintenance",
+      "proposedRoundStructure": [
+        "Multiple Rounds"
+      ],
+      "proposedDuration": [
+        "5–15 mins"
+      ],
+      "proposedParticipation": [
+        "Individuals"
+      ],
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
     },
     {
       "id": "data-128",
@@ -6574,7 +7308,18 @@
       "hostingCategory": null,
       "hostingOptions": null,
       "participationEvidence": null,
-      "rulesState": "New draft — awaiting approval"
+      "rulesState": "New draft — awaiting approval",
+      "proposedHosting": "Low maintenance",
+      "proposedRoundStructure": [
+        "Multiple Rounds"
+      ],
+      "proposedDuration": [
+        "5–15 mins"
+      ],
+      "proposedParticipation": [
+        "Individuals"
+      ],
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
     },
     {
       "id": "data-129",
@@ -6618,7 +7363,18 @@
       "proposedThemeAssignment": "assigned",
       "rulesState": "New draft — awaiting approval",
       "proposedFamily": "Logic & Puzzle Games",
-      "familyReview": "Suggested from game mechanics; not approved"
+      "familyReview": "Suggested from game mechanics; not approved",
+      "proposedHosting": "Low maintenance",
+      "proposedRoundStructure": [
+        "Multiple Rounds"
+      ],
+      "proposedDuration": [
+        "5–15 mins"
+      ],
+      "proposedParticipation": [
+        "Individuals"
+      ],
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
     },
     {
       "id": "data-130",
@@ -6660,7 +7416,18 @@
         "Showdown Saturday"
       ],
       "proposedThemeAssignment": "assigned",
-      "rulesState": "New draft — awaiting approval"
+      "rulesState": "New draft — awaiting approval",
+      "proposedHosting": "Low maintenance",
+      "proposedRoundStructure": [
+        "Multiple Rounds"
+      ],
+      "proposedDuration": [
+        "5–15 mins"
+      ],
+      "proposedParticipation": [
+        "Individuals"
+      ],
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
     },
     {
       "id": "data-131",
@@ -6702,7 +7469,18 @@
         "What’s That Wednesday"
       ],
       "proposedThemeAssignment": "assigned",
-      "rulesState": "New draft — awaiting approval"
+      "rulesState": "New draft — awaiting approval",
+      "proposedHosting": "Low maintenance",
+      "proposedRoundStructure": [
+        "Multiple Rounds"
+      ],
+      "proposedDuration": [
+        "5–15 mins"
+      ],
+      "proposedParticipation": [
+        "Individuals"
+      ],
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
     },
     {
       "id": "data-132",
@@ -6742,7 +7520,18 @@
       "hostingCategory": null,
       "hostingOptions": null,
       "participationEvidence": null,
-      "rulesState": "New draft — awaiting approval"
+      "rulesState": "New draft — awaiting approval",
+      "proposedHosting": "Low maintenance",
+      "proposedRoundStructure": [
+        "Multiple Rounds"
+      ],
+      "proposedDuration": [
+        "5–15 mins"
+      ],
+      "proposedParticipation": [
+        "Individuals"
+      ],
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
     },
     {
       "id": "data-133",
@@ -6786,7 +7575,18 @@
       "proposedThemeAssignment": "assigned",
       "rulesState": "New draft — awaiting approval",
       "proposedFamily": "Logic & Puzzle Games",
-      "familyReview": "Suggested from game mechanics; not approved"
+      "familyReview": "Suggested from game mechanics; not approved",
+      "proposedHosting": "Low maintenance",
+      "proposedRoundStructure": [
+        "Multiple Rounds"
+      ],
+      "proposedDuration": [
+        "5–15 mins"
+      ],
+      "proposedParticipation": [
+        "Individuals"
+      ],
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
     },
     {
       "id": "data-134",
@@ -6828,7 +7628,18 @@
         "Teaser Tuesday"
       ],
       "proposedThemeAssignment": "assigned",
-      "rulesState": "New draft — awaiting approval"
+      "rulesState": "New draft — awaiting approval",
+      "proposedHosting": "Low maintenance",
+      "proposedRoundStructure": [
+        "Multiple Rounds"
+      ],
+      "proposedDuration": [
+        "5–15 mins"
+      ],
+      "proposedParticipation": [
+        "Individuals"
+      ],
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
     },
     {
       "id": "data-135",
@@ -6870,7 +7681,14 @@
         "Live hosted"
       ],
       "participationEvidence": null,
-      "rulesState": "New draft — awaiting approval"
+      "rulesState": "New draft — awaiting approval",
+      "proposedDuration": [
+        "30–60+ mins"
+      ],
+      "proposedParticipation": [
+        "Individuals"
+      ],
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
     },
     {
       "id": "data-136",
@@ -6941,7 +7759,12 @@
         "notes": "Accepted host format: 5 or 6 letters, six guesses, private host word, repeated-letter colouring, undo/reveal/new game. FROST test; user confirmed demo-saving and screenshots worked on 7 December.",
         "verification": "historical decision; current deployment not retested"
       },
-      "rulesState": "New draft — awaiting approval"
+      "rulesState": "New draft — awaiting approval",
+      "proposedHosting": "Low maintenance",
+      "proposedParticipation": [
+        "Individuals"
+      ],
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
     },
     {
       "id": "data-137",
@@ -7017,7 +7840,12 @@
         "notes": "Classic and reverse formats, configurable lengths and steps. Historical example COLD → CORD → CARD → WARD → WARM.",
         "verification": "historical decision; current deployment not retested"
       },
-      "rulesState": "New draft — awaiting approval"
+      "rulesState": "New draft — awaiting approval",
+      "proposedHosting": "Low maintenance",
+      "proposedParticipation": [
+        "Individuals"
+      ],
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
     },
     {
       "id": "data-138",
@@ -7070,7 +7898,12 @@
         "verification": "storage contents not checked",
         "match": "exact normalized name"
       },
-      "rulesState": "New draft — awaiting approval"
+      "rulesState": "New draft — awaiting approval",
+      "proposedHosting": "Low maintenance",
+      "proposedParticipation": [
+        "Individuals"
+      ],
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
     },
     {
       "id": "data-139",
@@ -7123,7 +7956,12 @@
         "verification": "storage contents not checked",
         "match": "exact normalized name"
       },
-      "rulesState": "New draft — awaiting approval"
+      "rulesState": "New draft — awaiting approval",
+      "proposedHosting": "Low maintenance",
+      "proposedParticipation": [
+        "Individuals"
+      ],
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
     },
     {
       "id": "ideas-0",
@@ -7164,7 +8002,18 @@
       "proposedGameThemes": [
         "Teaser Tuesday"
       ],
-      "proposedThemeAssignment": "assigned"
+      "proposedThemeAssignment": "assigned",
+      "proposedHosting": "Low maintenance",
+      "proposedRoundStructure": [
+        "Multiple Rounds"
+      ],
+      "proposedDuration": [
+        "5–15 mins"
+      ],
+      "proposedParticipation": [
+        "Individuals"
+      ],
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
     },
     {
       "id": "ideas-1",
@@ -7207,7 +8056,18 @@
       ],
       "proposedThemeAssignment": "assigned",
       "proposedFamily": "Survey Games",
-      "familyReview": "Suggested from game mechanics; not approved"
+      "familyReview": "Suggested from game mechanics; not approved",
+      "proposedHosting": "Low maintenance",
+      "proposedRoundStructure": [
+        "Multiple Rounds"
+      ],
+      "proposedDuration": [
+        "5–15 mins"
+      ],
+      "proposedParticipation": [
+        "Individuals"
+      ],
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
     },
     {
       "id": "ideas-2",
@@ -7248,7 +8108,18 @@
       "hostingOptions": null,
       "participationEvidence": null,
       "proposedFamily": "Survey Games",
-      "familyReview": "Suggested from game mechanics; not approved"
+      "familyReview": "Suggested from game mechanics; not approved",
+      "proposedHosting": "Low maintenance",
+      "proposedRoundStructure": [
+        "Multiple Rounds"
+      ],
+      "proposedDuration": [
+        "5–15 mins"
+      ],
+      "proposedParticipation": [
+        "Individuals"
+      ],
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
     },
     {
       "id": "ideas-3",
@@ -7285,7 +8156,18 @@
       "classificationSource": "admin.html existing mappings",
       "hostingCategory": null,
       "hostingOptions": null,
-      "participationEvidence": null
+      "participationEvidence": null,
+      "proposedHosting": "Low maintenance",
+      "proposedRoundStructure": [
+        "Multiple Rounds"
+      ],
+      "proposedDuration": [
+        "5–15 mins"
+      ],
+      "proposedParticipation": [
+        "Individuals"
+      ],
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
     },
     {
       "id": "ideas-4",
@@ -7326,7 +8208,18 @@
       "hostingOptions": null,
       "participationEvidence": null,
       "proposedFamily": "Connections",
-      "familyReview": "Suggested from game mechanics; not approved"
+      "familyReview": "Suggested from game mechanics; not approved",
+      "proposedHosting": "Low maintenance",
+      "proposedRoundStructure": [
+        "Multiple Rounds"
+      ],
+      "proposedDuration": [
+        "5–15 mins"
+      ],
+      "proposedParticipation": [
+        "Individuals"
+      ],
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
     },
     {
       "id": "ideas-5",
@@ -7366,7 +8259,18 @@
       "participationEvidence": null,
       "proposedThemeAssignment": "alias",
       "proposedFamily": "Estimation Games",
-      "familyReview": "Suggested from game mechanics; not approved"
+      "familyReview": "Suggested from game mechanics; not approved",
+      "proposedHosting": "Low maintenance",
+      "proposedRoundStructure": [
+        "Multiple Rounds"
+      ],
+      "proposedDuration": [
+        "5–15 mins"
+      ],
+      "proposedParticipation": [
+        "Individuals"
+      ],
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
     },
     {
       "id": "ideas-6",
@@ -7407,7 +8311,18 @@
       "proposedGameThemes": [
         "Teaser Tuesday"
       ],
-      "proposedThemeAssignment": "assigned"
+      "proposedThemeAssignment": "assigned",
+      "proposedHosting": "Low maintenance",
+      "proposedRoundStructure": [
+        "Multiple Rounds"
+      ],
+      "proposedDuration": [
+        "5–15 mins"
+      ],
+      "proposedParticipation": [
+        "Individuals"
+      ],
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
     },
     {
       "id": "ideas-7",
@@ -7455,7 +8370,18 @@
       "hostingOptions": null,
       "participationEvidence": null,
       "proposedFamily": "Group Challenges",
-      "familyReview": "Suggested from game mechanics; not approved"
+      "familyReview": "Suggested from game mechanics; not approved",
+      "proposedHosting": "Low maintenance",
+      "proposedRoundStructure": [
+        "Multiple Rounds"
+      ],
+      "proposedDuration": [
+        "5–15 mins"
+      ],
+      "proposedParticipation": [
+        "Individuals"
+      ],
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
     },
     {
       "id": "ideas-8",
@@ -7494,7 +8420,18 @@
       "classificationSource": "admin.html existing mappings",
       "hostingCategory": null,
       "hostingOptions": null,
-      "participationEvidence": null
+      "participationEvidence": null,
+      "proposedHosting": "Low maintenance",
+      "proposedRoundStructure": [
+        "Multiple Rounds"
+      ],
+      "proposedDuration": [
+        "5–15 mins"
+      ],
+      "proposedParticipation": [
+        "Individuals"
+      ],
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
     },
     {
       "id": "ideas-9",
@@ -7535,7 +8472,18 @@
       "hostingOptions": null,
       "participationEvidence": null,
       "proposedFamily": "Group Challenges",
-      "familyReview": "Suggested from game mechanics; not approved"
+      "familyReview": "Suggested from game mechanics; not approved",
+      "proposedHosting": "Low maintenance",
+      "proposedRoundStructure": [
+        "Progressive"
+      ],
+      "proposedDuration": [
+        "5–15 mins"
+      ],
+      "proposedParticipation": [
+        "Individuals"
+      ],
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
     },
     {
       "id": "ideas-10",
@@ -7576,7 +8524,18 @@
       "hostingOptions": null,
       "participationEvidence": null,
       "proposedFamily": "Mystery & Reveal",
-      "familyReview": "Suggested from game mechanics; not approved"
+      "familyReview": "Suggested from game mechanics; not approved",
+      "proposedHosting": "Low maintenance",
+      "proposedRoundStructure": [
+        "Multiple Rounds"
+      ],
+      "proposedDuration": [
+        "5–15 mins"
+      ],
+      "proposedParticipation": [
+        "Individuals"
+      ],
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
     },
     {
       "id": "ideas-11",
@@ -7615,7 +8574,18 @@
       "hostingOptions": null,
       "participationEvidence": null,
       "proposedFamily": "Spot the Lie",
-      "familyReview": "Suggested from game mechanics; not approved"
+      "familyReview": "Suggested from game mechanics; not approved",
+      "proposedHosting": "Live hosted",
+      "proposedRoundStructure": [
+        "Progressive"
+      ],
+      "proposedDuration": [
+        "30–60+ mins"
+      ],
+      "proposedParticipation": [
+        "Individuals"
+      ],
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
     },
     {
       "id": "ideas-12",
@@ -7654,7 +8624,18 @@
       "hostingOptions": null,
       "participationEvidence": null,
       "proposedFamily": "Adventure & Decision Games",
-      "familyReview": "Suggested from game mechanics; not approved"
+      "familyReview": "Suggested from game mechanics; not approved",
+      "proposedHosting": "Live hosted",
+      "proposedRoundStructure": [
+        "Progressive"
+      ],
+      "proposedDuration": [
+        "30–60+ mins"
+      ],
+      "proposedParticipation": [
+        "Individuals"
+      ],
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
     },
     {
       "id": "ideas-13",
@@ -7693,7 +8674,18 @@
       "hostingOptions": null,
       "participationEvidence": null,
       "proposedFamily": "Adventure & Decision Games",
-      "familyReview": "Suggested from game mechanics; not approved"
+      "familyReview": "Suggested from game mechanics; not approved",
+      "proposedHosting": "Live hosted",
+      "proposedRoundStructure": [
+        "Progressive"
+      ],
+      "proposedDuration": [
+        "30–60+ mins"
+      ],
+      "proposedParticipation": [
+        "Individuals"
+      ],
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
     },
     {
       "id": "ideas-14",
@@ -7732,7 +8724,18 @@
       "hostingOptions": null,
       "participationEvidence": null,
       "proposedFamily": "Group Challenges",
-      "familyReview": "Suggested from game mechanics; not approved"
+      "familyReview": "Suggested from game mechanics; not approved",
+      "proposedHosting": "Self-running",
+      "proposedRoundStructure": [
+        "Single Round"
+      ],
+      "proposedDuration": [
+        "Throughout the day"
+      ],
+      "proposedParticipation": [
+        "Individuals"
+      ],
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
     },
     {
       "id": "ideas-15",
@@ -7775,7 +8778,18 @@
       ],
       "proposedThemeAssignment": "assigned",
       "proposedFamily": "Survey Games",
-      "familyReview": "Suggested from game mechanics; not approved"
+      "familyReview": "Suggested from game mechanics; not approved",
+      "proposedHosting": "Low maintenance",
+      "proposedRoundStructure": [
+        "Multiple Rounds"
+      ],
+      "proposedDuration": [
+        "5–15 mins"
+      ],
+      "proposedParticipation": [
+        "Individuals"
+      ],
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
     },
     {
       "id": "ideas-16",
@@ -7814,7 +8828,19 @@
       "hostingOptions": null,
       "participationEvidence": "Teams solve challenges to unlock a vault.",
       "proposedFamily": "Adventure & Decision Games",
-      "familyReview": "Suggested from game mechanics; not approved"
+      "familyReview": "Suggested from game mechanics; not approved",
+      "proposedHosting": "Live hosted",
+      "proposedRoundStructure": [
+        "Progressive"
+      ],
+      "proposedDuration": [
+        "30–60+ mins"
+      ],
+      "proposedParticipation": [
+        "Individuals",
+        "Teams"
+      ],
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
     },
     {
       "id": "ideas-17",
@@ -7853,7 +8879,18 @@
       "hostingOptions": null,
       "participationEvidence": null,
       "proposedFamily": "Adventure & Decision Games",
-      "familyReview": "Suggested from game mechanics; not approved"
+      "familyReview": "Suggested from game mechanics; not approved",
+      "proposedHosting": "Live hosted",
+      "proposedRoundStructure": [
+        "Progressive"
+      ],
+      "proposedDuration": [
+        "30–60+ mins"
+      ],
+      "proposedParticipation": [
+        "Individuals"
+      ],
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
     },
     {
       "id": "ideas-18",
@@ -7901,7 +8938,18 @@
       "hostingOptions": null,
       "participationEvidence": null,
       "proposedFamily": "Spot the Lie",
-      "familyReview": "Suggested from game mechanics; not approved"
+      "familyReview": "Suggested from game mechanics; not approved",
+      "proposedHosting": "Live hosted",
+      "proposedRoundStructure": [
+        "Progressive"
+      ],
+      "proposedDuration": [
+        "30–60+ mins"
+      ],
+      "proposedParticipation": [
+        "Individuals"
+      ],
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
     },
     {
       "id": "ideas-19",
@@ -7940,7 +8988,18 @@
       "hostingOptions": null,
       "participationEvidence": null,
       "proposedFamily": "Group Challenges",
-      "familyReview": "Suggested from game mechanics; not approved"
+      "familyReview": "Suggested from game mechanics; not approved",
+      "proposedHosting": "Self-running",
+      "proposedRoundStructure": [
+        "Single Round"
+      ],
+      "proposedDuration": [
+        "Throughout the day"
+      ],
+      "proposedParticipation": [
+        "Individuals"
+      ],
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
     },
     {
       "id": "ideas-20",
@@ -7979,7 +9038,18 @@
       "hostingOptions": null,
       "participationEvidence": null,
       "proposedFamily": "Group Challenges",
-      "familyReview": "Suggested from game mechanics; not approved"
+      "familyReview": "Suggested from game mechanics; not approved",
+      "proposedHosting": "Self-running",
+      "proposedRoundStructure": [
+        "Single Round"
+      ],
+      "proposedDuration": [
+        "Throughout the day"
+      ],
+      "proposedParticipation": [
+        "Individuals"
+      ],
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
     },
     {
       "id": "ideas-21",
@@ -8027,7 +9097,18 @@
       "hostingOptions": null,
       "participationEvidence": null,
       "proposedFamily": "Group Challenges",
-      "familyReview": "Suggested from game mechanics; not approved"
+      "familyReview": "Suggested from game mechanics; not approved",
+      "proposedHosting": "Self-running",
+      "proposedRoundStructure": [
+        "Single Round"
+      ],
+      "proposedDuration": [
+        "Throughout the day"
+      ],
+      "proposedParticipation": [
+        "Individuals"
+      ],
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
     },
     {
       "id": "ideas-22",
@@ -8066,7 +9147,18 @@
       "hostingOptions": null,
       "participationEvidence": null,
       "proposedFamily": "Logic & Puzzle Games",
-      "familyReview": "Suggested from game mechanics; not approved"
+      "familyReview": "Suggested from game mechanics; not approved",
+      "proposedHosting": "Low maintenance",
+      "proposedRoundStructure": [
+        "Progressive"
+      ],
+      "proposedDuration": [
+        "5–15 mins"
+      ],
+      "proposedParticipation": [
+        "Individuals"
+      ],
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
     },
     {
       "id": "ideas-23",
@@ -8105,7 +9197,19 @@
       "hostingOptions": null,
       "participationEvidence": null,
       "proposedFamily": "Adventure & Decision Games",
-      "familyReview": "Suggested from game mechanics; not approved"
+      "familyReview": "Suggested from game mechanics; not approved",
+      "proposedHosting": "Live hosted",
+      "proposedRoundStructure": [
+        "Progressive"
+      ],
+      "proposedDuration": [
+        "30–60+ mins"
+      ],
+      "proposedParticipation": [
+        "Individuals",
+        "Teams"
+      ],
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
     },
     {
       "id": "ideas-24",
@@ -8144,7 +9248,18 @@
       "hostingOptions": null,
       "participationEvidence": null,
       "proposedFamily": "Group Challenges",
-      "familyReview": "Suggested from game mechanics; not approved"
+      "familyReview": "Suggested from game mechanics; not approved",
+      "proposedHosting": "Live hosted",
+      "proposedRoundStructure": [
+        "Progressive"
+      ],
+      "proposedDuration": [
+        "30–60+ mins"
+      ],
+      "proposedParticipation": [
+        "Individuals"
+      ],
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
     },
     {
       "id": "ideas-25",
@@ -8185,7 +9300,18 @@
       "hostingOptions": null,
       "participationEvidence": null,
       "proposedFamily": "Spot the Lie",
-      "familyReview": "Suggested from game mechanics; not approved"
+      "familyReview": "Suggested from game mechanics; not approved",
+      "proposedHosting": "Low maintenance",
+      "proposedRoundStructure": [
+        "Multiple Rounds"
+      ],
+      "proposedDuration": [
+        "5–15 mins"
+      ],
+      "proposedParticipation": [
+        "Individuals"
+      ],
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
     },
     {
       "id": "ideas-26",
@@ -8228,7 +9354,18 @@
       ],
       "proposedThemeAssignment": "assigned",
       "proposedFamily": "Group Challenges",
-      "familyReview": "Suggested from game mechanics; not approved"
+      "familyReview": "Suggested from game mechanics; not approved",
+      "proposedHosting": "Low maintenance",
+      "proposedRoundStructure": [
+        "Multiple Rounds"
+      ],
+      "proposedDuration": [
+        "5–15 mins"
+      ],
+      "proposedParticipation": [
+        "Individuals"
+      ],
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
     },
     {
       "id": "ideas-27",
@@ -8271,7 +9408,18 @@
       ],
       "proposedThemeAssignment": "assigned",
       "proposedFamily": "Word Games",
-      "familyReview": "Suggested from game mechanics; not approved"
+      "familyReview": "Suggested from game mechanics; not approved",
+      "proposedHosting": "Low maintenance",
+      "proposedRoundStructure": [
+        "Multiple Rounds"
+      ],
+      "proposedDuration": [
+        "5–15 mins"
+      ],
+      "proposedParticipation": [
+        "Individuals"
+      ],
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
     },
     {
       "id": "ideas-28",
@@ -8312,7 +9460,18 @@
       "hostingOptions": null,
       "participationEvidence": null,
       "proposedFamily": "Group Challenges",
-      "familyReview": "Suggested from game mechanics; not approved"
+      "familyReview": "Suggested from game mechanics; not approved",
+      "proposedHosting": "Live hosted",
+      "proposedRoundStructure": [
+        "Progressive"
+      ],
+      "proposedDuration": [
+        "30–60+ mins"
+      ],
+      "proposedParticipation": [
+        "Individuals"
+      ],
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
     },
     {
       "id": "ideas-29",
@@ -8355,7 +9514,18 @@
       ],
       "proposedThemeAssignment": "assigned",
       "proposedFamily": "Random Selection",
-      "familyReview": "Suggested from game mechanics; not approved"
+      "familyReview": "Suggested from game mechanics; not approved",
+      "proposedHosting": "Low maintenance",
+      "proposedRoundStructure": [
+        "Multiple Rounds"
+      ],
+      "proposedDuration": [
+        "5–15 mins"
+      ],
+      "proposedParticipation": [
+        "Individuals"
+      ],
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
     },
     {
       "id": "ideas-30",
@@ -8396,7 +9566,18 @@
       "hostingOptions": null,
       "participationEvidence": null,
       "proposedFamily": "Visual Detective",
-      "familyReview": "Suggested from game mechanics; not approved"
+      "familyReview": "Suggested from game mechanics; not approved",
+      "proposedHosting": "Low maintenance",
+      "proposedRoundStructure": [
+        "Multiple Rounds"
+      ],
+      "proposedDuration": [
+        "5–15 mins"
+      ],
+      "proposedParticipation": [
+        "Individuals"
+      ],
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
     },
     {
       "id": "ideas-31",
@@ -8439,7 +9620,18 @@
       ],
       "proposedThemeAssignment": "assigned",
       "proposedFamily": "Visual Detective",
-      "familyReview": "Suggested from game mechanics; not approved"
+      "familyReview": "Suggested from game mechanics; not approved",
+      "proposedHosting": "Low maintenance",
+      "proposedRoundStructure": [
+        "Multiple Rounds"
+      ],
+      "proposedDuration": [
+        "5–15 mins"
+      ],
+      "proposedParticipation": [
+        "Individuals"
+      ],
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
     },
     {
       "id": "ideas-32",
@@ -8482,7 +9674,18 @@
       ],
       "proposedThemeAssignment": "assigned",
       "proposedFamily": "Word Games",
-      "familyReview": "Suggested from game mechanics; not approved"
+      "familyReview": "Suggested from game mechanics; not approved",
+      "proposedHosting": "Low maintenance",
+      "proposedRoundStructure": [
+        "Multiple Rounds"
+      ],
+      "proposedDuration": [
+        "5–15 mins"
+      ],
+      "proposedParticipation": [
+        "Individuals"
+      ],
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
     },
     {
       "id": "ideas-33",
@@ -8523,7 +9726,18 @@
       "hostingOptions": null,
       "participationEvidence": null,
       "proposedFamily": "Word Games",
-      "familyReview": "Suggested from game mechanics; not approved"
+      "familyReview": "Suggested from game mechanics; not approved",
+      "proposedHosting": "Low maintenance",
+      "proposedRoundStructure": [
+        "Multiple Rounds"
+      ],
+      "proposedDuration": [
+        "5–15 mins"
+      ],
+      "proposedParticipation": [
+        "Individuals"
+      ],
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
     },
     {
       "id": "ideas-34",
@@ -8566,7 +9780,18 @@
       ],
       "proposedThemeAssignment": "assigned",
       "proposedFamily": "Connections",
-      "familyReview": "Suggested from game mechanics; not approved"
+      "familyReview": "Suggested from game mechanics; not approved",
+      "proposedHosting": "Low maintenance",
+      "proposedRoundStructure": [
+        "Multiple Rounds"
+      ],
+      "proposedDuration": [
+        "5–15 mins"
+      ],
+      "proposedParticipation": [
+        "Individuals"
+      ],
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
     },
     {
       "id": "ideas-35",
@@ -8607,7 +9832,18 @@
       "hostingOptions": null,
       "participationEvidence": null,
       "proposedFamily": "Word Games",
-      "familyReview": "Suggested from game mechanics; not approved"
+      "familyReview": "Suggested from game mechanics; not approved",
+      "proposedHosting": "Low maintenance",
+      "proposedRoundStructure": [
+        "Multiple Rounds"
+      ],
+      "proposedDuration": [
+        "5–15 mins"
+      ],
+      "proposedParticipation": [
+        "Individuals"
+      ],
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
     },
     {
       "id": "ideas-36",
@@ -8648,7 +9884,18 @@
       "hostingOptions": null,
       "participationEvidence": null,
       "proposedFamily": "Word Games",
-      "familyReview": "Suggested from game mechanics; not approved"
+      "familyReview": "Suggested from game mechanics; not approved",
+      "proposedHosting": "Low maintenance",
+      "proposedRoundStructure": [
+        "Multiple Rounds"
+      ],
+      "proposedDuration": [
+        "5–15 mins"
+      ],
+      "proposedParticipation": [
+        "Individuals"
+      ],
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
     },
     {
       "id": "ideas-37",
@@ -8691,7 +9938,18 @@
       ],
       "proposedThemeAssignment": "assigned",
       "proposedFamily": "Logic & Puzzle Games",
-      "familyReview": "Suggested from game mechanics; not approved"
+      "familyReview": "Suggested from game mechanics; not approved",
+      "proposedHosting": "Low maintenance",
+      "proposedRoundStructure": [
+        "Multiple Rounds"
+      ],
+      "proposedDuration": [
+        "5–15 mins"
+      ],
+      "proposedParticipation": [
+        "Individuals"
+      ],
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
     },
     {
       "id": "ideas-38",
@@ -8729,7 +9987,18 @@
       "hostingCategory": null,
       "hostingOptions": null,
       "participationEvidence": null,
-      "proposedThemeAssignment": "standalone"
+      "proposedThemeAssignment": "standalone",
+      "proposedHosting": "Live hosted",
+      "proposedRoundStructure": [
+        "Progressive"
+      ],
+      "proposedDuration": [
+        "30–60+ mins"
+      ],
+      "proposedParticipation": [
+        "Individuals"
+      ],
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
     },
     {
       "id": "ideas-39",
@@ -8767,7 +10036,18 @@
       "hostingCategory": null,
       "hostingOptions": null,
       "participationEvidence": null,
-      "proposedThemeAssignment": "standalone"
+      "proposedThemeAssignment": "standalone",
+      "proposedHosting": "Live hosted",
+      "proposedRoundStructure": [
+        "Progressive"
+      ],
+      "proposedDuration": [
+        "30–60+ mins"
+      ],
+      "proposedParticipation": [
+        "Individuals"
+      ],
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
     },
     {
       "id": "ideas-40",
@@ -8805,7 +10085,18 @@
       "hostingCategory": null,
       "hostingOptions": null,
       "participationEvidence": null,
-      "proposedThemeAssignment": "standalone"
+      "proposedThemeAssignment": "standalone",
+      "proposedHosting": "Live hosted",
+      "proposedRoundStructure": [
+        "Progressive"
+      ],
+      "proposedDuration": [
+        "30–60+ mins"
+      ],
+      "proposedParticipation": [
+        "Individuals"
+      ],
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
     },
     {
       "id": "ideas-41",
@@ -8843,7 +10134,18 @@
       "hostingCategory": null,
       "hostingOptions": null,
       "participationEvidence": null,
-      "proposedThemeAssignment": "standalone"
+      "proposedThemeAssignment": "standalone",
+      "proposedHosting": "Live hosted",
+      "proposedRoundStructure": [
+        "Progressive"
+      ],
+      "proposedDuration": [
+        "30–60+ mins"
+      ],
+      "proposedParticipation": [
+        "Individuals"
+      ],
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
     },
     {
       "id": "ideas-42",
@@ -8881,7 +10183,18 @@
       "hostingCategory": null,
       "hostingOptions": null,
       "participationEvidence": null,
-      "proposedThemeAssignment": "standalone"
+      "proposedThemeAssignment": "standalone",
+      "proposedHosting": "Live hosted",
+      "proposedRoundStructure": [
+        "Progressive"
+      ],
+      "proposedDuration": [
+        "30–60+ mins"
+      ],
+      "proposedParticipation": [
+        "Individuals"
+      ],
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
     },
     {
       "id": "ideas-43",
@@ -8919,7 +10232,18 @@
       "hostingCategory": null,
       "hostingOptions": null,
       "participationEvidence": null,
-      "proposedThemeAssignment": "standalone"
+      "proposedThemeAssignment": "standalone",
+      "proposedHosting": "Live hosted",
+      "proposedRoundStructure": [
+        "Progressive"
+      ],
+      "proposedDuration": [
+        "30–60+ mins"
+      ],
+      "proposedParticipation": [
+        "Individuals"
+      ],
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
     },
     {
       "id": "ideas-44",
@@ -8957,7 +10281,18 @@
       "hostingCategory": null,
       "hostingOptions": null,
       "participationEvidence": null,
-      "proposedThemeAssignment": "standalone"
+      "proposedThemeAssignment": "standalone",
+      "proposedHosting": "Live hosted",
+      "proposedRoundStructure": [
+        "Progressive"
+      ],
+      "proposedDuration": [
+        "30–60+ mins"
+      ],
+      "proposedParticipation": [
+        "Individuals"
+      ],
+      "classificationProposalState": "Suggested defaults for review; not verified engine capabilities or measured duration"
     }
   ],
   "variantGroups": [
