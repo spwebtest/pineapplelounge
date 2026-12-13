@@ -568,7 +568,13 @@
           "source": "published game_catalogue",
           "text": "1. Watch for each new clue or image reveal.\n2. When you think you know the location, message the host to lock in your answer.\n3. Keep your answer out of the group chat.\n4. Once locked in, your answer is final.\n5. Try to identify the location with as few clues as possible."
         }
-      ]
+      ],
+      "historyEvidence": {
+        "source": "ChatGPT Pineapple conversations, 2–9 December 2026",
+        "readiness": "family-level ready decision",
+        "notes": "Lock-In family accepted ready; six-clue maximum reported; individual variant not separately verified.",
+        "verification": "historical decision; current deployment not retested"
+      }
     },
     {
       "id": "data-11",
@@ -3280,6 +3286,12 @@
         "text": "Host reveals answers and manually awards points to players or teams, including steals.",
         "source": "pineapple-fortunes.html",
         "state": "partial operational guidance, not complete player rules"
+      },
+      "historyEvidence": {
+        "source": "ChatGPT Pineapple conversations, 2–9 December 2026",
+        "readiness": "user accepted Ready on 7 December 2026",
+        "notes": "Accepted ready in batch 1; full player rules not recovered in this pass.",
+        "verification": "historical decision; current deployment not retested"
       }
     },
     {
@@ -3338,6 +3350,12 @@
       "implementationReference": {
         "page": "pineapple-catchphrase.html",
         "verification": "repository page inspected; live gameplay not tested"
+      },
+      "historyEvidence": {
+        "source": "ChatGPT Pineapple conversations, 2–9 December 2026",
+        "readiness": "user accepted Ready on 7 December 2026",
+        "notes": "Accepted ready in batch 1; full player rules not recovered in this pass.",
+        "verification": "historical decision; current deployment not retested"
       }
     },
     {
@@ -3721,6 +3739,12 @@
       "implementationReference": {
         "page": "memory-game-host.html",
         "verification": "repository page inspected; live gameplay not tested"
+      },
+      "historyEvidence": {
+        "source": "ChatGPT Pineapple conversations, 2–9 December 2026",
+        "readiness": "user accepted Ready on 7 December 2026",
+        "notes": "Historical test: eight items, 15 seconds; loading, timer, theme, header and screenshots reported passed; disappearance unconfirmed.",
+        "verification": "historical decision; current deployment not retested"
       }
     },
     {
@@ -3778,6 +3802,12 @@
         "source": "game-media-lab.html",
         "verification": "storage contents not checked",
         "match": "exact normalized name"
+      },
+      "historyEvidence": {
+        "source": "ChatGPT Pineapple conversations, 2–9 December 2026",
+        "readiness": "user accepted Ready on 7 December 2026",
+        "notes": "Historical test removes Ribbon and Snowflake from memory puzzle.",
+        "verification": "historical decision; current deployment not retested"
       }
     },
     {
@@ -4085,7 +4115,13 @@
           "source": "published game_catalogue",
           "text": "1. The host reveals up to six clues, one at a time.\n2. When you think you know the answer, message the host to lock it in.\n3. Keep your answer out of the group chat so everyone can continue playing.\n4. Once locked in, your answer is final.\n5. Try to get the correct answer using as few clues as possible.\nThe host reveals the answer at the end."
         }
-      ]
+      ],
+      "historyEvidence": {
+        "source": "ChatGPT Pineapple conversations, 2–9 December 2026",
+        "readiness": "family-level ready decision",
+        "notes": "Lock-In family accepted ready; six-clue maximum reported; individual variant not separately verified.",
+        "verification": "historical decision; current deployment not retested"
+      }
     },
     {
       "id": "data-83",
@@ -4365,7 +4401,13 @@
           "source": "published game_catalogue",
           "text": "1. The host reveals up to six clues, one at a time.\n2. When you think you know the answer, message the host to lock it in.\n3. Keep your answer out of the group chat so everyone can continue playing.\n4. Once locked in, your answer is final.\n5. Try to get the correct answer using as few clues as possible.\nThe host reveals the answer at the end."
         }
-      ]
+      ],
+      "historyEvidence": {
+        "source": "ChatGPT Pineapple conversations, 2–9 December 2026",
+        "readiness": "family-level ready decision",
+        "notes": "Lock-In family accepted ready; six-clue maximum reported; individual variant not separately verified.",
+        "verification": "historical decision; current deployment not retested"
+      }
     },
     {
       "id": "data-89",
@@ -4402,7 +4444,13 @@
       "classificationSource": "admin.html existing mappings",
       "hostingCategory": null,
       "hostingOptions": null,
-      "participationEvidence": null
+      "participationEvidence": null,
+      "historyEvidence": {
+        "source": "ChatGPT Pineapple conversations, 2–9 December 2026",
+        "readiness": "user accepted Ready on 7 December 2026",
+        "notes": "Accepted ready in batch 1; shared artwork and separate game layout; full rules not recovered.",
+        "verification": "historical decision; current deployment not retested"
+      }
     },
     {
       "id": "data-90",
@@ -6170,6 +6218,12 @@
       "implementationReference": {
         "page": "wordle-host.html",
         "verification": "repository page inspected; live gameplay not tested"
+      },
+      "historyEvidence": {
+        "source": "ChatGPT Pineapple conversations, 2–9 December 2026",
+        "readiness": "user accepted Ready on 7 December 2026",
+        "notes": "Accepted host format: 5 or 6 letters, six guesses, private host word, repeated-letter colouring, undo/reveal/new game. FROST test; user confirmed demo-saving and screenshots worked on 7 December.",
+        "verification": "historical decision; current deployment not retested"
       }
     },
     {
@@ -6234,6 +6288,12 @@
         "text": "Host edits word fields and selects Build / reset puzzle.",
         "source": "word-ladder-host.html",
         "state": "partial operational guidance, not complete player rules"
+      },
+      "historyEvidence": {
+        "source": "ChatGPT Pineapple conversations, 2–9 December 2026",
+        "readiness": "user accepted Ready on 7 December 2026",
+        "notes": "Classic and reverse formats, configurable lengths and steps. Historical example COLD → CORD → CARD → WARD → WARM.",
+        "verification": "historical decision; current deployment not retested"
       }
     },
     {
@@ -8576,5 +8636,10 @@
       "demoVideosLocated": 0,
       "scope": "game-media mp4 mov webm excluding inbox daily themes umbrella inbox and horses; no visual verification"
     }
+  },
+  "historyRecovery": {
+    "scope": "first batch of historical readiness and test evidence",
+    "workflow": "Choose game, variation, theme and difficulty; copy creation prompt, generate JSON, import, validate, save and host. Historical workflow; current schema and implementation not reverified.",
+    "originalImagesRecovered": 0
   }
 }
