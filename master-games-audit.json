@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "asOf": "2026-12-13",
-  "note": "Null means unverified, not missing. Source records retained; candidate identities and variants require reconciliation. Idea rules are draft source text, not approved rules. Existing prompt generator references and static guides recovered; live catalogue rules remain unverified.",
+  "note": "Null means unverified, not missing. Source records retained; candidate identities and variants require reconciliation. Idea rules are draft source text, not approved rules. Existing prompt generator references and static guides recovered; live catalogue rules remain unverified. Existing Admin Hub classifications copied; unmatched mappings remain unreviewed.",
   "themes": [
     "Mystery Monday",
     "Mingle Monday",
@@ -46,8 +46,10 @@
       "status": "Established / tested",
       "hosting": "🟡 Low maintenance",
       "engineNotes": null,
-      "gameThemes": null,
-      "family": null,
+      "gameThemes": [
+        "Mystery Monday"
+      ],
+      "family": "Mystery & Reveal",
       "roundStructure": null,
       "duration": null,
       "participation": null,
@@ -56,7 +58,12 @@
         "section": "data",
         "index": 0
       },
-      "verification": "repository snapshot; other content not yet checked"
+      "verification": "repository snapshot; other content not yet checked",
+      "themeAssignment": "umbrella",
+      "variantOf": null,
+      "aliasOf": null,
+      "classificationSource": "admin.html existing mappings",
+      "hostingCategory": "Low maintenance"
     },
     {
       "id": "data-1",
@@ -71,8 +78,10 @@
       "status": "Approved — awaiting trial",
       "hosting": "🟡 Low maintenance",
       "engineNotes": null,
-      "gameThemes": null,
-      "family": null,
+      "gameThemes": [
+        "Mystery Monday"
+      ],
+      "family": "Mystery & Reveal",
       "roundStructure": null,
       "duration": null,
       "participation": null,
@@ -81,7 +90,12 @@
         "section": "data",
         "index": 1
       },
-      "verification": "repository snapshot; other content not yet checked"
+      "verification": "repository snapshot; other content not yet checked",
+      "themeAssignment": "assigned",
+      "variantOf": null,
+      "aliasOf": null,
+      "classificationSource": "admin.html existing mappings",
+      "hostingCategory": "Low maintenance"
     },
     {
       "id": "data-2",
@@ -101,7 +115,9 @@
       "status": "Approved — awaiting trial",
       "hosting": "🟢 Self-running",
       "engineNotes": null,
-      "gameThemes": null,
+      "gameThemes": [
+        "Mingle Monday"
+      ],
       "family": null,
       "roundStructure": null,
       "duration": null,
@@ -118,7 +134,12 @@
           "text": "Answer a question, then invite others to answer or ask another question. Participation is optional."
         }
       ],
-      "rulesState": "existing repository rules"
+      "rulesState": "existing repository rules",
+      "themeAssignment": "umbrella",
+      "variantOf": null,
+      "aliasOf": null,
+      "classificationSource": "admin.html existing mappings",
+      "hostingCategory": "Self-running"
     },
     {
       "id": "data-3",
@@ -133,7 +154,9 @@
       "status": "Established / tested",
       "hosting": "🟡 Low maintenance",
       "engineNotes": null,
-      "gameThemes": null,
+      "gameThemes": [
+        "Tunes Tuesday"
+      ],
       "family": null,
       "roundStructure": null,
       "duration": null,
@@ -143,7 +166,12 @@
         "section": "data",
         "index": 3
       },
-      "verification": "repository snapshot; other content not yet checked"
+      "verification": "repository snapshot; other content not yet checked",
+      "themeAssignment": "umbrella",
+      "variantOf": null,
+      "aliasOf": null,
+      "classificationSource": "admin.html existing mappings",
+      "hostingCategory": "Low maintenance"
     },
     {
       "id": "data-4",
@@ -158,7 +186,9 @@
       "status": "Existing — status unconfirmed",
       "hosting": "🟡 Low maintenance",
       "engineNotes": null,
-      "gameThemes": null,
+      "gameThemes": [
+        "Telly Tuesday"
+      ],
       "family": null,
       "roundStructure": null,
       "duration": null,
@@ -168,7 +198,12 @@
         "section": "data",
         "index": 4
       },
-      "verification": "repository snapshot; other content not yet checked"
+      "verification": "repository snapshot; other content not yet checked",
+      "themeAssignment": "umbrella",
+      "variantOf": null,
+      "aliasOf": null,
+      "classificationSource": "admin.html existing mappings",
+      "hostingCategory": "Low maintenance"
     },
     {
       "id": "data-5",
@@ -183,7 +218,9 @@
       "status": "Existing — status unconfirmed",
       "hosting": "🟡 Low maintenance",
       "engineNotes": null,
-      "gameThemes": null,
+      "gameThemes": [
+        "Teaser Tuesday"
+      ],
       "family": null,
       "roundStructure": null,
       "duration": null,
@@ -193,7 +230,12 @@
         "section": "data",
         "index": 5
       },
-      "verification": "repository snapshot; other content not yet checked"
+      "verification": "repository snapshot; other content not yet checked",
+      "themeAssignment": "umbrella",
+      "variantOf": null,
+      "aliasOf": null,
+      "classificationSource": "admin.html existing mappings",
+      "hostingCategory": "Low maintenance"
     },
     {
       "id": "data-6",
@@ -208,7 +250,9 @@
       "status": "Established / tested",
       "hosting": "🟡 Low maintenance",
       "engineNotes": null,
-      "gameThemes": null,
+      "gameThemes": [
+        "Tunes Tuesday"
+      ],
       "family": null,
       "roundStructure": null,
       "duration": null,
@@ -218,7 +262,12 @@
         "section": "data",
         "index": 6
       },
-      "verification": "repository snapshot; other content not yet checked"
+      "verification": "repository snapshot; other content not yet checked",
+      "themeAssignment": "assigned",
+      "variantOf": null,
+      "aliasOf": null,
+      "classificationSource": "admin.html existing mappings",
+      "hostingCategory": "Low maintenance"
     },
     {
       "id": "data-7",
@@ -233,7 +282,9 @@
       "status": "Established / tested",
       "hosting": "🟡 / 🔴",
       "engineNotes": null,
-      "gameThemes": null,
+      "gameThemes": [
+        "Tunes Tuesday"
+      ],
       "family": null,
       "roundStructure": null,
       "duration": null,
@@ -243,7 +294,12 @@
         "section": "data",
         "index": 7
       },
-      "verification": "repository snapshot; other content not yet checked"
+      "verification": "repository snapshot; other content not yet checked",
+      "themeAssignment": "assigned",
+      "variantOf": null,
+      "aliasOf": null,
+      "classificationSource": "admin.html existing mappings",
+      "hostingCategory": null
     },
     {
       "id": "data-8",
@@ -258,7 +314,9 @@
       "status": "Established / tested",
       "hosting": "🟡 Low maintenance",
       "engineNotes": null,
-      "gameThemes": null,
+      "gameThemes": [
+        "Where’s Scotty Wednesday"
+      ],
       "family": null,
       "roundStructure": null,
       "duration": null,
@@ -268,7 +326,12 @@
         "section": "data",
         "index": 8
       },
-      "verification": "repository snapshot; other content not yet checked"
+      "verification": "repository snapshot; other content not yet checked",
+      "themeAssignment": "umbrella",
+      "variantOf": null,
+      "aliasOf": null,
+      "classificationSource": "admin.html existing mappings",
+      "hostingCategory": "Low maintenance"
     },
     {
       "id": "data-9",
@@ -283,7 +346,9 @@
       "status": "Established / tested",
       "hosting": "🔴 Live",
       "engineNotes": null,
-      "gameThemes": null,
+      "gameThemes": [
+        "Where’s Scotty Wednesday"
+      ],
       "family": null,
       "roundStructure": null,
       "duration": null,
@@ -293,7 +358,12 @@
         "section": "data",
         "index": 9
       },
-      "verification": "repository snapshot; other content not yet checked"
+      "verification": "repository snapshot; other content not yet checked",
+      "themeAssignment": "assigned",
+      "variantOf": null,
+      "aliasOf": null,
+      "classificationSource": "admin.html existing mappings",
+      "hostingCategory": "Live hosted"
     },
     {
       "id": "data-10",
@@ -308,7 +378,9 @@
       "status": "Established / tested",
       "hosting": "🟡 Low maintenance",
       "engineNotes": null,
-      "gameThemes": null,
+      "gameThemes": [
+        "Where’s Scotty Wednesday"
+      ],
       "family": null,
       "roundStructure": null,
       "duration": null,
@@ -318,7 +390,12 @@
         "section": "data",
         "index": 10
       },
-      "verification": "repository snapshot; other content not yet checked"
+      "verification": "repository snapshot; other content not yet checked",
+      "themeAssignment": "assigned",
+      "variantOf": null,
+      "aliasOf": null,
+      "classificationSource": "admin.html existing mappings",
+      "hostingCategory": "Low maintenance"
     },
     {
       "id": "data-11",
@@ -333,7 +410,9 @@
       "status": "Approved — awaiting trial",
       "hosting": "🟢 Self-running",
       "engineNotes": null,
-      "gameThemes": null,
+      "gameThemes": [
+        "Word Play Wednesday"
+      ],
       "family": null,
       "roundStructure": null,
       "duration": null,
@@ -343,7 +422,12 @@
         "section": "data",
         "index": 11
       },
-      "verification": "repository snapshot; other content not yet checked"
+      "verification": "repository snapshot; other content not yet checked",
+      "themeAssignment": "umbrella",
+      "variantOf": null,
+      "aliasOf": null,
+      "classificationSource": "admin.html existing mappings",
+      "hostingCategory": "Self-running"
     },
     {
       "id": "data-12",
@@ -363,7 +447,9 @@
       "status": "Established / tested",
       "hosting": "🟢 Self-running",
       "engineNotes": null,
-      "gameThemes": null,
+      "gameThemes": [
+        "Transform Thursday"
+      ],
       "family": null,
       "roundStructure": null,
       "duration": null,
@@ -380,7 +466,12 @@
           "text": "Share a photo transformation using your own photo or one you have permission to use. Members can join throughout the day."
         }
       ],
-      "rulesState": "existing repository rules"
+      "rulesState": "existing repository rules",
+      "themeAssignment": "umbrella",
+      "variantOf": null,
+      "aliasOf": null,
+      "classificationSource": "admin.html existing mappings",
+      "hostingCategory": "Self-running"
     },
     {
       "id": "data-13",
@@ -395,7 +486,9 @@
       "status": "Existing — status unconfirmed",
       "hosting": "🟡 Low maintenance",
       "engineNotes": null,
-      "gameThemes": null,
+      "gameThemes": [
+        "Temptation Thursday"
+      ],
       "family": null,
       "roundStructure": null,
       "duration": null,
@@ -405,7 +498,12 @@
         "section": "data",
         "index": 13
       },
-      "verification": "repository snapshot; other content not yet checked"
+      "verification": "repository snapshot; other content not yet checked",
+      "themeAssignment": "assigned",
+      "variantOf": null,
+      "aliasOf": null,
+      "classificationSource": "admin.html existing mappings",
+      "hostingCategory": "Low maintenance"
     },
     {
       "id": "data-14",
@@ -425,7 +523,9 @@
       "status": "Existing — status unconfirmed",
       "hosting": "🟢 Self-running",
       "engineNotes": null,
-      "gameThemes": null,
+      "gameThemes": [
+        "Temptation Thursday"
+      ],
       "family": null,
       "roundStructure": null,
       "duration": null,
@@ -442,7 +542,12 @@
           "text": "Choose truth or a safe voluntary dare; anyone can pass."
         }
       ],
-      "rulesState": "existing repository rules"
+      "rulesState": "existing repository rules",
+      "themeAssignment": "assigned",
+      "variantOf": null,
+      "aliasOf": null,
+      "classificationSource": "admin.html existing mappings",
+      "hostingCategory": "Self-running"
     },
     {
       "id": "data-15",
@@ -457,7 +562,9 @@
       "status": "Established / tested",
       "hosting": "🟡 Low maintenance",
       "engineNotes": null,
-      "gameThemes": null,
+      "gameThemes": [
+        "Temptation Thursday"
+      ],
       "family": null,
       "roundStructure": null,
       "duration": null,
@@ -467,7 +574,12 @@
         "section": "data",
         "index": 15
       },
-      "verification": "repository snapshot; other content not yet checked"
+      "verification": "repository snapshot; other content not yet checked",
+      "themeAssignment": "assigned",
+      "variantOf": null,
+      "aliasOf": null,
+      "classificationSource": "admin.html existing mappings",
+      "hostingCategory": "Low maintenance"
     },
     {
       "id": "data-16",
@@ -487,7 +599,9 @@
       "status": "Established / tested",
       "hosting": "🟢 Self-running",
       "engineNotes": null,
-      "gameThemes": null,
+      "gameThemes": [
+        "Thank GIF It’s Friday"
+      ],
       "family": null,
       "roundStructure": null,
       "duration": null,
@@ -504,7 +618,12 @@
           "text": "Reply using a GIF. Members can add their own questions throughout the day."
         }
       ],
-      "rulesState": "existing repository rules"
+      "rulesState": "existing repository rules",
+      "themeAssignment": "umbrella",
+      "variantOf": null,
+      "aliasOf": null,
+      "classificationSource": "admin.html existing mappings",
+      "hostingCategory": "Self-running"
     },
     {
       "id": "data-17",
@@ -519,7 +638,9 @@
       "status": "Established / tested",
       "hosting": "🟡 / 🔴",
       "engineNotes": null,
-      "gameThemes": null,
+      "gameThemes": [
+        "Finish Line Friday"
+      ],
       "family": null,
       "roundStructure": null,
       "duration": null,
@@ -529,7 +650,12 @@
         "section": "data",
         "index": 17
       },
-      "verification": "repository snapshot; other content not yet checked"
+      "verification": "repository snapshot; other content not yet checked",
+      "themeAssignment": "umbrella",
+      "variantOf": null,
+      "aliasOf": null,
+      "classificationSource": "admin.html existing mappings",
+      "hostingCategory": null
     },
     {
       "id": "data-18",
@@ -544,8 +670,10 @@
       "status": "Established / tested",
       "hosting": "🟡 Low maintenance",
       "engineNotes": null,
-      "gameThemes": null,
-      "family": null,
+      "gameThemes": [
+        "Find the Lie Friday"
+      ],
+      "family": "Spot the Lie",
       "roundStructure": null,
       "duration": null,
       "participation": null,
@@ -554,7 +682,12 @@
         "section": "data",
         "index": 18
       },
-      "verification": "repository snapshot; other content not yet checked"
+      "verification": "repository snapshot; other content not yet checked",
+      "themeAssignment": "umbrella",
+      "variantOf": null,
+      "aliasOf": null,
+      "classificationSource": "admin.html existing mappings",
+      "hostingCategory": "Low maintenance"
     },
     {
       "id": "data-19",
@@ -574,7 +707,9 @@
       "status": "Approved — awaiting trial",
       "hosting": "🟢 Self-running",
       "engineNotes": null,
-      "gameThemes": null,
+      "gameThemes": [
+        "Temptation Thursday"
+      ],
       "family": null,
       "roundStructure": null,
       "duration": null,
@@ -591,7 +726,12 @@
           "text": "Share a playful chat-up line; keep it respectful and do not target unwilling members."
         }
       ],
-      "rulesState": "existing repository rules"
+      "rulesState": "existing repository rules",
+      "themeAssignment": "assigned",
+      "variantOf": null,
+      "aliasOf": null,
+      "classificationSource": "admin.html existing mappings",
+      "hostingCategory": "Self-running"
     },
     {
       "id": "data-20",
@@ -611,7 +751,9 @@
       "status": "Approved — awaiting trial",
       "hosting": "🟢 Self-running",
       "engineNotes": null,
-      "gameThemes": null,
+      "gameThemes": [
+        "Friday Frenzy"
+      ],
       "family": null,
       "roundStructure": null,
       "duration": null,
@@ -628,7 +770,12 @@
           "text": "Complete the sentence and invite others to add their own answers."
         }
       ],
-      "rulesState": "existing repository rules"
+      "rulesState": "existing repository rules",
+      "themeAssignment": "assigned",
+      "variantOf": null,
+      "aliasOf": null,
+      "classificationSource": "admin.html existing mappings",
+      "hostingCategory": "Self-running"
     },
     {
       "id": "data-21",
@@ -643,8 +790,10 @@
       "status": "Approved — awaiting trial",
       "hosting": "🟡 Low maintenance",
       "engineNotes": null,
-      "gameThemes": null,
-      "family": null,
+      "gameThemes": [
+        "Friday Frenzy"
+      ],
+      "family": "Group Challenges",
       "roundStructure": null,
       "duration": null,
       "participation": null,
@@ -653,7 +802,12 @@
         "section": "data",
         "index": 21
       },
-      "verification": "repository snapshot; other content not yet checked"
+      "verification": "repository snapshot; other content not yet checked",
+      "themeAssignment": "umbrella",
+      "variantOf": null,
+      "aliasOf": null,
+      "classificationSource": "admin.html existing mappings",
+      "hostingCategory": "Low maintenance"
     },
     {
       "id": "data-22",
@@ -668,8 +822,10 @@
       "status": "Established / tested",
       "hosting": "🟡 Low maintenance",
       "engineNotes": null,
-      "gameThemes": null,
-      "family": null,
+      "gameThemes": [
+        "Showdown Saturday"
+      ],
+      "family": "Group Challenges",
       "roundStructure": null,
       "duration": null,
       "participation": null,
@@ -678,7 +834,12 @@
         "section": "data",
         "index": 22
       },
-      "verification": "repository snapshot; other content not yet checked"
+      "verification": "repository snapshot; other content not yet checked",
+      "themeAssignment": "umbrella",
+      "variantOf": null,
+      "aliasOf": null,
+      "classificationSource": "admin.html existing mappings",
+      "hostingCategory": "Low maintenance"
     },
     {
       "id": "data-23",
@@ -698,7 +859,9 @@
       "status": "Established / tested",
       "hosting": "🟢 Self-running",
       "engineNotes": null,
-      "gameThemes": null,
+      "gameThemes": [
+        "Snap It Saturday"
+      ],
       "family": null,
       "roundStructure": null,
       "duration": null,
@@ -715,7 +878,12 @@
           "text": "Share your own photo matching the challenge. Members can suggest the next challenge."
         }
       ],
-      "rulesState": "existing repository rules"
+      "rulesState": "existing repository rules",
+      "themeAssignment": "umbrella",
+      "variantOf": null,
+      "aliasOf": null,
+      "classificationSource": "admin.html existing mappings",
+      "hostingCategory": "Self-running"
     },
     {
       "id": "data-24",
@@ -730,7 +898,9 @@
       "status": "Approved — awaiting trial",
       "hosting": "🟡 Low maintenance",
       "engineNotes": null,
-      "gameThemes": null,
+      "gameThemes": [
+        "Word Play Wednesday"
+      ],
       "family": null,
       "roundStructure": null,
       "duration": null,
@@ -740,7 +910,12 @@
         "section": "data",
         "index": 24
       },
-      "verification": "repository snapshot; other content not yet checked"
+      "verification": "repository snapshot; other content not yet checked",
+      "themeAssignment": "assigned",
+      "variantOf": null,
+      "aliasOf": null,
+      "classificationSource": "admin.html existing mappings",
+      "hostingCategory": "Low maintenance"
     },
     {
       "id": "data-25",
@@ -760,7 +935,7 @@
       "status": "Approved — awaiting trial",
       "hosting": "🟢 Self-running",
       "engineNotes": null,
-      "gameThemes": null,
+      "gameThemes": [],
       "family": null,
       "roundStructure": null,
       "duration": null,
@@ -777,7 +952,12 @@
           "text": "Name six things matching the category; the first successful player can set the next challenge."
         }
       ],
-      "rulesState": "existing repository rules"
+      "rulesState": "existing repository rules",
+      "themeAssignment": "unreviewed",
+      "variantOf": null,
+      "aliasOf": null,
+      "classificationSource": "admin.html existing mappings",
+      "hostingCategory": "Self-running"
     },
     {
       "id": "data-26",
@@ -792,8 +972,10 @@
       "status": "Approved — awaiting trial",
       "hosting": "🔴 Live",
       "engineNotes": null,
-      "gameThemes": null,
-      "family": null,
+      "gameThemes": [
+        "Showdown Saturday"
+      ],
+      "family": "Group Challenges",
       "roundStructure": null,
       "duration": null,
       "participation": null,
@@ -802,7 +984,12 @@
         "section": "data",
         "index": 26
       },
-      "verification": "repository snapshot; other content not yet checked"
+      "verification": "repository snapshot; other content not yet checked",
+      "themeAssignment": "assigned",
+      "variantOf": null,
+      "aliasOf": null,
+      "classificationSource": "admin.html existing mappings",
+      "hostingCategory": "Live hosted"
     },
     {
       "id": "data-27",
@@ -822,7 +1009,9 @@
       "status": "Approved — awaiting trial",
       "hosting": "🟢 Self-running",
       "engineNotes": null,
-      "gameThemes": null,
+      "gameThemes": [
+        "Snap It Saturday"
+      ],
       "family": null,
       "roundStructure": null,
       "duration": null,
@@ -839,7 +1028,12 @@
           "text": "Find and photograph the listed objects during the day; only share photos you have permission to post."
         }
       ],
-      "rulesState": "existing repository rules"
+      "rulesState": "existing repository rules",
+      "themeAssignment": "assigned",
+      "variantOf": null,
+      "aliasOf": null,
+      "classificationSource": "admin.html existing mappings",
+      "hostingCategory": "Self-running"
     },
     {
       "id": "data-28",
@@ -854,8 +1048,8 @@
       "status": "Approved — awaiting trial",
       "hosting": "🟡 Low maintenance",
       "engineNotes": null,
-      "gameThemes": null,
-      "family": null,
+      "gameThemes": [],
+      "family": "Random Selection",
       "roundStructure": null,
       "duration": null,
       "participation": null,
@@ -864,7 +1058,12 @@
         "section": "data",
         "index": 28
       },
-      "verification": "repository snapshot; other content not yet checked"
+      "verification": "repository snapshot; other content not yet checked",
+      "themeAssignment": "unreviewed",
+      "variantOf": null,
+      "aliasOf": null,
+      "classificationSource": "admin.html existing mappings",
+      "hostingCategory": "Low maintenance"
     },
     {
       "id": "data-29",
@@ -879,7 +1078,7 @@
       "status": "Approved — awaiting trial",
       "hosting": "🔴 Live",
       "engineNotes": null,
-      "gameThemes": null,
+      "gameThemes": [],
       "family": null,
       "roundStructure": null,
       "duration": null,
@@ -889,7 +1088,12 @@
         "section": "data",
         "index": 29
       },
-      "verification": "repository snapshot; other content not yet checked"
+      "verification": "repository snapshot; other content not yet checked",
+      "themeAssignment": "unreviewed",
+      "variantOf": null,
+      "aliasOf": null,
+      "classificationSource": "admin.html existing mappings",
+      "hostingCategory": "Live hosted"
     },
     {
       "id": "data-30",
@@ -904,7 +1108,9 @@
       "status": "Established / tested",
       "hosting": "🟢 Self-running",
       "engineNotes": null,
-      "gameThemes": null,
+      "gameThemes": [
+        "Sunday Roast"
+      ],
       "family": null,
       "roundStructure": null,
       "duration": null,
@@ -914,7 +1120,12 @@
         "section": "data",
         "index": 30
       },
-      "verification": "repository snapshot; other content not yet checked"
+      "verification": "repository snapshot; other content not yet checked",
+      "themeAssignment": "umbrella",
+      "variantOf": null,
+      "aliasOf": null,
+      "classificationSource": "admin.html existing mappings",
+      "hostingCategory": "Self-running"
     },
     {
       "id": "data-31",
@@ -929,7 +1140,9 @@
       "status": "Approved — awaiting trial",
       "hosting": "🟢 Self-running",
       "engineNotes": null,
-      "gameThemes": null,
+      "gameThemes": [
+        "Sunday Roast"
+      ],
       "family": null,
       "roundStructure": null,
       "duration": null,
@@ -939,7 +1152,12 @@
         "section": "data",
         "index": 31
       },
-      "verification": "repository snapshot; other content not yet checked"
+      "verification": "repository snapshot; other content not yet checked",
+      "themeAssignment": "assigned",
+      "variantOf": null,
+      "aliasOf": null,
+      "classificationSource": "admin.html existing mappings",
+      "hostingCategory": "Self-running"
     },
     {
       "id": "data-32",
@@ -959,8 +1177,10 @@
       "status": "Approved — awaiting trial",
       "hosting": "🟢 Self-running",
       "engineNotes": null,
-      "gameThemes": null,
-      "family": null,
+      "gameThemes": [
+        "Sunday Roast"
+      ],
+      "family": "Creative Answers",
       "roundStructure": null,
       "duration": null,
       "participation": null,
@@ -976,7 +1196,12 @@
           "text": "Share a funny caption for a photo posted with permission."
         }
       ],
-      "rulesState": "existing repository rules"
+      "rulesState": "existing repository rules",
+      "themeAssignment": "assigned",
+      "variantOf": null,
+      "aliasOf": null,
+      "classificationSource": "admin.html existing mappings",
+      "hostingCategory": "Self-running"
     },
     {
       "id": "data-33",
@@ -996,7 +1221,9 @@
       "status": "Approved — awaiting trial",
       "hosting": "🟢 Self-running",
       "engineNotes": null,
-      "gameThemes": null,
+      "gameThemes": [
+        "Sunday Storytime"
+      ],
       "family": null,
       "roundStructure": null,
       "duration": null,
@@ -1013,7 +1240,12 @@
           "text": "Add one sentence to the fictional story and let the next member continue."
         }
       ],
-      "rulesState": "existing repository rules"
+      "rulesState": "existing repository rules",
+      "themeAssignment": "umbrella",
+      "variantOf": null,
+      "aliasOf": null,
+      "classificationSource": "admin.html existing mappings",
+      "hostingCategory": "Self-running"
     },
     {
       "id": "data-34",
@@ -1033,7 +1265,7 @@
       "status": "Approved — awaiting trial",
       "hosting": "🟢 Self-running",
       "engineNotes": null,
-      "gameThemes": null,
+      "gameThemes": [],
       "family": null,
       "roundStructure": null,
       "duration": null,
@@ -1050,7 +1282,12 @@
           "text": "Replace one word in a famous title with the chosen word."
         }
       ],
-      "rulesState": "existing repository rules"
+      "rulesState": "existing repository rules",
+      "themeAssignment": "unreviewed",
+      "variantOf": null,
+      "aliasOf": null,
+      "classificationSource": "admin.html existing mappings",
+      "hostingCategory": "Self-running"
     },
     {
       "id": "data-35",
@@ -1070,8 +1307,10 @@
       "status": "Approved — awaiting trial",
       "hosting": "🟢 Self-running",
       "engineNotes": null,
-      "gameThemes": null,
-      "family": null,
+      "gameThemes": [
+        "Sunday Roast"
+      ],
+      "family": "Creative Answers",
       "roundStructure": null,
       "duration": null,
       "participation": null,
@@ -1087,7 +1326,12 @@
           "text": "Invent a funny excuse for the scenario, then suggest another scenario."
         }
       ],
-      "rulesState": "existing repository rules"
+      "rulesState": "existing repository rules",
+      "themeAssignment": "assigned",
+      "variantOf": null,
+      "aliasOf": null,
+      "classificationSource": "admin.html existing mappings",
+      "hostingCategory": "Self-running"
     },
     {
       "id": "data-36",
@@ -1102,7 +1346,7 @@
       "status": "Existing — status unconfirmed",
       "hosting": "🟢 Self-running",
       "engineNotes": null,
-      "gameThemes": null,
+      "gameThemes": [],
       "family": null,
       "roundStructure": null,
       "duration": null,
@@ -1112,7 +1356,12 @@
         "section": "data",
         "index": 36
       },
-      "verification": "repository snapshot; other content not yet checked"
+      "verification": "repository snapshot; other content not yet checked",
+      "themeAssignment": "unreviewed",
+      "variantOf": null,
+      "aliasOf": null,
+      "classificationSource": "admin.html existing mappings",
+      "hostingCategory": "Self-running"
     },
     {
       "id": "data-37",
@@ -1127,7 +1376,9 @@
       "status": "Existing — status unconfirmed",
       "hosting": "🟡 Low maintenance",
       "engineNotes": null,
-      "gameThemes": null,
+      "gameThemes": [
+        "Sunday Spotlight"
+      ],
       "family": null,
       "roundStructure": null,
       "duration": null,
@@ -1137,7 +1388,12 @@
         "section": "data",
         "index": 37
       },
-      "verification": "repository snapshot; other content not yet checked"
+      "verification": "repository snapshot; other content not yet checked",
+      "themeAssignment": "umbrella",
+      "variantOf": null,
+      "aliasOf": null,
+      "classificationSource": "admin.html existing mappings",
+      "hostingCategory": "Low maintenance"
     },
     {
       "id": "data-38",
@@ -1152,7 +1408,9 @@
       "status": "Approved — awaiting trial",
       "hosting": "🟡 Low maintenance",
       "engineNotes": null,
-      "gameThemes": null,
+      "gameThemes": [
+        "Movie Monday"
+      ],
       "family": null,
       "roundStructure": null,
       "duration": null,
@@ -1162,7 +1420,12 @@
         "section": "data",
         "index": 38
       },
-      "verification": "repository snapshot; other content not yet checked"
+      "verification": "repository snapshot; other content not yet checked",
+      "themeAssignment": "umbrella",
+      "variantOf": null,
+      "aliasOf": null,
+      "classificationSource": "admin.html existing mappings",
+      "hostingCategory": "Low maintenance"
     },
     {
       "id": "data-39",
@@ -1177,7 +1440,9 @@
       "status": "Approved — awaiting trial",
       "hosting": "🟡 Low maintenance",
       "engineNotes": null,
-      "gameThemes": null,
+      "gameThemes": [
+        "Musical Monday"
+      ],
       "family": null,
       "roundStructure": null,
       "duration": null,
@@ -1187,7 +1452,12 @@
         "section": "data",
         "index": 39
       },
-      "verification": "repository snapshot; other content not yet checked"
+      "verification": "repository snapshot; other content not yet checked",
+      "themeAssignment": "umbrella",
+      "variantOf": null,
+      "aliasOf": null,
+      "classificationSource": "admin.html existing mappings",
+      "hostingCategory": "Low maintenance"
     },
     {
       "id": "data-40",
@@ -1202,7 +1472,9 @@
       "status": "Approved — awaiting trial",
       "hosting": "🟡 Low maintenance",
       "engineNotes": null,
-      "gameThemes": null,
+      "gameThemes": [
+        "What’s That Wednesday"
+      ],
       "family": null,
       "roundStructure": null,
       "duration": null,
@@ -1212,7 +1484,12 @@
         "section": "data",
         "index": 40
       },
-      "verification": "repository snapshot; other content not yet checked"
+      "verification": "repository snapshot; other content not yet checked",
+      "themeAssignment": "umbrella",
+      "variantOf": null,
+      "aliasOf": null,
+      "classificationSource": "admin.html existing mappings",
+      "hostingCategory": "Low maintenance"
     },
     {
       "id": "data-41",
@@ -1227,7 +1504,9 @@
       "status": "Approved — awaiting trial",
       "hosting": "🟡 Low maintenance",
       "engineNotes": null,
-      "gameThemes": null,
+      "gameThemes": [
+        "Throwback Thursday"
+      ],
       "family": null,
       "roundStructure": null,
       "duration": null,
@@ -1237,7 +1516,12 @@
         "section": "data",
         "index": 41
       },
-      "verification": "repository snapshot; other content not yet checked"
+      "verification": "repository snapshot; other content not yet checked",
+      "themeAssignment": "umbrella",
+      "variantOf": null,
+      "aliasOf": null,
+      "classificationSource": "admin.html existing mappings",
+      "hostingCategory": "Low maintenance"
     },
     {
       "id": "data-42",
@@ -1252,7 +1536,9 @@
       "status": "Approved — awaiting trial",
       "hosting": "🟡 Low maintenance",
       "engineNotes": null,
-      "gameThemes": null,
+      "gameThemes": [
+        "Film Friday"
+      ],
       "family": null,
       "roundStructure": null,
       "duration": null,
@@ -1262,7 +1548,12 @@
         "section": "data",
         "index": 42
       },
-      "verification": "repository snapshot; other content not yet checked"
+      "verification": "repository snapshot; other content not yet checked",
+      "themeAssignment": "umbrella",
+      "variantOf": null,
+      "aliasOf": null,
+      "classificationSource": "admin.html existing mappings",
+      "hostingCategory": "Low maintenance"
     },
     {
       "id": "data-43",
@@ -1282,7 +1573,9 @@
       "status": "Approved — awaiting trial",
       "hosting": "🟡 Low maintenance",
       "engineNotes": null,
-      "gameThemes": null,
+      "gameThemes": [
+        "Throwback Thursday"
+      ],
       "family": null,
       "roundStructure": null,
       "duration": null,
@@ -1299,7 +1592,12 @@
           "text": "Guess the film or song from a reversed description; host reveals the answer later."
         }
       ],
-      "rulesState": "existing repository rules"
+      "rulesState": "existing repository rules",
+      "themeAssignment": "assigned",
+      "variantOf": null,
+      "aliasOf": null,
+      "classificationSource": "admin.html existing mappings",
+      "hostingCategory": "Low maintenance"
     },
     {
       "id": "data-44",
@@ -1314,7 +1612,9 @@
       "status": "Approved — awaiting trial",
       "hosting": "🟡 Low maintenance",
       "engineNotes": null,
-      "gameThemes": null,
+      "gameThemes": [
+        "Soundtrack Saturday"
+      ],
       "family": null,
       "roundStructure": null,
       "duration": null,
@@ -1324,7 +1624,12 @@
         "section": "data",
         "index": 44
       },
-      "verification": "repository snapshot; other content not yet checked"
+      "verification": "repository snapshot; other content not yet checked",
+      "themeAssignment": "umbrella",
+      "variantOf": null,
+      "aliasOf": null,
+      "classificationSource": "admin.html existing mappings",
+      "hostingCategory": "Low maintenance"
     },
     {
       "id": "data-45",
@@ -1339,7 +1644,9 @@
       "status": "Approved — awaiting trial",
       "hosting": "🟡 Low maintenance",
       "engineNotes": null,
-      "gameThemes": null,
+      "gameThemes": [
+        "Sitcom Saturday"
+      ],
       "family": null,
       "roundStructure": null,
       "duration": null,
@@ -1349,7 +1656,12 @@
         "section": "data",
         "index": 45
       },
-      "verification": "repository snapshot; other content not yet checked"
+      "verification": "repository snapshot; other content not yet checked",
+      "themeAssignment": "umbrella",
+      "variantOf": null,
+      "aliasOf": null,
+      "classificationSource": "admin.html existing mappings",
+      "hostingCategory": "Low maintenance"
     },
     {
       "id": "data-46",
@@ -1364,7 +1676,9 @@
       "status": "Approved — awaiting trial",
       "hosting": "🟡 Low maintenance",
       "engineNotes": null,
-      "gameThemes": null,
+      "gameThemes": [
+        "Soapy Sunday"
+      ],
       "family": null,
       "roundStructure": null,
       "duration": null,
@@ -1374,7 +1688,12 @@
         "section": "data",
         "index": 46
       },
-      "verification": "repository snapshot; other content not yet checked"
+      "verification": "repository snapshot; other content not yet checked",
+      "themeAssignment": "umbrella",
+      "variantOf": null,
+      "aliasOf": null,
+      "classificationSource": "admin.html existing mappings",
+      "hostingCategory": "Low maintenance"
     },
     {
       "id": "data-47",
@@ -1389,7 +1708,9 @@
       "status": "Approved — awaiting trial",
       "hosting": "🟡 Low maintenance",
       "engineNotes": null,
-      "gameThemes": null,
+      "gameThemes": [
+        "Screen Sunday"
+      ],
       "family": null,
       "roundStructure": null,
       "duration": null,
@@ -1399,7 +1720,12 @@
         "section": "data",
         "index": 47
       },
-      "verification": "repository snapshot; other content not yet checked"
+      "verification": "repository snapshot; other content not yet checked",
+      "themeAssignment": "umbrella",
+      "variantOf": null,
+      "aliasOf": null,
+      "classificationSource": "admin.html existing mappings",
+      "hostingCategory": "Low maintenance"
     },
     {
       "id": "data-48",
@@ -1414,7 +1740,9 @@
       "status": "Approved — awaiting trial",
       "hosting": "🟡 Low maintenance",
       "engineNotes": null,
-      "gameThemes": null,
+      "gameThemes": [
+        "Soundtrack Sunday"
+      ],
       "family": null,
       "roundStructure": null,
       "duration": null,
@@ -1424,7 +1752,12 @@
         "section": "data",
         "index": 48
       },
-      "verification": "repository snapshot; other content not yet checked"
+      "verification": "repository snapshot; other content not yet checked",
+      "themeAssignment": "umbrella",
+      "variantOf": null,
+      "aliasOf": null,
+      "classificationSource": "admin.html existing mappings",
+      "hostingCategory": "Low maintenance"
     },
     {
       "id": "data-49",
@@ -1439,8 +1772,8 @@
       "status": "Existing — status unconfirmed",
       "hosting": "🟡 Low maintenance",
       "engineNotes": null,
-      "gameThemes": null,
-      "family": null,
+      "gameThemes": [],
+      "family": "Estimation Games",
       "roundStructure": null,
       "duration": null,
       "participation": null,
@@ -1449,7 +1782,12 @@
         "section": "data",
         "index": 49
       },
-      "verification": "repository snapshot; other content not yet checked"
+      "verification": "repository snapshot; other content not yet checked",
+      "themeAssignment": "unreviewed",
+      "variantOf": null,
+      "aliasOf": null,
+      "classificationSource": "admin.html existing mappings",
+      "hostingCategory": "Low maintenance"
     },
     {
       "id": "data-50",
@@ -1469,8 +1807,10 @@
       "status": "Approved — awaiting trial",
       "hosting": "🟡 Low maintenance",
       "engineNotes": null,
-      "gameThemes": null,
-      "family": null,
+      "gameThemes": [
+        "Temptation Thursday"
+      ],
+      "family": "Estimation Games",
       "roundStructure": null,
       "duration": null,
       "participation": null,
@@ -1486,7 +1826,12 @@
           "text": "Guess the requested measurement or quantity. Host reveals the answer later."
         }
       ],
-      "rulesState": "existing repository rules"
+      "rulesState": "existing repository rules",
+      "themeAssignment": "assigned",
+      "variantOf": null,
+      "aliasOf": null,
+      "classificationSource": "admin.html existing mappings",
+      "hostingCategory": "Low maintenance"
     },
     {
       "id": "data-51",
@@ -1506,8 +1851,10 @@
       "status": "Existing — status unconfirmed",
       "hosting": "🟡 Low maintenance",
       "engineNotes": null,
-      "gameThemes": null,
-      "family": null,
+      "gameThemes": [
+        "Temptation Thursday"
+      ],
+      "family": "True or False",
       "roundStructure": null,
       "duration": null,
       "participation": null,
@@ -1523,7 +1870,12 @@
           "text": "Guess the innocent answer to a cheekily worded clue."
         }
       ],
-      "rulesState": "existing repository rules"
+      "rulesState": "existing repository rules",
+      "themeAssignment": "assigned",
+      "variantOf": null,
+      "aliasOf": null,
+      "classificationSource": "admin.html existing mappings",
+      "hostingCategory": "Low maintenance"
     },
     {
       "id": "data-52",
@@ -1538,8 +1890,10 @@
       "status": "Existing — status unconfirmed",
       "hosting": "🟡 Low maintenance",
       "engineNotes": null,
-      "gameThemes": null,
-      "family": null,
+      "gameThemes": [
+        "Teaser Tuesday"
+      ],
+      "family": "Connections",
       "roundStructure": null,
       "duration": null,
       "participation": null,
@@ -1548,7 +1902,12 @@
         "section": "data",
         "index": 52
       },
-      "verification": "repository snapshot; other content not yet checked"
+      "verification": "repository snapshot; other content not yet checked",
+      "themeAssignment": "assigned",
+      "variantOf": null,
+      "aliasOf": null,
+      "classificationSource": "admin.html existing mappings",
+      "hostingCategory": "Low maintenance"
     },
     {
       "id": "data-53",
@@ -1563,8 +1922,10 @@
       "status": "Existing — status unconfirmed",
       "hosting": "🟡 Low maintenance",
       "engineNotes": null,
-      "gameThemes": null,
-      "family": null,
+      "gameThemes": [
+        "What’s That Wednesday"
+      ],
+      "family": "Visual Detective",
       "roundStructure": null,
       "duration": null,
       "participation": null,
@@ -1573,7 +1934,12 @@
         "section": "data",
         "index": 53
       },
-      "verification": "repository snapshot; other content not yet checked"
+      "verification": "repository snapshot; other content not yet checked",
+      "themeAssignment": "assigned",
+      "variantOf": null,
+      "aliasOf": null,
+      "classificationSource": "admin.html existing mappings",
+      "hostingCategory": "Low maintenance"
     },
     {
       "id": "data-54",
@@ -1588,7 +1954,9 @@
       "status": "Existing — status unconfirmed",
       "hosting": "🟡 Low maintenance",
       "engineNotes": null,
-      "gameThemes": null,
+      "gameThemes": [
+        "Friday Frenzy"
+      ],
       "family": null,
       "roundStructure": null,
       "duration": null,
@@ -1598,7 +1966,12 @@
         "section": "data",
         "index": 54
       },
-      "verification": "repository snapshot; other content not yet checked"
+      "verification": "repository snapshot; other content not yet checked",
+      "themeAssignment": "assigned",
+      "variantOf": null,
+      "aliasOf": null,
+      "classificationSource": "admin.html existing mappings",
+      "hostingCategory": "Low maintenance"
     },
     {
       "id": "data-55",
@@ -1613,7 +1986,9 @@
       "status": "Approved — awaiting trial",
       "hosting": "🟡 Low maintenance",
       "engineNotes": null,
-      "gameThemes": null,
+      "gameThemes": [
+        "What’s That Wednesday"
+      ],
       "family": null,
       "roundStructure": null,
       "duration": null,
@@ -1623,7 +1998,12 @@
         "section": "data",
         "index": 55
       },
-      "verification": "repository snapshot; other content not yet checked"
+      "verification": "repository snapshot; other content not yet checked",
+      "themeAssignment": "assigned",
+      "variantOf": null,
+      "aliasOf": null,
+      "classificationSource": "admin.html existing mappings",
+      "hostingCategory": "Low maintenance"
     },
     {
       "id": "data-56",
@@ -1638,7 +2018,7 @@
       "status": "Approved — awaiting trial",
       "hosting": "🟡 Low maintenance",
       "engineNotes": null,
-      "gameThemes": null,
+      "gameThemes": [],
       "family": null,
       "roundStructure": null,
       "duration": null,
@@ -1648,7 +2028,12 @@
         "section": "data",
         "index": 56
       },
-      "verification": "repository snapshot; other content not yet checked"
+      "verification": "repository snapshot; other content not yet checked",
+      "themeAssignment": "unreviewed",
+      "variantOf": null,
+      "aliasOf": null,
+      "classificationSource": "admin.html existing mappings",
+      "hostingCategory": "Low maintenance"
     },
     {
       "id": "data-57",
@@ -1663,8 +2048,10 @@
       "status": "Approved — awaiting trial",
       "hosting": "🟡 Low maintenance",
       "engineNotes": null,
-      "gameThemes": null,
-      "family": null,
+      "gameThemes": [
+        "Find the Lie Friday"
+      ],
+      "family": "True or False",
       "roundStructure": null,
       "duration": null,
       "participation": null,
@@ -1673,7 +2060,12 @@
         "section": "data",
         "index": 57
       },
-      "verification": "repository snapshot; other content not yet checked"
+      "verification": "repository snapshot; other content not yet checked",
+      "themeAssignment": "assigned",
+      "variantOf": null,
+      "aliasOf": null,
+      "classificationSource": "admin.html existing mappings",
+      "hostingCategory": "Low maintenance"
     },
     {
       "id": "data-58",
@@ -1688,7 +2080,9 @@
       "status": "Existing — status unconfirmed",
       "hosting": "🟢 Self-running",
       "engineNotes": null,
-      "gameThemes": null,
+      "gameThemes": [
+        "Sunday Roast"
+      ],
       "family": null,
       "roundStructure": null,
       "duration": null,
@@ -1698,7 +2092,12 @@
         "section": "data",
         "index": 58
       },
-      "verification": "repository snapshot; other content not yet checked"
+      "verification": "repository snapshot; other content not yet checked",
+      "themeAssignment": "assigned",
+      "variantOf": "Wrong ’Un Sunday",
+      "aliasOf": null,
+      "classificationSource": "admin.html existing mappings",
+      "hostingCategory": "Self-running"
     },
     {
       "id": "data-59",
@@ -1713,7 +2112,9 @@
       "status": "Existing — status unconfirmed",
       "hosting": "🟡 Low maintenance",
       "engineNotes": null,
-      "gameThemes": null,
+      "gameThemes": [
+        "Mystery Monday"
+      ],
       "family": null,
       "roundStructure": null,
       "duration": null,
@@ -1723,7 +2124,12 @@
         "section": "data",
         "index": 59
       },
-      "verification": "repository snapshot; other content not yet checked"
+      "verification": "repository snapshot; other content not yet checked",
+      "themeAssignment": "assigned",
+      "variantOf": null,
+      "aliasOf": null,
+      "classificationSource": "admin.html existing mappings",
+      "hostingCategory": "Low maintenance"
     },
     {
       "id": "data-60",
@@ -1738,8 +2144,10 @@
       "status": "Existing — status unconfirmed",
       "hosting": "🟡 Low maintenance",
       "engineNotes": null,
-      "gameThemes": null,
-      "family": null,
+      "gameThemes": [
+        "Word Play Wednesday"
+      ],
+      "family": "Word Games",
       "roundStructure": null,
       "duration": null,
       "participation": null,
@@ -1748,7 +2156,12 @@
         "section": "data",
         "index": 60
       },
-      "verification": "repository snapshot; other content not yet checked"
+      "verification": "repository snapshot; other content not yet checked",
+      "themeAssignment": "assigned",
+      "variantOf": null,
+      "aliasOf": null,
+      "classificationSource": "admin.html existing mappings",
+      "hostingCategory": "Low maintenance"
     },
     {
       "id": "data-61",
@@ -1763,7 +2176,7 @@
       "status": "Existing — status unconfirmed",
       "hosting": "🟡 Low maintenance",
       "engineNotes": null,
-      "gameThemes": null,
+      "gameThemes": [],
       "family": null,
       "roundStructure": null,
       "duration": null,
@@ -1773,7 +2186,12 @@
         "section": "data",
         "index": 61
       },
-      "verification": "repository snapshot; other content not yet checked"
+      "verification": "repository snapshot; other content not yet checked",
+      "themeAssignment": "unreviewed",
+      "variantOf": null,
+      "aliasOf": null,
+      "classificationSource": "admin.html existing mappings",
+      "hostingCategory": "Low maintenance"
     },
     {
       "id": "data-62",
@@ -1788,7 +2206,10 @@
       "status": "Established / tested",
       "hosting": "🟡 Low maintenance",
       "engineNotes": null,
-      "gameThemes": null,
+      "gameThemes": [
+        "Mystery Monday",
+        "Movie Monday"
+      ],
       "family": null,
       "roundStructure": null,
       "duration": null,
@@ -1798,7 +2219,12 @@
         "section": "data",
         "index": 62
       },
-      "verification": "repository snapshot; other content not yet checked"
+      "verification": "repository snapshot; other content not yet checked",
+      "themeAssignment": "assigned",
+      "variantOf": "Square Reveal",
+      "aliasOf": null,
+      "classificationSource": "admin.html existing mappings",
+      "hostingCategory": "Low maintenance"
     },
     {
       "id": "data-63",
@@ -1813,7 +2239,7 @@
       "status": "Established / tested",
       "hosting": "🔴 Live",
       "engineNotes": null,
-      "gameThemes": null,
+      "gameThemes": [],
       "family": null,
       "roundStructure": null,
       "duration": null,
@@ -1823,7 +2249,12 @@
         "section": "data",
         "index": 63
       },
-      "verification": "repository snapshot; other content not yet checked"
+      "verification": "repository snapshot; other content not yet checked",
+      "themeAssignment": "standalone",
+      "variantOf": null,
+      "aliasOf": null,
+      "classificationSource": "admin.html existing mappings",
+      "hostingCategory": "Live hosted"
     },
     {
       "id": "data-64",
@@ -1838,7 +2269,7 @@
       "status": "Website prototype — testing",
       "hosting": "🔴 Live",
       "engineNotes": null,
-      "gameThemes": null,
+      "gameThemes": [],
       "family": null,
       "roundStructure": null,
       "duration": null,
@@ -1848,7 +2279,12 @@
         "section": "data",
         "index": 64
       },
-      "verification": "repository snapshot; other content not yet checked"
+      "verification": "repository snapshot; other content not yet checked",
+      "themeAssignment": "standalone",
+      "variantOf": null,
+      "aliasOf": null,
+      "classificationSource": "admin.html existing mappings",
+      "hostingCategory": "Live hosted"
     },
     {
       "id": "data-65",
@@ -1863,8 +2299,8 @@
       "status": "Established / tested",
       "hosting": "🔴 Live",
       "engineNotes": null,
-      "gameThemes": null,
-      "family": null,
+      "gameThemes": [],
+      "family": "Random Selection",
       "roundStructure": null,
       "duration": null,
       "participation": null,
@@ -1873,7 +2309,12 @@
         "section": "data",
         "index": 65
       },
-      "verification": "repository snapshot; other content not yet checked"
+      "verification": "repository snapshot; other content not yet checked",
+      "themeAssignment": "standalone",
+      "variantOf": null,
+      "aliasOf": null,
+      "classificationSource": "admin.html existing mappings",
+      "hostingCategory": "Live hosted"
     },
     {
       "id": "data-66",
@@ -1888,8 +2329,8 @@
       "status": "Established / tested",
       "hosting": "🔴 Live",
       "engineNotes": null,
-      "gameThemes": null,
-      "family": null,
+      "gameThemes": [],
+      "family": "Survey Games",
       "roundStructure": null,
       "duration": null,
       "participation": null,
@@ -1898,7 +2339,12 @@
         "section": "data",
         "index": 66
       },
-      "verification": "repository snapshot; other content not yet checked"
+      "verification": "repository snapshot; other content not yet checked",
+      "themeAssignment": "standalone",
+      "variantOf": null,
+      "aliasOf": null,
+      "classificationSource": "admin.html existing mappings",
+      "hostingCategory": "Live hosted"
     },
     {
       "id": "data-67",
@@ -1913,7 +2359,7 @@
       "status": "Established / tested",
       "hosting": "🔴 Live",
       "engineNotes": null,
-      "gameThemes": null,
+      "gameThemes": [],
       "family": null,
       "roundStructure": null,
       "duration": null,
@@ -1923,7 +2369,12 @@
         "section": "data",
         "index": 67
       },
-      "verification": "repository snapshot; other content not yet checked"
+      "verification": "repository snapshot; other content not yet checked",
+      "themeAssignment": "standalone",
+      "variantOf": null,
+      "aliasOf": null,
+      "classificationSource": "admin.html existing mappings",
+      "hostingCategory": "Live hosted"
     },
     {
       "id": "data-68",
@@ -1938,7 +2389,7 @@
       "status": "Established / tested",
       "hosting": "🔴 Live",
       "engineNotes": null,
-      "gameThemes": null,
+      "gameThemes": [],
       "family": null,
       "roundStructure": null,
       "duration": null,
@@ -1948,7 +2399,12 @@
         "section": "data",
         "index": 68
       },
-      "verification": "repository snapshot; other content not yet checked"
+      "verification": "repository snapshot; other content not yet checked",
+      "themeAssignment": "standalone",
+      "variantOf": null,
+      "aliasOf": null,
+      "classificationSource": "admin.html existing mappings",
+      "hostingCategory": "Live hosted"
     },
     {
       "id": "data-69",
@@ -1963,7 +2419,7 @@
       "status": "Established / tested",
       "hosting": "🔴 Live",
       "engineNotes": null,
-      "gameThemes": null,
+      "gameThemes": [],
       "family": null,
       "roundStructure": null,
       "duration": null,
@@ -1973,7 +2429,12 @@
         "section": "data",
         "index": 69
       },
-      "verification": "repository snapshot; other content not yet checked"
+      "verification": "repository snapshot; other content not yet checked",
+      "themeAssignment": "standalone",
+      "variantOf": null,
+      "aliasOf": null,
+      "classificationSource": "admin.html existing mappings",
+      "hostingCategory": "Live hosted"
     },
     {
       "id": "data-70",
@@ -1988,8 +2449,10 @@
       "status": "Established / tested",
       "hosting": "🔴 Live",
       "engineNotes": null,
-      "gameThemes": null,
-      "family": null,
+      "gameThemes": [
+        "Mingle Monday"
+      ],
+      "family": "Compatibility Games",
       "roundStructure": null,
       "duration": null,
       "participation": null,
@@ -1998,7 +2461,12 @@
         "section": "data",
         "index": 70
       },
-      "verification": "repository snapshot; other content not yet checked"
+      "verification": "repository snapshot; other content not yet checked",
+      "themeAssignment": "standalone",
+      "variantOf": null,
+      "aliasOf": null,
+      "classificationSource": "admin.html existing mappings",
+      "hostingCategory": "Live hosted"
     },
     {
       "id": "data-71",
@@ -2013,7 +2481,7 @@
       "status": "Established / tested",
       "hosting": "🔴 Live",
       "engineNotes": null,
-      "gameThemes": null,
+      "gameThemes": [],
       "family": null,
       "roundStructure": null,
       "duration": null,
@@ -2023,7 +2491,12 @@
         "section": "data",
         "index": 71
       },
-      "verification": "repository snapshot; other content not yet checked"
+      "verification": "repository snapshot; other content not yet checked",
+      "themeAssignment": "standalone",
+      "variantOf": null,
+      "aliasOf": null,
+      "classificationSource": "admin.html existing mappings",
+      "hostingCategory": "Live hosted"
     },
     {
       "id": "data-72",
@@ -2038,7 +2511,7 @@
       "status": "Existing — status unconfirmed",
       "hosting": "🔴 Live",
       "engineNotes": null,
-      "gameThemes": null,
+      "gameThemes": [],
       "family": null,
       "roundStructure": null,
       "duration": null,
@@ -2048,7 +2521,12 @@
         "section": "data",
         "index": 72
       },
-      "verification": "repository snapshot; other content not yet checked"
+      "verification": "repository snapshot; other content not yet checked",
+      "themeAssignment": "standalone",
+      "variantOf": null,
+      "aliasOf": null,
+      "classificationSource": "admin.html existing mappings",
+      "hostingCategory": "Live hosted"
     },
     {
       "id": "data-73",
@@ -2063,7 +2541,7 @@
       "status": "Existing — status unconfirmed",
       "hosting": "🔴 Live",
       "engineNotes": null,
-      "gameThemes": null,
+      "gameThemes": [],
       "family": null,
       "roundStructure": null,
       "duration": null,
@@ -2073,7 +2551,12 @@
         "section": "data",
         "index": 73
       },
-      "verification": "repository snapshot; other content not yet checked"
+      "verification": "repository snapshot; other content not yet checked",
+      "themeAssignment": "standalone",
+      "variantOf": "Saturday Sweepstake",
+      "aliasOf": null,
+      "classificationSource": "admin.html existing mappings",
+      "hostingCategory": "Live hosted"
     },
     {
       "id": "data-74",
@@ -2088,7 +2571,7 @@
       "status": "Existing — status unconfirmed",
       "hosting": "🔴 Live",
       "engineNotes": null,
-      "gameThemes": null,
+      "gameThemes": [],
       "family": null,
       "roundStructure": null,
       "duration": null,
@@ -2098,7 +2581,12 @@
         "section": "data",
         "index": 74
       },
-      "verification": "repository snapshot; other content not yet checked"
+      "verification": "repository snapshot; other content not yet checked",
+      "themeAssignment": "unreviewed",
+      "variantOf": null,
+      "aliasOf": null,
+      "classificationSource": "admin.html existing mappings",
+      "hostingCategory": "Live hosted"
     },
     {
       "id": "data-75",
@@ -2113,8 +2601,11 @@
       "status": "Approved — awaiting trial",
       "hosting": "🟡 Low maintenance",
       "engineNotes": null,
-      "gameThemes": null,
-      "family": null,
+      "gameThemes": [
+        "What’s That Wednesday",
+        "Friday Frenzy"
+      ],
+      "family": "Memory Games",
       "roundStructure": null,
       "duration": null,
       "participation": null,
@@ -2123,7 +2614,12 @@
         "section": "data",
         "index": 75
       },
-      "verification": "repository snapshot; other content not yet checked"
+      "verification": "repository snapshot; other content not yet checked",
+      "themeAssignment": "assigned",
+      "variantOf": null,
+      "aliasOf": null,
+      "classificationSource": "admin.html existing mappings",
+      "hostingCategory": "Low maintenance"
     },
     {
       "id": "data-76",
@@ -2138,8 +2634,11 @@
       "status": "Approved — awaiting trial",
       "hosting": "🟡 Low maintenance",
       "engineNotes": null,
-      "gameThemes": null,
-      "family": null,
+      "gameThemes": [
+        "What’s That Wednesday",
+        "Friday Frenzy"
+      ],
+      "family": "Memory Games",
       "roundStructure": null,
       "duration": null,
       "participation": null,
@@ -2148,7 +2647,12 @@
         "section": "data",
         "index": 76
       },
-      "verification": "repository snapshot; other content not yet checked"
+      "verification": "repository snapshot; other content not yet checked",
+      "themeAssignment": "assigned",
+      "variantOf": null,
+      "aliasOf": null,
+      "classificationSource": "admin.html existing mappings",
+      "hostingCategory": "Low maintenance"
     },
     {
       "id": "data-77",
@@ -2163,8 +2667,10 @@
       "status": "Approved — awaiting trial",
       "hosting": "🟢 Self-running",
       "engineNotes": null,
-      "gameThemes": null,
-      "family": null,
+      "gameThemes": [
+        "Sunday Storytime"
+      ],
+      "family": "Memory Games",
       "roundStructure": null,
       "duration": null,
       "participation": null,
@@ -2173,7 +2679,12 @@
         "section": "data",
         "index": 77
       },
-      "verification": "repository snapshot; other content not yet checked"
+      "verification": "repository snapshot; other content not yet checked",
+      "themeAssignment": "assigned",
+      "variantOf": null,
+      "aliasOf": null,
+      "classificationSource": "admin.html existing mappings",
+      "hostingCategory": "Self-running"
     },
     {
       "id": "data-78",
@@ -2188,7 +2699,10 @@
       "status": "Approved — awaiting trial",
       "hosting": "🟡 Low maintenance",
       "engineNotes": null,
-      "gameThemes": null,
+      "gameThemes": [
+        "What’s That Wednesday",
+        "Friday Frenzy"
+      ],
       "family": null,
       "roundStructure": null,
       "duration": null,
@@ -2198,7 +2712,12 @@
         "section": "data",
         "index": 78
       },
-      "verification": "repository snapshot; other content not yet checked"
+      "verification": "repository snapshot; other content not yet checked",
+      "themeAssignment": "assigned",
+      "variantOf": null,
+      "aliasOf": null,
+      "classificationSource": "admin.html existing mappings",
+      "hostingCategory": "Low maintenance"
     },
     {
       "id": "data-79",
@@ -2213,7 +2732,9 @@
       "status": "Approved — awaiting trial",
       "hosting": "🟡 Low maintenance",
       "engineNotes": null,
-      "gameThemes": null,
+      "gameThemes": [
+        "Teaser Tuesday"
+      ],
       "family": null,
       "roundStructure": null,
       "duration": null,
@@ -2223,7 +2744,12 @@
         "section": "data",
         "index": 79
       },
-      "verification": "repository snapshot; other content not yet checked"
+      "verification": "repository snapshot; other content not yet checked",
+      "themeAssignment": "assigned",
+      "variantOf": null,
+      "aliasOf": null,
+      "classificationSource": "admin.html existing mappings",
+      "hostingCategory": "Low maintenance"
     },
     {
       "id": "data-80",
@@ -2238,7 +2764,9 @@
       "status": "Approved — awaiting trial",
       "hosting": "🟢 Self-running",
       "engineNotes": null,
-      "gameThemes": null,
+      "gameThemes": [
+        "Friday Frenzy"
+      ],
       "family": null,
       "roundStructure": null,
       "duration": null,
@@ -2248,7 +2776,12 @@
         "section": "data",
         "index": 80
       },
-      "verification": "repository snapshot; other content not yet checked"
+      "verification": "repository snapshot; other content not yet checked",
+      "themeAssignment": "assigned",
+      "variantOf": null,
+      "aliasOf": null,
+      "classificationSource": "admin.html existing mappings",
+      "hostingCategory": "Self-running"
     },
     {
       "id": "data-81",
@@ -2263,7 +2796,9 @@
       "status": "Approved — awaiting trial",
       "hosting": "🟢 Self-running",
       "engineNotes": null,
-      "gameThemes": null,
+      "gameThemes": [
+        "What’s That Wednesday"
+      ],
       "family": null,
       "roundStructure": null,
       "duration": null,
@@ -2273,7 +2808,12 @@
         "section": "data",
         "index": 81
       },
-      "verification": "repository snapshot; other content not yet checked"
+      "verification": "repository snapshot; other content not yet checked",
+      "themeAssignment": "assigned",
+      "variantOf": null,
+      "aliasOf": null,
+      "classificationSource": "admin.html existing mappings",
+      "hostingCategory": "Self-running"
     },
     {
       "id": "data-82",
@@ -2288,8 +2828,12 @@
       "status": "Approved — awaiting trial",
       "hosting": "🟡 Low maintenance",
       "engineNotes": null,
-      "gameThemes": null,
-      "family": null,
+      "gameThemes": [
+        "Movie Monday",
+        "Film Friday",
+        "Screen Sunday"
+      ],
+      "family": "Mystery & Reveal",
       "roundStructure": null,
       "duration": null,
       "participation": null,
@@ -2298,7 +2842,12 @@
         "section": "data",
         "index": 82
       },
-      "verification": "repository snapshot; other content not yet checked"
+      "verification": "repository snapshot; other content not yet checked",
+      "themeAssignment": "assigned",
+      "variantOf": "Celebrity Lock-In",
+      "aliasOf": null,
+      "classificationSource": "admin.html existing mappings",
+      "hostingCategory": "Low maintenance"
     },
     {
       "id": "data-83",
@@ -2313,8 +2862,10 @@
       "status": "Approved — awaiting trial",
       "hosting": "🟡 Low maintenance",
       "engineNotes": null,
-      "gameThemes": null,
-      "family": null,
+      "gameThemes": [
+        "Mingle Monday"
+      ],
+      "family": "Compatibility Games",
       "roundStructure": null,
       "duration": null,
       "participation": null,
@@ -2323,7 +2874,12 @@
         "section": "data",
         "index": 83
       },
-      "verification": "repository snapshot; other content not yet checked"
+      "verification": "repository snapshot; other content not yet checked",
+      "themeAssignment": "assigned",
+      "variantOf": null,
+      "aliasOf": null,
+      "classificationSource": "admin.html existing mappings",
+      "hostingCategory": "Low maintenance"
     },
     {
       "id": "data-84",
@@ -2338,8 +2894,10 @@
       "status": "Approved — awaiting trial",
       "hosting": "🟡 Low maintenance",
       "engineNotes": null,
-      "gameThemes": null,
-      "family": null,
+      "gameThemes": [
+        "Mingle Monday"
+      ],
+      "family": "Compatibility Games",
       "roundStructure": null,
       "duration": null,
       "participation": null,
@@ -2348,7 +2906,12 @@
         "section": "data",
         "index": 84
       },
-      "verification": "repository snapshot; other content not yet checked"
+      "verification": "repository snapshot; other content not yet checked",
+      "themeAssignment": "assigned",
+      "variantOf": null,
+      "aliasOf": null,
+      "classificationSource": "admin.html existing mappings",
+      "hostingCategory": "Low maintenance"
     },
     {
       "id": "data-85",
@@ -2363,8 +2926,10 @@
       "status": "Approved — awaiting trial",
       "hosting": "🟡 Low maintenance",
       "engineNotes": null,
-      "gameThemes": null,
-      "family": null,
+      "gameThemes": [
+        "Mingle Monday"
+      ],
+      "family": "Compatibility Games",
       "roundStructure": null,
       "duration": null,
       "participation": null,
@@ -2373,7 +2938,12 @@
         "section": "data",
         "index": 85
       },
-      "verification": "repository snapshot; other content not yet checked"
+      "verification": "repository snapshot; other content not yet checked",
+      "themeAssignment": "assigned",
+      "variantOf": null,
+      "aliasOf": null,
+      "classificationSource": "admin.html existing mappings",
+      "hostingCategory": "Low maintenance"
     },
     {
       "id": "data-86",
@@ -2388,8 +2958,10 @@
       "status": "Approved — awaiting trial",
       "hosting": "🟡 Low maintenance",
       "engineNotes": null,
-      "gameThemes": null,
-      "family": null,
+      "gameThemes": [
+        "Mingle Monday"
+      ],
+      "family": "Compatibility Games",
       "roundStructure": null,
       "duration": null,
       "participation": null,
@@ -2398,7 +2970,12 @@
         "section": "data",
         "index": 86
       },
-      "verification": "repository snapshot; other content not yet checked"
+      "verification": "repository snapshot; other content not yet checked",
+      "themeAssignment": "assigned",
+      "variantOf": null,
+      "aliasOf": null,
+      "classificationSource": "admin.html existing mappings",
+      "hostingCategory": "Low maintenance"
     },
     {
       "id": "data-87",
@@ -2413,8 +2990,10 @@
       "status": "Approved — awaiting trial",
       "hosting": "🟡 Low maintenance",
       "engineNotes": null,
-      "gameThemes": null,
-      "family": null,
+      "gameThemes": [
+        "Mingle Monday"
+      ],
+      "family": "Compatibility Games",
       "roundStructure": null,
       "duration": null,
       "participation": null,
@@ -2423,7 +3002,12 @@
         "section": "data",
         "index": 87
       },
-      "verification": "repository snapshot; other content not yet checked"
+      "verification": "repository snapshot; other content not yet checked",
+      "themeAssignment": "assigned",
+      "variantOf": null,
+      "aliasOf": null,
+      "classificationSource": "admin.html existing mappings",
+      "hostingCategory": "Low maintenance"
     },
     {
       "id": "data-88",
@@ -2438,8 +3022,12 @@
       "status": "Historical idea — review",
       "hosting": "Unconfirmed",
       "engineNotes": null,
-      "gameThemes": null,
-      "family": null,
+      "gameThemes": [
+        "Mystery Monday",
+        "Telly Tuesday",
+        "Screen Sunday"
+      ],
+      "family": "Mystery & Reveal",
       "roundStructure": null,
       "duration": null,
       "participation": null,
@@ -2448,7 +3036,12 @@
         "section": "data",
         "index": 88
       },
-      "verification": "repository snapshot; other content not yet checked"
+      "verification": "repository snapshot; other content not yet checked",
+      "themeAssignment": "assigned",
+      "variantOf": null,
+      "aliasOf": null,
+      "classificationSource": "admin.html existing mappings",
+      "hostingCategory": null
     },
     {
       "id": "data-89",
@@ -2463,7 +3056,12 @@
       "status": "Historical idea — review",
       "hosting": "Unconfirmed",
       "engineNotes": null,
-      "gameThemes": null,
+      "gameThemes": [
+        "Mystery Monday",
+        "Movie Monday",
+        "Telly Tuesday",
+        "Screen Sunday"
+      ],
       "family": null,
       "roundStructure": null,
       "duration": null,
@@ -2473,7 +3071,12 @@
         "section": "data",
         "index": 89
       },
-      "verification": "repository snapshot; other content not yet checked"
+      "verification": "repository snapshot; other content not yet checked",
+      "themeAssignment": "assigned",
+      "variantOf": null,
+      "aliasOf": null,
+      "classificationSource": "admin.html existing mappings",
+      "hostingCategory": null
     },
     {
       "id": "data-90",
@@ -2488,8 +3091,10 @@
       "status": "Historical idea — review",
       "hosting": "Unconfirmed",
       "engineNotes": null,
-      "gameThemes": null,
-      "family": null,
+      "gameThemes": [
+        "Mystery Monday"
+      ],
+      "family": "Mystery & Reveal",
       "roundStructure": null,
       "duration": null,
       "participation": null,
@@ -2498,7 +3103,12 @@
         "section": "data",
         "index": 90
       },
-      "verification": "repository snapshot; other content not yet checked"
+      "verification": "repository snapshot; other content not yet checked",
+      "themeAssignment": "assigned",
+      "variantOf": null,
+      "aliasOf": null,
+      "classificationSource": "admin.html existing mappings",
+      "hostingCategory": null
     },
     {
       "id": "data-91",
@@ -2513,7 +3123,7 @@
       "status": "Historical idea — review",
       "hosting": "Unconfirmed",
       "engineNotes": null,
-      "gameThemes": null,
+      "gameThemes": [],
       "family": null,
       "roundStructure": null,
       "duration": null,
@@ -2523,7 +3133,12 @@
         "section": "data",
         "index": 91
       },
-      "verification": "repository snapshot; other content not yet checked"
+      "verification": "repository snapshot; other content not yet checked",
+      "themeAssignment": "unreviewed",
+      "variantOf": "Pineapple Murder Mystery",
+      "aliasOf": null,
+      "classificationSource": "admin.html existing mappings",
+      "hostingCategory": null
     },
     {
       "id": "data-92",
@@ -2538,7 +3153,9 @@
       "status": "Historical idea — review",
       "hosting": "Unconfirmed",
       "engineNotes": null,
-      "gameThemes": null,
+      "gameThemes": [
+        "Sunday Roast"
+      ],
       "family": null,
       "roundStructure": null,
       "duration": null,
@@ -2548,7 +3165,12 @@
         "section": "data",
         "index": 92
       },
-      "verification": "repository snapshot; other content not yet checked"
+      "verification": "repository snapshot; other content not yet checked",
+      "themeAssignment": "assigned",
+      "variantOf": "Wrong ’Un Sunday",
+      "aliasOf": null,
+      "classificationSource": "admin.html existing mappings",
+      "hostingCategory": null
     },
     {
       "id": "data-93",
@@ -2563,8 +3185,8 @@
       "status": "Historical idea — review",
       "hosting": "Unconfirmed",
       "engineNotes": null,
-      "gameThemes": null,
-      "family": null,
+      "gameThemes": [],
+      "family": "Group Challenges",
       "roundStructure": null,
       "duration": null,
       "participation": null,
@@ -2573,7 +3195,12 @@
         "section": "data",
         "index": 93
       },
-      "verification": "repository snapshot; other content not yet checked"
+      "verification": "repository snapshot; other content not yet checked",
+      "themeAssignment": "unreviewed",
+      "variantOf": null,
+      "aliasOf": null,
+      "classificationSource": "admin.html existing mappings",
+      "hostingCategory": null
     },
     {
       "id": "data-94",
@@ -2588,8 +3215,8 @@
       "status": "Historical idea — review",
       "hosting": "Unconfirmed",
       "engineNotes": null,
-      "gameThemes": null,
-      "family": null,
+      "gameThemes": [],
+      "family": "Survey Games",
       "roundStructure": null,
       "duration": null,
       "participation": null,
@@ -2598,7 +3225,12 @@
         "section": "data",
         "index": 94
       },
-      "verification": "repository snapshot; other content not yet checked"
+      "verification": "repository snapshot; other content not yet checked",
+      "themeAssignment": "unreviewed",
+      "variantOf": null,
+      "aliasOf": null,
+      "classificationSource": "admin.html existing mappings",
+      "hostingCategory": null
     },
     {
       "id": "data-95",
@@ -2613,8 +3245,8 @@
       "status": "Historical idea — review",
       "hosting": "Unconfirmed",
       "engineNotes": null,
-      "gameThemes": null,
-      "family": null,
+      "gameThemes": [],
+      "family": "Visual Detective",
       "roundStructure": null,
       "duration": null,
       "participation": null,
@@ -2623,7 +3255,12 @@
         "section": "data",
         "index": 95
       },
-      "verification": "repository snapshot; other content not yet checked"
+      "verification": "repository snapshot; other content not yet checked",
+      "themeAssignment": "unreviewed",
+      "variantOf": null,
+      "aliasOf": null,
+      "classificationSource": "admin.html existing mappings",
+      "hostingCategory": null
     },
     {
       "id": "data-96",
@@ -2638,8 +3275,8 @@
       "status": "Historical idea — review",
       "hosting": "Unconfirmed",
       "engineNotes": null,
-      "gameThemes": null,
-      "family": null,
+      "gameThemes": [],
+      "family": "Creative Answers",
       "roundStructure": null,
       "duration": null,
       "participation": null,
@@ -2648,7 +3285,12 @@
         "section": "data",
         "index": 96
       },
-      "verification": "repository snapshot; other content not yet checked"
+      "verification": "repository snapshot; other content not yet checked",
+      "themeAssignment": "unreviewed",
+      "variantOf": null,
+      "aliasOf": null,
+      "classificationSource": "admin.html existing mappings",
+      "hostingCategory": null
     },
     {
       "id": "data-97",
@@ -2663,8 +3305,8 @@
       "status": "Historical idea — review",
       "hosting": "Unconfirmed",
       "engineNotes": null,
-      "gameThemes": null,
-      "family": null,
+      "gameThemes": [],
+      "family": "Connections",
       "roundStructure": null,
       "duration": null,
       "participation": null,
@@ -2673,7 +3315,12 @@
         "section": "data",
         "index": 97
       },
-      "verification": "repository snapshot; other content not yet checked"
+      "verification": "repository snapshot; other content not yet checked",
+      "themeAssignment": "unreviewed",
+      "variantOf": null,
+      "aliasOf": null,
+      "classificationSource": "admin.html existing mappings",
+      "hostingCategory": null
     },
     {
       "id": "data-98",
@@ -2688,7 +3335,9 @@
       "status": "Historical idea — review",
       "hosting": "Unconfirmed",
       "engineNotes": null,
-      "gameThemes": null,
+      "gameThemes": [
+        "Mystery Monday"
+      ],
       "family": null,
       "roundStructure": null,
       "duration": null,
@@ -2698,7 +3347,12 @@
         "section": "data",
         "index": 98
       },
-      "verification": "repository snapshot; other content not yet checked"
+      "verification": "repository snapshot; other content not yet checked",
+      "themeAssignment": "assigned",
+      "variantOf": null,
+      "aliasOf": null,
+      "classificationSource": "admin.html existing mappings",
+      "hostingCategory": null
     },
     {
       "id": "data-99",
@@ -2713,7 +3367,9 @@
       "status": "Historical idea — review",
       "hosting": "Unconfirmed",
       "engineNotes": null,
-      "gameThemes": null,
+      "gameThemes": [
+        "What’s That Wednesday"
+      ],
       "family": null,
       "roundStructure": null,
       "duration": null,
@@ -2723,7 +3379,12 @@
         "section": "data",
         "index": 99
       },
-      "verification": "repository snapshot; other content not yet checked"
+      "verification": "repository snapshot; other content not yet checked",
+      "themeAssignment": "assigned",
+      "variantOf": null,
+      "aliasOf": null,
+      "classificationSource": "admin.html existing mappings",
+      "hostingCategory": null
     },
     {
       "id": "data-100",
@@ -2738,7 +3399,9 @@
       "status": "Historical idea — review",
       "hosting": "Unconfirmed",
       "engineNotes": null,
-      "gameThemes": null,
+      "gameThemes": [
+        "Where’s Scotty Wednesday"
+      ],
       "family": null,
       "roundStructure": null,
       "duration": null,
@@ -2748,7 +3411,12 @@
         "section": "data",
         "index": 100
       },
-      "verification": "repository snapshot; other content not yet checked"
+      "verification": "repository snapshot; other content not yet checked",
+      "themeAssignment": "assigned",
+      "variantOf": null,
+      "aliasOf": null,
+      "classificationSource": "admin.html existing mappings",
+      "hostingCategory": null
     },
     {
       "id": "data-101",
@@ -2763,7 +3431,7 @@
       "status": "Historical idea — review",
       "hosting": "Unconfirmed",
       "engineNotes": null,
-      "gameThemes": null,
+      "gameThemes": [],
       "family": null,
       "roundStructure": null,
       "duration": null,
@@ -2773,7 +3441,12 @@
         "section": "data",
         "index": 101
       },
-      "verification": "repository snapshot; other content not yet checked"
+      "verification": "repository snapshot; other content not yet checked",
+      "themeAssignment": "unreviewed",
+      "variantOf": null,
+      "aliasOf": null,
+      "classificationSource": "admin.html existing mappings",
+      "hostingCategory": null
     },
     {
       "id": "data-102",
@@ -2788,8 +3461,8 @@
       "status": "Historical idea — review",
       "hosting": "Unconfirmed",
       "engineNotes": null,
-      "gameThemes": null,
-      "family": null,
+      "gameThemes": [],
+      "family": "Survey Games",
       "roundStructure": null,
       "duration": null,
       "participation": null,
@@ -2798,7 +3471,12 @@
         "section": "data",
         "index": 102
       },
-      "verification": "repository snapshot; other content not yet checked"
+      "verification": "repository snapshot; other content not yet checked",
+      "themeAssignment": "unreviewed",
+      "variantOf": null,
+      "aliasOf": null,
+      "classificationSource": "admin.html existing mappings",
+      "hostingCategory": null
     },
     {
       "id": "data-103",
@@ -2813,8 +3491,8 @@
       "status": "Historical idea — review",
       "hosting": "Unconfirmed",
       "engineNotes": null,
-      "gameThemes": null,
-      "family": null,
+      "gameThemes": [],
+      "family": "Visual Detective",
       "roundStructure": null,
       "duration": null,
       "participation": null,
@@ -2823,7 +3501,12 @@
         "section": "data",
         "index": 103
       },
-      "verification": "repository snapshot; other content not yet checked"
+      "verification": "repository snapshot; other content not yet checked",
+      "themeAssignment": "unreviewed",
+      "variantOf": null,
+      "aliasOf": null,
+      "classificationSource": "admin.html existing mappings",
+      "hostingCategory": null
     },
     {
       "id": "data-104",
@@ -2838,8 +3521,8 @@
       "status": "Historical idea — review",
       "hosting": "Unconfirmed",
       "engineNotes": null,
-      "gameThemes": null,
-      "family": null,
+      "gameThemes": [],
+      "family": "True or False",
       "roundStructure": null,
       "duration": null,
       "participation": null,
@@ -2848,7 +3531,12 @@
         "section": "data",
         "index": 104
       },
-      "verification": "repository snapshot; other content not yet checked"
+      "verification": "repository snapshot; other content not yet checked",
+      "themeAssignment": "unreviewed",
+      "variantOf": null,
+      "aliasOf": null,
+      "classificationSource": "admin.html existing mappings",
+      "hostingCategory": null
     },
     {
       "id": "data-105",
@@ -2863,8 +3551,8 @@
       "status": "Historical idea — review",
       "hosting": "Unconfirmed",
       "engineNotes": null,
-      "gameThemes": null,
-      "family": null,
+      "gameThemes": [],
+      "family": "Mystery & Reveal",
       "roundStructure": null,
       "duration": null,
       "participation": null,
@@ -2873,7 +3561,12 @@
         "section": "data",
         "index": 105
       },
-      "verification": "repository snapshot; other content not yet checked"
+      "verification": "repository snapshot; other content not yet checked",
+      "themeAssignment": "unreviewed",
+      "variantOf": null,
+      "aliasOf": null,
+      "classificationSource": "admin.html existing mappings",
+      "hostingCategory": null
     },
     {
       "id": "data-106",
@@ -2888,7 +3581,7 @@
       "status": "Historical idea — review",
       "hosting": "Unconfirmed",
       "engineNotes": null,
-      "gameThemes": null,
+      "gameThemes": [],
       "family": null,
       "roundStructure": null,
       "duration": null,
@@ -2898,7 +3591,12 @@
         "section": "data",
         "index": 106
       },
-      "verification": "repository snapshot; other content not yet checked"
+      "verification": "repository snapshot; other content not yet checked",
+      "themeAssignment": "unreviewed",
+      "variantOf": null,
+      "aliasOf": null,
+      "classificationSource": "admin.html existing mappings",
+      "hostingCategory": null
     },
     {
       "id": "data-107",
@@ -2913,8 +3611,8 @@
       "status": "Historical idea — review",
       "hosting": "Unconfirmed",
       "engineNotes": null,
-      "gameThemes": null,
-      "family": null,
+      "gameThemes": [],
+      "family": "Group Challenges",
       "roundStructure": null,
       "duration": null,
       "participation": null,
@@ -2923,7 +3621,12 @@
         "section": "data",
         "index": 107
       },
-      "verification": "repository snapshot; other content not yet checked"
+      "verification": "repository snapshot; other content not yet checked",
+      "themeAssignment": "unreviewed",
+      "variantOf": null,
+      "aliasOf": null,
+      "classificationSource": "admin.html existing mappings",
+      "hostingCategory": null
     },
     {
       "id": "data-108",
@@ -2938,8 +3641,8 @@
       "status": "Historical idea — review",
       "hosting": "Unconfirmed",
       "engineNotes": null,
-      "gameThemes": null,
-      "family": null,
+      "gameThemes": [],
+      "family": "Random Selection",
       "roundStructure": null,
       "duration": null,
       "participation": null,
@@ -2948,7 +3651,12 @@
         "section": "data",
         "index": 108
       },
-      "verification": "repository snapshot; other content not yet checked"
+      "verification": "repository snapshot; other content not yet checked",
+      "themeAssignment": "unreviewed",
+      "variantOf": null,
+      "aliasOf": null,
+      "classificationSource": "admin.html existing mappings",
+      "hostingCategory": null
     },
     {
       "id": "data-109",
@@ -2963,7 +3671,7 @@
       "status": "Historical idea — review",
       "hosting": "Unconfirmed",
       "engineNotes": null,
-      "gameThemes": null,
+      "gameThemes": [],
       "family": null,
       "roundStructure": null,
       "duration": null,
@@ -2973,7 +3681,12 @@
         "section": "data",
         "index": 109
       },
-      "verification": "repository snapshot; other content not yet checked"
+      "verification": "repository snapshot; other content not yet checked",
+      "themeAssignment": "unreviewed",
+      "variantOf": null,
+      "aliasOf": null,
+      "classificationSource": "admin.html existing mappings",
+      "hostingCategory": null
     },
     {
       "id": "data-110",
@@ -2988,8 +3701,8 @@
       "status": "Historical idea — review",
       "hosting": "Unconfirmed",
       "engineNotes": null,
-      "gameThemes": null,
-      "family": null,
+      "gameThemes": [],
+      "family": "Spot the Lie",
       "roundStructure": null,
       "duration": null,
       "participation": null,
@@ -2998,7 +3711,12 @@
         "section": "data",
         "index": 110
       },
-      "verification": "repository snapshot; other content not yet checked"
+      "verification": "repository snapshot; other content not yet checked",
+      "themeAssignment": "unreviewed",
+      "variantOf": null,
+      "aliasOf": null,
+      "classificationSource": "admin.html existing mappings",
+      "hostingCategory": null
     },
     {
       "id": "data-111",
@@ -3013,8 +3731,8 @@
       "status": "Historical idea — review",
       "hosting": "Unconfirmed",
       "engineNotes": null,
-      "gameThemes": null,
-      "family": null,
+      "gameThemes": [],
+      "family": "Connections",
       "roundStructure": null,
       "duration": null,
       "participation": null,
@@ -3023,7 +3741,12 @@
         "section": "data",
         "index": 111
       },
-      "verification": "repository snapshot; other content not yet checked"
+      "verification": "repository snapshot; other content not yet checked",
+      "themeAssignment": "unreviewed",
+      "variantOf": null,
+      "aliasOf": null,
+      "classificationSource": "admin.html existing mappings",
+      "hostingCategory": null
     },
     {
       "id": "data-112",
@@ -3038,7 +3761,7 @@
       "status": "Historical idea — review",
       "hosting": "Unconfirmed",
       "engineNotes": null,
-      "gameThemes": null,
+      "gameThemes": [],
       "family": null,
       "roundStructure": null,
       "duration": null,
@@ -3048,7 +3771,12 @@
         "section": "data",
         "index": 112
       },
-      "verification": "repository snapshot; other content not yet checked"
+      "verification": "repository snapshot; other content not yet checked",
+      "themeAssignment": "unreviewed",
+      "variantOf": null,
+      "aliasOf": null,
+      "classificationSource": "admin.html existing mappings",
+      "hostingCategory": null
     },
     {
       "id": "data-113",
@@ -3063,7 +3791,7 @@
       "status": "Historical idea — review",
       "hosting": "Unconfirmed",
       "engineNotes": null,
-      "gameThemes": null,
+      "gameThemes": [],
       "family": null,
       "roundStructure": null,
       "duration": null,
@@ -3073,7 +3801,12 @@
         "section": "data",
         "index": 113
       },
-      "verification": "repository snapshot; other content not yet checked"
+      "verification": "repository snapshot; other content not yet checked",
+      "themeAssignment": "unreviewed",
+      "variantOf": null,
+      "aliasOf": null,
+      "classificationSource": "admin.html existing mappings",
+      "hostingCategory": null
     },
     {
       "id": "data-114",
@@ -3088,7 +3821,7 @@
       "status": "Historical idea — review",
       "hosting": "Unconfirmed",
       "engineNotes": null,
-      "gameThemes": null,
+      "gameThemes": [],
       "family": null,
       "roundStructure": null,
       "duration": null,
@@ -3098,7 +3831,12 @@
         "section": "data",
         "index": 114
       },
-      "verification": "repository snapshot; other content not yet checked"
+      "verification": "repository snapshot; other content not yet checked",
+      "themeAssignment": "unreviewed",
+      "variantOf": null,
+      "aliasOf": null,
+      "classificationSource": "admin.html existing mappings",
+      "hostingCategory": null
     },
     {
       "id": "data-115",
@@ -3113,8 +3851,8 @@
       "status": "Historical idea — review",
       "hosting": "Unconfirmed",
       "engineNotes": null,
-      "gameThemes": null,
-      "family": null,
+      "gameThemes": [],
+      "family": "True or False",
       "roundStructure": null,
       "duration": null,
       "participation": null,
@@ -3123,7 +3861,12 @@
         "section": "data",
         "index": 115
       },
-      "verification": "repository snapshot; other content not yet checked"
+      "verification": "repository snapshot; other content not yet checked",
+      "themeAssignment": "unreviewed",
+      "variantOf": null,
+      "aliasOf": null,
+      "classificationSource": "admin.html existing mappings",
+      "hostingCategory": null
     },
     {
       "id": "data-116",
@@ -3138,7 +3881,7 @@
       "status": "Historical idea — review",
       "hosting": "Unconfirmed",
       "engineNotes": null,
-      "gameThemes": null,
+      "gameThemes": [],
       "family": null,
       "roundStructure": null,
       "duration": null,
@@ -3148,7 +3891,12 @@
         "section": "data",
         "index": 116
       },
-      "verification": "repository snapshot; other content not yet checked"
+      "verification": "repository snapshot; other content not yet checked",
+      "themeAssignment": "unreviewed",
+      "variantOf": null,
+      "aliasOf": null,
+      "classificationSource": "admin.html existing mappings",
+      "hostingCategory": null
     },
     {
       "id": "data-117",
@@ -3163,7 +3911,9 @@
       "status": "Historical idea — review",
       "hosting": "Unconfirmed",
       "engineNotes": null,
-      "gameThemes": null,
+      "gameThemes": [
+        "Temptation Thursday"
+      ],
       "family": null,
       "roundStructure": null,
       "duration": null,
@@ -3173,7 +3923,12 @@
         "section": "data",
         "index": 117
       },
-      "verification": "repository snapshot; other content not yet checked"
+      "verification": "repository snapshot; other content not yet checked",
+      "themeAssignment": "assigned",
+      "variantOf": "Filth or Innocent?",
+      "aliasOf": null,
+      "classificationSource": "admin.html existing mappings",
+      "hostingCategory": null
     },
     {
       "id": "data-118",
@@ -3193,8 +3948,10 @@
       "status": "Historical idea — review",
       "hosting": "Unconfirmed",
       "engineNotes": null,
-      "gameThemes": null,
-      "family": null,
+      "gameThemes": [
+        "Word Play Wednesday"
+      ],
+      "family": "Word Games",
       "roundStructure": null,
       "duration": null,
       "participation": null,
@@ -3210,7 +3967,12 @@
           "text": "Answer using one word only, then invite others to answer."
         }
       ],
-      "rulesState": "existing repository rules"
+      "rulesState": "existing repository rules",
+      "themeAssignment": "assigned",
+      "variantOf": "One Word",
+      "aliasOf": null,
+      "classificationSource": "admin.html existing mappings",
+      "hostingCategory": null
     },
     {
       "id": "data-119",
@@ -3225,8 +3987,8 @@
       "status": "Historical idea — review",
       "hosting": "Unconfirmed",
       "engineNotes": null,
-      "gameThemes": null,
-      "family": null,
+      "gameThemes": [],
+      "family": "Survey Games",
       "roundStructure": null,
       "duration": null,
       "participation": null,
@@ -3235,7 +3997,12 @@
         "section": "data",
         "index": 119
       },
-      "verification": "repository snapshot; other content not yet checked"
+      "verification": "repository snapshot; other content not yet checked",
+      "themeAssignment": "unreviewed",
+      "variantOf": "Pineapple Fortunes",
+      "aliasOf": null,
+      "classificationSource": "admin.html existing mappings",
+      "hostingCategory": null
     },
     {
       "id": "data-120",
@@ -3250,8 +4017,8 @@
       "status": "Historical idea — review",
       "hosting": "Unconfirmed",
       "engineNotes": null,
-      "gameThemes": null,
-      "family": null,
+      "gameThemes": [],
+      "family": "Visual Detective",
       "roundStructure": null,
       "duration": null,
       "participation": null,
@@ -3260,7 +4027,12 @@
         "section": "data",
         "index": 120
       },
-      "verification": "repository snapshot; other content not yet checked"
+      "verification": "repository snapshot; other content not yet checked",
+      "themeAssignment": "unreviewed",
+      "variantOf": null,
+      "aliasOf": null,
+      "classificationSource": "admin.html existing mappings",
+      "hostingCategory": null
     },
     {
       "id": "data-121",
@@ -3275,8 +4047,10 @@
       "status": "Historical idea — review",
       "hosting": "Unconfirmed",
       "engineNotes": null,
-      "gameThemes": null,
-      "family": null,
+      "gameThemes": [
+        "Find the Lie Friday"
+      ],
+      "family": "Spot the Lie",
       "roundStructure": null,
       "duration": null,
       "participation": null,
@@ -3285,7 +4059,12 @@
         "section": "data",
         "index": 121
       },
-      "verification": "repository snapshot; other content not yet checked"
+      "verification": "repository snapshot; other content not yet checked",
+      "themeAssignment": "assigned",
+      "variantOf": null,
+      "aliasOf": null,
+      "classificationSource": "admin.html existing mappings",
+      "hostingCategory": null
     },
     {
       "id": "data-122",
@@ -3300,7 +4079,7 @@
       "status": "Historical idea — review",
       "hosting": "Unconfirmed",
       "engineNotes": null,
-      "gameThemes": null,
+      "gameThemes": [],
       "family": null,
       "roundStructure": null,
       "duration": null,
@@ -3310,7 +4089,12 @@
         "section": "data",
         "index": 122
       },
-      "verification": "repository snapshot; other content not yet checked"
+      "verification": "repository snapshot; other content not yet checked",
+      "themeAssignment": "unreviewed",
+      "variantOf": null,
+      "aliasOf": null,
+      "classificationSource": "admin.html existing mappings",
+      "hostingCategory": null
     },
     {
       "id": "data-123",
@@ -3325,7 +4109,7 @@
       "status": "Historical idea — review",
       "hosting": "Unconfirmed",
       "engineNotes": null,
-      "gameThemes": null,
+      "gameThemes": [],
       "family": null,
       "roundStructure": null,
       "duration": null,
@@ -3335,7 +4119,12 @@
         "section": "data",
         "index": 123
       },
-      "verification": "repository snapshot; other content not yet checked"
+      "verification": "repository snapshot; other content not yet checked",
+      "themeAssignment": "unreviewed",
+      "variantOf": null,
+      "aliasOf": null,
+      "classificationSource": "admin.html existing mappings",
+      "hostingCategory": null
     },
     {
       "id": "data-124",
@@ -3350,8 +4139,8 @@
       "status": "Historical idea — review",
       "hosting": "Unconfirmed",
       "engineNotes": null,
-      "gameThemes": null,
-      "family": null,
+      "gameThemes": [],
+      "family": "Random Selection",
       "roundStructure": null,
       "duration": null,
       "participation": null,
@@ -3360,7 +4149,12 @@
         "section": "data",
         "index": 124
       },
-      "verification": "repository snapshot; other content not yet checked"
+      "verification": "repository snapshot; other content not yet checked",
+      "themeAssignment": "unreviewed",
+      "variantOf": "Saturday Sweepstake",
+      "aliasOf": null,
+      "classificationSource": "admin.html existing mappings",
+      "hostingCategory": null
     },
     {
       "id": "data-125",
@@ -3375,8 +4169,8 @@
       "status": "Historical idea — review",
       "hosting": "Unconfirmed",
       "engineNotes": null,
-      "gameThemes": null,
-      "family": null,
+      "gameThemes": [],
+      "family": "Creative Answers",
       "roundStructure": null,
       "duration": null,
       "participation": null,
@@ -3385,7 +4179,12 @@
         "section": "data",
         "index": 125
       },
-      "verification": "repository snapshot; other content not yet checked"
+      "verification": "repository snapshot; other content not yet checked",
+      "themeAssignment": "unreviewed",
+      "variantOf": null,
+      "aliasOf": null,
+      "classificationSource": "admin.html existing mappings",
+      "hostingCategory": null
     },
     {
       "id": "data-126",
@@ -3400,8 +4199,8 @@
       "status": "Historical idea — review",
       "hosting": "Unconfirmed",
       "engineNotes": null,
-      "gameThemes": null,
-      "family": null,
+      "gameThemes": [],
+      "family": "Survey Games",
       "roundStructure": null,
       "duration": null,
       "participation": null,
@@ -3410,7 +4209,12 @@
         "section": "data",
         "index": 126
       },
-      "verification": "repository snapshot; other content not yet checked"
+      "verification": "repository snapshot; other content not yet checked",
+      "themeAssignment": "unreviewed",
+      "variantOf": "Pineapple Fortunes",
+      "aliasOf": null,
+      "classificationSource": "admin.html existing mappings",
+      "hostingCategory": null
     },
     {
       "id": "data-127",
@@ -3425,8 +4229,8 @@
       "status": "Historical idea — review",
       "hosting": "Unconfirmed",
       "engineNotes": null,
-      "gameThemes": null,
-      "family": null,
+      "gameThemes": [],
+      "family": "Visual Detective",
       "roundStructure": null,
       "duration": null,
       "participation": null,
@@ -3435,7 +4239,12 @@
         "section": "data",
         "index": 127
       },
-      "verification": "repository snapshot; other content not yet checked"
+      "verification": "repository snapshot; other content not yet checked",
+      "themeAssignment": "unreviewed",
+      "variantOf": null,
+      "aliasOf": null,
+      "classificationSource": "admin.html existing mappings",
+      "hostingCategory": null
     },
     {
       "id": "data-128",
@@ -3450,8 +4259,10 @@
       "status": "Historical idea — review",
       "hosting": "Unconfirmed",
       "engineNotes": null,
-      "gameThemes": null,
-      "family": null,
+      "gameThemes": [
+        "Find the Lie Friday"
+      ],
+      "family": "Spot the Lie",
       "roundStructure": null,
       "duration": null,
       "participation": null,
@@ -3460,7 +4271,12 @@
         "section": "data",
         "index": 128
       },
-      "verification": "repository snapshot; other content not yet checked"
+      "verification": "repository snapshot; other content not yet checked",
+      "themeAssignment": "assigned",
+      "variantOf": null,
+      "aliasOf": null,
+      "classificationSource": "admin.html existing mappings",
+      "hostingCategory": null
     },
     {
       "id": "data-129",
@@ -3475,7 +4291,7 @@
       "status": "Historical idea — review",
       "hosting": "Unconfirmed",
       "engineNotes": null,
-      "gameThemes": null,
+      "gameThemes": [],
       "family": null,
       "roundStructure": null,
       "duration": null,
@@ -3485,7 +4301,12 @@
         "section": "data",
         "index": 129
       },
-      "verification": "repository snapshot; other content not yet checked"
+      "verification": "repository snapshot; other content not yet checked",
+      "themeAssignment": "unreviewed",
+      "variantOf": null,
+      "aliasOf": null,
+      "classificationSource": "admin.html existing mappings",
+      "hostingCategory": null
     },
     {
       "id": "data-130",
@@ -3500,8 +4321,8 @@
       "status": "Historical idea — review",
       "hosting": "Unconfirmed",
       "engineNotes": null,
-      "gameThemes": null,
-      "family": null,
+      "gameThemes": [],
+      "family": "Survey Games",
       "roundStructure": null,
       "duration": null,
       "participation": null,
@@ -3510,7 +4331,12 @@
         "section": "data",
         "index": 130
       },
-      "verification": "repository snapshot; other content not yet checked"
+      "verification": "repository snapshot; other content not yet checked",
+      "themeAssignment": "unreviewed",
+      "variantOf": "Pineapple Fortunes",
+      "aliasOf": null,
+      "classificationSource": "admin.html existing mappings",
+      "hostingCategory": null
     },
     {
       "id": "data-131",
@@ -3525,8 +4351,8 @@
       "status": "Historical idea — review",
       "hosting": "Unconfirmed",
       "engineNotes": null,
-      "gameThemes": null,
-      "family": null,
+      "gameThemes": [],
+      "family": "Visual Detective",
       "roundStructure": null,
       "duration": null,
       "participation": null,
@@ -3535,7 +4361,12 @@
         "section": "data",
         "index": 131
       },
-      "verification": "repository snapshot; other content not yet checked"
+      "verification": "repository snapshot; other content not yet checked",
+      "themeAssignment": "unreviewed",
+      "variantOf": null,
+      "aliasOf": null,
+      "classificationSource": "admin.html existing mappings",
+      "hostingCategory": null
     },
     {
       "id": "data-132",
@@ -3550,8 +4381,10 @@
       "status": "Historical idea — review",
       "hosting": "Unconfirmed",
       "engineNotes": null,
-      "gameThemes": null,
-      "family": null,
+      "gameThemes": [
+        "Find the Lie Friday"
+      ],
+      "family": "Spot the Lie",
       "roundStructure": null,
       "duration": null,
       "participation": null,
@@ -3560,7 +4393,12 @@
         "section": "data",
         "index": 132
       },
-      "verification": "repository snapshot; other content not yet checked"
+      "verification": "repository snapshot; other content not yet checked",
+      "themeAssignment": "assigned",
+      "variantOf": null,
+      "aliasOf": null,
+      "classificationSource": "admin.html existing mappings",
+      "hostingCategory": null
     },
     {
       "id": "data-133",
@@ -3575,7 +4413,7 @@
       "status": "Historical idea — review",
       "hosting": "Unconfirmed",
       "engineNotes": null,
-      "gameThemes": null,
+      "gameThemes": [],
       "family": null,
       "roundStructure": null,
       "duration": null,
@@ -3585,7 +4423,12 @@
         "section": "data",
         "index": 133
       },
-      "verification": "repository snapshot; other content not yet checked"
+      "verification": "repository snapshot; other content not yet checked",
+      "themeAssignment": "unreviewed",
+      "variantOf": null,
+      "aliasOf": null,
+      "classificationSource": "admin.html existing mappings",
+      "hostingCategory": null
     },
     {
       "id": "data-134",
@@ -3600,8 +4443,8 @@
       "status": "Historical idea — review",
       "hosting": "Unconfirmed",
       "engineNotes": null,
-      "gameThemes": null,
-      "family": null,
+      "gameThemes": [],
+      "family": "Connections",
       "roundStructure": null,
       "duration": null,
       "participation": null,
@@ -3610,7 +4453,12 @@
         "section": "data",
         "index": 134
       },
-      "verification": "repository snapshot; other content not yet checked"
+      "verification": "repository snapshot; other content not yet checked",
+      "themeAssignment": "unreviewed",
+      "variantOf": null,
+      "aliasOf": null,
+      "classificationSource": "admin.html existing mappings",
+      "hostingCategory": null
     },
     {
       "id": "data-135",
@@ -3625,8 +4473,8 @@
       "status": "Approved for development",
       "hosting": "🔴 Live",
       "engineNotes": null,
-      "gameThemes": null,
-      "family": null,
+      "gameThemes": [],
+      "family": "Adventure & Decision Games",
       "roundStructure": null,
       "duration": null,
       "participation": null,
@@ -3635,7 +4483,12 @@
         "section": "data",
         "index": 135
       },
-      "verification": "repository snapshot; other content not yet checked"
+      "verification": "repository snapshot; other content not yet checked",
+      "themeAssignment": "standalone",
+      "variantOf": null,
+      "aliasOf": null,
+      "classificationSource": "admin.html existing mappings",
+      "hostingCategory": "Live hosted"
     },
     {
       "id": "data-136",
@@ -3650,8 +4503,10 @@
       "status": "Existing — status unconfirmed",
       "hosting": "Unconfirmed",
       "engineNotes": null,
-      "gameThemes": null,
-      "family": null,
+      "gameThemes": [
+        "Word Play Wednesday"
+      ],
+      "family": "Word Games",
       "roundStructure": null,
       "duration": null,
       "participation": null,
@@ -3660,7 +4515,12 @@
         "section": "data",
         "index": 136
       },
-      "verification": "repository snapshot; other content not yet checked"
+      "verification": "repository snapshot; other content not yet checked",
+      "themeAssignment": "assigned",
+      "variantOf": null,
+      "aliasOf": null,
+      "classificationSource": "admin.html existing mappings",
+      "hostingCategory": null
     },
     {
       "id": "data-137",
@@ -3675,8 +4535,10 @@
       "status": "Existing — status unconfirmed",
       "hosting": "Unconfirmed",
       "engineNotes": null,
-      "gameThemes": null,
-      "family": null,
+      "gameThemes": [
+        "Word Play Wednesday"
+      ],
+      "family": "Word Games",
       "roundStructure": null,
       "duration": null,
       "participation": null,
@@ -3685,7 +4547,12 @@
         "section": "data",
         "index": 137
       },
-      "verification": "repository snapshot; other content not yet checked"
+      "verification": "repository snapshot; other content not yet checked",
+      "themeAssignment": "assigned",
+      "variantOf": null,
+      "aliasOf": null,
+      "classificationSource": "admin.html existing mappings",
+      "hostingCategory": null
     },
     {
       "id": "data-138",
@@ -3700,8 +4567,10 @@
       "status": "Existing — status unconfirmed",
       "hosting": "Unconfirmed",
       "engineNotes": null,
-      "gameThemes": null,
-      "family": null,
+      "gameThemes": [
+        "Word Play Wednesday"
+      ],
+      "family": "Word Games",
       "roundStructure": null,
       "duration": null,
       "participation": null,
@@ -3710,7 +4579,12 @@
         "section": "data",
         "index": 138
       },
-      "verification": "repository snapshot; other content not yet checked"
+      "verification": "repository snapshot; other content not yet checked",
+      "themeAssignment": "assigned",
+      "variantOf": null,
+      "aliasOf": null,
+      "classificationSource": "admin.html existing mappings",
+      "hostingCategory": null
     },
     {
       "id": "data-139",
@@ -3725,8 +4599,10 @@
       "status": "Existing — status unconfirmed",
       "hosting": "Unconfirmed",
       "engineNotes": null,
-      "gameThemes": null,
-      "family": null,
+      "gameThemes": [
+        "Word Play Wednesday"
+      ],
+      "family": "Word Games",
       "roundStructure": null,
       "duration": null,
       "participation": null,
@@ -3735,7 +4611,12 @@
         "section": "data",
         "index": 139
       },
-      "verification": "repository snapshot; other content not yet checked"
+      "verification": "repository snapshot; other content not yet checked",
+      "themeAssignment": "assigned",
+      "variantOf": null,
+      "aliasOf": null,
+      "classificationSource": "admin.html existing mappings",
+      "hostingCategory": null
     },
     {
       "id": "ideas-0",
@@ -3750,8 +4631,8 @@
       "status": null,
       "hosting": null,
       "engineNotes": "Comparison engine; cards or prepared values.",
-      "gameThemes": null,
-      "family": null,
+      "gameThemes": [],
+      "family": "Estimation Games",
       "roundStructure": null,
       "duration": null,
       "participation": null,
@@ -3760,7 +4641,12 @@
         "section": "ideas",
         "index": 0
       },
-      "verification": "repository snapshot; other content not yet checked"
+      "verification": "repository snapshot; other content not yet checked",
+      "themeAssignment": "unreviewed",
+      "variantOf": null,
+      "aliasOf": null,
+      "classificationSource": "admin.html existing mappings",
+      "hostingCategory": null
     },
     {
       "id": "ideas-1",
@@ -3775,7 +4661,7 @@
       "status": null,
       "hosting": null,
       "engineNotes": "Reuse survey polls and majority reveal.",
-      "gameThemes": null,
+      "gameThemes": [],
       "family": null,
       "roundStructure": null,
       "duration": null,
@@ -3785,7 +4671,12 @@
         "section": "ideas",
         "index": 1
       },
-      "verification": "repository snapshot; other content not yet checked"
+      "verification": "repository snapshot; other content not yet checked",
+      "themeAssignment": "unreviewed",
+      "variantOf": null,
+      "aliasOf": null,
+      "classificationSource": "admin.html existing mappings",
+      "hostingCategory": null
     },
     {
       "id": "ideas-2",
@@ -3800,7 +4691,9 @@
       "status": null,
       "hosting": null,
       "engineNotes": "Five locked slots and sequential reveals.",
-      "gameThemes": null,
+      "gameThemes": [
+        "Showdown Saturday"
+      ],
       "family": null,
       "roundStructure": null,
       "duration": null,
@@ -3810,7 +4703,12 @@
         "section": "ideas",
         "index": 2
       },
-      "verification": "repository snapshot; other content not yet checked"
+      "verification": "repository snapshot; other content not yet checked",
+      "themeAssignment": "assigned",
+      "variantOf": null,
+      "aliasOf": null,
+      "classificationSource": "admin.html existing mappings",
+      "hostingCategory": null
     },
     {
       "id": "ideas-3",
@@ -3825,8 +4723,8 @@
       "status": null,
       "hosting": null,
       "engineNotes": "Random outcomes and reveal.",
-      "gameThemes": null,
-      "family": null,
+      "gameThemes": [],
+      "family": "Random Selection",
       "roundStructure": null,
       "duration": null,
       "participation": null,
@@ -3835,7 +4733,12 @@
         "section": "ideas",
         "index": 3
       },
-      "verification": "repository snapshot; other content not yet checked"
+      "verification": "repository snapshot; other content not yet checked",
+      "themeAssignment": "unreviewed",
+      "variantOf": null,
+      "aliasOf": null,
+      "classificationSource": "admin.html existing mappings",
+      "hostingCategory": null
     },
     {
       "id": "ideas-4",
@@ -3850,7 +4753,9 @@
       "status": null,
       "hosting": null,
       "engineNotes": "Four choices and answer reveal.",
-      "gameThemes": null,
+      "gameThemes": [
+        "Teaser Tuesday"
+      ],
       "family": null,
       "roundStructure": null,
       "duration": null,
@@ -3860,7 +4765,12 @@
         "section": "ideas",
         "index": 4
       },
-      "verification": "repository snapshot; other content not yet checked"
+      "verification": "repository snapshot; other content not yet checked",
+      "themeAssignment": "assigned",
+      "variantOf": null,
+      "aliasOf": null,
+      "classificationSource": "admin.html existing mappings",
+      "hostingCategory": null
     },
     {
       "id": "ideas-5",
@@ -3875,7 +4785,7 @@
       "status": null,
       "hosting": null,
       "engineNotes": "Reuse The Closest Wins; compare absolute differences.",
-      "gameThemes": null,
+      "gameThemes": [],
       "family": null,
       "roundStructure": null,
       "duration": null,
@@ -3885,7 +4795,12 @@
         "section": "ideas",
         "index": 5
       },
-      "verification": "repository snapshot; other content not yet checked"
+      "verification": "repository snapshot; other content not yet checked",
+      "themeAssignment": "unreviewed",
+      "variantOf": null,
+      "aliasOf": "The Closest Wins",
+      "classificationSource": "admin.html existing mappings",
+      "hostingCategory": null
     },
     {
       "id": "ideas-6",
@@ -3900,8 +4815,8 @@
       "status": null,
       "hosting": null,
       "engineNotes": "Reuse numerical comparison.",
-      "gameThemes": null,
-      "family": null,
+      "gameThemes": [],
+      "family": "Estimation Games",
       "roundStructure": null,
       "duration": null,
       "participation": null,
@@ -3910,7 +4825,12 @@
         "section": "ideas",
         "index": 6
       },
-      "verification": "repository snapshot; other content not yet checked"
+      "verification": "repository snapshot; other content not yet checked",
+      "themeAssignment": "unreviewed",
+      "variantOf": null,
+      "aliasOf": null,
+      "classificationSource": "admin.html existing mappings",
+      "hostingCategory": null
     },
     {
       "id": "ideas-7",
@@ -3925,7 +4845,7 @@
       "status": null,
       "hosting": null,
       "engineNotes": "Random prompt draw and grid.",
-      "gameThemes": null,
+      "gameThemes": [],
       "family": null,
       "roundStructure": null,
       "duration": null,
@@ -3935,7 +4855,12 @@
         "section": "ideas",
         "index": 7
       },
-      "verification": "repository snapshot; other content not yet checked"
+      "verification": "repository snapshot; other content not yet checked",
+      "themeAssignment": "unreviewed",
+      "variantOf": null,
+      "aliasOf": null,
+      "classificationSource": "admin.html existing mappings",
+      "hostingCategory": null
     },
     {
       "id": "ideas-8",
@@ -3950,8 +4875,10 @@
       "status": null,
       "hosting": null,
       "engineNotes": "Reuse Sunday Caption Club and voting.",
-      "gameThemes": null,
-      "family": null,
+      "gameThemes": [
+        "Sunday Roast"
+      ],
+      "family": "Creative Answers",
       "roundStructure": null,
       "duration": null,
       "participation": null,
@@ -3960,7 +4887,12 @@
         "section": "ideas",
         "index": 8
       },
-      "verification": "repository snapshot; other content not yet checked"
+      "verification": "repository snapshot; other content not yet checked",
+      "themeAssignment": "assigned",
+      "variantOf": null,
+      "aliasOf": null,
+      "classificationSource": "admin.html existing mappings",
+      "hostingCategory": null
     },
     {
       "id": "ideas-9",
@@ -3975,7 +4907,9 @@
       "status": null,
       "hosting": null,
       "engineNotes": "Reuse Showdown tournament.",
-      "gameThemes": null,
+      "gameThemes": [
+        "Showdown Saturday"
+      ],
       "family": null,
       "roundStructure": null,
       "duration": null,
@@ -3985,7 +4919,12 @@
         "section": "ideas",
         "index": 9
       },
-      "verification": "repository snapshot; other content not yet checked"
+      "verification": "repository snapshot; other content not yet checked",
+      "themeAssignment": "assigned",
+      "variantOf": null,
+      "aliasOf": null,
+      "classificationSource": "admin.html existing mappings",
+      "hostingCategory": null
     },
     {
       "id": "ideas-10",
@@ -4000,7 +4939,9 @@
       "status": null,
       "hosting": null,
       "engineNotes": "Prompt, choices and reveal.",
-      "gameThemes": null,
+      "gameThemes": [
+        "Movie Monday"
+      ],
       "family": null,
       "roundStructure": null,
       "duration": null,
@@ -4010,7 +4951,12 @@
         "section": "ideas",
         "index": 10
       },
-      "verification": "repository snapshot; other content not yet checked"
+      "verification": "repository snapshot; other content not yet checked",
+      "themeAssignment": "assigned",
+      "variantOf": null,
+      "aliasOf": null,
+      "classificationSource": "admin.html existing mappings",
+      "hostingCategory": null
     },
     {
       "id": "ideas-11",
@@ -4025,7 +4971,7 @@
       "status": null,
       "hosting": null,
       "engineNotes": "Private prompt assignment and group vote.",
-      "gameThemes": null,
+      "gameThemes": [],
       "family": null,
       "roundStructure": null,
       "duration": null,
@@ -4035,7 +4981,12 @@
         "section": "ideas",
         "index": 11
       },
-      "verification": "repository snapshot; other content not yet checked"
+      "verification": "repository snapshot; other content not yet checked",
+      "themeAssignment": "unreviewed",
+      "variantOf": null,
+      "aliasOf": null,
+      "classificationSource": "admin.html existing mappings",
+      "hostingCategory": null
     },
     {
       "id": "ideas-12",
@@ -4050,7 +5001,7 @@
       "status": null,
       "hosting": null,
       "engineNotes": "Virtual bidding and budget tracking.",
-      "gameThemes": null,
+      "gameThemes": [],
       "family": null,
       "roundStructure": null,
       "duration": null,
@@ -4060,7 +5011,12 @@
         "section": "ideas",
         "index": 12
       },
-      "verification": "repository snapshot; other content not yet checked"
+      "verification": "repository snapshot; other content not yet checked",
+      "themeAssignment": "standalone",
+      "variantOf": null,
+      "aliasOf": null,
+      "classificationSource": "admin.html existing mappings",
+      "hostingCategory": null
     },
     {
       "id": "ideas-13",
@@ -4075,7 +5031,7 @@
       "status": null,
       "hosting": null,
       "engineNotes": "Points and risk choices.",
-      "gameThemes": null,
+      "gameThemes": [],
       "family": null,
       "roundStructure": null,
       "duration": null,
@@ -4085,7 +5041,12 @@
         "section": "ideas",
         "index": 13
       },
-      "verification": "repository snapshot; other content not yet checked"
+      "verification": "repository snapshot; other content not yet checked",
+      "themeAssignment": "unreviewed",
+      "variantOf": null,
+      "aliasOf": null,
+      "classificationSource": "admin.html existing mappings",
+      "hostingCategory": null
     },
     {
       "id": "ideas-14",
@@ -4100,7 +5061,7 @@
       "status": null,
       "hosting": null,
       "engineNotes": "Private mission prompts.",
-      "gameThemes": null,
+      "gameThemes": [],
       "family": null,
       "roundStructure": null,
       "duration": null,
@@ -4110,7 +5071,12 @@
         "section": "ideas",
         "index": 14
       },
-      "verification": "repository snapshot; other content not yet checked"
+      "verification": "repository snapshot; other content not yet checked",
+      "themeAssignment": "unreviewed",
+      "variantOf": null,
+      "aliasOf": null,
+      "classificationSource": "admin.html existing mappings",
+      "hostingCategory": null
     },
     {
       "id": "ideas-15",
@@ -4125,7 +5091,7 @@
       "status": null,
       "hosting": null,
       "engineNotes": "Poll predictions and reveal.",
-      "gameThemes": null,
+      "gameThemes": [],
       "family": null,
       "roundStructure": null,
       "duration": null,
@@ -4135,7 +5101,12 @@
         "section": "ideas",
         "index": 15
       },
-      "verification": "repository snapshot; other content not yet checked"
+      "verification": "repository snapshot; other content not yet checked",
+      "themeAssignment": "unreviewed",
+      "variantOf": null,
+      "aliasOf": null,
+      "classificationSource": "admin.html existing mappings",
+      "hostingCategory": null
     },
     {
       "id": "ideas-16",
@@ -4150,7 +5121,7 @@
       "status": null,
       "hosting": null,
       "engineNotes": "Team puzzle progression.",
-      "gameThemes": null,
+      "gameThemes": [],
       "family": null,
       "roundStructure": null,
       "duration": null,
@@ -4160,7 +5131,12 @@
         "section": "ideas",
         "index": 16
       },
-      "verification": "repository snapshot; other content not yet checked"
+      "verification": "repository snapshot; other content not yet checked",
+      "themeAssignment": "standalone",
+      "variantOf": null,
+      "aliasOf": null,
+      "classificationSource": "admin.html existing mappings",
+      "hostingCategory": null
     },
     {
       "id": "ideas-17",
@@ -4175,7 +5151,7 @@
       "status": null,
       "hosting": null,
       "engineNotes": "Scheduled clue progression.",
-      "gameThemes": null,
+      "gameThemes": [],
       "family": null,
       "roundStructure": null,
       "duration": null,
@@ -4185,7 +5161,12 @@
         "section": "ideas",
         "index": 17
       },
-      "verification": "repository snapshot; other content not yet checked"
+      "verification": "repository snapshot; other content not yet checked",
+      "themeAssignment": "unreviewed",
+      "variantOf": null,
+      "aliasOf": null,
+      "classificationSource": "admin.html existing mappings",
+      "hostingCategory": null
     },
     {
       "id": "ideas-18",
@@ -4200,7 +5181,7 @@
       "status": null,
       "hosting": null,
       "engineNotes": "Social deduction and voting.",
-      "gameThemes": null,
+      "gameThemes": [],
       "family": null,
       "roundStructure": null,
       "duration": null,
@@ -4210,7 +5191,12 @@
         "section": "ideas",
         "index": 18
       },
-      "verification": "repository snapshot; other content not yet checked"
+      "verification": "repository snapshot; other content not yet checked",
+      "themeAssignment": "standalone",
+      "variantOf": null,
+      "aliasOf": null,
+      "classificationSource": "admin.html existing mappings",
+      "hostingCategory": null
     },
     {
       "id": "ideas-19",
@@ -4225,7 +5211,7 @@
       "status": null,
       "hosting": null,
       "engineNotes": "Daily completion tracking.",
-      "gameThemes": null,
+      "gameThemes": [],
       "family": null,
       "roundStructure": null,
       "duration": null,
@@ -4235,7 +5221,12 @@
         "section": "ideas",
         "index": 19
       },
-      "verification": "repository snapshot; other content not yet checked"
+      "verification": "repository snapshot; other content not yet checked",
+      "themeAssignment": "unreviewed",
+      "variantOf": null,
+      "aliasOf": null,
+      "classificationSource": "admin.html existing mappings",
+      "hostingCategory": null
     },
     {
       "id": "ideas-20",
@@ -4250,7 +5241,7 @@
       "status": null,
       "hosting": null,
       "engineNotes": "PinePal results and standings.",
-      "gameThemes": null,
+      "gameThemes": [],
       "family": null,
       "roundStructure": null,
       "duration": null,
@@ -4260,7 +5251,12 @@
         "section": "ideas",
         "index": 20
       },
-      "verification": "repository snapshot; other content not yet checked"
+      "verification": "repository snapshot; other content not yet checked",
+      "themeAssignment": "unreviewed",
+      "variantOf": null,
+      "aliasOf": null,
+      "classificationSource": "admin.html existing mappings",
+      "hostingCategory": null
     },
     {
       "id": "ideas-21",
@@ -4275,7 +5271,7 @@
       "status": null,
       "hosting": null,
       "engineNotes": "Prompt and nomination chain.",
-      "gameThemes": null,
+      "gameThemes": [],
       "family": null,
       "roundStructure": null,
       "duration": null,
@@ -4285,7 +5281,12 @@
         "section": "ideas",
         "index": 21
       },
-      "verification": "repository snapshot; other content not yet checked"
+      "verification": "repository snapshot; other content not yet checked",
+      "themeAssignment": "unreviewed",
+      "variantOf": null,
+      "aliasOf": null,
+      "classificationSource": "admin.html existing mappings",
+      "hostingCategory": null
     },
     {
       "id": "ideas-22",
@@ -4300,7 +5301,7 @@
       "status": null,
       "hosting": null,
       "engineNotes": "Difficulty ladder.",
-      "gameThemes": null,
+      "gameThemes": [],
       "family": null,
       "roundStructure": null,
       "duration": null,
@@ -4310,7 +5311,12 @@
         "section": "ideas",
         "index": 22
       },
-      "verification": "repository snapshot; other content not yet checked"
+      "verification": "repository snapshot; other content not yet checked",
+      "themeAssignment": "unreviewed",
+      "variantOf": null,
+      "aliasOf": null,
+      "classificationSource": "admin.html existing mappings",
+      "hostingCategory": null
     },
     {
       "id": "ideas-23",
@@ -4325,7 +5331,7 @@
       "status": null,
       "hosting": null,
       "engineNotes": "Linked puzzle progression.",
-      "gameThemes": null,
+      "gameThemes": [],
       "family": null,
       "roundStructure": null,
       "duration": null,
@@ -4335,7 +5341,12 @@
         "section": "ideas",
         "index": 23
       },
-      "verification": "repository snapshot; other content not yet checked"
+      "verification": "repository snapshot; other content not yet checked",
+      "themeAssignment": "standalone",
+      "variantOf": null,
+      "aliasOf": null,
+      "classificationSource": "admin.html existing mappings",
+      "hostingCategory": null
     },
     {
       "id": "ideas-24",
@@ -4350,7 +5361,7 @@
       "status": null,
       "hosting": null,
       "engineNotes": "Turn-based draft and voting.",
-      "gameThemes": null,
+      "gameThemes": [],
       "family": null,
       "roundStructure": null,
       "duration": null,
@@ -4360,7 +5371,12 @@
         "section": "ideas",
         "index": 24
       },
-      "verification": "repository snapshot; other content not yet checked"
+      "verification": "repository snapshot; other content not yet checked",
+      "themeAssignment": "unreviewed",
+      "variantOf": null,
+      "aliasOf": null,
+      "classificationSource": "admin.html existing mappings",
+      "hostingCategory": null
     },
     {
       "id": "ideas-25",
@@ -4375,7 +5391,9 @@
       "status": null,
       "hosting": null,
       "engineNotes": "Answer submission and voting.",
-      "gameThemes": null,
+      "gameThemes": [
+        "Find the Lie Friday"
+      ],
       "family": null,
       "roundStructure": null,
       "duration": null,
@@ -4385,7 +5403,12 @@
         "section": "ideas",
         "index": 25
       },
-      "verification": "repository snapshot; other content not yet checked"
+      "verification": "repository snapshot; other content not yet checked",
+      "themeAssignment": "assigned",
+      "variantOf": null,
+      "aliasOf": null,
+      "classificationSource": "admin.html existing mappings",
+      "hostingCategory": null
     },
     {
       "id": "ideas-26",
@@ -4400,7 +5423,7 @@
       "status": null,
       "hosting": null,
       "engineNotes": "Timed challenge rounds.",
-      "gameThemes": null,
+      "gameThemes": [],
       "family": null,
       "roundStructure": null,
       "duration": null,
@@ -4410,7 +5433,12 @@
         "section": "ideas",
         "index": 26
       },
-      "verification": "repository snapshot; other content not yet checked"
+      "verification": "repository snapshot; other content not yet checked",
+      "themeAssignment": "unreviewed",
+      "variantOf": null,
+      "aliasOf": null,
+      "classificationSource": "admin.html existing mappings",
+      "hostingCategory": null
     },
     {
       "id": "ideas-27",
@@ -4425,7 +5453,7 @@
       "status": null,
       "hosting": null,
       "engineNotes": "Turn-based elimination.",
-      "gameThemes": null,
+      "gameThemes": [],
       "family": null,
       "roundStructure": null,
       "duration": null,
@@ -4435,7 +5463,12 @@
         "section": "ideas",
         "index": 27
       },
-      "verification": "repository snapshot; other content not yet checked"
+      "verification": "repository snapshot; other content not yet checked",
+      "themeAssignment": "unreviewed",
+      "variantOf": null,
+      "aliasOf": null,
+      "classificationSource": "admin.html existing mappings",
+      "hostingCategory": null
     },
     {
       "id": "ideas-28",
@@ -4450,7 +5483,9 @@
       "status": null,
       "hosting": null,
       "engineNotes": "Bracket and results tracking.",
-      "gameThemes": null,
+      "gameThemes": [
+        "Showdown Saturday"
+      ],
       "family": null,
       "roundStructure": null,
       "duration": null,
@@ -4460,7 +5495,12 @@
         "section": "ideas",
         "index": 28
       },
-      "verification": "repository snapshot; other content not yet checked"
+      "verification": "repository snapshot; other content not yet checked",
+      "themeAssignment": "assigned",
+      "variantOf": null,
+      "aliasOf": null,
+      "classificationSource": "admin.html existing mappings",
+      "hostingCategory": null
     },
     {
       "id": "ideas-29",
@@ -4475,7 +5515,7 @@
       "status": null,
       "hosting": null,
       "engineNotes": "Hidden box selection.",
-      "gameThemes": null,
+      "gameThemes": [],
       "family": null,
       "roundStructure": null,
       "duration": null,
@@ -4485,7 +5525,12 @@
         "section": "ideas",
         "index": 29
       },
-      "verification": "repository snapshot; other content not yet checked"
+      "verification": "repository snapshot; other content not yet checked",
+      "themeAssignment": "unreviewed",
+      "variantOf": null,
+      "aliasOf": null,
+      "classificationSource": "admin.html existing mappings",
+      "hostingCategory": null
     },
     {
       "id": "ideas-30",
@@ -4500,7 +5545,9 @@
       "status": null,
       "hosting": null,
       "engineNotes": "Generate structured word layouts and separate answers; render as a screenshot.",
-      "gameThemes": null,
+      "gameThemes": [
+        "Teaser Tuesday"
+      ],
       "family": null,
       "roundStructure": null,
       "duration": null,
@@ -4510,7 +5557,12 @@
         "section": "ideas",
         "index": 30
       },
-      "verification": "repository snapshot; other content not yet checked"
+      "verification": "repository snapshot; other content not yet checked",
+      "themeAssignment": "assigned",
+      "variantOf": null,
+      "aliasOf": null,
+      "classificationSource": "admin.html existing mappings",
+      "hostingCategory": null
     },
     {
       "id": "ideas-31",
@@ -4525,7 +5577,7 @@
       "status": null,
       "hosting": null,
       "engineNotes": "Generate emoji sequences, category, answer and optional hint.",
-      "gameThemes": null,
+      "gameThemes": [],
       "family": null,
       "roundStructure": null,
       "duration": null,
@@ -4535,7 +5587,12 @@
         "section": "ideas",
         "index": 31
       },
-      "verification": "repository snapshot; other content not yet checked"
+      "verification": "repository snapshot; other content not yet checked",
+      "themeAssignment": "unreviewed",
+      "variantOf": null,
+      "aliasOf": null,
+      "classificationSource": "admin.html existing mappings",
+      "hostingCategory": null
     },
     {
       "id": "ideas-32",
@@ -4550,7 +5607,7 @@
       "status": null,
       "hosting": null,
       "engineNotes": "Generate number-initial puzzles with unambiguous answers.",
-      "gameThemes": null,
+      "gameThemes": [],
       "family": null,
       "roundStructure": null,
       "duration": null,
@@ -4560,7 +5617,12 @@
         "section": "ideas",
         "index": 32
       },
-      "verification": "repository snapshot; other content not yet checked"
+      "verification": "repository snapshot; other content not yet checked",
+      "themeAssignment": "unreviewed",
+      "variantOf": null,
+      "aliasOf": null,
+      "classificationSource": "admin.html existing mappings",
+      "hostingCategory": null
     },
     {
       "id": "ideas-33",
@@ -4575,7 +5637,9 @@
       "status": null,
       "hosting": null,
       "engineNotes": "Generate left word, right word, bridge and both completed compounds.",
-      "gameThemes": null,
+      "gameThemes": [
+        "Word Play Wednesday"
+      ],
       "family": null,
       "roundStructure": null,
       "duration": null,
@@ -4585,7 +5649,12 @@
         "section": "ideas",
         "index": 33
       },
-      "verification": "repository snapshot; other content not yet checked"
+      "verification": "repository snapshot; other content not yet checked",
+      "themeAssignment": "assigned",
+      "variantOf": null,
+      "aliasOf": null,
+      "classificationSource": "admin.html existing mappings",
+      "hostingCategory": null
     },
     {
       "id": "ideas-34",
@@ -4600,7 +5669,7 @@
       "status": null,
       "hosting": null,
       "engineNotes": "Generate sequence, missing value and explanation.",
-      "gameThemes": null,
+      "gameThemes": [],
       "family": null,
       "roundStructure": null,
       "duration": null,
@@ -4610,7 +5679,12 @@
         "section": "ideas",
         "index": 34
       },
-      "verification": "repository snapshot; other content not yet checked"
+      "verification": "repository snapshot; other content not yet checked",
+      "themeAssignment": "unreviewed",
+      "variantOf": null,
+      "aliasOf": null,
+      "classificationSource": "admin.html existing mappings",
+      "hostingCategory": null
     },
     {
       "id": "ideas-35",
@@ -4625,7 +5699,9 @@
       "status": null,
       "hosting": null,
       "engineNotes": "Generate source word, target length and valid answers; optional definition to constrain answer.",
-      "gameThemes": null,
+      "gameThemes": [
+        "Word Play Wednesday"
+      ],
       "family": null,
       "roundStructure": null,
       "duration": null,
@@ -4635,7 +5711,12 @@
         "section": "ideas",
         "index": 35
       },
-      "verification": "repository snapshot; other content not yet checked"
+      "verification": "repository snapshot; other content not yet checked",
+      "themeAssignment": "assigned",
+      "variantOf": null,
+      "aliasOf": null,
+      "classificationSource": "admin.html existing mappings",
+      "hostingCategory": null
     },
     {
       "id": "ideas-36",
@@ -4650,7 +5731,9 @@
       "status": null,
       "hosting": null,
       "engineNotes": "Generate consonant-only text, category and original answer; preserve spaces.",
-      "gameThemes": null,
+      "gameThemes": [
+        "Word Play Wednesday"
+      ],
       "family": null,
       "roundStructure": null,
       "duration": null,
@@ -4660,7 +5743,12 @@
         "section": "ideas",
         "index": 36
       },
-      "verification": "repository snapshot; other content not yet checked"
+      "verification": "repository snapshot; other content not yet checked",
+      "themeAssignment": "assigned",
+      "variantOf": null,
+      "aliasOf": null,
+      "classificationSource": "admin.html existing mappings",
+      "hostingCategory": null
     },
     {
       "id": "ideas-37",
@@ -4675,7 +5763,7 @@
       "status": null,
       "hosting": null,
       "engineNotes": "Generate expressions, difficulty and verified answer with explanation.",
-      "gameThemes": null,
+      "gameThemes": [],
       "family": null,
       "roundStructure": null,
       "duration": null,
@@ -4685,7 +5773,12 @@
         "section": "ideas",
         "index": 37
       },
-      "verification": "repository snapshot; other content not yet checked"
+      "verification": "repository snapshot; other content not yet checked",
+      "themeAssignment": "unreviewed",
+      "variantOf": null,
+      "aliasOf": null,
+      "classificationSource": "admin.html existing mappings",
+      "hostingCategory": null
     },
     {
       "id": "ideas-38",
@@ -4700,8 +5793,8 @@
       "status": null,
       "hosting": null,
       "engineNotes": "Shared adventure engine: choices, resources, hidden outcomes and branching paths.",
-      "gameThemes": null,
-      "family": null,
+      "gameThemes": [],
+      "family": "Adventure & Decision Games",
       "roundStructure": null,
       "duration": null,
       "participation": null,
@@ -4710,7 +5803,12 @@
         "section": "ideas",
         "index": 38
       },
-      "verification": "repository snapshot; other content not yet checked"
+      "verification": "repository snapshot; other content not yet checked",
+      "themeAssignment": "unreviewed",
+      "variantOf": null,
+      "aliasOf": null,
+      "classificationSource": "admin.html existing mappings",
+      "hostingCategory": null
     },
     {
       "id": "ideas-39",
@@ -4725,8 +5823,8 @@
       "status": null,
       "hosting": null,
       "engineNotes": "Shared adventure engine: choices, resources, hidden outcomes and branching paths.",
-      "gameThemes": null,
-      "family": null,
+      "gameThemes": [],
+      "family": "Adventure & Decision Games",
       "roundStructure": null,
       "duration": null,
       "participation": null,
@@ -4735,7 +5833,12 @@
         "section": "ideas",
         "index": 39
       },
-      "verification": "repository snapshot; other content not yet checked"
+      "verification": "repository snapshot; other content not yet checked",
+      "themeAssignment": "unreviewed",
+      "variantOf": null,
+      "aliasOf": null,
+      "classificationSource": "admin.html existing mappings",
+      "hostingCategory": null
     },
     {
       "id": "ideas-40",
@@ -4750,8 +5853,8 @@
       "status": null,
       "hosting": null,
       "engineNotes": "Shared adventure engine: choices, resources, hidden outcomes and branching paths.",
-      "gameThemes": null,
-      "family": null,
+      "gameThemes": [],
+      "family": "Adventure & Decision Games",
       "roundStructure": null,
       "duration": null,
       "participation": null,
@@ -4760,7 +5863,12 @@
         "section": "ideas",
         "index": 40
       },
-      "verification": "repository snapshot; other content not yet checked"
+      "verification": "repository snapshot; other content not yet checked",
+      "themeAssignment": "unreviewed",
+      "variantOf": null,
+      "aliasOf": null,
+      "classificationSource": "admin.html existing mappings",
+      "hostingCategory": null
     },
     {
       "id": "ideas-41",
@@ -4775,8 +5883,8 @@
       "status": null,
       "hosting": null,
       "engineNotes": "Shared adventure engine: choices, resources, hidden outcomes and branching paths.",
-      "gameThemes": null,
-      "family": null,
+      "gameThemes": [],
+      "family": "Adventure & Decision Games",
       "roundStructure": null,
       "duration": null,
       "participation": null,
@@ -4785,7 +5893,12 @@
         "section": "ideas",
         "index": 41
       },
-      "verification": "repository snapshot; other content not yet checked"
+      "verification": "repository snapshot; other content not yet checked",
+      "themeAssignment": "unreviewed",
+      "variantOf": null,
+      "aliasOf": null,
+      "classificationSource": "admin.html existing mappings",
+      "hostingCategory": null
     },
     {
       "id": "ideas-42",
@@ -4800,8 +5913,8 @@
       "status": null,
       "hosting": null,
       "engineNotes": "Shared adventure engine: choices, resources, hidden outcomes and branching paths.",
-      "gameThemes": null,
-      "family": null,
+      "gameThemes": [],
+      "family": "Adventure & Decision Games",
       "roundStructure": null,
       "duration": null,
       "participation": null,
@@ -4810,7 +5923,12 @@
         "section": "ideas",
         "index": 42
       },
-      "verification": "repository snapshot; other content not yet checked"
+      "verification": "repository snapshot; other content not yet checked",
+      "themeAssignment": "unreviewed",
+      "variantOf": null,
+      "aliasOf": null,
+      "classificationSource": "admin.html existing mappings",
+      "hostingCategory": null
     },
     {
       "id": "ideas-43",
@@ -4825,8 +5943,8 @@
       "status": null,
       "hosting": null,
       "engineNotes": "Shared adventure engine: choices, resources, hidden outcomes and branching paths.",
-      "gameThemes": null,
-      "family": null,
+      "gameThemes": [],
+      "family": "Adventure & Decision Games",
       "roundStructure": null,
       "duration": null,
       "participation": null,
@@ -4835,7 +5953,12 @@
         "section": "ideas",
         "index": 43
       },
-      "verification": "repository snapshot; other content not yet checked"
+      "verification": "repository snapshot; other content not yet checked",
+      "themeAssignment": "unreviewed",
+      "variantOf": null,
+      "aliasOf": null,
+      "classificationSource": "admin.html existing mappings",
+      "hostingCategory": null
     },
     {
       "id": "ideas-44",
@@ -4850,8 +5973,8 @@
       "status": null,
       "hosting": null,
       "engineNotes": "Shared adventure engine: choices, resources, hidden outcomes and branching paths.",
-      "gameThemes": null,
-      "family": null,
+      "gameThemes": [],
+      "family": "Adventure & Decision Games",
       "roundStructure": null,
       "duration": null,
       "participation": null,
@@ -4860,7 +5983,12 @@
         "section": "ideas",
         "index": 44
       },
-      "verification": "repository snapshot; other content not yet checked"
+      "verification": "repository snapshot; other content not yet checked",
+      "themeAssignment": "unreviewed",
+      "variantOf": null,
+      "aliasOf": null,
+      "classificationSource": "admin.html existing mappings",
+      "hostingCategory": null
     }
   ],
   "variantGroups": [
@@ -4870,7 +5998,7 @@
         "Closest Wins"
       ],
       "variants": [],
-      "note": "Explicit reuse in master catalogue."
+      "note": "Confirmed alias: both descriptions specify closest numerical estimate; idea explicitly reuses existing game."
     },
     {
       "canonical": "Filth or Innocent?",
@@ -4908,19 +6036,6 @@
       "note": "Allocation and virtual race differ; not exact duplicates."
     },
     {
-      "canonical": "Mystery Monday",
-      "aliases": [],
-      "variants": [
-        "Mystery Member",
-        "Celebrity Lock-In",
-        "Mystery Celebrity",
-        "Mystery Object",
-        "Mystery Location",
-        "Guess the Movie — Lock In or Pass"
-      ],
-      "note": "Shared reveal mechanics; distinct subjects and rules."
-    },
-    {
       "canonical": "Wrong ’Un Sunday",
       "aliases": [],
       "variants": [
@@ -4935,7 +6050,7 @@
       "variants": [
         "Murder Mystery"
       ],
-      "note": "Historical reference retained as heading."
+      "note": "Related historical member-character edition; preserve status and content."
     },
     {
       "canonical": "Square Reveal",
@@ -4943,7 +6058,15 @@
       "variants": [
         "Celebrity Guess by Squares"
       ],
-      "note": "Related editions; retain separate records."
+      "note": "General picture reveal and celebrity edition; retain both records."
+    },
+    {
+      "canonical": "Celebrity Lock-In",
+      "aliases": [],
+      "variants": [
+        "Guess the Movie — Lock In or Pass"
+      ],
+      "note": "Related lock-in mechanics; separate subject and rules."
     }
   ]
 }
