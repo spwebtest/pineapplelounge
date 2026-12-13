@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "asOf": "2026-12-13",
-  "note": "Null means unverified, not missing. Source records retained; candidate identities and variants require reconciliation. Idea rules are draft source text, not approved rules. Existing prompt generator references and static guides recovered; live catalogue rules remain unverified. Existing Admin Hub classifications copied; unmatched mappings remain unreviewed.",
+  "note": "Null means unverified, not missing. Source records retained; candidate identities and variants require reconciliation. Idea rules are draft source text, not approved rules. Existing prompt generator references and static guides recovered; live catalogue rules remain unverified. Existing Admin Hub classifications copied; unmatched mappings remain unreviewed. Round structure, duration and hosting options recovered from existing Admin Hub index; multiple values preserved. Participation evidence is not a verified classification.",
   "themes": [
     "Mystery Monday",
     "Mingle Monday",
@@ -50,8 +50,12 @@
         "Mystery Monday"
       ],
       "family": "Mystery & Reveal",
-      "roundStructure": null,
-      "duration": null,
+      "roundStructure": [
+        "Single Round"
+      ],
+      "duration": [
+        "☀️ All-Day Play — throughout the day"
+      ],
       "participation": null,
       "source": {
         "file": "master-games.js",
@@ -63,7 +67,11 @@
       "variantOf": null,
       "aliasOf": null,
       "classificationSource": "admin.html existing mappings",
-      "hostingCategory": "Low maintenance"
+      "hostingCategory": "Low maintenance",
+      "hostingOptions": [
+        "Low maintenance"
+      ],
+      "participationEvidence": null
     },
     {
       "id": "data-1",
@@ -82,8 +90,12 @@
         "Mystery Monday"
       ],
       "family": "Mystery & Reveal",
-      "roundStructure": null,
-      "duration": null,
+      "roundStructure": [
+        "Single Round"
+      ],
+      "duration": [
+        "☀️ All-Day Play — throughout the day"
+      ],
       "participation": null,
       "source": {
         "file": "master-games.js",
@@ -95,7 +107,11 @@
       "variantOf": null,
       "aliasOf": null,
       "classificationSource": "admin.html existing mappings",
-      "hostingCategory": "Low maintenance"
+      "hostingCategory": "Low maintenance",
+      "hostingOptions": [
+        "Low maintenance"
+      ],
+      "participationEvidence": null
     },
     {
       "id": "data-2",
@@ -120,7 +136,9 @@
       ],
       "family": null,
       "roundStructure": null,
-      "duration": null,
+      "duration": [
+        "☀️ All-Day Play — throughout the day"
+      ],
       "participation": null,
       "source": {
         "file": "master-games.js",
@@ -139,7 +157,11 @@
       "variantOf": null,
       "aliasOf": null,
       "classificationSource": "admin.html existing mappings",
-      "hostingCategory": "Self-running"
+      "hostingCategory": "Self-running",
+      "hostingOptions": [
+        "Self-running"
+      ],
+      "participationEvidence": null
     },
     {
       "id": "data-3",
@@ -158,8 +180,12 @@
         "Tunes Tuesday"
       ],
       "family": null,
-      "roundStructure": null,
-      "duration": null,
+      "roundStructure": [
+        "Multiple Rounds"
+      ],
+      "duration": [
+        "🟡 Extended Play — 15–30 mins"
+      ],
       "participation": null,
       "source": {
         "file": "master-games.js",
@@ -171,7 +197,11 @@
       "variantOf": null,
       "aliasOf": null,
       "classificationSource": "admin.html existing mappings",
-      "hostingCategory": "Low maintenance"
+      "hostingCategory": "Low maintenance",
+      "hostingOptions": [
+        "Low maintenance"
+      ],
+      "participationEvidence": null
     },
     {
       "id": "data-4",
@@ -190,8 +220,12 @@
         "Telly Tuesday"
       ],
       "family": null,
-      "roundStructure": null,
-      "duration": null,
+      "roundStructure": [
+        "Multiple Rounds"
+      ],
+      "duration": [
+        "🟡 Extended Play — 15–30 mins"
+      ],
       "participation": null,
       "source": {
         "file": "master-games.js",
@@ -203,7 +237,11 @@
       "variantOf": null,
       "aliasOf": null,
       "classificationSource": "admin.html existing mappings",
-      "hostingCategory": "Low maintenance"
+      "hostingCategory": "Low maintenance",
+      "hostingOptions": [
+        "Low maintenance"
+      ],
+      "participationEvidence": null
     },
     {
       "id": "data-5",
@@ -222,8 +260,12 @@
         "Teaser Tuesday"
       ],
       "family": null,
-      "roundStructure": null,
-      "duration": null,
+      "roundStructure": [
+        "Single Round"
+      ],
+      "duration": [
+        "⚡ Quick Play — 1–5 mins"
+      ],
       "participation": null,
       "source": {
         "file": "master-games.js",
@@ -235,7 +277,11 @@
       "variantOf": null,
       "aliasOf": null,
       "classificationSource": "admin.html existing mappings",
-      "hostingCategory": "Low maintenance"
+      "hostingCategory": "Low maintenance",
+      "hostingOptions": [
+        "Low maintenance"
+      ],
+      "participationEvidence": null
     },
     {
       "id": "data-6",
@@ -254,8 +300,12 @@
         "Tunes Tuesday"
       ],
       "family": null,
-      "roundStructure": null,
-      "duration": null,
+      "roundStructure": [
+        "Multiple Rounds"
+      ],
+      "duration": [
+        "🟢 Short Play — 5–15 mins"
+      ],
       "participation": null,
       "source": {
         "file": "master-games.js",
@@ -267,7 +317,11 @@
       "variantOf": null,
       "aliasOf": null,
       "classificationSource": "admin.html existing mappings",
-      "hostingCategory": "Low maintenance"
+      "hostingCategory": "Low maintenance",
+      "hostingOptions": [
+        "Low maintenance"
+      ],
+      "participationEvidence": null
     },
     {
       "id": "data-7",
@@ -286,8 +340,13 @@
         "Tunes Tuesday"
       ],
       "family": null,
-      "roundStructure": null,
-      "duration": null,
+      "roundStructure": [
+        "Multiple Rounds"
+      ],
+      "duration": [
+        "🟡 Extended Play — 15–30 mins",
+        "🔴 Live Specials — 30–60+ mins"
+      ],
       "participation": null,
       "source": {
         "file": "master-games.js",
@@ -299,7 +358,12 @@
       "variantOf": null,
       "aliasOf": null,
       "classificationSource": "admin.html existing mappings",
-      "hostingCategory": null
+      "hostingCategory": null,
+      "hostingOptions": [
+        "Low maintenance",
+        "Live hosted"
+      ],
+      "participationEvidence": null
     },
     {
       "id": "data-8",
@@ -318,8 +382,12 @@
         "Where’s Scotty Wednesday"
       ],
       "family": null,
-      "roundStructure": null,
-      "duration": null,
+      "roundStructure": [
+        "Single Round"
+      ],
+      "duration": [
+        "☀️ All-Day Play — throughout the day"
+      ],
       "participation": null,
       "source": {
         "file": "master-games.js",
@@ -331,7 +399,11 @@
       "variantOf": null,
       "aliasOf": null,
       "classificationSource": "admin.html existing mappings",
-      "hostingCategory": "Low maintenance"
+      "hostingCategory": "Low maintenance",
+      "hostingOptions": [
+        "Low maintenance"
+      ],
+      "participationEvidence": null
     },
     {
       "id": "data-9",
@@ -350,8 +422,12 @@
         "Where’s Scotty Wednesday"
       ],
       "family": null,
-      "roundStructure": null,
-      "duration": null,
+      "roundStructure": [
+        "Single Round"
+      ],
+      "duration": [
+        "🔴 Live Specials — 30–60+ mins"
+      ],
       "participation": null,
       "source": {
         "file": "master-games.js",
@@ -363,7 +439,11 @@
       "variantOf": null,
       "aliasOf": null,
       "classificationSource": "admin.html existing mappings",
-      "hostingCategory": "Live hosted"
+      "hostingCategory": "Live hosted",
+      "hostingOptions": [
+        "Live hosted"
+      ],
+      "participationEvidence": null
     },
     {
       "id": "data-10",
@@ -382,8 +462,12 @@
         "Where’s Scotty Wednesday"
       ],
       "family": null,
-      "roundStructure": null,
-      "duration": null,
+      "roundStructure": [
+        "Single Round"
+      ],
+      "duration": [
+        "☀️ All-Day Play — throughout the day"
+      ],
       "participation": null,
       "source": {
         "file": "master-games.js",
@@ -395,7 +479,11 @@
       "variantOf": null,
       "aliasOf": null,
       "classificationSource": "admin.html existing mappings",
-      "hostingCategory": "Low maintenance"
+      "hostingCategory": "Low maintenance",
+      "hostingOptions": [
+        "Low maintenance"
+      ],
+      "participationEvidence": null
     },
     {
       "id": "data-11",
@@ -414,8 +502,13 @@
         "Word Play Wednesday"
       ],
       "family": null,
-      "roundStructure": null,
-      "duration": null,
+      "roundStructure": [
+        "Single Round"
+      ],
+      "duration": [
+        "⚡ Quick Play — 1–5 mins",
+        "☀️ All-Day Play — throughout the day"
+      ],
       "participation": null,
       "source": {
         "file": "master-games.js",
@@ -427,7 +520,12 @@
       "variantOf": null,
       "aliasOf": null,
       "classificationSource": "admin.html existing mappings",
-      "hostingCategory": "Self-running"
+      "hostingCategory": "Self-running",
+      "hostingOptions": [
+        "Self-running",
+        "Low maintenance"
+      ],
+      "participationEvidence": null
     },
     {
       "id": "data-12",
@@ -451,8 +549,12 @@
         "Transform Thursday"
       ],
       "family": null,
-      "roundStructure": null,
-      "duration": null,
+      "roundStructure": [
+        "Single Round"
+      ],
+      "duration": [
+        "☀️ All-Day Play — throughout the day"
+      ],
       "participation": null,
       "source": {
         "file": "master-games.js",
@@ -471,7 +573,11 @@
       "variantOf": null,
       "aliasOf": null,
       "classificationSource": "admin.html existing mappings",
-      "hostingCategory": "Self-running"
+      "hostingCategory": "Self-running",
+      "hostingOptions": [
+        "Self-running"
+      ],
+      "participationEvidence": null
     },
     {
       "id": "data-13",
@@ -490,8 +596,12 @@
         "Temptation Thursday"
       ],
       "family": null,
-      "roundStructure": null,
-      "duration": null,
+      "roundStructure": [
+        "Single Round"
+      ],
+      "duration": [
+        "⚡ Quick Play — 1–5 mins"
+      ],
       "participation": null,
       "source": {
         "file": "master-games.js",
@@ -503,7 +613,11 @@
       "variantOf": null,
       "aliasOf": null,
       "classificationSource": "admin.html existing mappings",
-      "hostingCategory": "Low maintenance"
+      "hostingCategory": "Low maintenance",
+      "hostingOptions": [
+        "Low maintenance"
+      ],
+      "participationEvidence": null
     },
     {
       "id": "data-14",
@@ -527,8 +641,12 @@
         "Temptation Thursday"
       ],
       "family": null,
-      "roundStructure": null,
-      "duration": null,
+      "roundStructure": [
+        "Single Round"
+      ],
+      "duration": [
+        "☀️ All-Day Play — throughout the day"
+      ],
       "participation": null,
       "source": {
         "file": "master-games.js",
@@ -547,7 +665,11 @@
       "variantOf": null,
       "aliasOf": null,
       "classificationSource": "admin.html existing mappings",
-      "hostingCategory": "Self-running"
+      "hostingCategory": "Self-running",
+      "hostingOptions": [
+        "Self-running"
+      ],
+      "participationEvidence": null
     },
     {
       "id": "data-15",
@@ -566,8 +688,12 @@
         "Temptation Thursday"
       ],
       "family": null,
-      "roundStructure": null,
-      "duration": null,
+      "roundStructure": [
+        "Single Round"
+      ],
+      "duration": [
+        "⚡ Quick Play — 1–5 mins"
+      ],
       "participation": null,
       "source": {
         "file": "master-games.js",
@@ -579,7 +705,11 @@
       "variantOf": null,
       "aliasOf": null,
       "classificationSource": "admin.html existing mappings",
-      "hostingCategory": "Low maintenance"
+      "hostingCategory": "Low maintenance",
+      "hostingOptions": [
+        "Low maintenance"
+      ],
+      "participationEvidence": null
     },
     {
       "id": "data-16",
@@ -603,8 +733,12 @@
         "Thank GIF It’s Friday"
       ],
       "family": null,
-      "roundStructure": null,
-      "duration": null,
+      "roundStructure": [
+        "Single Round"
+      ],
+      "duration": [
+        "☀️ All-Day Play — throughout the day"
+      ],
       "participation": null,
       "source": {
         "file": "master-games.js",
@@ -623,7 +757,11 @@
       "variantOf": null,
       "aliasOf": null,
       "classificationSource": "admin.html existing mappings",
-      "hostingCategory": "Self-running"
+      "hostingCategory": "Self-running",
+      "hostingOptions": [
+        "Self-running"
+      ],
+      "participationEvidence": null
     },
     {
       "id": "data-17",
@@ -642,8 +780,13 @@
         "Finish Line Friday"
       ],
       "family": null,
-      "roundStructure": null,
-      "duration": null,
+      "roundStructure": [
+        "Single Round"
+      ],
+      "duration": [
+        "🟡 Extended Play — 15–30 mins",
+        "🔴 Live Specials — 30–60+ mins"
+      ],
       "participation": null,
       "source": {
         "file": "master-games.js",
@@ -655,7 +798,12 @@
       "variantOf": null,
       "aliasOf": null,
       "classificationSource": "admin.html existing mappings",
-      "hostingCategory": null
+      "hostingCategory": null,
+      "hostingOptions": [
+        "Low maintenance",
+        "Live hosted"
+      ],
+      "participationEvidence": null
     },
     {
       "id": "data-18",
@@ -674,8 +822,13 @@
         "Find the Lie Friday"
       ],
       "family": "Spot the Lie",
-      "roundStructure": null,
-      "duration": null,
+      "roundStructure": [
+        "Single Round",
+        "Multiple Rounds"
+      ],
+      "duration": [
+        "🟡 Extended Play — 15–30 mins"
+      ],
       "participation": null,
       "source": {
         "file": "master-games.js",
@@ -687,7 +840,11 @@
       "variantOf": null,
       "aliasOf": null,
       "classificationSource": "admin.html existing mappings",
-      "hostingCategory": "Low maintenance"
+      "hostingCategory": "Low maintenance",
+      "hostingOptions": [
+        "Low maintenance"
+      ],
+      "participationEvidence": null
     },
     {
       "id": "data-19",
@@ -711,8 +868,12 @@
         "Temptation Thursday"
       ],
       "family": null,
-      "roundStructure": null,
-      "duration": null,
+      "roundStructure": [
+        "Single Round"
+      ],
+      "duration": [
+        "☀️ All-Day Play — throughout the day"
+      ],
       "participation": null,
       "source": {
         "file": "master-games.js",
@@ -731,7 +892,11 @@
       "variantOf": null,
       "aliasOf": null,
       "classificationSource": "admin.html existing mappings",
-      "hostingCategory": "Self-running"
+      "hostingCategory": "Self-running",
+      "hostingOptions": [
+        "Self-running"
+      ],
+      "participationEvidence": null
     },
     {
       "id": "data-20",
@@ -755,8 +920,12 @@
         "Friday Frenzy"
       ],
       "family": null,
-      "roundStructure": null,
-      "duration": null,
+      "roundStructure": [
+        "Single Round"
+      ],
+      "duration": [
+        "☀️ All-Day Play — throughout the day"
+      ],
       "participation": null,
       "source": {
         "file": "master-games.js",
@@ -775,7 +944,11 @@
       "variantOf": null,
       "aliasOf": null,
       "classificationSource": "admin.html existing mappings",
-      "hostingCategory": "Self-running"
+      "hostingCategory": "Self-running",
+      "hostingOptions": [
+        "Self-running"
+      ],
+      "participationEvidence": null
     },
     {
       "id": "data-21",
@@ -794,8 +967,12 @@
         "Friday Frenzy"
       ],
       "family": "Group Challenges",
-      "roundStructure": null,
-      "duration": null,
+      "roundStructure": [
+        "Multiple Rounds"
+      ],
+      "duration": [
+        "☀️ All-Day Play — throughout the day"
+      ],
       "participation": null,
       "source": {
         "file": "master-games.js",
@@ -807,7 +984,11 @@
       "variantOf": null,
       "aliasOf": null,
       "classificationSource": "admin.html existing mappings",
-      "hostingCategory": "Low maintenance"
+      "hostingCategory": "Low maintenance",
+      "hostingOptions": [
+        "Low maintenance"
+      ],
+      "participationEvidence": null
     },
     {
       "id": "data-22",
@@ -826,8 +1007,14 @@
         "Showdown Saturday"
       ],
       "family": "Group Challenges",
-      "roundStructure": null,
-      "duration": null,
+      "roundStructure": [
+        "Multiple Rounds",
+        "Progressive"
+      ],
+      "duration": [
+        "🟡 Extended Play — 15–30 mins",
+        "☀️ All-Day Play — throughout the day"
+      ],
       "participation": null,
       "source": {
         "file": "master-games.js",
@@ -839,7 +1026,11 @@
       "variantOf": null,
       "aliasOf": null,
       "classificationSource": "admin.html existing mappings",
-      "hostingCategory": "Low maintenance"
+      "hostingCategory": "Low maintenance",
+      "hostingOptions": [
+        "Low maintenance"
+      ],
+      "participationEvidence": null
     },
     {
       "id": "data-23",
@@ -863,8 +1054,12 @@
         "Snap It Saturday"
       ],
       "family": null,
-      "roundStructure": null,
-      "duration": null,
+      "roundStructure": [
+        "Single Round"
+      ],
+      "duration": [
+        "☀️ All-Day Play — throughout the day"
+      ],
       "participation": null,
       "source": {
         "file": "master-games.js",
@@ -883,7 +1078,11 @@
       "variantOf": null,
       "aliasOf": null,
       "classificationSource": "admin.html existing mappings",
-      "hostingCategory": "Self-running"
+      "hostingCategory": "Self-running",
+      "hostingOptions": [
+        "Self-running"
+      ],
+      "participationEvidence": null
     },
     {
       "id": "data-24",
@@ -902,8 +1101,12 @@
         "Word Play Wednesday"
       ],
       "family": null,
-      "roundStructure": null,
-      "duration": null,
+      "roundStructure": [
+        "Single Round"
+      ],
+      "duration": [
+        "⚡ Quick Play — 1–5 mins"
+      ],
       "participation": null,
       "source": {
         "file": "master-games.js",
@@ -915,7 +1118,11 @@
       "variantOf": null,
       "aliasOf": null,
       "classificationSource": "admin.html existing mappings",
-      "hostingCategory": "Low maintenance"
+      "hostingCategory": "Low maintenance",
+      "hostingOptions": [
+        "Low maintenance"
+      ],
+      "participationEvidence": null
     },
     {
       "id": "data-25",
@@ -937,8 +1144,13 @@
       "engineNotes": null,
       "gameThemes": [],
       "family": null,
-      "roundStructure": null,
-      "duration": null,
+      "roundStructure": [
+        "Single Round"
+      ],
+      "duration": [
+        "🟢 Short Play — 5–15 mins",
+        "☀️ All-Day Play — throughout the day"
+      ],
       "participation": null,
       "source": {
         "file": "master-games.js",
@@ -957,7 +1169,11 @@
       "variantOf": null,
       "aliasOf": null,
       "classificationSource": "admin.html existing mappings",
-      "hostingCategory": "Self-running"
+      "hostingCategory": "Self-running",
+      "hostingOptions": [
+        "Self-running"
+      ],
+      "participationEvidence": null
     },
     {
       "id": "data-26",
@@ -976,8 +1192,12 @@
         "Showdown Saturday"
       ],
       "family": "Group Challenges",
-      "roundStructure": null,
-      "duration": null,
+      "roundStructure": [
+        "Progressive"
+      ],
+      "duration": [
+        "🔴 Live Specials — 30–60+ mins"
+      ],
       "participation": null,
       "source": {
         "file": "master-games.js",
@@ -989,7 +1209,11 @@
       "variantOf": null,
       "aliasOf": null,
       "classificationSource": "admin.html existing mappings",
-      "hostingCategory": "Live hosted"
+      "hostingCategory": "Live hosted",
+      "hostingOptions": [
+        "Live hosted"
+      ],
+      "participationEvidence": null
     },
     {
       "id": "data-27",
@@ -1013,8 +1237,12 @@
         "Snap It Saturday"
       ],
       "family": null,
-      "roundStructure": null,
-      "duration": null,
+      "roundStructure": [
+        "Multiple Rounds"
+      ],
+      "duration": [
+        "☀️ All-Day Play — throughout the day"
+      ],
       "participation": null,
       "source": {
         "file": "master-games.js",
@@ -1033,7 +1261,11 @@
       "variantOf": null,
       "aliasOf": null,
       "classificationSource": "admin.html existing mappings",
-      "hostingCategory": "Self-running"
+      "hostingCategory": "Self-running",
+      "hostingOptions": [
+        "Self-running"
+      ],
+      "participationEvidence": null
     },
     {
       "id": "data-28",
@@ -1051,7 +1283,9 @@
       "gameThemes": [],
       "family": "Random Selection",
       "roundStructure": null,
-      "duration": null,
+      "duration": [
+        "☀️ All-Day Play — throughout the day"
+      ],
       "participation": null,
       "source": {
         "file": "master-games.js",
@@ -1063,7 +1297,11 @@
       "variantOf": null,
       "aliasOf": null,
       "classificationSource": "admin.html existing mappings",
-      "hostingCategory": "Low maintenance"
+      "hostingCategory": "Low maintenance",
+      "hostingOptions": [
+        "Low maintenance"
+      ],
+      "participationEvidence": null
     },
     {
       "id": "data-29",
@@ -1080,8 +1318,12 @@
       "engineNotes": null,
       "gameThemes": [],
       "family": null,
-      "roundStructure": null,
-      "duration": null,
+      "roundStructure": [
+        "Multiple Rounds"
+      ],
+      "duration": [
+        "🔴 Live Specials — 30–60+ mins"
+      ],
       "participation": null,
       "source": {
         "file": "master-games.js",
@@ -1093,7 +1335,11 @@
       "variantOf": null,
       "aliasOf": null,
       "classificationSource": "admin.html existing mappings",
-      "hostingCategory": "Live hosted"
+      "hostingCategory": "Live hosted",
+      "hostingOptions": [
+        "Live hosted"
+      ],
+      "participationEvidence": null
     },
     {
       "id": "data-30",
@@ -1112,8 +1358,12 @@
         "Sunday Roast"
       ],
       "family": null,
-      "roundStructure": null,
-      "duration": null,
+      "roundStructure": [
+        "Single Round"
+      ],
+      "duration": [
+        "☀️ All-Day Play — throughout the day"
+      ],
       "participation": null,
       "source": {
         "file": "master-games.js",
@@ -1125,7 +1375,11 @@
       "variantOf": null,
       "aliasOf": null,
       "classificationSource": "admin.html existing mappings",
-      "hostingCategory": "Self-running"
+      "hostingCategory": "Self-running",
+      "hostingOptions": [
+        "Self-running"
+      ],
+      "participationEvidence": null
     },
     {
       "id": "data-31",
@@ -1145,7 +1399,9 @@
       ],
       "family": null,
       "roundStructure": null,
-      "duration": null,
+      "duration": [
+        "☀️ All-Day Play — throughout the day"
+      ],
       "participation": null,
       "source": {
         "file": "master-games.js",
@@ -1157,7 +1413,11 @@
       "variantOf": null,
       "aliasOf": null,
       "classificationSource": "admin.html existing mappings",
-      "hostingCategory": "Self-running"
+      "hostingCategory": "Self-running",
+      "hostingOptions": [
+        "Self-running"
+      ],
+      "participationEvidence": null
     },
     {
       "id": "data-32",
@@ -1181,8 +1441,12 @@
         "Sunday Roast"
       ],
       "family": "Creative Answers",
-      "roundStructure": null,
-      "duration": null,
+      "roundStructure": [
+        "Single Round"
+      ],
+      "duration": [
+        "☀️ All-Day Play — throughout the day"
+      ],
       "participation": null,
       "source": {
         "file": "master-games.js",
@@ -1201,7 +1465,11 @@
       "variantOf": null,
       "aliasOf": null,
       "classificationSource": "admin.html existing mappings",
-      "hostingCategory": "Self-running"
+      "hostingCategory": "Self-running",
+      "hostingOptions": [
+        "Self-running"
+      ],
+      "participationEvidence": null
     },
     {
       "id": "data-33",
@@ -1225,8 +1493,12 @@
         "Sunday Storytime"
       ],
       "family": null,
-      "roundStructure": null,
-      "duration": null,
+      "roundStructure": [
+        "Progressive"
+      ],
+      "duration": [
+        "☀️ All-Day Play — throughout the day"
+      ],
       "participation": null,
       "source": {
         "file": "master-games.js",
@@ -1245,7 +1517,11 @@
       "variantOf": null,
       "aliasOf": null,
       "classificationSource": "admin.html existing mappings",
-      "hostingCategory": "Self-running"
+      "hostingCategory": "Self-running",
+      "hostingOptions": [
+        "Self-running"
+      ],
+      "participationEvidence": null
     },
     {
       "id": "data-34",
@@ -1267,8 +1543,12 @@
       "engineNotes": null,
       "gameThemes": [],
       "family": null,
-      "roundStructure": null,
-      "duration": null,
+      "roundStructure": [
+        "Single Round"
+      ],
+      "duration": [
+        "☀️ All-Day Play — throughout the day"
+      ],
       "participation": null,
       "source": {
         "file": "master-games.js",
@@ -1287,7 +1567,11 @@
       "variantOf": null,
       "aliasOf": null,
       "classificationSource": "admin.html existing mappings",
-      "hostingCategory": "Self-running"
+      "hostingCategory": "Self-running",
+      "hostingOptions": [
+        "Self-running"
+      ],
+      "participationEvidence": null
     },
     {
       "id": "data-35",
@@ -1311,8 +1595,12 @@
         "Sunday Roast"
       ],
       "family": "Creative Answers",
-      "roundStructure": null,
-      "duration": null,
+      "roundStructure": [
+        "Single Round"
+      ],
+      "duration": [
+        "☀️ All-Day Play — throughout the day"
+      ],
       "participation": null,
       "source": {
         "file": "master-games.js",
@@ -1331,7 +1619,11 @@
       "variantOf": null,
       "aliasOf": null,
       "classificationSource": "admin.html existing mappings",
-      "hostingCategory": "Self-running"
+      "hostingCategory": "Self-running",
+      "hostingOptions": [
+        "Self-running"
+      ],
+      "participationEvidence": null
     },
     {
       "id": "data-36",
@@ -1348,8 +1640,12 @@
       "engineNotes": null,
       "gameThemes": [],
       "family": null,
-      "roundStructure": null,
-      "duration": null,
+      "roundStructure": [
+        "Single Round"
+      ],
+      "duration": [
+        "☀️ All-Day Play — throughout the day"
+      ],
       "participation": null,
       "source": {
         "file": "master-games.js",
@@ -1361,7 +1657,11 @@
       "variantOf": null,
       "aliasOf": null,
       "classificationSource": "admin.html existing mappings",
-      "hostingCategory": "Self-running"
+      "hostingCategory": "Self-running",
+      "hostingOptions": [
+        "Self-running"
+      ],
+      "participationEvidence": null
     },
     {
       "id": "data-37",
@@ -1380,8 +1680,12 @@
         "Sunday Spotlight"
       ],
       "family": null,
-      "roundStructure": null,
-      "duration": null,
+      "roundStructure": [
+        "Single Round"
+      ],
+      "duration": [
+        "☀️ All-Day Play — throughout the day"
+      ],
       "participation": null,
       "source": {
         "file": "master-games.js",
@@ -1393,7 +1697,11 @@
       "variantOf": null,
       "aliasOf": null,
       "classificationSource": "admin.html existing mappings",
-      "hostingCategory": "Low maintenance"
+      "hostingCategory": "Low maintenance",
+      "hostingOptions": [
+        "Low maintenance"
+      ],
+      "participationEvidence": null
     },
     {
       "id": "data-38",
@@ -1412,8 +1720,12 @@
         "Movie Monday"
       ],
       "family": null,
-      "roundStructure": null,
-      "duration": null,
+      "roundStructure": [
+        "Multiple Rounds"
+      ],
+      "duration": [
+        "🟡 Extended Play — 15–30 mins"
+      ],
       "participation": null,
       "source": {
         "file": "master-games.js",
@@ -1425,7 +1737,11 @@
       "variantOf": null,
       "aliasOf": null,
       "classificationSource": "admin.html existing mappings",
-      "hostingCategory": "Low maintenance"
+      "hostingCategory": "Low maintenance",
+      "hostingOptions": [
+        "Low maintenance"
+      ],
+      "participationEvidence": null
     },
     {
       "id": "data-39",
@@ -1444,8 +1760,12 @@
         "Musical Monday"
       ],
       "family": null,
-      "roundStructure": null,
-      "duration": null,
+      "roundStructure": [
+        "Multiple Rounds"
+      ],
+      "duration": [
+        "🟡 Extended Play — 15–30 mins"
+      ],
       "participation": null,
       "source": {
         "file": "master-games.js",
@@ -1457,7 +1777,11 @@
       "variantOf": null,
       "aliasOf": null,
       "classificationSource": "admin.html existing mappings",
-      "hostingCategory": "Low maintenance"
+      "hostingCategory": "Low maintenance",
+      "hostingOptions": [
+        "Low maintenance"
+      ],
+      "participationEvidence": null
     },
     {
       "id": "data-40",
@@ -1476,8 +1800,12 @@
         "What’s That Wednesday"
       ],
       "family": null,
-      "roundStructure": null,
-      "duration": null,
+      "roundStructure": [
+        "Single Round"
+      ],
+      "duration": [
+        "🟢 Short Play — 5–15 mins"
+      ],
       "participation": null,
       "source": {
         "file": "master-games.js",
@@ -1489,7 +1817,11 @@
       "variantOf": null,
       "aliasOf": null,
       "classificationSource": "admin.html existing mappings",
-      "hostingCategory": "Low maintenance"
+      "hostingCategory": "Low maintenance",
+      "hostingOptions": [
+        "Low maintenance"
+      ],
+      "participationEvidence": null
     },
     {
       "id": "data-41",
@@ -1508,8 +1840,12 @@
         "Throwback Thursday"
       ],
       "family": null,
-      "roundStructure": null,
-      "duration": null,
+      "roundStructure": [
+        "Multiple Rounds"
+      ],
+      "duration": [
+        "🟡 Extended Play — 15–30 mins"
+      ],
       "participation": null,
       "source": {
         "file": "master-games.js",
@@ -1521,7 +1857,11 @@
       "variantOf": null,
       "aliasOf": null,
       "classificationSource": "admin.html existing mappings",
-      "hostingCategory": "Low maintenance"
+      "hostingCategory": "Low maintenance",
+      "hostingOptions": [
+        "Low maintenance"
+      ],
+      "participationEvidence": null
     },
     {
       "id": "data-42",
@@ -1540,8 +1880,12 @@
         "Film Friday"
       ],
       "family": null,
-      "roundStructure": null,
-      "duration": null,
+      "roundStructure": [
+        "Multiple Rounds"
+      ],
+      "duration": [
+        "🟡 Extended Play — 15–30 mins"
+      ],
       "participation": null,
       "source": {
         "file": "master-games.js",
@@ -1553,7 +1897,11 @@
       "variantOf": null,
       "aliasOf": null,
       "classificationSource": "admin.html existing mappings",
-      "hostingCategory": "Low maintenance"
+      "hostingCategory": "Low maintenance",
+      "hostingOptions": [
+        "Low maintenance"
+      ],
+      "participationEvidence": null
     },
     {
       "id": "data-43",
@@ -1577,8 +1925,12 @@
         "Throwback Thursday"
       ],
       "family": null,
-      "roundStructure": null,
-      "duration": null,
+      "roundStructure": [
+        "Multiple Rounds"
+      ],
+      "duration": [
+        "🟡 Extended Play — 15–30 mins"
+      ],
       "participation": null,
       "source": {
         "file": "master-games.js",
@@ -1597,7 +1949,11 @@
       "variantOf": null,
       "aliasOf": null,
       "classificationSource": "admin.html existing mappings",
-      "hostingCategory": "Low maintenance"
+      "hostingCategory": "Low maintenance",
+      "hostingOptions": [
+        "Low maintenance"
+      ],
+      "participationEvidence": null
     },
     {
       "id": "data-44",
@@ -1616,8 +1972,12 @@
         "Soundtrack Saturday"
       ],
       "family": null,
-      "roundStructure": null,
-      "duration": null,
+      "roundStructure": [
+        "Multiple Rounds"
+      ],
+      "duration": [
+        "🟡 Extended Play — 15–30 mins"
+      ],
       "participation": null,
       "source": {
         "file": "master-games.js",
@@ -1629,7 +1989,11 @@
       "variantOf": null,
       "aliasOf": null,
       "classificationSource": "admin.html existing mappings",
-      "hostingCategory": "Low maintenance"
+      "hostingCategory": "Low maintenance",
+      "hostingOptions": [
+        "Low maintenance"
+      ],
+      "participationEvidence": null
     },
     {
       "id": "data-45",
@@ -1648,8 +2012,12 @@
         "Sitcom Saturday"
       ],
       "family": null,
-      "roundStructure": null,
-      "duration": null,
+      "roundStructure": [
+        "Multiple Rounds"
+      ],
+      "duration": [
+        "🟡 Extended Play — 15–30 mins"
+      ],
       "participation": null,
       "source": {
         "file": "master-games.js",
@@ -1661,7 +2029,11 @@
       "variantOf": null,
       "aliasOf": null,
       "classificationSource": "admin.html existing mappings",
-      "hostingCategory": "Low maintenance"
+      "hostingCategory": "Low maintenance",
+      "hostingOptions": [
+        "Low maintenance"
+      ],
+      "participationEvidence": null
     },
     {
       "id": "data-46",
@@ -1680,8 +2052,12 @@
         "Soapy Sunday"
       ],
       "family": null,
-      "roundStructure": null,
-      "duration": null,
+      "roundStructure": [
+        "Multiple Rounds"
+      ],
+      "duration": [
+        "🟡 Extended Play — 15–30 mins"
+      ],
       "participation": null,
       "source": {
         "file": "master-games.js",
@@ -1693,7 +2069,11 @@
       "variantOf": null,
       "aliasOf": null,
       "classificationSource": "admin.html existing mappings",
-      "hostingCategory": "Low maintenance"
+      "hostingCategory": "Low maintenance",
+      "hostingOptions": [
+        "Low maintenance"
+      ],
+      "participationEvidence": null
     },
     {
       "id": "data-47",
@@ -1712,8 +2092,12 @@
         "Screen Sunday"
       ],
       "family": null,
-      "roundStructure": null,
-      "duration": null,
+      "roundStructure": [
+        "Multiple Rounds"
+      ],
+      "duration": [
+        "🟡 Extended Play — 15–30 mins"
+      ],
       "participation": null,
       "source": {
         "file": "master-games.js",
@@ -1725,7 +2109,11 @@
       "variantOf": null,
       "aliasOf": null,
       "classificationSource": "admin.html existing mappings",
-      "hostingCategory": "Low maintenance"
+      "hostingCategory": "Low maintenance",
+      "hostingOptions": [
+        "Low maintenance"
+      ],
+      "participationEvidence": null
     },
     {
       "id": "data-48",
@@ -1744,8 +2132,12 @@
         "Soundtrack Sunday"
       ],
       "family": null,
-      "roundStructure": null,
-      "duration": null,
+      "roundStructure": [
+        "Multiple Rounds"
+      ],
+      "duration": [
+        "🟡 Extended Play — 15–30 mins"
+      ],
       "participation": null,
       "source": {
         "file": "master-games.js",
@@ -1757,7 +2149,11 @@
       "variantOf": null,
       "aliasOf": null,
       "classificationSource": "admin.html existing mappings",
-      "hostingCategory": "Low maintenance"
+      "hostingCategory": "Low maintenance",
+      "hostingOptions": [
+        "Low maintenance"
+      ],
+      "participationEvidence": null
     },
     {
       "id": "data-49",
@@ -1774,8 +2170,12 @@
       "engineNotes": null,
       "gameThemes": [],
       "family": "Estimation Games",
-      "roundStructure": null,
-      "duration": null,
+      "roundStructure": [
+        "Single Round"
+      ],
+      "duration": [
+        "⚡ Quick Play — 1–5 mins"
+      ],
       "participation": null,
       "source": {
         "file": "master-games.js",
@@ -1787,7 +2187,11 @@
       "variantOf": null,
       "aliasOf": null,
       "classificationSource": "admin.html existing mappings",
-      "hostingCategory": "Low maintenance"
+      "hostingCategory": "Low maintenance",
+      "hostingOptions": [
+        "Low maintenance"
+      ],
+      "participationEvidence": null
     },
     {
       "id": "data-50",
@@ -1811,8 +2215,12 @@
         "Temptation Thursday"
       ],
       "family": "Estimation Games",
-      "roundStructure": null,
-      "duration": null,
+      "roundStructure": [
+        "Single Round"
+      ],
+      "duration": [
+        "🟢 Short Play — 5–15 mins"
+      ],
       "participation": null,
       "source": {
         "file": "master-games.js",
@@ -1831,7 +2239,11 @@
       "variantOf": null,
       "aliasOf": null,
       "classificationSource": "admin.html existing mappings",
-      "hostingCategory": "Low maintenance"
+      "hostingCategory": "Low maintenance",
+      "hostingOptions": [
+        "Low maintenance"
+      ],
+      "participationEvidence": null
     },
     {
       "id": "data-51",
@@ -1855,8 +2267,12 @@
         "Temptation Thursday"
       ],
       "family": "True or False",
-      "roundStructure": null,
-      "duration": null,
+      "roundStructure": [
+        "Single Round"
+      ],
+      "duration": [
+        "⚡ Quick Play — 1–5 mins"
+      ],
       "participation": null,
       "source": {
         "file": "master-games.js",
@@ -1875,7 +2291,11 @@
       "variantOf": null,
       "aliasOf": null,
       "classificationSource": "admin.html existing mappings",
-      "hostingCategory": "Low maintenance"
+      "hostingCategory": "Low maintenance",
+      "hostingOptions": [
+        "Low maintenance"
+      ],
+      "participationEvidence": null
     },
     {
       "id": "data-52",
@@ -1894,8 +2314,12 @@
         "Teaser Tuesday"
       ],
       "family": "Connections",
-      "roundStructure": null,
-      "duration": null,
+      "roundStructure": [
+        "Single Round"
+      ],
+      "duration": [
+        "⚡ Quick Play — 1–5 mins"
+      ],
       "participation": null,
       "source": {
         "file": "master-games.js",
@@ -1907,7 +2331,11 @@
       "variantOf": null,
       "aliasOf": null,
       "classificationSource": "admin.html existing mappings",
-      "hostingCategory": "Low maintenance"
+      "hostingCategory": "Low maintenance",
+      "hostingOptions": [
+        "Low maintenance"
+      ],
+      "participationEvidence": null
     },
     {
       "id": "data-53",
@@ -1926,8 +2354,12 @@
         "What’s That Wednesday"
       ],
       "family": "Visual Detective",
-      "roundStructure": null,
-      "duration": null,
+      "roundStructure": [
+        "Single Round"
+      ],
+      "duration": [
+        "⚡ Quick Play — 1–5 mins"
+      ],
       "participation": null,
       "source": {
         "file": "master-games.js",
@@ -1939,7 +2371,11 @@
       "variantOf": null,
       "aliasOf": null,
       "classificationSource": "admin.html existing mappings",
-      "hostingCategory": "Low maintenance"
+      "hostingCategory": "Low maintenance",
+      "hostingOptions": [
+        "Low maintenance"
+      ],
+      "participationEvidence": null
     },
     {
       "id": "data-54",
@@ -1958,8 +2394,12 @@
         "Friday Frenzy"
       ],
       "family": null,
-      "roundStructure": null,
-      "duration": null,
+      "roundStructure": [
+        "Single Round"
+      ],
+      "duration": [
+        "⚡ Quick Play — 1–5 mins"
+      ],
       "participation": null,
       "source": {
         "file": "master-games.js",
@@ -1971,7 +2411,11 @@
       "variantOf": null,
       "aliasOf": null,
       "classificationSource": "admin.html existing mappings",
-      "hostingCategory": "Low maintenance"
+      "hostingCategory": "Low maintenance",
+      "hostingOptions": [
+        "Low maintenance"
+      ],
+      "participationEvidence": null
     },
     {
       "id": "data-55",
@@ -1990,8 +2434,12 @@
         "What’s That Wednesday"
       ],
       "family": null,
-      "roundStructure": null,
-      "duration": null,
+      "roundStructure": [
+        "Single Round"
+      ],
+      "duration": [
+        "⚡ Quick Play — 1–5 mins"
+      ],
       "participation": null,
       "source": {
         "file": "master-games.js",
@@ -2003,7 +2451,11 @@
       "variantOf": null,
       "aliasOf": null,
       "classificationSource": "admin.html existing mappings",
-      "hostingCategory": "Low maintenance"
+      "hostingCategory": "Low maintenance",
+      "hostingOptions": [
+        "Low maintenance"
+      ],
+      "participationEvidence": null
     },
     {
       "id": "data-56",
@@ -2020,8 +2472,12 @@
       "engineNotes": null,
       "gameThemes": [],
       "family": null,
-      "roundStructure": null,
-      "duration": null,
+      "roundStructure": [
+        "Single Round"
+      ],
+      "duration": [
+        "⚡ Quick Play — 1–5 mins"
+      ],
       "participation": null,
       "source": {
         "file": "master-games.js",
@@ -2033,7 +2489,11 @@
       "variantOf": null,
       "aliasOf": null,
       "classificationSource": "admin.html existing mappings",
-      "hostingCategory": "Low maintenance"
+      "hostingCategory": "Low maintenance",
+      "hostingOptions": [
+        "Low maintenance"
+      ],
+      "participationEvidence": null
     },
     {
       "id": "data-57",
@@ -2052,8 +2512,12 @@
         "Find the Lie Friday"
       ],
       "family": "True or False",
-      "roundStructure": null,
-      "duration": null,
+      "roundStructure": [
+        "Single Round"
+      ],
+      "duration": [
+        "⚡ Quick Play — 1–5 mins"
+      ],
       "participation": null,
       "source": {
         "file": "master-games.js",
@@ -2065,7 +2529,11 @@
       "variantOf": null,
       "aliasOf": null,
       "classificationSource": "admin.html existing mappings",
-      "hostingCategory": "Low maintenance"
+      "hostingCategory": "Low maintenance",
+      "hostingOptions": [
+        "Low maintenance"
+      ],
+      "participationEvidence": null
     },
     {
       "id": "data-58",
@@ -2085,7 +2553,9 @@
       ],
       "family": null,
       "roundStructure": null,
-      "duration": null,
+      "duration": [
+        "☀️ All-Day Play — throughout the day"
+      ],
       "participation": null,
       "source": {
         "file": "master-games.js",
@@ -2097,7 +2567,11 @@
       "variantOf": "Wrong ’Un Sunday",
       "aliasOf": null,
       "classificationSource": "admin.html existing mappings",
-      "hostingCategory": "Self-running"
+      "hostingCategory": "Self-running",
+      "hostingOptions": [
+        "Self-running"
+      ],
+      "participationEvidence": null
     },
     {
       "id": "data-59",
@@ -2117,7 +2591,9 @@
       ],
       "family": null,
       "roundStructure": null,
-      "duration": null,
+      "duration": [
+        "🟢 Short Play — 5–15 mins"
+      ],
       "participation": null,
       "source": {
         "file": "master-games.js",
@@ -2129,7 +2605,11 @@
       "variantOf": null,
       "aliasOf": null,
       "classificationSource": "admin.html existing mappings",
-      "hostingCategory": "Low maintenance"
+      "hostingCategory": "Low maintenance",
+      "hostingOptions": [
+        "Low maintenance"
+      ],
+      "participationEvidence": null
     },
     {
       "id": "data-60",
@@ -2148,8 +2628,12 @@
         "Word Play Wednesday"
       ],
       "family": "Word Games",
-      "roundStructure": null,
-      "duration": null,
+      "roundStructure": [
+        "Single Round"
+      ],
+      "duration": [
+        "⚡ Quick Play — 1–5 mins"
+      ],
       "participation": null,
       "source": {
         "file": "master-games.js",
@@ -2161,7 +2645,11 @@
       "variantOf": null,
       "aliasOf": null,
       "classificationSource": "admin.html existing mappings",
-      "hostingCategory": "Low maintenance"
+      "hostingCategory": "Low maintenance",
+      "hostingOptions": [
+        "Low maintenance"
+      ],
+      "participationEvidence": null
     },
     {
       "id": "data-61",
@@ -2178,8 +2666,12 @@
       "engineNotes": null,
       "gameThemes": [],
       "family": null,
-      "roundStructure": null,
-      "duration": null,
+      "roundStructure": [
+        "Single Round"
+      ],
+      "duration": [
+        "⚡ Quick Play — 1–5 mins"
+      ],
       "participation": null,
       "source": {
         "file": "master-games.js",
@@ -2191,7 +2683,11 @@
       "variantOf": null,
       "aliasOf": null,
       "classificationSource": "admin.html existing mappings",
-      "hostingCategory": "Low maintenance"
+      "hostingCategory": "Low maintenance",
+      "hostingOptions": [
+        "Low maintenance"
+      ],
+      "participationEvidence": null
     },
     {
       "id": "data-62",
@@ -2211,8 +2707,13 @@
         "Movie Monday"
       ],
       "family": null,
-      "roundStructure": null,
-      "duration": null,
+      "roundStructure": [
+        "Single Round"
+      ],
+      "duration": [
+        "🟢 Short Play — 5–15 mins",
+        "☀️ All-Day Play — throughout the day"
+      ],
       "participation": null,
       "source": {
         "file": "master-games.js",
@@ -2224,7 +2725,11 @@
       "variantOf": "Square Reveal",
       "aliasOf": null,
       "classificationSource": "admin.html existing mappings",
-      "hostingCategory": "Low maintenance"
+      "hostingCategory": "Low maintenance",
+      "hostingOptions": [
+        "Low maintenance"
+      ],
+      "participationEvidence": null
     },
     {
       "id": "data-63",
@@ -2241,8 +2746,12 @@
       "engineNotes": null,
       "gameThemes": [],
       "family": null,
-      "roundStructure": null,
-      "duration": null,
+      "roundStructure": [
+        "Progressive"
+      ],
+      "duration": [
+        "🔴 Live Specials — 30–60+ mins"
+      ],
       "participation": null,
       "source": {
         "file": "master-games.js",
@@ -2254,7 +2763,11 @@
       "variantOf": null,
       "aliasOf": null,
       "classificationSource": "admin.html existing mappings",
-      "hostingCategory": "Live hosted"
+      "hostingCategory": "Live hosted",
+      "hostingOptions": [
+        "Live hosted"
+      ],
+      "participationEvidence": null
     },
     {
       "id": "data-64",
@@ -2271,8 +2784,12 @@
       "engineNotes": null,
       "gameThemes": [],
       "family": null,
-      "roundStructure": null,
-      "duration": null,
+      "roundStructure": [
+        "Progressive"
+      ],
+      "duration": [
+        "🔴 Live Specials — 30–60+ mins"
+      ],
       "participation": null,
       "source": {
         "file": "master-games.js",
@@ -2284,7 +2801,11 @@
       "variantOf": null,
       "aliasOf": null,
       "classificationSource": "admin.html existing mappings",
-      "hostingCategory": "Live hosted"
+      "hostingCategory": "Live hosted",
+      "hostingOptions": [
+        "Live hosted"
+      ],
+      "participationEvidence": null
     },
     {
       "id": "data-65",
@@ -2301,8 +2822,12 @@
       "engineNotes": null,
       "gameThemes": [],
       "family": "Random Selection",
-      "roundStructure": null,
-      "duration": null,
+      "roundStructure": [
+        "Progressive"
+      ],
+      "duration": [
+        "🔴 Live Specials — 30–60+ mins"
+      ],
       "participation": null,
       "source": {
         "file": "master-games.js",
@@ -2314,7 +2839,11 @@
       "variantOf": null,
       "aliasOf": null,
       "classificationSource": "admin.html existing mappings",
-      "hostingCategory": "Live hosted"
+      "hostingCategory": "Live hosted",
+      "hostingOptions": [
+        "Live hosted"
+      ],
+      "participationEvidence": null
     },
     {
       "id": "data-66",
@@ -2331,8 +2860,12 @@
       "engineNotes": null,
       "gameThemes": [],
       "family": "Survey Games",
-      "roundStructure": null,
-      "duration": null,
+      "roundStructure": [
+        "Multiple Rounds"
+      ],
+      "duration": [
+        "🔴 Live Specials — 30–60+ mins"
+      ],
       "participation": null,
       "source": {
         "file": "master-games.js",
@@ -2344,7 +2877,11 @@
       "variantOf": null,
       "aliasOf": null,
       "classificationSource": "admin.html existing mappings",
-      "hostingCategory": "Live hosted"
+      "hostingCategory": "Live hosted",
+      "hostingOptions": [
+        "Live hosted"
+      ],
+      "participationEvidence": null
     },
     {
       "id": "data-67",
@@ -2361,8 +2898,13 @@
       "engineNotes": null,
       "gameThemes": [],
       "family": null,
-      "roundStructure": null,
-      "duration": null,
+      "roundStructure": [
+        "Single Round",
+        "Multiple Rounds"
+      ],
+      "duration": [
+        "🔴 Live Specials — 30–60+ mins"
+      ],
       "participation": null,
       "source": {
         "file": "master-games.js",
@@ -2374,7 +2916,11 @@
       "variantOf": null,
       "aliasOf": null,
       "classificationSource": "admin.html existing mappings",
-      "hostingCategory": "Live hosted"
+      "hostingCategory": "Live hosted",
+      "hostingOptions": [
+        "Live hosted"
+      ],
+      "participationEvidence": null
     },
     {
       "id": "data-68",
@@ -2391,8 +2937,12 @@
       "engineNotes": null,
       "gameThemes": [],
       "family": null,
-      "roundStructure": null,
-      "duration": null,
+      "roundStructure": [
+        "Progressive"
+      ],
+      "duration": [
+        "🔴 Live Specials — 30–60+ mins"
+      ],
       "participation": null,
       "source": {
         "file": "master-games.js",
@@ -2404,7 +2954,11 @@
       "variantOf": null,
       "aliasOf": null,
       "classificationSource": "admin.html existing mappings",
-      "hostingCategory": "Live hosted"
+      "hostingCategory": "Live hosted",
+      "hostingOptions": [
+        "Live hosted"
+      ],
+      "participationEvidence": null
     },
     {
       "id": "data-69",
@@ -2422,7 +2976,9 @@
       "gameThemes": [],
       "family": null,
       "roundStructure": null,
-      "duration": null,
+      "duration": [
+        "🔴 Live Specials — 30–60+ mins"
+      ],
       "participation": null,
       "source": {
         "file": "master-games.js",
@@ -2434,7 +2990,11 @@
       "variantOf": null,
       "aliasOf": null,
       "classificationSource": "admin.html existing mappings",
-      "hostingCategory": "Live hosted"
+      "hostingCategory": "Live hosted",
+      "hostingOptions": [
+        "Live hosted"
+      ],
+      "participationEvidence": null
     },
     {
       "id": "data-70",
@@ -2454,7 +3014,9 @@
       ],
       "family": "Compatibility Games",
       "roundStructure": null,
-      "duration": null,
+      "duration": [
+        "🔴 Live Specials — 30–60+ mins"
+      ],
       "participation": null,
       "source": {
         "file": "master-games.js",
@@ -2466,7 +3028,11 @@
       "variantOf": null,
       "aliasOf": null,
       "classificationSource": "admin.html existing mappings",
-      "hostingCategory": "Live hosted"
+      "hostingCategory": "Live hosted",
+      "hostingOptions": [
+        "Live hosted"
+      ],
+      "participationEvidence": "Couples compare answers."
     },
     {
       "id": "data-71",
@@ -2483,8 +3049,12 @@
       "engineNotes": null,
       "gameThemes": [],
       "family": null,
-      "roundStructure": null,
-      "duration": null,
+      "roundStructure": [
+        "Progressive"
+      ],
+      "duration": [
+        "🔴 Live Specials — 30–60+ mins"
+      ],
       "participation": null,
       "source": {
         "file": "master-games.js",
@@ -2496,7 +3066,11 @@
       "variantOf": null,
       "aliasOf": null,
       "classificationSource": "admin.html existing mappings",
-      "hostingCategory": "Live hosted"
+      "hostingCategory": "Live hosted",
+      "hostingOptions": [
+        "Live hosted"
+      ],
+      "participationEvidence": null
     },
     {
       "id": "data-72",
@@ -2513,8 +3087,12 @@
       "engineNotes": null,
       "gameThemes": [],
       "family": null,
-      "roundStructure": null,
-      "duration": null,
+      "roundStructure": [
+        "Progressive"
+      ],
+      "duration": [
+        "🔴 Live Specials — 30–60+ mins"
+      ],
       "participation": null,
       "source": {
         "file": "master-games.js",
@@ -2526,7 +3104,11 @@
       "variantOf": null,
       "aliasOf": null,
       "classificationSource": "admin.html existing mappings",
-      "hostingCategory": "Live hosted"
+      "hostingCategory": "Live hosted",
+      "hostingOptions": [
+        "Live hosted"
+      ],
+      "participationEvidence": null
     },
     {
       "id": "data-73",
@@ -2543,8 +3125,12 @@
       "engineNotes": null,
       "gameThemes": [],
       "family": null,
-      "roundStructure": null,
-      "duration": null,
+      "roundStructure": [
+        "Single Round"
+      ],
+      "duration": [
+        "🔴 Live Specials — 30–60+ mins"
+      ],
       "participation": null,
       "source": {
         "file": "master-games.js",
@@ -2556,7 +3142,11 @@
       "variantOf": "Saturday Sweepstake",
       "aliasOf": null,
       "classificationSource": "admin.html existing mappings",
-      "hostingCategory": "Live hosted"
+      "hostingCategory": "Live hosted",
+      "hostingOptions": [
+        "Live hosted"
+      ],
+      "participationEvidence": null
     },
     {
       "id": "data-74",
@@ -2574,7 +3164,9 @@
       "gameThemes": [],
       "family": null,
       "roundStructure": null,
-      "duration": null,
+      "duration": [
+        "🔴 Live Specials — 30–60+ mins"
+      ],
       "participation": null,
       "source": {
         "file": "master-games.js",
@@ -2586,7 +3178,11 @@
       "variantOf": null,
       "aliasOf": null,
       "classificationSource": "admin.html existing mappings",
-      "hostingCategory": "Live hosted"
+      "hostingCategory": "Live hosted",
+      "hostingOptions": [
+        "Live hosted"
+      ],
+      "participationEvidence": null
     },
     {
       "id": "data-75",
@@ -2606,8 +3202,13 @@
         "Friday Frenzy"
       ],
       "family": "Memory Games",
-      "roundStructure": null,
-      "duration": null,
+      "roundStructure": [
+        "Single Round",
+        "Multiple Rounds"
+      ],
+      "duration": [
+        "🟢 Short Play — 5–15 mins"
+      ],
       "participation": null,
       "source": {
         "file": "master-games.js",
@@ -2619,7 +3220,11 @@
       "variantOf": null,
       "aliasOf": null,
       "classificationSource": "admin.html existing mappings",
-      "hostingCategory": "Low maintenance"
+      "hostingCategory": "Low maintenance",
+      "hostingOptions": [
+        "Low maintenance"
+      ],
+      "participationEvidence": null
     },
     {
       "id": "data-76",
@@ -2639,8 +3244,13 @@
         "Friday Frenzy"
       ],
       "family": "Memory Games",
-      "roundStructure": null,
-      "duration": null,
+      "roundStructure": [
+        "Single Round",
+        "Multiple Rounds"
+      ],
+      "duration": [
+        "⚡ Quick Play — 1–5 mins"
+      ],
       "participation": null,
       "source": {
         "file": "master-games.js",
@@ -2652,7 +3262,11 @@
       "variantOf": null,
       "aliasOf": null,
       "classificationSource": "admin.html existing mappings",
-      "hostingCategory": "Low maintenance"
+      "hostingCategory": "Low maintenance",
+      "hostingOptions": [
+        "Low maintenance"
+      ],
+      "participationEvidence": null
     },
     {
       "id": "data-77",
@@ -2671,8 +3285,13 @@
         "Sunday Storytime"
       ],
       "family": "Memory Games",
-      "roundStructure": null,
-      "duration": null,
+      "roundStructure": [
+        "Progressive"
+      ],
+      "duration": [
+        "🟢 Short Play — 5–15 mins",
+        "☀️ All-Day Play — throughout the day"
+      ],
       "participation": null,
       "source": {
         "file": "master-games.js",
@@ -2684,7 +3303,11 @@
       "variantOf": null,
       "aliasOf": null,
       "classificationSource": "admin.html existing mappings",
-      "hostingCategory": "Self-running"
+      "hostingCategory": "Self-running",
+      "hostingOptions": [
+        "Self-running"
+      ],
+      "participationEvidence": null
     },
     {
       "id": "data-78",
@@ -2704,8 +3327,12 @@
         "Friday Frenzy"
       ],
       "family": null,
-      "roundStructure": null,
-      "duration": null,
+      "roundStructure": [
+        "Single Round"
+      ],
+      "duration": [
+        "🟢 Short Play — 5–15 mins"
+      ],
       "participation": null,
       "source": {
         "file": "master-games.js",
@@ -2717,7 +3344,11 @@
       "variantOf": null,
       "aliasOf": null,
       "classificationSource": "admin.html existing mappings",
-      "hostingCategory": "Low maintenance"
+      "hostingCategory": "Low maintenance",
+      "hostingOptions": [
+        "Low maintenance"
+      ],
+      "participationEvidence": null
     },
     {
       "id": "data-79",
@@ -2736,8 +3367,13 @@
         "Teaser Tuesday"
       ],
       "family": null,
-      "roundStructure": null,
-      "duration": null,
+      "roundStructure": [
+        "Single Round",
+        "Multiple Rounds"
+      ],
+      "duration": [
+        "🟢 Short Play — 5–15 mins"
+      ],
       "participation": null,
       "source": {
         "file": "master-games.js",
@@ -2749,7 +3385,11 @@
       "variantOf": null,
       "aliasOf": null,
       "classificationSource": "admin.html existing mappings",
-      "hostingCategory": "Low maintenance"
+      "hostingCategory": "Low maintenance",
+      "hostingOptions": [
+        "Low maintenance"
+      ],
+      "participationEvidence": null
     },
     {
       "id": "data-80",
@@ -2768,8 +3408,12 @@
         "Friday Frenzy"
       ],
       "family": null,
-      "roundStructure": null,
-      "duration": null,
+      "roundStructure": [
+        "Progressive"
+      ],
+      "duration": [
+        "☀️ All-Day Play — throughout the day"
+      ],
       "participation": null,
       "source": {
         "file": "master-games.js",
@@ -2781,7 +3425,11 @@
       "variantOf": null,
       "aliasOf": null,
       "classificationSource": "admin.html existing mappings",
-      "hostingCategory": "Self-running"
+      "hostingCategory": "Self-running",
+      "hostingOptions": [
+        "Self-running"
+      ],
+      "participationEvidence": null
     },
     {
       "id": "data-81",
@@ -2800,8 +3448,13 @@
         "What’s That Wednesday"
       ],
       "family": null,
-      "roundStructure": null,
-      "duration": null,
+      "roundStructure": [
+        "Single Round"
+      ],
+      "duration": [
+        "🟢 Short Play — 5–15 mins",
+        "☀️ All-Day Play — throughout the day"
+      ],
       "participation": null,
       "source": {
         "file": "master-games.js",
@@ -2813,7 +3466,11 @@
       "variantOf": null,
       "aliasOf": null,
       "classificationSource": "admin.html existing mappings",
-      "hostingCategory": "Self-running"
+      "hostingCategory": "Self-running",
+      "hostingOptions": [
+        "Self-running"
+      ],
+      "participationEvidence": null
     },
     {
       "id": "data-82",
@@ -2834,8 +3491,12 @@
         "Screen Sunday"
       ],
       "family": "Mystery & Reveal",
-      "roundStructure": null,
-      "duration": null,
+      "roundStructure": [
+        "Single Round"
+      ],
+      "duration": [
+        "☀️ All-Day Play — throughout the day"
+      ],
       "participation": null,
       "source": {
         "file": "master-games.js",
@@ -2847,7 +3508,11 @@
       "variantOf": "Celebrity Lock-In",
       "aliasOf": null,
       "classificationSource": "admin.html existing mappings",
-      "hostingCategory": "Low maintenance"
+      "hostingCategory": "Low maintenance",
+      "hostingOptions": [
+        "Low maintenance"
+      ],
+      "participationEvidence": null
     },
     {
       "id": "data-83",
@@ -2879,7 +3544,11 @@
       "variantOf": null,
       "aliasOf": null,
       "classificationSource": "admin.html existing mappings",
-      "hostingCategory": "Low maintenance"
+      "hostingCategory": "Low maintenance",
+      "hostingOptions": [
+        "Low maintenance"
+      ],
+      "participationEvidence": null
     },
     {
       "id": "data-84",
@@ -2911,7 +3580,11 @@
       "variantOf": null,
       "aliasOf": null,
       "classificationSource": "admin.html existing mappings",
-      "hostingCategory": "Low maintenance"
+      "hostingCategory": "Low maintenance",
+      "hostingOptions": [
+        "Low maintenance"
+      ],
+      "participationEvidence": null
     },
     {
       "id": "data-85",
@@ -2943,7 +3616,11 @@
       "variantOf": null,
       "aliasOf": null,
       "classificationSource": "admin.html existing mappings",
-      "hostingCategory": "Low maintenance"
+      "hostingCategory": "Low maintenance",
+      "hostingOptions": [
+        "Low maintenance"
+      ],
+      "participationEvidence": null
     },
     {
       "id": "data-86",
@@ -2975,7 +3652,11 @@
       "variantOf": null,
       "aliasOf": null,
       "classificationSource": "admin.html existing mappings",
-      "hostingCategory": "Low maintenance"
+      "hostingCategory": "Low maintenance",
+      "hostingOptions": [
+        "Low maintenance"
+      ],
+      "participationEvidence": null
     },
     {
       "id": "data-87",
@@ -3007,7 +3688,11 @@
       "variantOf": null,
       "aliasOf": null,
       "classificationSource": "admin.html existing mappings",
-      "hostingCategory": "Low maintenance"
+      "hostingCategory": "Low maintenance",
+      "hostingOptions": [
+        "Low maintenance"
+      ],
+      "participationEvidence": null
     },
     {
       "id": "data-88",
@@ -3041,7 +3726,9 @@
       "variantOf": null,
       "aliasOf": null,
       "classificationSource": "admin.html existing mappings",
-      "hostingCategory": null
+      "hostingCategory": null,
+      "hostingOptions": null,
+      "participationEvidence": null
     },
     {
       "id": "data-89",
@@ -3076,7 +3763,9 @@
       "variantOf": null,
       "aliasOf": null,
       "classificationSource": "admin.html existing mappings",
-      "hostingCategory": null
+      "hostingCategory": null,
+      "hostingOptions": null,
+      "participationEvidence": null
     },
     {
       "id": "data-90",
@@ -3108,7 +3797,9 @@
       "variantOf": null,
       "aliasOf": null,
       "classificationSource": "admin.html existing mappings",
-      "hostingCategory": null
+      "hostingCategory": null,
+      "hostingOptions": null,
+      "participationEvidence": null
     },
     {
       "id": "data-91",
@@ -3138,7 +3829,9 @@
       "variantOf": "Pineapple Murder Mystery",
       "aliasOf": null,
       "classificationSource": "admin.html existing mappings",
-      "hostingCategory": null
+      "hostingCategory": null,
+      "hostingOptions": null,
+      "participationEvidence": null
     },
     {
       "id": "data-92",
@@ -3170,7 +3863,9 @@
       "variantOf": "Wrong ’Un Sunday",
       "aliasOf": null,
       "classificationSource": "admin.html existing mappings",
-      "hostingCategory": null
+      "hostingCategory": null,
+      "hostingOptions": null,
+      "participationEvidence": null
     },
     {
       "id": "data-93",
@@ -3200,7 +3895,9 @@
       "variantOf": null,
       "aliasOf": null,
       "classificationSource": "admin.html existing mappings",
-      "hostingCategory": null
+      "hostingCategory": null,
+      "hostingOptions": null,
+      "participationEvidence": null
     },
     {
       "id": "data-94",
@@ -3230,7 +3927,9 @@
       "variantOf": null,
       "aliasOf": null,
       "classificationSource": "admin.html existing mappings",
-      "hostingCategory": null
+      "hostingCategory": null,
+      "hostingOptions": null,
+      "participationEvidence": null
     },
     {
       "id": "data-95",
@@ -3260,7 +3959,9 @@
       "variantOf": null,
       "aliasOf": null,
       "classificationSource": "admin.html existing mappings",
-      "hostingCategory": null
+      "hostingCategory": null,
+      "hostingOptions": null,
+      "participationEvidence": null
     },
     {
       "id": "data-96",
@@ -3290,7 +3991,9 @@
       "variantOf": null,
       "aliasOf": null,
       "classificationSource": "admin.html existing mappings",
-      "hostingCategory": null
+      "hostingCategory": null,
+      "hostingOptions": null,
+      "participationEvidence": null
     },
     {
       "id": "data-97",
@@ -3320,7 +4023,9 @@
       "variantOf": null,
       "aliasOf": null,
       "classificationSource": "admin.html existing mappings",
-      "hostingCategory": null
+      "hostingCategory": null,
+      "hostingOptions": null,
+      "participationEvidence": null
     },
     {
       "id": "data-98",
@@ -3352,7 +4057,9 @@
       "variantOf": null,
       "aliasOf": null,
       "classificationSource": "admin.html existing mappings",
-      "hostingCategory": null
+      "hostingCategory": null,
+      "hostingOptions": null,
+      "participationEvidence": null
     },
     {
       "id": "data-99",
@@ -3384,7 +4091,9 @@
       "variantOf": null,
       "aliasOf": null,
       "classificationSource": "admin.html existing mappings",
-      "hostingCategory": null
+      "hostingCategory": null,
+      "hostingOptions": null,
+      "participationEvidence": null
     },
     {
       "id": "data-100",
@@ -3416,7 +4125,9 @@
       "variantOf": null,
       "aliasOf": null,
       "classificationSource": "admin.html existing mappings",
-      "hostingCategory": null
+      "hostingCategory": null,
+      "hostingOptions": null,
+      "participationEvidence": null
     },
     {
       "id": "data-101",
@@ -3446,7 +4157,9 @@
       "variantOf": null,
       "aliasOf": null,
       "classificationSource": "admin.html existing mappings",
-      "hostingCategory": null
+      "hostingCategory": null,
+      "hostingOptions": null,
+      "participationEvidence": null
     },
     {
       "id": "data-102",
@@ -3476,7 +4189,9 @@
       "variantOf": null,
       "aliasOf": null,
       "classificationSource": "admin.html existing mappings",
-      "hostingCategory": null
+      "hostingCategory": null,
+      "hostingOptions": null,
+      "participationEvidence": null
     },
     {
       "id": "data-103",
@@ -3506,7 +4221,9 @@
       "variantOf": null,
       "aliasOf": null,
       "classificationSource": "admin.html existing mappings",
-      "hostingCategory": null
+      "hostingCategory": null,
+      "hostingOptions": null,
+      "participationEvidence": null
     },
     {
       "id": "data-104",
@@ -3536,7 +4253,9 @@
       "variantOf": null,
       "aliasOf": null,
       "classificationSource": "admin.html existing mappings",
-      "hostingCategory": null
+      "hostingCategory": null,
+      "hostingOptions": null,
+      "participationEvidence": null
     },
     {
       "id": "data-105",
@@ -3566,7 +4285,9 @@
       "variantOf": null,
       "aliasOf": null,
       "classificationSource": "admin.html existing mappings",
-      "hostingCategory": null
+      "hostingCategory": null,
+      "hostingOptions": null,
+      "participationEvidence": null
     },
     {
       "id": "data-106",
@@ -3596,7 +4317,9 @@
       "variantOf": null,
       "aliasOf": null,
       "classificationSource": "admin.html existing mappings",
-      "hostingCategory": null
+      "hostingCategory": null,
+      "hostingOptions": null,
+      "participationEvidence": null
     },
     {
       "id": "data-107",
@@ -3626,7 +4349,9 @@
       "variantOf": null,
       "aliasOf": null,
       "classificationSource": "admin.html existing mappings",
-      "hostingCategory": null
+      "hostingCategory": null,
+      "hostingOptions": null,
+      "participationEvidence": null
     },
     {
       "id": "data-108",
@@ -3656,7 +4381,9 @@
       "variantOf": null,
       "aliasOf": null,
       "classificationSource": "admin.html existing mappings",
-      "hostingCategory": null
+      "hostingCategory": null,
+      "hostingOptions": null,
+      "participationEvidence": null
     },
     {
       "id": "data-109",
@@ -3686,7 +4413,9 @@
       "variantOf": null,
       "aliasOf": null,
       "classificationSource": "admin.html existing mappings",
-      "hostingCategory": null
+      "hostingCategory": null,
+      "hostingOptions": null,
+      "participationEvidence": null
     },
     {
       "id": "data-110",
@@ -3716,7 +4445,9 @@
       "variantOf": null,
       "aliasOf": null,
       "classificationSource": "admin.html existing mappings",
-      "hostingCategory": null
+      "hostingCategory": null,
+      "hostingOptions": null,
+      "participationEvidence": null
     },
     {
       "id": "data-111",
@@ -3746,7 +4477,9 @@
       "variantOf": null,
       "aliasOf": null,
       "classificationSource": "admin.html existing mappings",
-      "hostingCategory": null
+      "hostingCategory": null,
+      "hostingOptions": null,
+      "participationEvidence": null
     },
     {
       "id": "data-112",
@@ -3776,7 +4509,9 @@
       "variantOf": null,
       "aliasOf": null,
       "classificationSource": "admin.html existing mappings",
-      "hostingCategory": null
+      "hostingCategory": null,
+      "hostingOptions": null,
+      "participationEvidence": null
     },
     {
       "id": "data-113",
@@ -3806,7 +4541,9 @@
       "variantOf": null,
       "aliasOf": null,
       "classificationSource": "admin.html existing mappings",
-      "hostingCategory": null
+      "hostingCategory": null,
+      "hostingOptions": null,
+      "participationEvidence": null
     },
     {
       "id": "data-114",
@@ -3836,7 +4573,9 @@
       "variantOf": null,
       "aliasOf": null,
       "classificationSource": "admin.html existing mappings",
-      "hostingCategory": null
+      "hostingCategory": null,
+      "hostingOptions": null,
+      "participationEvidence": null
     },
     {
       "id": "data-115",
@@ -3866,7 +4605,9 @@
       "variantOf": null,
       "aliasOf": null,
       "classificationSource": "admin.html existing mappings",
-      "hostingCategory": null
+      "hostingCategory": null,
+      "hostingOptions": null,
+      "participationEvidence": null
     },
     {
       "id": "data-116",
@@ -3896,7 +4637,9 @@
       "variantOf": null,
       "aliasOf": null,
       "classificationSource": "admin.html existing mappings",
-      "hostingCategory": null
+      "hostingCategory": null,
+      "hostingOptions": null,
+      "participationEvidence": null
     },
     {
       "id": "data-117",
@@ -3928,7 +4671,9 @@
       "variantOf": "Filth or Innocent?",
       "aliasOf": null,
       "classificationSource": "admin.html existing mappings",
-      "hostingCategory": null
+      "hostingCategory": null,
+      "hostingOptions": null,
+      "participationEvidence": null
     },
     {
       "id": "data-118",
@@ -3972,7 +4717,9 @@
       "variantOf": "One Word",
       "aliasOf": null,
       "classificationSource": "admin.html existing mappings",
-      "hostingCategory": null
+      "hostingCategory": null,
+      "hostingOptions": null,
+      "participationEvidence": null
     },
     {
       "id": "data-119",
@@ -4002,7 +4749,9 @@
       "variantOf": "Pineapple Fortunes",
       "aliasOf": null,
       "classificationSource": "admin.html existing mappings",
-      "hostingCategory": null
+      "hostingCategory": null,
+      "hostingOptions": null,
+      "participationEvidence": null
     },
     {
       "id": "data-120",
@@ -4032,7 +4781,9 @@
       "variantOf": null,
       "aliasOf": null,
       "classificationSource": "admin.html existing mappings",
-      "hostingCategory": null
+      "hostingCategory": null,
+      "hostingOptions": null,
+      "participationEvidence": null
     },
     {
       "id": "data-121",
@@ -4064,7 +4815,9 @@
       "variantOf": null,
       "aliasOf": null,
       "classificationSource": "admin.html existing mappings",
-      "hostingCategory": null
+      "hostingCategory": null,
+      "hostingOptions": null,
+      "participationEvidence": null
     },
     {
       "id": "data-122",
@@ -4094,7 +4847,9 @@
       "variantOf": null,
       "aliasOf": null,
       "classificationSource": "admin.html existing mappings",
-      "hostingCategory": null
+      "hostingCategory": null,
+      "hostingOptions": null,
+      "participationEvidence": null
     },
     {
       "id": "data-123",
@@ -4124,7 +4879,9 @@
       "variantOf": null,
       "aliasOf": null,
       "classificationSource": "admin.html existing mappings",
-      "hostingCategory": null
+      "hostingCategory": null,
+      "hostingOptions": null,
+      "participationEvidence": null
     },
     {
       "id": "data-124",
@@ -4154,7 +4911,9 @@
       "variantOf": "Saturday Sweepstake",
       "aliasOf": null,
       "classificationSource": "admin.html existing mappings",
-      "hostingCategory": null
+      "hostingCategory": null,
+      "hostingOptions": null,
+      "participationEvidence": null
     },
     {
       "id": "data-125",
@@ -4184,7 +4943,9 @@
       "variantOf": null,
       "aliasOf": null,
       "classificationSource": "admin.html existing mappings",
-      "hostingCategory": null
+      "hostingCategory": null,
+      "hostingOptions": null,
+      "participationEvidence": null
     },
     {
       "id": "data-126",
@@ -4214,7 +4975,9 @@
       "variantOf": "Pineapple Fortunes",
       "aliasOf": null,
       "classificationSource": "admin.html existing mappings",
-      "hostingCategory": null
+      "hostingCategory": null,
+      "hostingOptions": null,
+      "participationEvidence": null
     },
     {
       "id": "data-127",
@@ -4244,7 +5007,9 @@
       "variantOf": null,
       "aliasOf": null,
       "classificationSource": "admin.html existing mappings",
-      "hostingCategory": null
+      "hostingCategory": null,
+      "hostingOptions": null,
+      "participationEvidence": null
     },
     {
       "id": "data-128",
@@ -4276,7 +5041,9 @@
       "variantOf": null,
       "aliasOf": null,
       "classificationSource": "admin.html existing mappings",
-      "hostingCategory": null
+      "hostingCategory": null,
+      "hostingOptions": null,
+      "participationEvidence": null
     },
     {
       "id": "data-129",
@@ -4306,7 +5073,9 @@
       "variantOf": null,
       "aliasOf": null,
       "classificationSource": "admin.html existing mappings",
-      "hostingCategory": null
+      "hostingCategory": null,
+      "hostingOptions": null,
+      "participationEvidence": null
     },
     {
       "id": "data-130",
@@ -4336,7 +5105,9 @@
       "variantOf": "Pineapple Fortunes",
       "aliasOf": null,
       "classificationSource": "admin.html existing mappings",
-      "hostingCategory": null
+      "hostingCategory": null,
+      "hostingOptions": null,
+      "participationEvidence": null
     },
     {
       "id": "data-131",
@@ -4366,7 +5137,9 @@
       "variantOf": null,
       "aliasOf": null,
       "classificationSource": "admin.html existing mappings",
-      "hostingCategory": null
+      "hostingCategory": null,
+      "hostingOptions": null,
+      "participationEvidence": null
     },
     {
       "id": "data-132",
@@ -4398,7 +5171,9 @@
       "variantOf": null,
       "aliasOf": null,
       "classificationSource": "admin.html existing mappings",
-      "hostingCategory": null
+      "hostingCategory": null,
+      "hostingOptions": null,
+      "participationEvidence": null
     },
     {
       "id": "data-133",
@@ -4428,7 +5203,9 @@
       "variantOf": null,
       "aliasOf": null,
       "classificationSource": "admin.html existing mappings",
-      "hostingCategory": null
+      "hostingCategory": null,
+      "hostingOptions": null,
+      "participationEvidence": null
     },
     {
       "id": "data-134",
@@ -4458,7 +5235,9 @@
       "variantOf": null,
       "aliasOf": null,
       "classificationSource": "admin.html existing mappings",
-      "hostingCategory": null
+      "hostingCategory": null,
+      "hostingOptions": null,
+      "participationEvidence": null
     },
     {
       "id": "data-135",
@@ -4475,7 +5254,9 @@
       "engineNotes": null,
       "gameThemes": [],
       "family": "Adventure & Decision Games",
-      "roundStructure": null,
+      "roundStructure": [
+        "Progressive"
+      ],
       "duration": null,
       "participation": null,
       "source": {
@@ -4488,7 +5269,11 @@
       "variantOf": null,
       "aliasOf": null,
       "classificationSource": "admin.html existing mappings",
-      "hostingCategory": "Live hosted"
+      "hostingCategory": "Live hosted",
+      "hostingOptions": [
+        "Live hosted"
+      ],
+      "participationEvidence": null
     },
     {
       "id": "data-136",
@@ -4507,8 +5292,12 @@
         "Word Play Wednesday"
       ],
       "family": "Word Games",
-      "roundStructure": null,
-      "duration": null,
+      "roundStructure": [
+        "Single Round"
+      ],
+      "duration": [
+        "⚡ Quick Play — 1–5 mins"
+      ],
       "participation": null,
       "source": {
         "file": "master-games.js",
@@ -4520,7 +5309,11 @@
       "variantOf": null,
       "aliasOf": null,
       "classificationSource": "admin.html existing mappings",
-      "hostingCategory": null
+      "hostingCategory": null,
+      "hostingOptions": [
+        "Low maintenance"
+      ],
+      "participationEvidence": null
     },
     {
       "id": "data-137",
@@ -4539,8 +5332,12 @@
         "Word Play Wednesday"
       ],
       "family": "Word Games",
-      "roundStructure": null,
-      "duration": null,
+      "roundStructure": [
+        "Single Round"
+      ],
+      "duration": [
+        "⚡ Quick Play — 1–5 mins"
+      ],
       "participation": null,
       "source": {
         "file": "master-games.js",
@@ -4552,7 +5349,11 @@
       "variantOf": null,
       "aliasOf": null,
       "classificationSource": "admin.html existing mappings",
-      "hostingCategory": null
+      "hostingCategory": null,
+      "hostingOptions": [
+        "Low maintenance"
+      ],
+      "participationEvidence": null
     },
     {
       "id": "data-138",
@@ -4571,8 +5372,13 @@
         "Word Play Wednesday"
       ],
       "family": "Word Games",
-      "roundStructure": null,
-      "duration": null,
+      "roundStructure": [
+        "Single Round",
+        "Multiple Rounds"
+      ],
+      "duration": [
+        "⚡ Quick Play — 1–5 mins"
+      ],
       "participation": null,
       "source": {
         "file": "master-games.js",
@@ -4584,7 +5390,11 @@
       "variantOf": null,
       "aliasOf": null,
       "classificationSource": "admin.html existing mappings",
-      "hostingCategory": null
+      "hostingCategory": null,
+      "hostingOptions": [
+        "Low maintenance"
+      ],
+      "participationEvidence": null
     },
     {
       "id": "data-139",
@@ -4603,8 +5413,13 @@
         "Word Play Wednesday"
       ],
       "family": "Word Games",
-      "roundStructure": null,
-      "duration": null,
+      "roundStructure": [
+        "Single Round",
+        "Multiple Rounds"
+      ],
+      "duration": [
+        "⚡ Quick Play — 1–5 mins"
+      ],
       "participation": null,
       "source": {
         "file": "master-games.js",
@@ -4616,7 +5431,11 @@
       "variantOf": null,
       "aliasOf": null,
       "classificationSource": "admin.html existing mappings",
-      "hostingCategory": null
+      "hostingCategory": null,
+      "hostingOptions": [
+        "Low maintenance"
+      ],
+      "participationEvidence": null
     },
     {
       "id": "ideas-0",
@@ -4646,7 +5465,9 @@
       "variantOf": null,
       "aliasOf": null,
       "classificationSource": "admin.html existing mappings",
-      "hostingCategory": null
+      "hostingCategory": null,
+      "hostingOptions": null,
+      "participationEvidence": null
     },
     {
       "id": "ideas-1",
@@ -4676,7 +5497,9 @@
       "variantOf": null,
       "aliasOf": null,
       "classificationSource": "admin.html existing mappings",
-      "hostingCategory": null
+      "hostingCategory": null,
+      "hostingOptions": null,
+      "participationEvidence": null
     },
     {
       "id": "ideas-2",
@@ -4708,7 +5531,9 @@
       "variantOf": null,
       "aliasOf": null,
       "classificationSource": "admin.html existing mappings",
-      "hostingCategory": null
+      "hostingCategory": null,
+      "hostingOptions": null,
+      "participationEvidence": null
     },
     {
       "id": "ideas-3",
@@ -4738,7 +5563,9 @@
       "variantOf": null,
       "aliasOf": null,
       "classificationSource": "admin.html existing mappings",
-      "hostingCategory": null
+      "hostingCategory": null,
+      "hostingOptions": null,
+      "participationEvidence": null
     },
     {
       "id": "ideas-4",
@@ -4770,7 +5597,9 @@
       "variantOf": null,
       "aliasOf": null,
       "classificationSource": "admin.html existing mappings",
-      "hostingCategory": null
+      "hostingCategory": null,
+      "hostingOptions": null,
+      "participationEvidence": null
     },
     {
       "id": "ideas-5",
@@ -4800,7 +5629,9 @@
       "variantOf": null,
       "aliasOf": "The Closest Wins",
       "classificationSource": "admin.html existing mappings",
-      "hostingCategory": null
+      "hostingCategory": null,
+      "hostingOptions": null,
+      "participationEvidence": null
     },
     {
       "id": "ideas-6",
@@ -4830,7 +5661,9 @@
       "variantOf": null,
       "aliasOf": null,
       "classificationSource": "admin.html existing mappings",
-      "hostingCategory": null
+      "hostingCategory": null,
+      "hostingOptions": null,
+      "participationEvidence": null
     },
     {
       "id": "ideas-7",
@@ -4860,7 +5693,9 @@
       "variantOf": null,
       "aliasOf": null,
       "classificationSource": "admin.html existing mappings",
-      "hostingCategory": null
+      "hostingCategory": null,
+      "hostingOptions": null,
+      "participationEvidence": null
     },
     {
       "id": "ideas-8",
@@ -4892,7 +5727,9 @@
       "variantOf": null,
       "aliasOf": null,
       "classificationSource": "admin.html existing mappings",
-      "hostingCategory": null
+      "hostingCategory": null,
+      "hostingOptions": null,
+      "participationEvidence": null
     },
     {
       "id": "ideas-9",
@@ -4924,7 +5761,9 @@
       "variantOf": null,
       "aliasOf": null,
       "classificationSource": "admin.html existing mappings",
-      "hostingCategory": null
+      "hostingCategory": null,
+      "hostingOptions": null,
+      "participationEvidence": null
     },
     {
       "id": "ideas-10",
@@ -4956,7 +5795,9 @@
       "variantOf": null,
       "aliasOf": null,
       "classificationSource": "admin.html existing mappings",
-      "hostingCategory": null
+      "hostingCategory": null,
+      "hostingOptions": null,
+      "participationEvidence": null
     },
     {
       "id": "ideas-11",
@@ -4986,7 +5827,9 @@
       "variantOf": null,
       "aliasOf": null,
       "classificationSource": "admin.html existing mappings",
-      "hostingCategory": null
+      "hostingCategory": null,
+      "hostingOptions": null,
+      "participationEvidence": null
     },
     {
       "id": "ideas-12",
@@ -5016,7 +5859,9 @@
       "variantOf": null,
       "aliasOf": null,
       "classificationSource": "admin.html existing mappings",
-      "hostingCategory": null
+      "hostingCategory": null,
+      "hostingOptions": null,
+      "participationEvidence": null
     },
     {
       "id": "ideas-13",
@@ -5046,7 +5891,9 @@
       "variantOf": null,
       "aliasOf": null,
       "classificationSource": "admin.html existing mappings",
-      "hostingCategory": null
+      "hostingCategory": null,
+      "hostingOptions": null,
+      "participationEvidence": null
     },
     {
       "id": "ideas-14",
@@ -5076,7 +5923,9 @@
       "variantOf": null,
       "aliasOf": null,
       "classificationSource": "admin.html existing mappings",
-      "hostingCategory": null
+      "hostingCategory": null,
+      "hostingOptions": null,
+      "participationEvidence": null
     },
     {
       "id": "ideas-15",
@@ -5106,7 +5955,9 @@
       "variantOf": null,
       "aliasOf": null,
       "classificationSource": "admin.html existing mappings",
-      "hostingCategory": null
+      "hostingCategory": null,
+      "hostingOptions": null,
+      "participationEvidence": null
     },
     {
       "id": "ideas-16",
@@ -5136,7 +5987,9 @@
       "variantOf": null,
       "aliasOf": null,
       "classificationSource": "admin.html existing mappings",
-      "hostingCategory": null
+      "hostingCategory": null,
+      "hostingOptions": null,
+      "participationEvidence": "Teams solve challenges to unlock a vault."
     },
     {
       "id": "ideas-17",
@@ -5166,7 +6019,9 @@
       "variantOf": null,
       "aliasOf": null,
       "classificationSource": "admin.html existing mappings",
-      "hostingCategory": null
+      "hostingCategory": null,
+      "hostingOptions": null,
+      "participationEvidence": null
     },
     {
       "id": "ideas-18",
@@ -5196,7 +6051,9 @@
       "variantOf": null,
       "aliasOf": null,
       "classificationSource": "admin.html existing mappings",
-      "hostingCategory": null
+      "hostingCategory": null,
+      "hostingOptions": null,
+      "participationEvidence": null
     },
     {
       "id": "ideas-19",
@@ -5226,7 +6083,9 @@
       "variantOf": null,
       "aliasOf": null,
       "classificationSource": "admin.html existing mappings",
-      "hostingCategory": null
+      "hostingCategory": null,
+      "hostingOptions": null,
+      "participationEvidence": null
     },
     {
       "id": "ideas-20",
@@ -5256,7 +6115,9 @@
       "variantOf": null,
       "aliasOf": null,
       "classificationSource": "admin.html existing mappings",
-      "hostingCategory": null
+      "hostingCategory": null,
+      "hostingOptions": null,
+      "participationEvidence": null
     },
     {
       "id": "ideas-21",
@@ -5286,7 +6147,9 @@
       "variantOf": null,
       "aliasOf": null,
       "classificationSource": "admin.html existing mappings",
-      "hostingCategory": null
+      "hostingCategory": null,
+      "hostingOptions": null,
+      "participationEvidence": null
     },
     {
       "id": "ideas-22",
@@ -5316,7 +6179,9 @@
       "variantOf": null,
       "aliasOf": null,
       "classificationSource": "admin.html existing mappings",
-      "hostingCategory": null
+      "hostingCategory": null,
+      "hostingOptions": null,
+      "participationEvidence": null
     },
     {
       "id": "ideas-23",
@@ -5346,7 +6211,9 @@
       "variantOf": null,
       "aliasOf": null,
       "classificationSource": "admin.html existing mappings",
-      "hostingCategory": null
+      "hostingCategory": null,
+      "hostingOptions": null,
+      "participationEvidence": null
     },
     {
       "id": "ideas-24",
@@ -5376,7 +6243,9 @@
       "variantOf": null,
       "aliasOf": null,
       "classificationSource": "admin.html existing mappings",
-      "hostingCategory": null
+      "hostingCategory": null,
+      "hostingOptions": null,
+      "participationEvidence": null
     },
     {
       "id": "ideas-25",
@@ -5408,7 +6277,9 @@
       "variantOf": null,
       "aliasOf": null,
       "classificationSource": "admin.html existing mappings",
-      "hostingCategory": null
+      "hostingCategory": null,
+      "hostingOptions": null,
+      "participationEvidence": null
     },
     {
       "id": "ideas-26",
@@ -5438,7 +6309,9 @@
       "variantOf": null,
       "aliasOf": null,
       "classificationSource": "admin.html existing mappings",
-      "hostingCategory": null
+      "hostingCategory": null,
+      "hostingOptions": null,
+      "participationEvidence": null
     },
     {
       "id": "ideas-27",
@@ -5468,7 +6341,9 @@
       "variantOf": null,
       "aliasOf": null,
       "classificationSource": "admin.html existing mappings",
-      "hostingCategory": null
+      "hostingCategory": null,
+      "hostingOptions": null,
+      "participationEvidence": null
     },
     {
       "id": "ideas-28",
@@ -5500,7 +6375,9 @@
       "variantOf": null,
       "aliasOf": null,
       "classificationSource": "admin.html existing mappings",
-      "hostingCategory": null
+      "hostingCategory": null,
+      "hostingOptions": null,
+      "participationEvidence": null
     },
     {
       "id": "ideas-29",
@@ -5530,7 +6407,9 @@
       "variantOf": null,
       "aliasOf": null,
       "classificationSource": "admin.html existing mappings",
-      "hostingCategory": null
+      "hostingCategory": null,
+      "hostingOptions": null,
+      "participationEvidence": null
     },
     {
       "id": "ideas-30",
@@ -5562,7 +6441,9 @@
       "variantOf": null,
       "aliasOf": null,
       "classificationSource": "admin.html existing mappings",
-      "hostingCategory": null
+      "hostingCategory": null,
+      "hostingOptions": null,
+      "participationEvidence": null
     },
     {
       "id": "ideas-31",
@@ -5592,7 +6473,9 @@
       "variantOf": null,
       "aliasOf": null,
       "classificationSource": "admin.html existing mappings",
-      "hostingCategory": null
+      "hostingCategory": null,
+      "hostingOptions": null,
+      "participationEvidence": null
     },
     {
       "id": "ideas-32",
@@ -5622,7 +6505,9 @@
       "variantOf": null,
       "aliasOf": null,
       "classificationSource": "admin.html existing mappings",
-      "hostingCategory": null
+      "hostingCategory": null,
+      "hostingOptions": null,
+      "participationEvidence": null
     },
     {
       "id": "ideas-33",
@@ -5654,7 +6539,9 @@
       "variantOf": null,
       "aliasOf": null,
       "classificationSource": "admin.html existing mappings",
-      "hostingCategory": null
+      "hostingCategory": null,
+      "hostingOptions": null,
+      "participationEvidence": null
     },
     {
       "id": "ideas-34",
@@ -5684,7 +6571,9 @@
       "variantOf": null,
       "aliasOf": null,
       "classificationSource": "admin.html existing mappings",
-      "hostingCategory": null
+      "hostingCategory": null,
+      "hostingOptions": null,
+      "participationEvidence": null
     },
     {
       "id": "ideas-35",
@@ -5716,7 +6605,9 @@
       "variantOf": null,
       "aliasOf": null,
       "classificationSource": "admin.html existing mappings",
-      "hostingCategory": null
+      "hostingCategory": null,
+      "hostingOptions": null,
+      "participationEvidence": null
     },
     {
       "id": "ideas-36",
@@ -5748,7 +6639,9 @@
       "variantOf": null,
       "aliasOf": null,
       "classificationSource": "admin.html existing mappings",
-      "hostingCategory": null
+      "hostingCategory": null,
+      "hostingOptions": null,
+      "participationEvidence": null
     },
     {
       "id": "ideas-37",
@@ -5778,7 +6671,9 @@
       "variantOf": null,
       "aliasOf": null,
       "classificationSource": "admin.html existing mappings",
-      "hostingCategory": null
+      "hostingCategory": null,
+      "hostingOptions": null,
+      "participationEvidence": null
     },
     {
       "id": "ideas-38",
@@ -5808,7 +6703,9 @@
       "variantOf": null,
       "aliasOf": null,
       "classificationSource": "admin.html existing mappings",
-      "hostingCategory": null
+      "hostingCategory": null,
+      "hostingOptions": null,
+      "participationEvidence": null
     },
     {
       "id": "ideas-39",
@@ -5838,7 +6735,9 @@
       "variantOf": null,
       "aliasOf": null,
       "classificationSource": "admin.html existing mappings",
-      "hostingCategory": null
+      "hostingCategory": null,
+      "hostingOptions": null,
+      "participationEvidence": null
     },
     {
       "id": "ideas-40",
@@ -5868,7 +6767,9 @@
       "variantOf": null,
       "aliasOf": null,
       "classificationSource": "admin.html existing mappings",
-      "hostingCategory": null
+      "hostingCategory": null,
+      "hostingOptions": null,
+      "participationEvidence": null
     },
     {
       "id": "ideas-41",
@@ -5898,7 +6799,9 @@
       "variantOf": null,
       "aliasOf": null,
       "classificationSource": "admin.html existing mappings",
-      "hostingCategory": null
+      "hostingCategory": null,
+      "hostingOptions": null,
+      "participationEvidence": null
     },
     {
       "id": "ideas-42",
@@ -5928,7 +6831,9 @@
       "variantOf": null,
       "aliasOf": null,
       "classificationSource": "admin.html existing mappings",
-      "hostingCategory": null
+      "hostingCategory": null,
+      "hostingOptions": null,
+      "participationEvidence": null
     },
     {
       "id": "ideas-43",
@@ -5958,7 +6863,9 @@
       "variantOf": null,
       "aliasOf": null,
       "classificationSource": "admin.html existing mappings",
-      "hostingCategory": null
+      "hostingCategory": null,
+      "hostingOptions": null,
+      "participationEvidence": null
     },
     {
       "id": "ideas-44",
@@ -5988,7 +6895,9 @@
       "variantOf": null,
       "aliasOf": null,
       "classificationSource": "admin.html existing mappings",
-      "hostingCategory": null
+      "hostingCategory": null,
+      "hostingOptions": null,
+      "participationEvidence": null
     }
   ],
   "variantGroups": [
