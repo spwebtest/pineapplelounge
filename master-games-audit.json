@@ -3668,7 +3668,7 @@
       },
       "demoImages": null,
       "demoVideo": null,
-      "status": "Website prototype — testing",
+      "status": "Ready",
       "hosting": "🔴 Live",
       "engineNotes": null,
       "gameThemes": [],
@@ -3690,9 +3690,9 @@
       "variantOf": null,
       "aliasOf": null,
       "classificationSource": "admin.html existing mappings",
-      "hostingCategory": "Live hosted",
+      "hostingCategory": "Live",
       "hostingOptions": [
-        "Live hosted"
+        "Live"
       ],
       "participationEvidence": null,
       "mediaReference": {
@@ -3927,7 +3927,7 @@
       },
       "demoImages": null,
       "demoVideo": null,
-      "status": "Established / tested",
+      "status": "Ready",
       "hosting": "🔴 Live",
       "engineNotes": null,
       "gameThemes": [],
@@ -3950,9 +3950,9 @@
       "variantOf": null,
       "aliasOf": null,
       "classificationSource": "admin.html existing mappings",
-      "hostingCategory": "Live hosted",
+      "hostingCategory": "Live",
       "hostingOptions": [
-        "Live hosted"
+        "Live"
       ],
       "participationEvidence": null,
       "mediaReference": {
@@ -4081,7 +4081,7 @@
       },
       "demoImages": null,
       "demoVideo": null,
-      "status": "Established / tested",
+      "status": "Ready",
       "hosting": "🔴 Live",
       "engineNotes": null,
       "gameThemes": [],
@@ -4101,9 +4101,9 @@
       "variantOf": null,
       "aliasOf": null,
       "classificationSource": "admin.html existing mappings",
-      "hostingCategory": "Live hosted",
+      "hostingCategory": "Live",
       "hostingOptions": [
-        "Live hosted"
+        "Live"
       ],
       "participationEvidence": null,
       "rulesState": "New draft — awaiting approval",
@@ -4145,7 +4145,7 @@
       },
       "demoImages": null,
       "demoVideo": null,
-      "status": "Established / tested",
+      "status": "Ready",
       "hosting": "🔴 Live",
       "engineNotes": null,
       "gameThemes": [
@@ -4167,9 +4167,9 @@
       "variantOf": null,
       "aliasOf": null,
       "classificationSource": "admin.html existing mappings",
-      "hostingCategory": "Live hosted",
+      "hostingCategory": "Live",
       "hostingOptions": [
-        "Live hosted"
+        "Live"
       ],
       "participationEvidence": "Couples compare answers.",
       "rulesState": "New draft — awaiting approval",
@@ -4200,7 +4200,7 @@
       "artwork": null,
       "demoImages": null,
       "demoVideo": null,
-      "status": "Established / tested",
+      "status": "Ready",
       "hosting": "🔴 Live",
       "engineNotes": null,
       "gameThemes": [],
@@ -4222,9 +4222,9 @@
       "variantOf": null,
       "aliasOf": null,
       "classificationSource": "admin.html existing mappings",
-      "hostingCategory": "Live hosted",
+      "hostingCategory": "Live",
       "hostingOptions": [
-        "Live hosted"
+        "Live"
       ],
       "participationEvidence": null,
       "rulesState": "New draft — awaiting approval",
@@ -4317,7 +4317,7 @@
       "artwork": null,
       "demoImages": null,
       "demoVideo": null,
-      "status": "Existing — status unconfirmed",
+      "status": "Ready",
       "hosting": "🔴 Live",
       "engineNotes": null,
       "gameThemes": [],
@@ -4339,9 +4339,9 @@
       "variantOf": "Saturday Sweepstake",
       "aliasOf": null,
       "classificationSource": "admin.html existing mappings",
-      "hostingCategory": "Live hosted",
+      "hostingCategory": "Live",
       "hostingOptions": [
-        "Live hosted"
+        "Live"
       ],
       "participationEvidence": null,
       "mediaReference": {
