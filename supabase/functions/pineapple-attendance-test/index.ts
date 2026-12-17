@@ -26,11 +26,26 @@ Deno.serve(async req=>{
  if(new Set(answers.map(a=>a.toLowerCase())).size!==answers.length)return reply({error:"Duplicate answers"},400);
  question="[TEST] "+q.question.trim();multiple=q.multiple_answers;anonymous=q.anonymous;
  }
+ const dbHeaders={apikey:key,Authorization:"Bearer "+key,"Content-Type":"application/json",Prefer:"return=representation"};
+ let fingerprint="";
+ if(b.action==="send_attendance"){
+ const bytes=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(JSON.stringify([b.topic,question,answers,multiple,anonymous])));
+ fingerprint=Array.from(new Uint8Array(bytes),x=>x.toString(16).padStart(2,"0")).join("");
+ const reservation=await fetch(url+"/rest/v1/attendance_test_deliveries",{method:"POST",headers:dbHeaders,body:JSON.stringify({fingerprint,topic:b.topic,status:"sending"})});
+ if(!reservation.ok){
+ const old=await fetch(url+"/rest/v1/attendance_test_deliveries?fingerprint=eq."+fingerprint,{headers:dbHeaders});
+ const rows=old.ok?await old.json():[];
+ if(rows[0]?.status==="sent")return reply({status:"sent",duplicate:true,destination:"test",topic:topics[b.topic],message_id:rows[0].message_id});
+ return reply({status:"uncertain",error:"Existing or unavailable delivery reservation; check Telegram before retrying"},409);
+ }
+ }
+ async function record(status:string,message_id:number|null=null){if(!fingerprint)return;const r=await fetch(url+"/rest/v1/attendance_test_deliveries?fingerprint=eq."+fingerprint,{method:"PATCH",headers:dbHeaders,body:JSON.stringify({status,message_id,updated_at:new Date().toISOString()})});if(!r.ok)throw Error("Delivery history not confirmed")}
  const options=answers.map(text=>({text}));
  const r=await fetch("https://api.telegram.org/bot"+token+"/sendPoll",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({chat_id:chat,message_thread_id:topics[b.topic],question,options,type:"regular",is_anonymous:anonymous,allows_multiple_answers:multiple}),signal:AbortSignal.timeout(15000)});
  const d=await r.json();
- if(!d.ok||!d.result?.message_id)return reply({status:r.status>=500?"uncertain":"failed",error:"Telegram did not confirm delivery; check topic before retrying"},502);
+ if(!d.ok||!d.result?.message_id){await record(r.status>=500?"uncertain":"failed");return reply({status:r.status>=500?"uncertain":"failed",error:"Telegram did not confirm delivery; check topic before retrying"},502);}
  if(String(d.result.chat?.id)!==chat||Number(d.result.message_thread_id)!==topics[b.topic])return reply({status:"uncertain",error:"Destination confirmation mismatch; check test group"},502);
+ await record("sent",d.result.message_id);
  return reply({status:"sent",destination:"test",topic:topics[b.topic],message_id:d.result.message_id,poll_id:d.result.poll?.id});
  }catch{return reply({status:"uncertain",error:"Request not confirmed; check test topic before retrying"},500)}
 });
