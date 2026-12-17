@@ -23,7 +23,7 @@ return reply({error:"Invalid action"},400);
 }
 const size=Number(req.headers.get("content-length")||0);if(size>12000000)return reply({error:"Pack too large"},413);
 const f=await req.formData(),topic=f.get("topic"),announcement=f.get("announcement"),files=f.getAll("images");
-if(f.get("environment")!=="test"||f.get("approved")!=="true"||typeof topic!=="string"||!Object.hasOwn(topics,topic)||typeof announcement!=="string"||!announcement.trim()||announcement.length>4000||files.length<1||files.length>2)return reply({error:"Invalid approved test pack"},400);
+if(f.get("environment")!=="test"||f.get("approved")!=="true"||typeof topic!=="string"||!Object.hasOwn(topics,topic)||typeof announcement!=="string"||!announcement.trim()||announcement.length>4000||files.length<1||files.length>6)return reply({error:"Invalid approved test pack"},400);
 const hashes:string[]=[];const hex=async (b:BufferSource)=>Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",b)),x=>x.toString(16).padStart(2,"0")).join("");
 for(const file of files){if(!(file instanceof File)||file.type!=="image/png"||file.size<24||file.size>5000000)return reply({error:"PNG required (max 5 MB each)"},400);const bytes=new Uint8Array(await file.arrayBuffer());if(![137,80,78,71,13,10,26,10].every((v,i)=>bytes[i]===v))return reply({error:"Invalid PNG"},400);const v=new DataView(bytes.buffer),w=v.getUint32(16),h=v.getUint32(20);if(!w||!h||w+h>10000||Math.max(w/h,h/w)>20)return reply({error:"Invalid image dimensions"},400);hashes.push(await hex(bytes))}
 const fp=await hex(new TextEncoder().encode(JSON.stringify([topic,announcement.trim(),hashes])));
