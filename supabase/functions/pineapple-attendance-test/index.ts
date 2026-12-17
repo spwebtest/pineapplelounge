@@ -15,6 +15,12 @@ Deno.serve(async req=>{
  if(!auth.ok)return reply({error:"Sign in required"},401);
  if((await auth.json()).id!==owner)return reply({error:"Forbidden"},403);
  const b=await req.json();
+ if(b.action==="history"&&b.environment==="test"){
+ const r=await fetch(url+"/rest/v1/attendance_test_deliveries?select=topic,status,message_id,created_at,updated_at&order=created_at.desc&limit=100",{headers:{apikey:key,Authorization:"Bearer "+key}});
+ if(!r.ok)return reply({error:"Could not load delivery history"},502);
+ return reply({status:"ok",deliveries:(await r.json()).map((x:any)=>({...x,thread_id:topics[x.topic]}))});
+ }
+
  if(b.environment!=="test"||typeof b.topic!=="string"||!Object.hasOwn(topics,b.topic))return reply({error:"Approved test topic required"},400);
  if(b.action==="check")return reply({status:"configured",destination:"test",topic:topics[b.topic]});
  if(!["send_test","send_attendance"].includes(b.action))return reply({error:"Invalid action"},400);
