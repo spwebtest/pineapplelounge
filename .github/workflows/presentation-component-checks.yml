@@ -24,6 +24,11 @@ on:
       - 'tests/test-private-guess-intake.mjs'
       - 'tests/test-quiz-scoring.mjs'
       - 'tests/test-component-preview.mjs'
+      - 'tests/test-quiz-presets.mjs'
+      - 'game-results-board.js'
+      - 'game-results-preview.html'
+      - 'tests/test-results-board.cjs'
+      - 'tests/test-results-preview.py'
       - '.github/workflows/presentation-component-checks.yml'
   workflow_dispatch:
 permissions:
@@ -35,7 +40,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: node --check game-show-media.js && node --check game-media-storage.js && node --check game-component-assignments.js
-      - run: node tests/test-show-media.cjs && node tests/test-component-assignments.cjs && node tests/test-secret-guess.mjs && node tests/test-quiz-session.mjs && node tests/test-private-guess-intake.mjs && node tests/test-component-catalogue.cjs && node tests/test-quiz-scoring.mjs && node tests/test-component-preview.mjs
+      - run: node tests/test-show-media.cjs && node tests/test-component-assignments.cjs && node tests/test-secret-guess.mjs && node tests/test-quiz-session.mjs && node tests/test-private-guess-intake.mjs && node tests/test-component-catalogue.cjs && node tests/test-quiz-scoring.mjs && node tests/test-component-preview.mjs && node tests/test-quiz-presets.mjs && node tests/test-results-board.cjs
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -45,6 +50,7 @@ jobs:
       - run: python tests/test-show-media.py
       - run: python tests/test-show-adapters.py
       - run: python tests/test-component-manager.py
+      - run: python tests/test-results-preview.py
 
   draft-persistence:
     runs-on: ubuntu-24.04
