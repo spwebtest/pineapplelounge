@@ -1,0 +1,38 @@
+name: Pineapple browser test
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Install Playwright
+        run: |
+          npm install --no-save playwright@1.51.1
+          npx playwright install --with-deps chromium
+      - name: Check public schedule
+        run: |
+          node <<'JS'
+          const { chromium } = require('playwright');
+          (async () => {
+            const browser = await chromium.launch();
+            try {
+              const page = await browser.newPage({viewport:{width:390,height:844}});
+              const response = await page.goto('https://thepineapplelounge.co.uk/schedule.html?tab=clubs',{waitUntil:'domcontentloaded'});
+              if (!response || !response.ok()) throw new Error('Schedule unavailable');
+              console.log('Schedule loaded:', await page.title());
+              const png = await page.evaluate(() => {
+                const c = document.createElement('canvas');
+                c.width=1080; c.height=200;
+                const ctx=c.getContext('2d');
+                ctx.fillStyle='#160e25';ctx.fillRect(0,0,1080,200);
+                ctx.fillStyle='white';ctx.font='36px sans-serif';ctx.fillText('Pineapple browser test',30,80);
+                return c.toDataURL('image/png');
+              });
+              if (!png.startsWith('data:image/png;base64,')) throw new Error('PNG failed');
+              console.log('Canvas PNG generation passed');
+            } finally { await browser.close(); }
+          })().catch(e=>{console.error(e);process.exitCode=1});
+          JS
