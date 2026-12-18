@@ -76,7 +76,7 @@ window.PineShow = function ({game, title, host, enter, winners}) {
     button(controls,'Cancel',cancel);
     d.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();e.stopPropagation();cancel();}else if(e.key==='Tab'){const items=[...d.querySelectorAll('button,video[controls],audio[controls]')];if(e.shiftKey&&document.activeElement===items[0]){e.preventDefault();items.at(-1)?.focus();}else if(!e.shiftKey&&document.activeElement===items.at(-1)){e.preventDefault();items[0]?.focus();}}});
     const area=document.createElement('div');area.style.cssText='width:100%;min-width:0;display:grid;justify-items:center;gap:8px';d.append(area,note,controls);document.body.append(d);
-    function safePlay(el){try{el.volume=settings.clipVolume;el.play().catch(()=>{if(token===generation)note.textContent='Tap the media play control, or continue.';});}catch{note.textContent='Tap the media play control, or continue.';}}
+    function safePlay(el){try{el.volume=settings.clipVolume;el.play().catch(()=>{if(token===generation&&!note.textContent)note.textContent='Tap the media play control, or continue.';});}catch{if(token===generation&&!note.textContent)note.textContent='Tap the media play control, or continue.';}}
     function still(){
       if(token!==generation)return;
       if(urls[poster]){const img=new Image();img.alt='Game artwork';img.style.cssText='max-width:100%;max-height:50dvh;object-fit:contain';img.onerror=()=>{img.remove();note.textContent='Artwork unavailable. Continue when ready.';};img.src=urls[poster];area.append(img);}
