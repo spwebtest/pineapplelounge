@@ -11,8 +11,10 @@ on:
       - 'pineapple-catchphrase.html'
       - 'pineapple-fortunes.html'
       - 'tests/test-component-assignments.cjs'
-      - 'components/server/secret-guess.mjs'
+      - 'components/server/*.mjs'
       - 'tests/test-secret-guess.mjs'
+      - 'tests/test-quiz-session.mjs'
+      - 'tests/test-private-guess-intake.mjs'
       - '.github/workflows/presentation-component-checks.yml'
   workflow_dispatch:
 permissions:
@@ -24,7 +26,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: node --check game-show-media.js && node --check game-media-storage.js && node --check game-component-assignments.js
-      - run: node tests/test-show-media.cjs && node tests/test-component-assignments.cjs && node tests/test-secret-guess.mjs
+      - run: node tests/test-show-media.cjs && node tests/test-component-assignments.cjs && node tests/test-secret-guess.mjs && node tests/test-quiz-session.mjs && node tests/test-private-guess-intake.mjs
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
