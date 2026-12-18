@@ -43,3 +43,6 @@ production data or Telegram calls are made. Confirm the Actions result and visua
 check the authenticated live page after deployment before calling this fully verified.
 
 Rollback: revert this commit; the previous mobile and desktop markup remains intact.
+
+## Community workspace
+The former PinePals workspace is now named Community. Existing PinePal management, scores and Health & Fitness remain under it; Community Toolkit and Photo Toolkit links are added alongside them. Legacy `workspace=PinePals` links and stored preferences are migrated to Community. The restricted guest dashboard remains unchanged.

@@ -66,10 +66,15 @@ const server = http.createServer((req,res)=>{
         }
         if(url.includes('workspace=Games')){
           const hub=page.locator('#hubWorkspaceNav');
-          for(const name of ['Creative','Schedule','PinePals','Admin','To-Do','Games']){
+          for(const name of ['Creative','Schedule','Community','Admin','To-Do','Games']){
             const b=hub.locator('[data-workspace="'+name+'"]');
             await b.click();
             assert.equal(await b.getAttribute('aria-pressed'),'true');
+            if(name==='Community'){
+              for(const href of ['community-toolkit.html','photo-toolkit.html']){
+                assert.ok(await page.locator('#community-toolkit a[href="'+href+'"]').isVisible());
+              }
+            }
             if(name==='Creative'){
               const tabs=page.locator('#creative-studio > .hub-body > .manager-tabs');
               for(const label of ['Artwork','Content','Audio & effects','Games']){
