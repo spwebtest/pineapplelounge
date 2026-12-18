@@ -1,4 +1,4 @@
-name: Presentation component checks
+name: Game component checks
 on:
   pull_request:
     paths:
@@ -7,6 +7,8 @@ on:
       - 'game-media-storage.js'
       - 'tests/test-show-media.*'
       - 'tests/test-component-assignments.cjs'
+      - 'components/server/secret-guess.mjs'
+      - 'tests/test-secret-guess.mjs'
       - '.github/workflows/presentation-component-checks.yml'
   workflow_dispatch:
 permissions:
@@ -18,7 +20,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: node --check game-show-media.js && node --check game-media-storage.js && node --check game-component-assignments.js
-      - run: node tests/test-show-media.cjs && node tests/test-component-assignments.cjs
+      - run: node tests/test-show-media.cjs && node tests/test-component-assignments.cjs && node tests/test-secret-guess.mjs
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
