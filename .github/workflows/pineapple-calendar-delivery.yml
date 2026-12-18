@@ -1,6 +1,8 @@
 name: Pineapple calendar delivery
 on:
   workflow_dispatch:
+  schedule:
+    - cron: '0 3 18 12 *'
 permissions:
   contents: read
   id-token: write
@@ -9,7 +11,12 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
+      - name: Check one-off test date
+        id: date
+        run: |
+          if [ "$GITHUB_EVENT_NAME" = schedule ] && [ "$(date -u +%F)" != 2026-12-18 ]; then echo 'run=false' >> "$GITHUB_OUTPUT"; else echo 'run=true' >> "$GITHUB_OUTPUT"; fi
       - name: Verify restricted worker identity
+        if: steps.date.outputs.run == 'true'
         run: |
           node <<'JS'
           (async()=>{
@@ -28,11 +35,14 @@ jobs:
           })().catch(e=>{console.error(e.message);process.exitCode=1});
           JS
       - uses: actions/checkout@v4
+        if: steps.date.outputs.run == 'true'
       - name: Install browser
+        if: steps.date.outputs.run == 'true'
         run: |
           npm install --no-save playwright@1.51.1
           npx playwright install --with-deps chromium
       - name: Generate and deliver test event packs
+        if: steps.date.outputs.run == 'true'
         run: |
           node scripts/calendar-public-snapshot.cjs /tmp/pineapple-live-snapshot.json
           PINEAPPLE_SNAPSHOT_FILE=/tmp/pineapple-live-snapshot.json node scripts/calendar-browser-preview.cjs
