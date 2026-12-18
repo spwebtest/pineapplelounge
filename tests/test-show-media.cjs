@@ -32,7 +32,7 @@ const overlay=()=>document.body.children.find(x=>x.className==='pine-show-overla
   button('Play opening intro').onclick();v=overlay().querySelector('video');const ended=v.onended;ended();ended();assert.equal(enters,1);assert(!overlay());
   button('Closing screen').onclick();assert.equal(overlay().querySelector('video').src,'closing-video');button('Continue / skip',overlay()).onclick();assert.equal(enters,2);
   mode='missing';await button('Check saved media').onclick();button('Play opening intro').onclick();assert(overlay());button('Cancel',overlay()).onclick();assert.equal(enters,2);
-  mode='full';await button('Check saved media').onclick();button('Play opening intro').onclick();v=overlay().querySelector('video');v.onerror();assert(!overlay().querySelector('video'));show.stop();assert(!overlay());assert.equal(enters,2);
+  mode='full';await button('Check saved media').onclick();button('Play opening intro').onclick();v=overlay().querySelector('video');v.onerror();assert(!overlay().querySelector('video'));assert(overlay().querySelectorAll('p').some(p=>p.textContent.includes('No media assigned')));show.stop();assert(!overlay());assert.equal(enters,2);
   const inputs=host.querySelectorAll('input');inputs[0].value='.6';inputs[0].oninput();assert.equal(JSON.parse(memory['pineapple.show.settings.v2.test']).volume,.6);
   console.log('PASS mocked lifecycle: check deduplication, preview, natural end, stale callbacks, closing video, skip, cancel, missing/broken media, stop, settings');
 })().catch(e=>{console.error(e);process.exitCode=1;});
