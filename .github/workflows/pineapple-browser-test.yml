@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - 'scripts/calendar-browser-preview.cjs'
+      - 'scripts/calendar-public-snapshot.cjs'
       - '.github/workflows/pineapple-browser-test.yml'
 permissions:
   contents: read
@@ -60,3 +61,9 @@ jobs:
           name: synthetic-event-previews
           path: browser-preview/
           retention-days: 3
+      - name: Generate live public previews without publishing
+        run: |
+          rm -rf browser-preview
+          node scripts/calendar-public-snapshot.cjs /tmp/pineapple-live-snapshot.json
+          PINEAPPLE_SNAPSHOT_FILE=/tmp/pineapple-live-snapshot.json node scripts/calendar-browser-preview.cjs
+          rm -rf browser-preview /tmp/pineapple-live-snapshot.json
