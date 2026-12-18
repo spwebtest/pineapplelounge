@@ -1,0 +1,7 @@
+const fs=require('node:fs');
+const base='https://gbmsovbnvokdqxvihyek.supabase.co/rest/v1/';
+const key='sb_publishable_atO5ihbyjaeLXHfHbAIY0w_a3RNnMsl';
+const start=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/London',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+const d=new Date(start+'T12:00:00Z'),day=d.getUTCDate();d.setUTCDate(1);d.setUTCMonth(d.getUTCMonth()+1);d.setUTCDate(Math.min(day,new Date(Date.UTC(d.getUTCFullYear(),d.getUTCMonth()+1,0)).getUTCDate()));const end=d.toISOString().slice(0,10);
+async function read(table,fields,category){const q=new URLSearchParams({select:fields,order:'event_date.asc,title.asc'});q.append('event_date','gte.'+start);q.append('event_date','lt.'+end);const r=await fetch(base+table+'?'+q,{headers:{apikey:key},signal:AbortSignal.timeout(20000)});if(!r.ok)throw Error('Public calendar request failed: '+r.status);const rows=await r.json();if(!Array.isArray(rows)||rows.length>=1000)throw Error('Unexpected or truncated public calendar');return rows.map(row=>({...row,category}));}
+(async()=>{const events=(await Promise.all([read('weekly_public_events','club,title,event_date,event_time,availability','Club Events'),read('upcoming_public_socials','club,title,event_date,event_time,associated_club','Community Socials')])).flat();fs.writeFileSync(process.argv[2]||'/tmp/pineapple-live-snapshot.json',JSON.stringify({range_start:start,range_end:end,events}),{mode:0o600});console.log('Public calendar rows received: '+events.length);})().catch(e=>{console.error(e.message);process.exitCode=1});
