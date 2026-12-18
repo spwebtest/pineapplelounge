@@ -31,7 +31,7 @@ const reserve=await fetch(table,{method:"POST",headers:db,body:JSON.stringify({f
 if(!reserve.ok){const old=await fetch(table+"?fingerprint=eq."+fp,{headers:db});const rows=old.ok?await old.json():[];if(rows[0]?.status==="sent")return reply({status:"sent",duplicate:true,message_ids:rows[0].message_ids,thread_id:topics[topic]});return reply({error:"Existing or unavailable reservation; inspect test topic before retrying"},409)}
 fingerprint=fp;
 async function send(method:string,body:FormData){body.set("chat_id",chat);body.set("message_thread_id",String(topics[topic as string]));const r=await fetch("https://api.telegram.org/bot"+bot+"/"+method,{method:"POST",body,signal:AbortSignal.timeout(20000)});const d=await r.json();if(!d.ok||!d.result?.message_id||String(d.result.chat?.id)!==chat||Number(d.result.message_thread_id)!==topics[topic as string])throw Error("Delivery not confirmed");ids.push(d.result.message_id);await record("sending")}
-for(const file of files){const body=new FormData();body.set("photo",file);body.set("caption","[TEST] Weekly month-ahead calendar");await send("sendPhoto",body)}
+for(const file of files){const body=new FormData();body.set("photo",file);body.set("caption","[TEST] Upcoming events — month ahead");await send("sendPhoto",body)}
 const body=new FormData();body.set("text","[TEST] "+announcement.trim());await send("sendMessage",body);await record("sent");return reply({status:"sent",message_ids:ids,thread_id:topics[topic]});
 }catch{if(fingerprint){try{await record("uncertain")}catch{}}return reply({status:"uncertain",message_ids:ids,error:"Delivery not confirmed; inspect test topic before retrying"},502)}
 });
