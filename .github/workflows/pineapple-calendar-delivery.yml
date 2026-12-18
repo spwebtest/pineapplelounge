@@ -1,0 +1,29 @@
+name: Pineapple calendar delivery
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+  id-token: write
+jobs:
+  authenticate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Verify restricted worker identity
+        run: |
+          node <<'JS'
+          (async()=>{
+            const endpoint='https://gbmsovbnvokdqxvihyek.supabase.co/functions/v1/pineapple-calendar-test';
+            const u=new URL(process.env.ACTIONS_ID_TOKEN_REQUEST_URL);
+            u.searchParams.set('audience','pineapple-calendar-test');
+            const r=await fetch(u,{headers:{Authorization:'Bearer '+process.env.ACTIONS_ID_TOKEN_REQUEST_TOKEN}});
+            if(!r.ok)throw Error('Identity request failed');
+            const {value}=await r.json();
+            const check=await fetch(endpoint,{method:'POST',headers:{Authorization:'Bearer '+value,'Content-Type':'application/json'},body:JSON.stringify({environment:'test',action:'check'})});
+            const d=await check.json();
+            if(!check.ok||d.status!=='worker_authenticated')throw Error('Worker authentication failed: '+check.status);
+            const denied=await fetch(endpoint,{method:'POST',headers:{Authorization:'Bearer invalid','Content-Type':'application/json'},body:'{}'});
+            if(denied.status!==401&&denied.status!==403)throw Error('Invalid credential not rejected');
+            console.log('Worker authenticated; invalid credential rejected. No Telegram delivery.');
+          })().catch(e=>{console.error(e.message);process.exitCode=1});
+          JS
