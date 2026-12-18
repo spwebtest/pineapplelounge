@@ -21,6 +21,14 @@ with sync_playwright() as p:
         page=ctx.new_page();errors=[];page.on('pageerror',lambda e:errors.append(str(e)))
         page.goto(base+'/game-component-manager.html')
         assert page.locator('#draftCount').inner_text()=='0'
+        assert page.locator('#games .game').count()>100
+        assert 'master catalogue entries' in page.locator('#catalogueInfo').inner_text()
+        page.locator('#gameScope').select_option('pilot')
+        assert page.locator('#games .game').count()==8
+        page.locator('#gameScope').select_option('historical')
+        assert page.locator('#games .game').count()>0
+        assert not page.get_by_role('checkbox',name='Select Polo – Kiss or Miss',exact=True).count()
+        page.locator('#gameScope').select_option('current')
         assert page.locator('#add').is_disabled()
         page.get_by_role('checkbox',name='Select Polo – Kiss or Miss',exact=True).check()
         page.get_by_role('checkbox',name='Select Pineapple Catchphrase',exact=True).check()
@@ -50,8 +58,20 @@ with sync_playwright() as p:
         page.get_by_role('button',name='Save draft on device').click()
         assert page.evaluate("JSON.parse(localStorage.getItem('pineapple.component-manager.drafts.v1')).assignments['concept-toybox']")==['secret-guess']
         assert page.evaluate("document.documentElement.scrollWidth<=innerWidth"),'horizontal overflow'
+        # An existing local draft for a removed catalogue row is retained, not overwritten.
+        page.evaluate("const k='pineapple.component-manager.drafts.v1';const d=JSON.parse(localStorage.getItem(k));d.assignments['catalogue:Retired%20Game']=['intro'];localStorage.setItem(k,JSON.stringify(d));")
+        page.reload()
+        assert 'unavailable draft keys retained' in page.locator('#catalogueInfo').inner_text()
+        page.locator('#gameSearch').fill('Christmas Quiz')
+        page.get_by_role('checkbox',name='Select Christmas Quiz',exact=True).check()
+        page.get_by_role('checkbox',name='Select Intro video',exact=True).check()
+        page.get_by_role('button',name='Add to draft').click()
+        page.get_by_role('button',name='Save draft on device').click()
+        assert page.evaluate("JSON.parse(localStorage.getItem('pineapple.component-manager.drafts.v1')).assignments['catalogue:Retired%20Game']")==['intro']
+        assert page.evaluate("JSON.parse(localStorage.getItem('pineapple.component-manager.drafts.v1')).assignments['catalogue:Christmas%20Quiz']")==['intro']
         assert not errors and not external,(errors,external)
         print(f'PASS component manager {width}x{height}: select, bulk add, idempotence, save/reload, scoped remove, filters, test status, no overflow or external requests')
         ctx.close()
     browser.close()
 server.shutdown()
+
