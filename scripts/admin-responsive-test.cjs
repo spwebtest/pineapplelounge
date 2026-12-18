@@ -6,6 +6,11 @@ const http = require('node:http');
 const path = require('node:path');
 const root = path.resolve(__dirname, '..');
 const admin = fs.readFileSync(path.join(root, 'admin.html'), 'utf8');
+for(const file of ["community-planning.html","daily-theme-picker.html","game-prompt-maker.html","attendance-weekly-test.html","pinepal-media-factory.html","pinepal-avatar-lab.html","pinepal-encounter-lab.html","animation-engine-ideas.html"]){
+  const source=fs.readFileSync(path.join(root,file),'utf8');
+  assert.ok(source.includes('class="compact-tool '),file+' missing compact marker');
+  assert.ok(source.includes('admin-desktop.css?v=20261218-2'),file+' missing versioned stylesheet');
+}
 const fixtureId = admin.match(/scott=auth\.user\.id==='([^']+)'/)[1];
 const mime = {'.html':'text/html; charset=utf-8','.js':'text/javascript','.css':'text/css','.json':'application/json','.png':'image/png','.webp':'image/webp','.jpg':'image/jpeg'};
 const server = http.createServer((req,res)=>{
@@ -57,6 +62,22 @@ const server = http.createServer((req,res)=>{
             const b=page.getByRole('button',{name,exact:true});
             await b.click();
             assert.equal(await b.getAttribute('aria-pressed'),'true');
+          }
+        }
+        if(url.includes('workspace=Games')){
+          const hub=page.locator('#hubWorkspaceNav');
+          for(const name of ['Creative','Schedule','PinePals','Admin','To-Do','Games']){
+            const b=hub.locator('[data-workspace="'+name+'"]');
+            await b.click();
+            assert.equal(await b.getAttribute('aria-pressed'),'true');
+            if(name==='Creative'){
+              const tabs=page.locator('#creative-studio > .hub-body > .manager-tabs');
+              for(const label of ['Artwork','Content','Audio & effects','Games']){
+                const tab=tabs.getByRole('button',{name:label,exact:true});
+                await tab.click();
+                assert.equal(await tab.getAttribute('aria-pressed'),'true');
+              }
+            }
           }
         }
         if(url.includes('workspace=audio')){

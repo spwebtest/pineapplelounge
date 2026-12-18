@@ -4,8 +4,8 @@
 
 The shared `admin-desktop.css` stylesheet is loaded after the legacy page styles on
 `admin.html`, `game-media-lab.html` and `game-artwork-library.html`.
-It only applies at 960px and above on fine-pointer, hover-capable devices.
-Mobile and touch-only layout rules remain unchanged.
+It applies from 960px viewport width; coarse-pointer devices retain larger tap targets.
+Mobile widths retain existing layout.
 
 - 36px desktop navigation and compact toolbars, with wrapping rather than page overflow.
 - Wider workspace (up to 1600px), smaller section headings, tighter gaps and adaptive card grids.
@@ -14,6 +14,24 @@ Mobile and touch-only layout rules remain unchanged.
 - Artwork and media tools share the same compact desktop rules, without modifying poster assets.
 - Preserve existing access gates, hidden states, game launch links, handlers, media slots,
   storage, data and Telegram settings. Only two presentation class names were added to existing JS.
+
+## Second pass: every workspace
+The update now overrides legacy inline two-column widths in the Admin, Creative,
+Schedule, PinePals and other hub workspaces. Direct shortcut cards and secondary
+tabs use compact wrapping rows. Linked tools now load version 2 explicitly:
+- `community-planning.html`
+- `daily-theme-picker.html`
+- `game-prompt-maker.html`
+- `attendance-weekly-test.html`
+- `pinepal-media-factory.html`
+- `pinepal-avatar-lab.html`
+- `pinepal-encounter-lab.html`
+- `animation-engine-ideas.html`
+
+Planning screenshot/export view is excluded from the new general density rules.
+No handlers or data storage changed. The browser regression test now switches
+all hub workspace tabs and Creative sub-tabs as well as checking the original
+organiser and media controls. Actual browser execution remains unverified.
 
 ## Verification
 Inline JavaScript syntax checked locally with Node. Browser testing could not run locally

@@ -1,25 +1,25 @@
 /* Desktop-only layout shared by the Admin Hub, Creative Studio and media tools.
    Keep the existing mobile layout and all visibility/permission rules intact. */
-@media (min-width: 960px) and (hover: hover) and (pointer: fine) {
-  main {
+@media (min-width: 960px) {
+  body:not(.screenshotView) main {
     width: 100%;
     box-sizing: border-box;
     max-width: 1600px !important;
     padding: 16px 28px !important;
   }
-  main > header {
+  main:has(#dashboard) > header {
     display: flex;
     align-items: center;
     gap: 12px;
     text-align: left;
     margin: 0 0 12px;
   }
-  main > header > div { font-size: 28px !important; }
-  main > header > h1 { font-size: 28px; margin: 0; }
-  main > header > p { margin: 0 0 0 auto; }
-  main > h1 { font-size: 28px; margin: 12px 0; }
-  main h2 { font-size: 18px; margin: 12px 0 8px; }
-  main button, main select {
+  main:has(#dashboard) > header > div { font-size: 28px !important; }
+  main:has(#dashboard) > header > h1 { font-size: 28px; margin: 0; }
+  main:has(#dashboard) > header > p { margin: 0 0 0 auto; }
+  body:not(.screenshotView) main > h1 { font-size: 28px; margin: 12px 0; }
+  body:not(.screenshotView) main h2 { font-size: 18px; margin: 12px 0 8px; }
+  body:not(.screenshotView) main button, body:not(.screenshotView) main select {
     font-size: 13px;
     line-height: 1.4;
     min-height: 36px;
@@ -209,4 +209,99 @@
     gap: 12px;
   }
   #umbrellaCards button { width: auto; }
+}
+
+/* Second pass: all Admin and Creative workspaces, including legacy inline sizing. */
+@media (min-width: 960px) {
+  #dashboard:not([hidden]) {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    align-items: start;
+  }
+  #dashboard > :not(a) { grid-column: 1 / -1; min-width: 0; }
+  #dashboard > a:not([hidden]):not(.hub-tab-off) {
+    width: auto !important;
+    margin: 0 !important;
+    padding: 10px 12px !important;
+    min-width: 0;
+  }
+  #dashboard .hub-body .grid:not(#unifiedGames),
+  #dashboard .hub-section > .grid,
+  #creative-studio .hub-body > section.grid:not([hidden]) {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 225px), 1fr)) !important;
+    gap: 10px !important;
+  }
+  #dashboard .hub-section .tile:not(.game-theme-wrap) {
+    min-height: 0;
+  }
+  #dashboard .hub-body .grid:not(#unifiedGames) > .tile {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  #dashboard .game-tool-links { grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); }
+  #dashboard .game-tool-links a { padding: 7px 10px; }
+  #dashboard .hub-section button:not([hidden]) { min-height: 36px; }
+  #dashboard .hub-section .manager-tabs button { width: auto !important; flex: 0 0 auto; }
+  #dashboard #adminArtworkFilter:not([hidden]) { min-height: 36px !important; display: inline-block !important; }
+  #dashboard #adminArtworkFilter[hidden] { display: none !important; }
+  #dashboard #gameViewSwitch button { padding: 7px 12px; }
+  #creative-studio .hub-body > p { margin: 5px 0 10px; }
+  #unclassifiedArtwork button { width: auto; }
+  #unclassifiedArtwork input { font-size: 14px; letter-spacing: normal; text-align: left; }
+
+  /* Other Creative and Admin tools intentionally loaded with a compact-tool marker.
+     Keep form fields full-width within their container, but not action buttons.
+     The export/screenshot view never receives these layout rules. */
+  body:not(.screenshotView) main.compact-tool { max-width: 1480px !important; }
+  body:not(.screenshotView) main.compact-tool button {
+    width: auto !important;
+    min-height: 36px;
+    max-width: 100%;
+    padding: 7px 12px;
+    font-size: 13px;
+    margin: 4px 5px 4px 0;
+    flex: 0 0 auto;
+  }
+  body:not(.screenshotView) main.compact-tool > header { padding: 12px 16px; margin: 8px 0; }
+  body:not(.screenshotView) main.compact-tool > section { padding: 12px 16px; margin: 10px 0; }
+  body:not(.screenshotView) main.compact-tool nav:not([hidden]),
+  body:not(.screenshotView) main.compact-tool .modeButtons:not([hidden]),
+  body:not(.screenshotView) main.compact-tool .actions:not([hidden]),
+  body:not(.screenshotView) main.compact-tool .collection-actions:not([hidden]) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  body:not(.screenshotView) main.compact-tool .modeButtons button,
+  body:not(.screenshotView) main.compact-tool nav button { flex: 0 0 auto; }
+  body:not(.screenshotView) main.compact-tool .artGallery { grid-template-columns: repeat(auto-fill,minmax(180px,1fr)); }
+  main.theme-tool #results { grid-template-columns: repeat(auto-fill,minmax(235px,1fr)); gap: 12px; }
+  main.theme-tool .ecNav:not([hidden]) { display: flex !important; flex-wrap: wrap; }
+  main.theme-tool .ecQuickTools button { min-height: 36px !important; padding: 7px 10px !important; }
+  main.theme-tool #results article { padding: 11px; }
+  body:not(.screenshotView) main.planning-tool #quickEventAdmin:not([hidden]),
+  body:not(.screenshotView) main.planning-tool #clubButtons:not([hidden]) {
+    display: flex; flex-wrap: wrap; gap: 6px;
+  }
+  body:not(.screenshotView) main.planning-tool #quickEventAdmin button,
+  body:not(.screenshotView) main.planning-tool #bottomEventApprovals { min-height: 36px; }
+  body:not(.screenshotView) main.planning-tool .gameLibraryCard { margin: 0; min-width: 0; }
+  body:not(.screenshotView) main.planning-tool #gameLibraryResults:has(> .gameLibraryCard) {
+    display: grid; grid-template-columns: repeat(auto-fill,minmax(min(100%,310px),1fr)); gap: 10px; align-items: start;
+  }
+  body:not(.screenshotView) main.planning-tool #gameLibraryResults > :not(.gameLibraryCard),
+  body:not(.screenshotView) main.planning-tool #gameLibraryResults > .gameLibraryCard[open] { grid-column: 1 / -1; }
+  body:not(.screenshotView) main.planning-tool .gameOpenControl { min-height: 32px; }
+  main.poll-tool .poll-tabs button { flex: 0 0 auto; }
+  main.poll-tool #attendanceWeeklyPreview button { min-height: 36px; }
+  main.avatar-tool .buttons, main.encounter-tool #buttons {
+    grid-template-columns: repeat(auto-fill,minmax(140px,1fr));
+  }
+  main.avatar-tool .stage, main.encounter-tool .stage { max-width: 900px; margin-inline: auto; }
+  main.media-factory-tool audio, main.media-factory-tool video { max-width: 680px; }
+}
+@media (min-width: 960px) and (pointer: coarse) {
+  body:not(.screenshotView) main button, body:not(.screenshotView) main select, #dashboard .hub-section button:not([hidden]),
+  body:not(.screenshotView) main.compact-tool button { min-height: 44px !important; }
 }
