@@ -23,6 +23,10 @@ with sync_playwright() as p:
         assert page.locator('#draftCount').inner_text()=='0'
         assert page.locator('#games .game').count()>100
         assert 'master catalogue entries' in page.locator('#catalogueInfo').inner_text()
+        page.locator('#category').select_option('Results')
+        assert page.locator('#components .prototype').count()==4
+        assert page.locator('#components .tested').count()==0
+        page.locator('#category').select_option('all')
         page.locator('#gameScope').select_option('pilot')
         assert page.locator('#games .game').count()==8
         page.locator('#gameScope').select_option('historical')
