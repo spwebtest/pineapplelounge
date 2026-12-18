@@ -4,7 +4,7 @@ from tempfile import TemporaryDirectory
 from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
 from functools import partial
 from threading import Thread
-import shutil, subprocess
+import os, shutil, subprocess
 from playwright.sync_api import sync_playwright
 root=Path(__file__).resolve().parent
 player=root/'game-show-media.js'
@@ -21,7 +21,7 @@ with TemporaryDirectory() as temp:
     server=ThreadingHTTPServer(('127.0.0.1',0),partial(SimpleHTTPRequestHandler,directory=temp))
     Thread(target=server.serve_forever,daemon=True).start()
     with sync_playwright() as p:
-        browser=p.chromium.launch(executable_path=shutil.which('chromium'),args=['--no-sandbox'])
+        browser=p.chromium.launch(executable_path=os.environ.get('PINE_CHROMIUM') or None,args=['--no-sandbox'])
         page=browser.new_page(viewport={'width':390,'height':844})
         errors=[];page.on('pageerror',lambda e:errors.append(str(e)))
         page.goto(f'http://127.0.0.1:{server.server_port}')
