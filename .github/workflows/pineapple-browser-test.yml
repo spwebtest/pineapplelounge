@@ -8,6 +8,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
+      - uses: actions/checkout@v4
       - name: Install Playwright
         run: |
           npm install --no-save playwright@1.51.1
@@ -36,3 +37,10 @@ jobs:
             } finally { await browser.close(); }
           })().catch(e=>{console.error(e);process.exitCode=1});
           JS
+      - name: Generate four event previews
+        run: node scripts/calendar-browser-preview.cjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: synthetic-event-previews
+          path: browser-preview/
+          retention-days: 3
