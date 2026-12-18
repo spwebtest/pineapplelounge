@@ -12,11 +12,11 @@ if not player.exists(): player=root.parent/'game-show-media.js'
 with TemporaryDirectory() as temp:
     fixture=Path(temp)
     shutil.copy(player,fixture/'game-show-media.js')
-    subprocess.run(['ffmpeg','-loglevel','error','-f','lavfi','-i','color=c=blue:s=160x90:r=25','-t','0.6','-c:v','libx264','-pix_fmt','yuv420p',str(fixture/'clip.mp4')],check=True)
+    subprocess.run(['ffmpeg','-loglevel','error','-f','lavfi','-i','color=c=blue:s=160x90:r=25','-t','0.6','-c:v','libvpx','-pix_fmt','yuv420p',str(fixture/'clip.webm')],check=True)
     subprocess.run(['ffmpeg','-loglevel','error','-f','lavfi','-i','sine=frequency=440','-t','0.5',str(fixture/'sound.wav')],check=True)
     (fixture/'index.html').write_text("""<main id="host"></main><script>
     let enters=0, mode='full', checks=0;
-    window.PineMedia={status:async(g,k)=>{checks++;return {state:mode==='missing'?'missing':(['intro','closing-video','background','winner-video'].includes(k)?'saved':'missing')}},url:async(g,k)=>k==='background'?'sound.wav':mode==='bad'?'invalid.mp4':'clip.mp4'};
+    window.PineMedia={status:async(g,k)=>{checks++;return {state:mode==='missing'?'missing':(['intro','closing-video','background','winner-video'].includes(k)?'saved':'missing')}},url:async(g,k)=>k==='background'?'sound.wav':mode==='bad'?'invalid.webm':'clip.webm'};
     </script><script src="game-show-media.js"></script><script>window.show=PineShow({game:'test',title:'Test Game',host:document.querySelector('main'),enter:()=>enters++,winners:()=> 'Test Pal'});show.panel.open=true;</script>""")
     server=ThreadingHTTPServer(('127.0.0.1',0),partial(SimpleHTTPRequestHandler,directory=temp))
     Thread(target=server.serve_forever,daemon=True).start()
@@ -31,7 +31,7 @@ with TemporaryDirectory() as temp:
         page.wait_for_function("document.querySelector('[data-status]').textContent.includes('4 media files')")
         page.get_by_text('Preview and playback settings').click()
         page.get_by_role('button',name='Preview intro').click()
-        page.locator('.pine-show-overlay video').wait_for()
+        page.locator('.pine-show-overlay video').wait_for(timeout=5000)
         page.wait_for_timeout(900)
         assert page.evaluate('enters')==0
         assert page.locator('.pine-show-overlay').count()==1
