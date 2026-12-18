@@ -1,0 +1,26 @@
+# 🍍 Pineapple game components — simple guide
+
+Imagine a box of LEGO bricks. Instead of making everything from scratch for every new game, we make reusable pieces once and connect them to different games.
+
+## What we have built
+- **Intro/outro:** opening and closing screens, with optional videos and music. The shared player has passed desktop/mobile browser tests with Polo, Catchphrase and Fortunes in development.
+- **Audio:** optional shared background and victory playback; existing audio tools and special game sounds stay in place.
+- **Component Manager:** select games from the catalogue, choose pieces and save a plan on your device. A plan does NOT change live games.
+- **Secret Guess:** a test version accepts private guesses, gives everyone the same acknowledgement, can signal that somebody is correct, and keeps the answer hidden until you reveal it. The real Telegram bot is NOT connected.
+- **Quiz rounds:** optional timers, progressive clues and reveal controls.
+- **Scores:** points, shared places for ties, optional fastest-answer and double-points bonuses.
+- **Quiz format presets:** classic, quick-fire, progressive clues/Lock-In and all-day guessing. Default rules are suggested settings for future integration, not new rules for existing games.
+- **Results preview:** a fictional sample scoreboard that shows no scores before reveal, then scores and final joint winners. Find it via Component Manager in the development branch.
+
+## Where we are going
+1. Check everything on a phone and desktop with real test media.
+2. Connect the pieces to compatible existing engines, one at a time, keeping their existing features.
+3. Add more player, team and game-show presentation components where suitable.
+4. Give the Component Manager secure saved settings. A saved draft is not a published game configuration.
+5. Connect private guessing to an isolated test bot/database, with retries, privacy and identity checks.
+6. Release only verified features; keep untested components in development.
+
+## How it will eventually work
+Choose a game → pick a format → pick optional pieces → add questions and media → preview → host the game → reveal answers → show scores and winners.
+
+Scott stays in control. Members still play in Telegram; the website is the host studio. No live group posting has been enabled. Real authenticated storage, MP4/iPhone playback and secure bot testing still need verification. None of these new draft features changes existing games, past results, assets or data. The technical record is [PINEAPPLE_GAME_COMPONENTS.md](PINEAPPLE_GAME_COMPONENTS.md).
