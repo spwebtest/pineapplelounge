@@ -1,3 +1,5 @@
+import {createRemoteJWKSet,jwtVerify} from "npm:jose@5.10.0";
+const githubKeys=createRemoteJWKSet(new URL("https://token.actions.githubusercontent.com/.well-known/jwks"));
 const url=Deno.env.get("SUPABASE_URL")!,key=Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!,bot=Deno.env.get("TELEGRAM_BOT_TOKEN")!;
 const owner="b5646017-ed08-4ee0-8979-bf80fa0b070e",chat="-1003721235759";
 const topics:Record<string,number>={cjs:777,afterdark:776,ecclesia:775,socials:781};
@@ -12,9 +14,17 @@ let fingerprint="",ids:number[]=[];
 async function record(status:string){const r=await fetch(table+"?fingerprint=eq."+fingerprint,{method:"PATCH",headers:db,body:JSON.stringify({status,message_ids:ids,updated_at:new Date().toISOString()})});if(!r.ok)throw Error("History update failed")}
 try{
 const bearer=req.headers.get("Authorization");if(!bearer?.startsWith("Bearer "))return reply({error:"Sign in required"},401);
+let worker=false;
+try {
+const {payload:p}=await jwtVerify(bearer.slice(7),githubKeys,{issuer:"https://token.actions.githubusercontent.com",audience:"pineapple-calendar-test",algorithms:["RS256"],requiredClaims:["exp","iat","sub"],maxTokenAge:"5m"});
+worker=p.repository==="spwebtest/pineapplelounge"&&p.ref==="refs/heads/main"&&p.workflow_ref==="spwebtest/pineapplelounge/.github/workflows/pineapple-calendar-delivery.yml@refs/heads/main"&&p.sub==="repo:spwebtest/pineapplelounge:ref:refs/heads/main"&&p.event_name==="workflow_dispatch";
+if(!worker)return reply({error:"Forbidden workflow"},403);
+}catch {
 const auth=await fetch(url+"/auth/v1/user",{headers:{apikey:key,Authorization:bearer}});
 if(!auth.ok)return reply({error:"Sign in required"},401);
 if((await auth.json()).id!==owner)return reply({error:"Forbidden"},403);
+}
+if(worker)return reply({status:"worker_authenticated",destination:"test"});
 if(req.headers.get("content-type")?.includes("application/json")){
 const b=await req.json();if(b.environment!=="test")return reply({error:"Test only"},400);
 if(b.action==="history"){const r=await fetch(table+"?select=topic,status,message_ids,created_at,updated_at&order=created_at.desc&limit=100",{headers:db});if(!r.ok)return reply({error:"History unavailable"},502);return reply({deliveries:(await r.json()).map((x:any)=>({...x,thread_id:topics[x.topic]}))})}
