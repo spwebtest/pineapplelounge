@@ -2,6 +2,9 @@ name: Game component checks
 on:
   pull_request:
     paths:
+      - 'game-component-manager.html'
+      - 'game-media-lab.html'
+      - 'tests/test-component-manager.py'
       - 'game-show-media.js'
       - 'game-component-assignments.js'
       - 'game-media-storage.js'
@@ -35,3 +38,4 @@ jobs:
       - run: sudo apt-get update && sudo apt-get install -y ffmpeg
       - run: python tests/test-show-media.py
       - run: python tests/test-show-adapters.py
+      - run: python tests/test-component-manager.py
