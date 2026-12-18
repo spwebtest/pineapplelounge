@@ -35,8 +35,10 @@ const components=[
  make('progressive-clues','Progressive clues','Game flow','prototype','Host releases clues one at a time.'),
  make('reveal','Answer reveal','Game flow','prototype','Host-controlled close and reveal.'),
  make('round-manager','Round manager','Game flow','prototype','Multi-round quiz progression.'),
- make('score-manager','Score manager','Results','planned','Reusable scoring policy.'),
- make('leaderboard','Leaderboard','Results','planned','Ranked results presentation.')
+ make('score-manager','Score manager','Results','prototype','Points from revealed quiz rounds only.'),
+ make('leaderboard','Leaderboard','Results','prototype','Host-only PinePal scores and shared ranks.'),
+ make('speed-bonus','Speed bonus','Results','prototype','Optional bonus; equal fastest times share it.'),
+ make('double-points','Double points','Results','prototype','Optional designated rounds multiply scoring.')
 ];
 const byId=id=>document.getElementById(id),storeKey='pineapple.component-manager.drafts.v1';
 const gameIds=new Set(registry.map(g=>g.id)),componentIds=new Set(components.map(c=>c.id));
