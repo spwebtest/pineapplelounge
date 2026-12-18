@@ -1,0 +1,27 @@
+# Admin Hub and Creative Studio desktop layout
+
+18 December 2026
+
+The shared `admin-desktop.css` stylesheet is loaded after the legacy page styles on
+`admin.html`, `game-media-lab.html` and `game-artwork-library.html`.
+It only applies at 960px and above on fine-pointer, hover-capable devices.
+Mobile and touch-only layout rules remain unchanged.
+
+- 36px desktop navigation and compact toolbars, with wrapping rather than page overflow.
+- Wider workspace (up to 1600px), smaller section headings, tighter gaps and adaptive card grids.
+- Creative game manager: a search/selection column beside the selected game's overview,
+  with advanced classification fields below; existing bulk, audit and engine tabs remain.
+- Artwork and media tools share the same compact desktop rules, without modifying poster assets.
+- Preserve existing access gates, hidden states, game launch links, handlers, media slots,
+  storage, data and Telegram settings. Only two presentation class names were added to existing JS.
+
+## Verification
+Inline JavaScript syntax checked locally with Node. Browser testing could not run locally
+because the installed Chromium launcher points to a missing executable. The isolated
+`scripts/admin-responsive-test.cjs` runs in the dedicated GitHub Actions workflow at
+390, 1024 and 1440px, intercepting all external network calls with synthetic fixtures;
+it checks navigation sizing, overflow and game manager/audio mode switching. No
+production data or Telegram calls are made. Confirm the Actions result and visually
+check the authenticated live page after deployment before calling this fully verified.
+
+Rollback: revert this commit; the previous mobile and desktop markup remains intact.

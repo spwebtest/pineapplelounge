@@ -1,0 +1,70 @@
+/* Isolated layout regression: never reads or changes production data. */
+const { chromium } = require('playwright');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const http = require('node:http');
+const path = require('node:path');
+const root = path.resolve(__dirname, '..');
+const admin = fs.readFileSync(path.join(root, 'admin.html'), 'utf8');
+const fixtureId = admin.match(/scott=auth\.user\.id==='([^']+)'/)[1];
+const mime = {'.html':'text/html; charset=utf-8','.js':'text/javascript','.css':'text/css','.json':'application/json','.png':'image/png','.webp':'image/webp','.jpg':'image/jpeg'};
+const server = http.createServer((req,res)=>{
+  const file=path.resolve(root,'.'+new URL(req.url,'http://localhost').pathname);
+  if(!file.startsWith(root+path.sep)||!fs.existsSync(file)||!fs.statSync(file).isFile()){res.writeHead(404);return res.end();}
+  res.setHeader('Content-Type',mime[path.extname(file)]||'application/octet-stream');
+  fs.createReadStream(file).pipe(res);
+});
+(async()=>{
+  await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
+  const base='http://127.0.0.1:'+server.address().port;
+  const browser=await chromium.launch();
+  try {
+    for (const width of [390,1024,1440]) {
+      const mobile=width===390;
+      const context=await browser.newContext({viewport:{width,height:900},isMobile:mobile,hasTouch:mobile});
+      await context.route('**/*', async route=>{
+        const url=route.request().url();
+        if(url.startsWith(base+'/'))return route.continue();
+        const headers={'access-control-allow-origin':'*','access-control-allow-headers':'*','access-control-allow-methods':'GET,POST,OPTIONS','content-range':'*/0'};
+        if(route.request().method()==='OPTIONS')return route.fulfill({status:204,headers});
+        if(url.includes('/auth/v1/token'))return route.fulfill({json:{user:{id:fixtureId},refresh_token:'local-fixture',access_token:'local-fixture'},headers});
+        if(url.includes('/rest/v1/')||url.includes('/storage/v1/'))return route.fulfill({json:[],headers});
+        return route.abort();
+      });
+      await context.addInitScript(()=>localStorage.setItem('pineapple.community.auth.v1',JSON.stringify({refreshToken:'local-fixture'})));
+      const page=await context.newPage();
+      for(const [url,nav,ready] of [
+        ['admin.html?workspace=Creative&organiser=1','#creative-studio > .hub-body > .manager-tabs','#centralGameOrganiser'],
+        ['admin.html?workspace=Games','#hubWorkspaceNav','#unifiedGames'],
+        ['game-media-lab.html?workspace=audio','.media-nav','#audioWorkshop'],
+        ['game-artwork-library.html','.artTabs','.artTabs']
+      ]){
+        await page.goto(base+'/'+url,{waitUntil:'load'});
+        await page.locator(ready).waitFor({state:'visible',timeout:15000});
+        const bar=page.locator(nav).first();
+        await bar.waitFor({state:'visible'});
+        const result=await bar.evaluate(e=>({display:getComputedStyle(e).display,button:e.querySelector('button,a').getBoundingClientRect().height,scroll:document.documentElement.scrollWidth,viewport:innerWidth}));
+        console.log(width,url,result);
+        if(!mobile){
+          assert.equal(result.display,'flex','Desktop navigation should be horizontal');
+          assert.ok(result.button<=42,'Desktop navigation is too tall');
+        } else {
+          assert.ok(result.button>=40,'Mobile navigation must retain large tap targets');
+        }
+        assert.ok(result.scroll<=result.viewport+2,'Page has horizontal overflow');
+        if(url.includes('organiser=1')){
+          for(const name of ['Bulk assign','Missing assignments','Engine review','Edit a game']){
+            const b=page.getByRole('button',{name,exact:true});
+            await b.click();
+            assert.equal(await b.getAttribute('aria-pressed'),'true');
+          }
+        }
+        if(url.includes('workspace=audio')){
+          await page.getByRole('button',{name:'Batch editor',exact:true}).click();
+          await page.getByRole('button',{name:'Single clip',exact:true}).click();
+        }
+      }
+      await context.close();
+    }
+  } finally {await browser.close();server.close();}
+})().catch(e=>{console.error(e);server.close();process.exitCode=1;});
