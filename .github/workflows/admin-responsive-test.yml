@@ -1,0 +1,23 @@
+name: Admin responsive layout
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'admin.html'
+      - 'admin-desktop.css'
+      - 'game-media-lab.html'
+      - 'game-artwork-library.html'
+      - 'scripts/admin-responsive-test.cjs'
+      - '.github/workflows/admin-responsive-test.yml'
+permissions:
+  contents: read
+jobs:
+  layout:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: npm install --no-save playwright@1.51.1
+      - run: npx playwright install --with-deps chromium
+      - run: node scripts/admin-responsive-test.cjs

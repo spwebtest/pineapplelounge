@@ -1,0 +1,307 @@
+/* Desktop-only layout shared by the Admin Hub, Creative Studio and media tools.
+   Keep the existing mobile layout and all visibility/permission rules intact. */
+@media (min-width: 960px) {
+  body:not(.screenshotView) main {
+    width: 100%;
+    box-sizing: border-box;
+    max-width: 1600px !important;
+    padding: 16px 28px !important;
+  }
+  main:has(#dashboard) > header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-align: left;
+    margin: 0 0 12px;
+  }
+  main:has(#dashboard) > header > div { font-size: 28px !important; }
+  main:has(#dashboard) > header > h1 { font-size: 28px; margin: 0; }
+  main:has(#dashboard) > header > p { margin: 0 0 0 auto; }
+  body:not(.screenshotView) main > h1 { font-size: 28px; margin: 12px 0; }
+  body:not(.screenshotView) main h2 { font-size: 18px; margin: 12px 0 8px; }
+  body:not(.screenshotView) main button, body:not(.screenshotView) main select {
+    font-size: 13px;
+    line-height: 1.4;
+    min-height: 36px;
+    padding: 7px 12px;
+    max-width: 100%;
+    white-space: normal;
+  }
+  main button:focus-visible, main a:focus-visible, main select:focus-visible {
+    outline: 2px solid #ffe17b !important;
+    outline-offset: 2px;
+  }
+
+  /* Admin workspace and game browser */
+  #hubWorkspaceNav { gap: 6px; padding: 6px 0; flex-wrap: wrap; overflow: visible; }
+  #hubWorkspaceNav button { min-height: 36px; padding: 7px 14px; }
+  #dashboard .hub-section { margin: 10px 0; }
+  #dashboard .hub-section > .section-heading {
+    min-height: 42px;
+    padding: 9px 14px;
+    font-size: 16px;
+  }
+  #dashboard .hub-section > .hub-body { padding: 12px; }
+  #dashboard .hub-body .grid:not(#unifiedGames) {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr));
+    gap: 10px;
+  }
+  #dashboard .hub-body .grid:not(#unifiedGames) > a.tile {
+    align-items: flex-start;
+    text-align: left;
+    min-width: 0;
+    padding: 12px;
+    gap: 4px;
+  }
+  #dashboard .hub-body .grid:not(#unifiedGames) > a.tile > span { font-size: 24px; }
+  #dashboard .hub-body .grid:not(#unifiedGames) > a.tile > b {
+    width: auto;
+    padding: 5px 10px;
+    align-self: flex-start;
+  }
+  #dashboard .pine-workflow-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  #dashboard .primary-game-tabs { display: flex !important; flex-wrap: wrap; }
+  #dashboard .primary-game-tabs[hidden] { display: none !important; }
+  #dashboard .primary-game-tabs button,
+  #dashboard .simple-game-nav button,
+  #dashboard .game-filters button {
+    min-height: 36px;
+    font-size: 13px !important;
+    padding: 7px 12px !important;
+  }
+  #dashboard .compact-game-filters, #dashboard .simple-game-nav, #gameFilterActive {
+    flex-wrap: wrap !important;
+    overflow: visible;
+    padding-bottom: 0;
+  }
+  #dashboard #gameSearch {
+    min-height: 38px;
+    max-width: 560px;
+    padding: 8px 12px;
+    margin-bottom: 6px !important;
+  }
+  #dashboard .compact-game-filters select, #dashboard #gameTheme {
+    min-height: 36px !important;
+  }
+  #dashboard #adminArtworkFilter { width: auto !important; max-width: 100%; }
+  #advancedGameFilters > .horizontal-filter-groups { flex-wrap: wrap !important; overflow: visible !important; }
+  #unifiedGames.card-view {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr)) !important;
+    gap: 12px !important;
+  }
+  #unifiedGames.card-view > .weekday-theme-heading { grid-column: 1 / -1; }
+  #unifiedGames:not(.card-view) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+  }
+  #unifiedGames:not(.card-view) > .tile,
+  #unifiedGames:not(.card-view) > .game-theme-wrap { grid-column: auto !important; min-width: 0; }
+  #unifiedGames:not(.card-view) > .weekday-theme-heading { grid-column: 1 / -1; }
+  #moreGames { width: auto; min-height: 36px; }
+  #gameViewSwitch { flex-wrap: wrap; }
+
+  /* Creative Studio: compact horizontal navigation and organiser workspace */
+  #creative-studio .manager-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 8px 0 12px;
+  }
+  #creative-studio .manager-tabs button { min-height: 36px; padding: 7px 14px; }
+  #creativeBulkArtworkShortcut {
+    display: inline-flex !important;
+    width: auto !important;
+    padding: 7px 12px !important;
+    margin: 0 0 8px !important;
+    font-size: 13px;
+  }
+  #creative-studio .grid > a.tile > strong { font-size: 15px !important; }
+  #creative-studio .grid > a.tile > small { font-size: 13px !important; line-height: 1.4 !important; }
+  #creative-studio .grid > a.tile > b { font-size: 12px !important; }
+  #centralGameOrganiser { min-width: 0; padding: 12px !important; margin: 0 !important; }
+  #centralGameOrganiser input:not([type=checkbox]):not([type=radio]) {
+    font-size: 14px;
+    letter-spacing: normal;
+    text-align: left;
+    padding: 8px 10px;
+    margin: 4px 0;
+    min-width: 0;
+    max-width: 100%;
+  }
+  #centralGameOrganiser select { min-width: 0; max-width: 100%; }
+  #centralGameOrganiser .organiser-edit:not([hidden]) {
+    display: grid;
+    grid-template-columns: minmax(230px, .75fr) minmax(0, 1.65fr);
+    grid-template-areas: "create overview" "search overview" "picker overview" "advanced advanced" "save status";
+    gap: 8px 16px;
+    align-items: start;
+  }
+  #centralGameOrganiser .organiser-edit:has(> .create-game-form) {
+    grid-template-areas: "create create" "form form" "search overview" "picker overview" "advanced advanced" "save status";
+  }
+  .organiser-edit > button:first-child { grid-area: create; justify-self: start; }
+  .organiser-edit > .create-game-form { grid-area: form; }
+  .organiser-edit > input { grid-area: search; }
+  .organiser-edit > label { grid-area: picker; min-width: 0; }
+  .organiser-edit > .selected-game-overview { grid-area: overview; min-width: 0; margin: 0; }
+  .organiser-edit > details { grid-area: advanced; }
+  .organiser-edit > button:last-of-type { grid-area: save; justify-self: start; }
+  .organiser-edit > p:last-child { grid-area: status; margin: 6px 0; }
+  .organiser-edit > details[open] { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 8px 12px; }
+  .organiser-edit > details > summary { grid-column: 1 / -1; }
+  .organiser-edit > details > label { min-width: 0; }
+  .organiser-edit > details select, .organiser-edit > label select {
+    padding: 7px !important;
+    margin: 4px 0 6px !important;
+  }
+  #centralGameOrganiser .selected-game-tools {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  #centralGameOrganiser .selected-game-tools a,
+  #centralGameOrganiser .selected-game-tools button {
+    min-height: 36px !important;
+    padding: 7px 10px;
+    font-size: 13px;
+  }
+  #centralGameOrganiser .inline-art-gallery { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
+  #centralGameOrganiser .organiser-bulk > input { width: min(100%, 420px); }
+  #centralGameOrganiser .organiser-bulk > details[open] {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 8px;
+  }
+  #centralGameOrganiser .organiser-bulk > details > summary { grid-column: 1 / -1; }
+  #centralGameOrganiser .organiser-bulk > details select { display: block; width: 100%; }
+
+  /* Media manager: use the available width for catalogues, not giant buttons. */
+  main:has(#thumbLibrary) > section { padding: 12px; margin: 12px 0; }
+  .media-nav, .audio-mode-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 10px 0;
+  }
+  .media-nav button, .audio-mode-bar button {
+    width: auto;
+    min-height: 36px;
+    padding: 7px 14px;
+  }
+  .media-games { grid-template-columns: repeat(auto-fill, minmax(185px, 1fr)); }
+  .media-games button { min-height: 42px; padding: 7px 10px; }
+  .media-category summary { padding: 9px 12px; }
+  #mediaSearch, #artGameSearch { max-width: 560px; }
+  #thumbCards { grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr)) !important; }
+  .art-game-card button { width: auto; }
+  #audioWorkshop button { min-height: 36px; }
+  #audioWorkshop #awSaveHorse { width: auto !important; }
+  #audioWorkshop input[type=number] { width: min(100%, 180px); }
+  #savedMediaPanel label > select { width: min(100%, 560px); }
+  #audioWorkshop canvas { max-width: 900px; }
+  main:has(#thumbLibrary) .stage { max-width: 900px; }
+
+  /* Standalone artwork library */
+  .artTabs, .artActions { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0; }
+  .artTabs a, .artActions a, .artActions button { min-height: 36px; padding: 7px 12px; font-size: 13px; }
+  #pending, #saved, #umbrellaCards {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 205px), 1fr)) !important;
+    gap: 12px;
+  }
+  #umbrellaCards button { width: auto; }
+}
+
+/* Second pass: all Admin and Creative workspaces, including legacy inline sizing. */
+@media (min-width: 960px) {
+  #dashboard:not([hidden]) {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    align-items: start;
+  }
+  #dashboard > :not(a) { grid-column: 1 / -1; min-width: 0; }
+  #dashboard > a:not([hidden]):not(.hub-tab-off) {
+    width: auto !important;
+    margin: 0 !important;
+    padding: 10px 12px !important;
+    min-width: 0;
+  }
+  #dashboard .hub-body .grid:not(#unifiedGames),
+  #dashboard .hub-section > .grid,
+  #creative-studio .hub-body > section.grid:not([hidden]) {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 225px), 1fr)) !important;
+    gap: 10px !important;
+  }
+  #dashboard .hub-section .tile:not(.game-theme-wrap) {
+    min-height: 0;
+  }
+  #dashboard .hub-body .grid:not(#unifiedGames) > .tile {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  #dashboard .game-tool-links { grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); }
+  #dashboard .game-tool-links a { padding: 7px 10px; }
+  #dashboard .hub-section button:not([hidden]) { min-height: 36px; }
+  #dashboard .hub-section .manager-tabs button { width: auto !important; flex: 0 0 auto; }
+  #dashboard #adminArtworkFilter:not([hidden]) { min-height: 36px !important; display: inline-block !important; }
+  #dashboard #adminArtworkFilter[hidden] { display: none !important; }
+  #dashboard #gameViewSwitch button { padding: 7px 12px; }
+  #creative-studio .hub-body > p { margin: 5px 0 10px; }
+  #unclassifiedArtwork button { width: auto; }
+  #unclassifiedArtwork input { font-size: 14px; letter-spacing: normal; text-align: left; }
+
+  /* Other Creative and Admin tools intentionally loaded with a compact-tool marker.
+     Keep form fields full-width within their container, but not action buttons.
+     The export/screenshot view never receives these layout rules. */
+  body:not(.screenshotView) main.compact-tool { max-width: 1480px !important; }
+  body:not(.screenshotView) main.compact-tool button {
+    width: auto !important;
+    min-height: 36px;
+    max-width: 100%;
+    padding: 7px 12px;
+    font-size: 13px;
+    margin: 4px 5px 4px 0;
+    flex: 0 0 auto;
+  }
+  body:not(.screenshotView) main.compact-tool > header { padding: 12px 16px; margin: 8px 0; }
+  body:not(.screenshotView) main.compact-tool > section { padding: 12px 16px; margin: 10px 0; }
+  body:not(.screenshotView) main.compact-tool nav:not([hidden]),
+  body:not(.screenshotView) main.compact-tool .modeButtons:not([hidden]),
+  body:not(.screenshotView) main.compact-tool .actions:not([hidden]),
+  body:not(.screenshotView) main.compact-tool .collection-actions:not([hidden]) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  body:not(.screenshotView) main.compact-tool .modeButtons button,
+  body:not(.screenshotView) main.compact-tool nav button { flex: 0 0 auto; }
+  body:not(.screenshotView) main.compact-tool .artGallery { grid-template-columns: repeat(auto-fill,minmax(180px,1fr)); }
+  main.theme-tool #results { grid-template-columns: repeat(auto-fill,minmax(235px,1fr)); gap: 12px; }
+  main.theme-tool .ecNav:not([hidden]) { display: flex !important; flex-wrap: wrap; }
+  main.theme-tool .ecQuickTools button { min-height: 36px !important; padding: 7px 10px !important; }
+  main.theme-tool #results article { padding: 11px; }
+  body:not(.screenshotView) main.planning-tool #quickEventAdmin:not([hidden]),
+  body:not(.screenshotView) main.planning-tool #clubButtons:not([hidden]) {
+    display: flex; flex-wrap: wrap; gap: 6px;
+  }
+  body:not(.screenshotView) main.planning-tool #quickEventAdmin button,
+  body:not(.screenshotView) main.planning-tool #bottomEventApprovals { min-height: 36px; }
+  body:not(.screenshotView) main.planning-tool .gameLibraryCard { margin: 0; min-width: 0; }
+  body:not(.screenshotView) main.planning-tool #gameLibraryResults:has(> .gameLibraryCard) {
+    display: grid; grid-template-columns: repeat(auto-fill,minmax(min(100%,310px),1fr)); gap: 10px; align-items: start;
+  }
+  body:not(.screenshotView) main.planning-tool #gameLibraryResults > :not(.gameLibraryCard),
+  body:not(.screenshotView) main.planning-tool #gameLibraryResults > .gameLibraryCard[open] { grid-column: 1 / -1; }
+  body:not(.screenshotView) main.planning-tool .gameOpenControl { min-height: 32px; }
+  main.poll-tool .poll-tabs button { flex: 0 0 auto; }
+  main.poll-tool #attendanceWeeklyPreview button { min-height: 36px; }
+  main.avatar-tool .buttons, main.encounter-tool #buttons {
+    grid-template-columns: repeat(auto-fill,minmax(140px,1fr));
+  }
+  main.avatar-tool .stage, main.encounter-tool .stage { max-width: 900px; margin-inline: auto; }
+  main.media-factory-tool audio, main.media-factory-tool video { max-width: 680px; }
+}
+@media (min-width: 960px) and (pointer: coarse) {
+  body:not(.screenshotView) main button, body:not(.screenshotView) main select, #dashboard .hub-section button:not([hidden]),
+  body:not(.screenshotView) main.compact-tool button { min-height: 44px !important; }
+}
