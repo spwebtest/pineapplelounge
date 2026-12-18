@@ -6,6 +6,7 @@ on:
       - 'game-component-assignments.js'
       - 'game-media-storage.js'
       - 'tests/test-show-media.*'
+      - 'tests/test-component-assignments.cjs'
       - '.github/workflows/presentation-component-checks.yml'
   workflow_dispatch:
 permissions:
@@ -17,7 +18,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: node --check game-show-media.js && node --check game-media-storage.js && node --check game-component-assignments.js
-      - run: node tests/test-show-media.cjs
+      - run: node tests/test-show-media.cjs && node tests/test-component-assignments.cjs
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
