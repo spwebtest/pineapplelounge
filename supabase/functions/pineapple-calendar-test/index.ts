@@ -17,7 +17,7 @@ const bearer=req.headers.get("Authorization");if(!bearer?.startsWith("Bearer "))
 let worker=false;
 try {
 const {payload:p}=await jwtVerify(bearer.slice(7),githubKeys,{issuer:"https://token.actions.githubusercontent.com",audience:"pineapple-calendar-test",algorithms:["RS256"],requiredClaims:["exp","iat","sub"],maxTokenAge:"5m"});
-worker=p.repository==="spwebtest/pineapplelounge"&&p.ref==="refs/heads/main"&&p.workflow_ref==="spwebtest/pineapplelounge/.github/workflows/pineapple-calendar-delivery.yml@refs/heads/main"&&p.sub==="repo:spwebtest/pineapplelounge:ref:refs/heads/main"&&p.event_name==="workflow_dispatch";
+worker=p.repository==="spwebtest/pineapplelounge"&&p.ref==="refs/heads/main"&&p.workflow_ref==="spwebtest/pineapplelounge/.github/workflows/pineapple-calendar-delivery.yml@refs/heads/main"&&p.repository_id==="1401864250"&&p.repository_owner_id==="8846625"&&p.sub==="repo:spwebtest@8846625/pineapplelounge@1401864250:ref:refs/heads/main"&&p.event_name==="workflow_dispatch";
 if(!worker)return reply({error:"Forbidden workflow"},403);
 }catch {
 const auth=await fetch(url+"/auth/v1/user",{headers:{apikey:key,Authorization:bearer}});
