@@ -6,6 +6,10 @@ on:
       - 'game-component-assignments.js'
       - 'game-media-storage.js'
       - 'tests/test-show-media.*'
+      - 'tests/test-show-adapters.py'
+      - 'polo-game-host.html'
+      - 'pineapple-catchphrase.html'
+      - 'pineapple-fortunes.html'
       - 'tests/test-component-assignments.cjs'
       - 'components/server/secret-guess.mjs'
       - 'tests/test-secret-guess.mjs'
@@ -28,3 +32,4 @@ jobs:
       - run: python -m playwright install --with-deps chromium
       - run: sudo apt-get update && sudo apt-get install -y ffmpeg
       - run: python tests/test-show-media.py
+      - run: python tests/test-show-adapters.py
