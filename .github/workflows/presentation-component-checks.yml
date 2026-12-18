@@ -3,6 +3,9 @@ on:
   pull_request:
     paths:
       - 'game-component-manager.html'
+      - 'game-component-catalogue.js'
+      - 'master-games.js'
+      - 'tests/test-component-catalogue.cjs'
       - 'game-media-lab.html'
       - 'tests/test-component-manager.py'
       - 'game-show-media.js'
@@ -29,7 +32,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: node --check game-show-media.js && node --check game-media-storage.js && node --check game-component-assignments.js
-      - run: node tests/test-show-media.cjs && node tests/test-component-assignments.cjs && node tests/test-secret-guess.mjs && node tests/test-quiz-session.mjs && node tests/test-private-guess-intake.mjs
+      - run: node tests/test-show-media.cjs && node tests/test-component-assignments.cjs && node tests/test-secret-guess.mjs && node tests/test-quiz-session.mjs && node tests/test-private-guess-intake.mjs && node tests/test-component-catalogue.cjs
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
