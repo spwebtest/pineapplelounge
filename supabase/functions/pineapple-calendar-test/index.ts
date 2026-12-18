@@ -24,7 +24,7 @@ const auth=await fetch(url+"/auth/v1/user",{headers:{apikey:key,Authorization:be
 if(!auth.ok)return reply({error:"Sign in required"},401);
 if((await auth.json()).id!==owner)return reply({error:"Forbidden"},403);
 }
-if(worker)return reply({status:"worker_authenticated",destination:"test"});
+if(worker&&req.headers.get("content-type")?.includes("application/json"))return reply({status:"worker_authenticated",destination:"test"});
 if(req.headers.get("content-type")?.includes("application/json")){
 const b=await req.json();if(b.environment!=="test")return reply({error:"Test only"},400);
 if(b.action==="history"){const r=await fetch(table+"?select=topic,status,message_ids,created_at,updated_at&order=created_at.desc&limit=100",{headers:db});if(!r.ok)return reply({error:"History unavailable"},502);return reply({deliveries:(await r.json()).map((x:any)=>({...x,thread_id:topics[x.topic]}))})}
