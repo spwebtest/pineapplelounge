@@ -6,6 +6,7 @@ on:
     paths:
       - 'scripts/calendar-browser-preview.cjs'
       - 'scripts/calendar-public-snapshot.cjs'
+      - 'scripts/calendar-test-delivery.cjs'
       - '.github/workflows/pineapple-browser-test.yml'
 permissions:
   contents: read
@@ -66,4 +67,5 @@ jobs:
           rm -rf browser-preview
           node scripts/calendar-public-snapshot.cjs /tmp/pineapple-live-snapshot.json
           PINEAPPLE_SNAPSHOT_FILE=/tmp/pineapple-live-snapshot.json node scripts/calendar-browser-preview.cjs
+          node scripts/calendar-test-delivery.cjs
           rm -rf browser-preview /tmp/pineapple-live-snapshot.json
