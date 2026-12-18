@@ -1,6 +1,11 @@
 name: Pineapple browser test
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/calendar-browser-preview.cjs'
+      - '.github/workflows/pineapple-browser-test.yml'
 permissions:
   contents: read
 jobs:
@@ -39,6 +44,17 @@ jobs:
           JS
       - name: Generate four event previews
         run: node scripts/calendar-browser-preview.cjs
+      - name: Test snapshot input and club associations
+        run: |
+          node <<'JS'
+          const fs = require('node:fs');
+          const base={event_date:'2026-12-22',event_time:'7pm',availability:'Unknown'};
+          const events=[...["CJ's","Afterdark","Ecclesia"].map(club=>({...base,club,category:'Club Events',title:'Synthetic '+club})),{...base,club:'Independent',category:'Community Socials',title:'Synthetic independent'},{...base,club:'Independent',associated_club:'afterdark',category:'Community Socials',title:'Synthetic linked social'}];
+          fs.writeFileSync('/tmp/pineapple-snapshot.json',JSON.stringify({range_start:'2026-12-21',range_end:'2027-01-21',events}));
+          JS
+          rm -rf browser-preview
+          PINEAPPLE_SNAPSHOT_FILE=/tmp/pineapple-snapshot.json node scripts/calendar-browser-preview.cjs
+          test "$(find browser-preview -name '*.png' | wc -l)" -eq 4
       - uses: actions/upload-artifact@v4
         with:
           name: synthetic-event-previews
