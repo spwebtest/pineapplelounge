@@ -6,6 +6,7 @@ on:
       - 'game-component-catalogue.js'
       - 'master-games.js'
       - 'tests/test-component-catalogue.cjs'
+      - 'tests/fixtures/component-draft-storage.sql'
       - 'game-media-lab.html'
       - 'tests/test-component-manager.py'
       - 'game-show-media.js'
@@ -42,3 +43,31 @@ jobs:
       - run: python tests/test-show-media.py
       - run: python tests/test-show-adapters.py
       - run: python tests/test-component-manager.py
+
+  draft-persistence:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_PASSWORD: fixture-only
+          POSTGRES_DB: pineapple_fixture
+        ports:
+          - 5432/tcp
+        options: >-
+          --health-cmd "pg_isready -U postgres -d pineapple_fixture"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: command -v psql || (sudo apt-get update && sudo apt-get install -y postgresql-client)
+      - name: Test isolated draft store (no production credentials)
+        env:
+          PGHOST: 127.0.0.1
+          PGPORT: ${{ job.services.postgres.ports[5432] }}
+          PGUSER: postgres
+          PGPASSWORD: fixture-only
+          PGDATABASE: pineapple_fixture
+        run: psql -v ON_ERROR_STOP=1 -f tests/fixtures/component-draft-storage.sql
