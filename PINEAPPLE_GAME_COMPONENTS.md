@@ -36,3 +36,18 @@ Private bot submissions initiated by members; accepted answer variants, attempt 
 
 ## Acceptance and migration
 Document component ID, version, settings, dependencies, compatible games, fallback and tests. Keep existing games working throughout incremental migration. Verify actual implementation and browser behaviour before marking ready. This document alone changes no runtime functionality.
+
+## 18 December 2026 — Presentation v2 (development branch)
+Source audit: `game-show-media.js` already powered Polo, Catchphrase and Fortunes. The Media Lab already offers an authenticated standard-slot inventory and separate audio editor. Horse Race, Deal and Wheel have dedicated playback and are not migrated in this change.
+
+| Component | Status | Compatibility |
+|---|---|---|
+| Intro / Outro | Implemented on development branch; browser test pending | Polo, Catchphrase, Fortunes adapters |
+| Theme / voice / background music | Reuses existing slots; background fade and volume settings added | Same three |
+| Preview / skip / cancel | Implemented; mock lifecycle test passed | Same three |
+| Batch media assignment | Implemented in existing Media Lab; live storage test pending | Same three |
+| Other engines | Needs integration / verification | Horse Race, Deal, Wheel and others unchanged |
+
+Added `closing-video` as an optional authenticated storage slot (no migration or changes to existing assignments). Playback settings are device-local per game, with defaults and reset; the existing audio editor is linked, not duplicated. Media Lab adds a batch helper for one file across selected supported games; skips existing assignments, reports errors individually and does not upload automatically. Concurrent administrators should avoid editing the same slot simultaneously. No changes to roles, credentials, Telegram or game/results data.
+
+Test evidence: `node tests/test-show-media.cjs` passed mocked check deduplication, preview, natural completion, stale callbacks, skip, cancel, missing/broken media, stop and settings persistence. JS syntax checked. `tests/test-show-media.py` is a local Chromium fixture smoke test, requiring ffmpeg, Playwright and a working Chromium executable; attempted but blocked by missing browser binary in current executor. Real media playback, actual batch upload, iPhone portrait, integration regressions and iOS volume restrictions still require verification. Do not mark Ready or deploy until these gates are satisfied. Existing bespoke playback remains untouched.
