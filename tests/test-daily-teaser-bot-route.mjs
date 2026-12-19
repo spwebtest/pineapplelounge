@@ -106,3 +106,6 @@ try {
  assert.deepEqual(await runHostedTeaserRehearsal({store:rehearsal,date,now:()=>Date.parse(date+'T12:00:00Z')}),{ok:true,accepted:3,simulatedReplies:3,noAnswerLeak:true,earlyRevealBlocked:true,groupPassThrough:true,duplicateSuppressed:true});
  console.log('PASS hosted rehearsal scenario against disposable SQLite');
 } finally {rehearsal.close();rmSync(rehearsalDir,{recursive:true,force:true});}
+
+// Exercise the bounded private-message opt-in without a real bot.
+await import("./test-pine-games-private-opt-in.mjs");
