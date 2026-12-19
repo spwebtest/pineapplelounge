@@ -17,7 +17,10 @@ export function createTeaserFixtureStore({environment,path,verifyHost}={}){
  CREATE TABLE IF NOT EXISTS teaser_day(
  day TEXT PRIMARY KEY, id TEXT NOT NULL, revision INTEGER NOT NULL,
  status TEXT NOT NULL CHECK(status IN ('reserved','cancelled')),
- FOREIGN KEY(id,revision) REFERENCES teaser_revision(id,revision));`);
+ FOREIGN KEY(id,revision) REFERENCES teaser_revision(id,revision));
+ CREATE TABLE IF NOT EXISTS teaser_runtime(
+ day TEXT PRIMARY KEY REFERENCES teaser_day(day), setup_hash TEXT NOT NULL,
+ revision INTEGER NOT NULL CHECK(revision>0), checkpoint TEXT NOT NULL);`);
  function host(principal){if(verifyHost(principal)!==true)throw Error('Host access denied');}
  function tx(fn){db.exec('BEGIN IMMEDIATE');try{const result=fn();db.exec('COMMIT');return result;}catch(e){db.exec('ROLLBACK');throw e;}}
  function day(date){
@@ -84,6 +87,29 @@ export function createTeaserFixtureStore({environment,path,verifyHost}={}){
   cancel(principal,date){host(principal);day(date);
    if(db.prepare("UPDATE teaser_day SET status='cancelled' WHERE day=? AND status='reserved'").run(date).changes!==1)throw Error('No active reservation');
    return summary(get.get(date));},
+  // Private trusted worker methods: never included in the browser fixture API.
+  loadRuntime(principal,date){host(principal);day(date);return tx(()=>{
+   const row=get.get(date);
+   if(!row||row.status!=='approved'||row.day_status!=='reserved')return null;
+   const saved=db.prepare('SELECT setup_hash,revision,checkpoint FROM teaser_runtime WHERE day=?').get(date);
+   return {prepared:JSON.parse(row.content),revision:saved?.revision??0,setupHash:saved?.setup_hash??null,
+    checkpoint:saved?JSON.parse(saved.checkpoint):null};
+  });},
+  commitRuntime(principal,date,{revision,setupHash,checkpoint,canCommit}){host(principal);day(date);
+   if(!Number.isSafeInteger(revision)||revision<0||revision>=Number.MAX_SAFE_INTEGER||typeof setupHash!=='string'||!/^[a-f0-9]{64}$/.test(setupHash)||
+      typeof canCommit!=='function'||checkpoint?.version!==1||!Number.isSafeInteger(checkpoint.lastTime)||checkpoint.lastTime<0||!Array.isArray(checkpoint.entries))throw Error('Invalid runtime checkpoint');
+   const json=JSON.stringify(checkpoint);if(Buffer.byteLength(json)>24000000)throw Error('Checkpoint too large');
+   return tx(()=>{
+    const row=get.get(date);
+    if(!row||row.status!=='approved'||row.day_status!=='reserved')return false;
+    const saved=db.prepare('SELECT setup_hash,revision FROM teaser_runtime WHERE day=?').get(date);
+    if((saved?.revision??0)!==revision||(saved&&saved.setup_hash!==setupHash))return false;
+    if(canCommit()!==true)return false; // trusted clock check inside the write lock
+    if(saved)db.prepare('UPDATE teaser_runtime SET revision=?,checkpoint=? WHERE day=?').run(revision+1,json,date);
+    else db.prepare('INSERT INTO teaser_runtime VALUES(?,?,?,?)').run(date,setupHash,1,json);
+    return true;
+   });
+  },
   close(){db.close();}
  });
 }
