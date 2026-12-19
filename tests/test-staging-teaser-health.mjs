@@ -1,0 +1,23 @@
+import assert from 'node:assert/strict';
+import {createStagingHealthHandler} from '../components/server/staging-teaser-health.mjs';
+const env={SUPABASE_URL:'https://iiykbpyfgqnzuhapvubp.supabase.co',PINE_TEASER_HEALTH_KEY:'x'.repeat(43),PINE_TEASER_STAGE_DB_PASSWORD:'fixture-fictional',PINE_TEASER_STAGE_DB_CA:'fictional'};
+let opens=0,closes=0,fail=false,result=null,wait=null;
+const handler=createStagingHealthHandler({getEnv:k=>env[k],createConnection:config=>{
+ opens++;assert.equal(config.projectRef,'iiykbpyfgqnzuhapvubp');assert.equal(config.username,'pine_teaser_test_login');assert.equal(config.verifyWorker('health'),true);assert.equal(config.verifyWorker('other'),false);
+ return {store:{loadRuntime:async(p,d)=>{assert.equal(p,'health');assert.equal(d,'2000-01-01');if(wait)await wait;if(fail)throw Error('secret should not appear');return result;}},close:async()=>{closes++;}};
+}});
+const req=(key,method='POST')=>new Request('https://fixture.invalid/?date=2026-12-19',{method,headers:key?{'x-pine-teaser-health-key':key}:{}});
+const expect=async(request,status,ok)=>{const r=await handler(request);assert.equal(r.status,status);assert.equal(r.headers.get('cache-control'),'no-store');assert.deepEqual(await r.json(),{ok});};
+await expect(req(env.PINE_TEASER_HEALTH_KEY),404,false);
+env.PINE_TEASER_STAGE_HEALTH_ENABLED='true';
+await expect(req(),404,false);await expect(req('y'.repeat(43)),404,false);await expect(req(env.PINE_TEASER_HEALTH_KEY,'GET'),404,false);
+env.SUPABASE_URL='https://gbmsovbnvokdqxvihyek.supabase.co';await expect(req(env.PINE_TEASER_HEALTH_KEY),404,false);
+assert.equal(opens,0);env.SUPABASE_URL='https://iiykbpyfgqnzuhapvubp.supabase.co';
+await expect(req(env.PINE_TEASER_HEALTH_KEY),200,true);assert.equal(opens,1);assert.equal(closes,1);
+fail=true;await expect(req(env.PINE_TEASER_HEALTH_KEY),503,false);fail=false;
+result={prepared:{answer:'hidden'}};await expect(req(env.PINE_TEASER_HEALTH_KEY),503,false);result=null;
+let release;wait=new Promise(r=>release=r);
+const first=handler(req(env.PINE_TEASER_HEALTH_KEY));
+while(opens<4)await new Promise(r=>setImmediate(r));
+await expect(req(env.PINE_TEASER_HEALTH_KEY),503,false);release();assert.equal((await first).status,200);assert.equal(opens,4);assert.equal(closes,4);
+console.log('PASS staging health: default off, independent secret, stage-only, fixed date, no response data, fail-closed, concurrency and cleanup');
