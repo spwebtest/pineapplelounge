@@ -4,6 +4,10 @@ on:
     paths:
       - 'game-component-manager.html'
       - 'game-component-catalogue.js'
+      - 'game-component-registry.js'
+      - 'tests/fixtures/component-draft-schema.sql'
+      - 'tests/fixtures/component-manager-server.mjs'
+      - 'tests/test-component-manager-db.py'
       - 'master-games.js'
       - 'tests/test-component-catalogue.cjs'
       - 'tests/fixtures/component-draft-storage.sql'
@@ -64,7 +68,7 @@ jobs:
 
   draft-persistence:
     runs-on: ubuntu-24.04
-    timeout-minutes: 8
+    timeout-minutes: 12
     services:
       postgres:
         image: postgres:17
@@ -107,3 +111,26 @@ jobs:
           PGPASSWORD: fixture-only
           PGDATABASE: pineapple_fixture
         run: node tests/test-quiz-db-recovery.mjs
+
+      - name: Set up isolated manager draft schema
+        env:
+          PGHOST: 127.0.0.1
+          PGPORT: ${{ job.services.postgres.ports[5432] }}
+          PGUSER: postgres
+          PGPASSWORD: fixture-only
+          PGDATABASE: pineapple_fixture
+        run: psql -v ON_ERROR_STOP=1 --single-transaction -f tests/fixtures/component-draft-schema.sql
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install playwright==1.51.0
+      - run: python -m playwright install --with-deps chromium
+      - name: Test actual Component Manager with disposable database
+        env:
+          PINE_QUIZ_FIXTURE_DB: '1'
+          PGHOST: 127.0.0.1
+          PGPORT: ${{ job.services.postgres.ports[5432] }}
+          PGUSER: postgres
+          PGPASSWORD: fixture-only
+          PGDATABASE: pineapple_fixture
+        run: python tests/test-component-manager-db.py
