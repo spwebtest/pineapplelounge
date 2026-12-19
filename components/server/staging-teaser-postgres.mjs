@@ -18,7 +18,7 @@ const correctIdentity=rows=>Array.isArray(rows)&&rows.length===1&&rows[0].effect
 const reject=()=>new Error('Staging database connection unavailable');
 export function createStagingTeaserPostgres({environment,projectRef,host,username,password,ca,postgresFactory,verifyWorker,onDiagnostic}={}){
  if(environment!=='isolated-test'||projectRef!=='iiykbpyfgqnzuhapvubp'||host!==stagingHost||username!==workerLogin||
- typeof password!=='string'||password.length<20||password.length>512||typeof ca!=='string'||ca.length>20000||!ca.startsWith('-----BEGIN CERTIFICATE-----')||
+ typeof password!=='string'||password.length<16||password.length>512||typeof ca!=='string'||ca.length>20000||!ca.startsWith('-----BEGIN CERTIFICATE-----')||
  typeof postgresFactory!=='function'||typeof verifyWorker!=='function')throw Error('Explicit staging-only database configuration required');
  const diagnostic=(phase,error)=>{try{if(typeof onDiagnostic==='function'){const code=error?.code;const safe=['28P01','28000','42501','3D000','ETIMEDOUT','ECONNREFUSED','ENETUNREACH','EHOSTUNREACH','ENOTFOUND','EAI_AGAIN','CONNECT_TIMEOUT','CONNECTION_CLOSED','UNABLE_TO_VERIFY_LEAF_SIGNATURE','SELF_SIGNED_CERT_IN_CHAIN','ERR_TLS_CERT_ALTNAME_INVALID','CERT_HAS_EXPIRED'].includes(code)?code:'unknown';onDiagnostic({phase,code:safe});}}catch{}};
  let client;
