@@ -29,7 +29,7 @@ for(const change of [{effective:'postgres'},{session:'postgres'},{database:'othe
 await assert.rejects(store.loadRuntime('worker',"2000-01-02'; select 1;--"),/Invalid date/);
 response='ok';
 assert.equal(await store.commitRuntime('worker','2000-01-02',{revision:0,setupHash:'a'.repeat(64),checkpoint:{test:"' ; --"},canCommit:()=>true}),true);
-assert.equal(calls.at(-1)[0].includes("test:"),false);assert.equal(calls.at(-1)[1][3],JSON.stringify({test:"' ; --"}));
+assert.equal(calls.at(-1)[0].includes("test:"),false);assert.deepEqual(calls.at(-1)[1][3],{test:"' ; --"});
 fail=true;await assert.rejects(store.loadRuntime('worker','2000-01-02'),err=>err.message==='Staging database connection unavailable'&&!err.message.includes(settings.password));fail=false;
 await close();await close();assert.equal(ended,1);
 await assert.rejects(store.loadRuntime('worker','2000-01-02'),/Staging database connection unavailable/);
