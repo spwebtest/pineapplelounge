@@ -12,11 +12,11 @@ const expiresAt=now+360000,recipient=101,testGroupId='-123';
 const relay=createPrivateTeaserTrialRelay({store,date,trialId,recipient,testGroupId,excludedGroupId:'-456',expiresAt,now:()=>now});
 const bot=createPrivateTeaserTrialBot({recipient,roundId,testGroupId,expiresAt,now:()=>now});
 const api=async(method,body)=>{calls.push({method,body});if(method==='getChatMember')return {user:{id:recipient,is_bot:false},status:member?'member':'left'};if(failSend)throw Error('ambiguous');return {chat:{id:recipient,type:'private'},message_id:123};};
-const event=(id=1,from=recipient,text='/guess '+roundId+' pear',type='private')=>({update_id:id,message:{chat:{id:from,type},from:{id:from,is_bot:false},text}});
+const event=(id=1,from=recipient,text='/guess pear',type='private')=>({update_id:id,message:{chat:{id:from,type},from:{id:from,is_bot:false},text}});
 try{
  store.add('private-trial',{id:trialId,revision:1,clues:['A fruit'],answer:'pear',release:'00:00',close:'23:59'});
  store.approve('private-trial',trialId,1);store.reserve('private-trial',date);
- for(const u of [event(1,102),event(1,recipient,'/menu'),event(1,recipient,'/guess '+roundId+' pear','supergroup')])assert.equal(await bot(u,{api,relay}),false);
+ for(const u of [event(1,102),event(1,recipient,'/menu'),event(1,recipient,'/guess '+roundId+' pear','supergroup'),event(1,recipient,'/guess trial-2026-12-18 pear')])assert.equal(await bot(u,{api,relay}),false);
  assert.equal(calls.length,0);
  member=false;assert.equal(await bot(event(),{api,relay}),true);assert.equal(store.replyStates('private-trial',date).length,0);
  member=true;assert.equal(await bot(event(),{api,relay}),true);
