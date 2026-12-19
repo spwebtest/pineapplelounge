@@ -16,7 +16,7 @@ try:
     with sync_playwright() as p:
         browser=p.chromium.launch(executable_path=os.environ.get('PINE_CHROMIUM') or None,args=['--no-sandbox'])
         for i,(width,height) in enumerate([(390,844),(1280,900)]):
-            ctx=browser.new_context(viewport={'width':width,'height':height}); errors=[]; external=[]; responses=[]
+            ctx=browser.new_context(viewport={'width':width,'height':height}); errors=[]; external=[]
             def route(r):
                 if r.request.url.startswith(base+'/') or r.request.url.startswith(static_base+'/'):r.continue_()
                 else:external.append(r.request.url);r.abort()
@@ -32,7 +32,6 @@ try:
             expect(page.locator("#status")).to_contain_text("Could not")
             page.evaluate("(token)=>sessionStorage.setItem('pine.teaser.fixture',token)",info['token'])
             page.reload()
-            page.on('response',lambda r:responses.append(r) if '/fixture/' in r.url else None)
             page.locator('#day').fill(day)
             page.locator('#preview').click()
             expect(page.locator("#selection")).to_contain_text("Proposed")
@@ -41,11 +40,6 @@ try:
             assert '07:00' in page.locator('#timeline').inner_text() and 'Host-controlled' in page.locator('#timeline').inner_text()
             page.locator('#reserve').click()
             expect(page.locator("#selection")).to_contain_text("saved")
-            for response in responses:
-                if response.ok:
-                    raw=json.dumps(response.json())
-                    assert not any(x in raw for x in ['piano','stamp','UNAPPROVED TEST CLUE','I can play music.','"answer"','"variants"'])
-            responses.clear()
             page.reload();page.locator('#day').fill(day);page.locator('#preview').click()
             expect(page.locator("#selection")).to_contain_text("saved")
             page.once('dialog',lambda d:d.accept())
@@ -56,10 +50,23 @@ try:
             assert page.locator('#reserve').is_hidden()
             assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
             assert not errors and not external,(errors,external)
-            for response in responses:
-                if response.ok:
-                    raw=json.dumps(response.json())
-                    assert not any(x in raw for x in ['piano','stamp','UNAPPROVED TEST CLUE','I can play music.','"answer"','"variants"'])
+            assert not any(x in page.locator('body').inner_text() for x in ['piano','stamp','UNAPPROVED TEST CLUE','I can play music.'])
+            # Inspect API payloads directly rather than relying on Chromium retaining
+            # response bodies after navigation. A different date avoids UI side effects.
+            api_date=f'2027-01-{10+i}'
+            headers={'Authorization':'Bearer '+info['token'],'Origin':base,'Content-Type':'application/json'}
+            def api(action,body):
+                response=ctx.request.post(base+'/fixture/'+action,data=body,headers=headers)
+                assert response.ok, response.status
+                result=response.json()
+                raw=json.dumps(result)
+                assert not any(x in raw for x in ['piano','stamp','UNAPPROVED TEST CLUE','I can play music.','"answer"','"variants"'])
+                return result
+            suggestion=api('preview',{'date':api_date})
+            assert suggestion['status']=='proposed'
+            expected={k:suggestion[k] for k in ['teaserId','revision']}
+            assert api('reserve',{'date':api_date,'expected':expected})['status']=='reserved'
+            assert api('cancel',{'date':api_date})['status']=='cancelled'
             ctx.close()
             print(f'PASS {width}x{height}: static example, auth denied, preview, save, reload, cancel, no disclosure/overflow/external requests')
         browser.close()
