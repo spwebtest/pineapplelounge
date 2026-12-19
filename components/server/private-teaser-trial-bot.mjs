@@ -1,0 +1,33 @@
+/** Entry point for actual verified Telegram webhook only. Test recipient and round
+ * explicit, short expiry. Stage relay cannot set destination or arbitrary text. */
+const textByKind=Object.freeze({recorded:'Your guess is recorded. Watch for the host’s reveal.',passed:'Pass recorded.'});
+const event=e=>typeof e==='string'&&/^telegram:[0-9]{1,16}$/.test(e);
+const claim=c=>typeof c==='string'&&/^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/.test(c);
+export function createPrivateTeaserTrialBot({recipient,roundId,testGroupId,expiresAt,now=Date.now}={}){
+ if(!Number.isSafeInteger(recipient)||recipient<=0||typeof roundId!=='string'||!/^[a-z0-9-]{1,64}$/.test(roundId)||!Number.isSafeInteger(expiresAt)||typeof now!=='function'||typeof testGroupId!=='string'||!/^-[1-9][0-9]+$/.test(testGroupId))throw Error('Explicit private test scope required');
+ return async (u,{api,relay}={})=>{
+  const m=u?.message;
+  if(!m||m.chat?.type!=='private'||m.chat.id!==recipient||m.from?.id!==recipient||m.from.is_bot!==false||m.sender_chat||m.forward_origin||typeof m.text!=='string')return false;
+  if(!(m.text.startsWith('/guess '+roundId+' ')||m.text==='/pass '+roundId))return false;
+  if(now()>=expiresAt||!Number.isSafeInteger(u.update_id)||u.update_id<0||m.text.length>512||typeof api!=='function'||typeof relay!=='function')return true;
+  const eligible=async()=>{const member=await api('getChatMember',{chat_id:testGroupId,user_id:recipient});return member?.user?.id===recipient&&member.user.is_bot===false&&['member','administrator','creator'].includes(member.status);};
+  let intent;
+  try{
+   if(!await eligible())return true;
+   const result=await relay({op:'intake',update:{update_id:u.update_id,message:{chat:{id:recipient,type:'private'},from:{id:recipient,is_bot:false},text:m.text}}});
+   if(result?.ok!==true||!result.reply)return true;
+   const x=result.reply;
+   if(!event(x.eventId)||!claim(x.claim)||!Object.hasOwn(textByKind,x.kind))return true;
+   intent={eventId:x.eventId,claim:x.claim};
+   if(!await eligible()){await relay({op:'finish',...intent,outcome:'failed'});return true;}
+   const ready=await relay({op:'ready',...intent});if(ready?.ok!==true||ready.ready!==true)return true;
+   let outcome='uncertain';
+   try{
+    const sent=await api('sendMessage',{chat_id:recipient,text:textByKind[x.kind],disable_notification:true});
+    if(sent?.chat?.id===recipient&&sent.chat.type==='private'&&Number.isSafeInteger(sent.message_id)&&sent.message_id>0)outcome='sent';
+   }catch{/* No blind retry for ambiguous network delivery. */}
+   await relay({op:'finish',...intent,outcome});
+  }catch{/* No private data, answer, or raw errors logged. */}
+  return true;
+ };
+}
