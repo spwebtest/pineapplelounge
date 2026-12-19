@@ -7,6 +7,7 @@ import {createTeaserFixtureStore} from './fixtures/daily-teaser-store.mjs';
 import {createTeaserReplyWorker} from './fixtures/daily-teaser-reply-worker.mjs';
 import {createDailyTeaserRunner} from '../components/server/daily-teaser-runner.mjs';
 import {createDailyTeaserBotRoute} from '../components/server/daily-teaser-bot-route.mjs';
+import {runHostedTeaserRehearsal} from './fixtures/hosted-teaser-rehearsal.mjs';
 const dir=mkdtempSync(join(tmpdir(),'pine-teaser-bot-')),path=join(dir,'bot.fixture.sqlite');
 const open=()=>createTeaserFixtureStore({environment:'isolated-test',path,verifyHost:p=>p==='worker'});
 let s=open(),s2=open(),now=0;
@@ -95,3 +96,13 @@ try{
  assert.equal(await worker(s,{date:third}).runOne(),'idle');
  console.log('PASS daily teaser shared bot simulation: legacy pass-through, private acceptance/outbox atomicity, concurrent replay/claim, crash recovery, retry, uncertain/expired holds, membership and cancellation, deadline race, cross-date dedup');
 }finally{s.close();s2.close();rmSync(dir,{recursive:true,force:true});}
+
+// The same scenario used by the temporary hosted staging Edge rehearsal.
+const rehearsalDir=mkdtempSync(join(tmpdir(),'pine-hosted-rehearsal-'));
+const rehearsal=createTeaserFixtureStore({environment:'isolated-test',path:join(rehearsalDir,'rehearsal.fixture.sqlite'),verifyHost:p=>p==='rehearsal'});
+try {
+ rehearsal.add('rehearsal',{id:'hosted-rehearsal',revision:1,clues:['A fruit'],answer:'pear',release:'00:00',close:'23:59'});
+ rehearsal.approve('rehearsal','hosted-rehearsal',1);rehearsal.reserve('rehearsal',date);
+ assert.deepEqual(await runHostedTeaserRehearsal({store:rehearsal,date,now:()=>Date.parse(date+'T12:00:00Z')}),{ok:true,accepted:3,simulatedReplies:3,noAnswerLeak:true,earlyRevealBlocked:true,groupPassThrough:true,duplicateSuppressed:true});
+ console.log('PASS hosted rehearsal scenario against disposable SQLite');
+} finally {rehearsal.close();rmSync(rehearsalDir,{recursive:true,force:true});}
