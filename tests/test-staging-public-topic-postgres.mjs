@@ -12,3 +12,11 @@ assert.equal(await c.store.accept(q),true);assert.deepEqual(requests.at(-1)[1],[
 await assert.rejects(()=>c.store.accept({...q,playerId:999}));await assert.rejects(()=>c.store.accept({...q,roundId:'else'}));
 identity={...identity,restricted:false};await assert.rejects(()=>c.store.accept(q),/unavailable/);await c.close();await assert.rejects(()=>c.store.accept(q));
 console.log('PASS staging public adapter: exact scope, role/TLS and parameter binding, closed connection');
+
+identity={...identity,restricted:true};
+const broad=createStagingPublicTopicPostgres({...fixture,allMembers:true});
+assert.equal(await broad.store.accept({...q,playerId:999}),true);
+await assert.rejects(()=>broad.store.accept({...q,playerId:-1}));
+await assert.rejects(()=>broad.store.accept({...q,playerId:'999'}));
+await broad.close();
+console.log('PASS explicit all-member adapter accepts valid new participant, rejects invalid IDs');
