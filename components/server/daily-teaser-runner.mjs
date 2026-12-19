@@ -27,8 +27,14 @@ export function createDailyTeaserRunner({environment,store,workerPrincipal,date,
    const setupHash=createHash('sha256').update(JSON.stringify({version:1,prepared:saved.prepared,date,round,
     releaseAt:plan.releaseAt,closeAt:plan.closeAt,hintTimes:plan.hintTimes,revealMode:plan.revealMode,players,testGroupId,mainGroupId})).digest('hex');
    if(saved.setupHash!==null&&saved.setupHash!==setupHash)throw Error('Daily teaser setup mismatch');
-   let last=Math.max(saved.checkpoint?.lastTime??0,trustedNow());
-   const clock=()=>last=Math.max(last,trustedNow());
+   // Direct DB adapter supplies an authoritative sampled instant and bound window.
+   // Freeze it during speculative processing; the DB rechecks wall time at commit.
+   const dbSample=saved.databaseNow;
+   if(dbSample!==undefined&&(!Number.isSafeInteger(dbSample)||dbSample<0||saved.releaseAt!==plan.releaseAt||saved.closeAt!==plan.closeAt))
+    throw Error('Daily teaser DB clock/window mismatch');
+   const sample=()=>dbSample===undefined?trustedNow():dbSample;
+   let last=Math.max(saved.checkpoint?.lastTime??0,sample());
+   const clock=()=>last=Math.max(last,sample());
    const closed=Symbol('closed intake');
    let accepting=false;
    const q=createTestQuizController({environment,presetId:'clue-lock-in',testGroupId,rounds:[round],roster:players,
