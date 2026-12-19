@@ -60,6 +60,22 @@ create table pine_quiz_fixture.sessions(
   check((revision=0 and checkpoint is null) or (revision>0 and checkpoint is not null and pine_quiz_fixture.valid_checkpoint(checkpoint)))
 );
 alter table pine_quiz_fixture.sessions enable row level security;
+-- Accepted-event acknowledgements only. Derived from checkpoint; no raw guesses.
+create table pine_quiz_fixture.reply_outbox(
+ session_id uuid not null references pine_quiz_fixture.sessions(session_id),
+ event_id text not null check(event_id ~ '^telegram:[0-9]{1,16}$'),
+ recipient bigint not null check(recipient between 1 and 9007199254740991),
+ kind text not null check(kind in ('recorded','passed')),
+ state text not null default 'pending' check(state in ('pending','inflight','sent','uncertain','failed')),
+ attempts integer not null default 0 check(attempts between 0 and 3),
+ due_at bigint not null default 0 check(due_at>=0),
+ claim_id uuid,
+ lease_until bigint,
+ primary key(session_id,event_id)
+);
+alter table pine_quiz_fixture.reply_outbox enable row level security;
+revoke all on pine_quiz_fixture.reply_outbox from public,pine_quiz_fixture_worker,pine_quiz_fixture_host,pine_quiz_fixture_anon;
+
 revoke all on pine_quiz_fixture.sessions from public,pine_quiz_fixture_worker,pine_quiz_fixture_host,pine_quiz_fixture_anon;
 
 -- No direct table grants, no public or host access to private checkpoints.
@@ -78,8 +94,51 @@ begin
   update pine_quiz_fixture.sessions set revision=revision+1,checkpoint=p_checkpoint
     where session_id=p_id and setup_hash=p_hash and revision=p_revision
     returning revision into new_revision;
+  if new_revision is not null then
+    insert into pine_quiz_fixture.reply_outbox(session_id,event_id,recipient,kind)
+      select p_id,e->>'eventId',(e->>'playerId')::bigint,case when (e->>'passed')::boolean then 'passed' else 'recorded' end
+      from jsonb_array_elements(p_checkpoint->'entries') a(e) where e->>'kind'='accepted'
+      on conflict(session_id,event_id) do nothing;
+  end if;
   return new_revision; -- NULL means another worker won, or setup/session mismatched.
 end $$;
 revoke all on function pine_quiz_fixture.load_checkpoint(uuid,text),pine_quiz_fixture.commit_checkpoint(uuid,text,bigint,jsonb) from public;
 grant execute on function pine_quiz_fixture.load_checkpoint(uuid,text),pine_quiz_fixture.commit_checkpoint(uuid,text,bigint,jsonb) to pine_quiz_fixture_worker;
+-- Only a scoped trusted worker can claim and finalize a private intent.
+create function pine_quiz_fixture.claim_reply(p_id uuid,p_hash text,p_now bigint,p_claim uuid) returns jsonb
+language plpgsql security definer set search_path=pg_catalog as $$
+declare result jsonb;
+begin
+ if p_now is null or p_now<0 or p_now>9007199254700000 or p_claim is null then raise exception 'invalid claim'; end if;
+ if not exists(select 1 from pine_quiz_fixture.sessions where session_id=p_id and setup_hash=p_hash) then return null; end if;
+ -- Expired in-flight sends are ambiguous, never automatically resend.
+ update pine_quiz_fixture.reply_outbox set state='uncertain',claim_id=null,lease_until=null
+  where session_id=p_id and state='inflight' and lease_until<=p_now;
+ with candidate as (
+   select event_id from pine_quiz_fixture.reply_outbox
+   where session_id=p_id and state='pending' and due_at<=p_now and attempts<3
+   order by due_at,event_id limit 1 for update skip locked
+ )
+ update pine_quiz_fixture.reply_outbox o set state='inflight',attempts=o.attempts+1,claim_id=p_claim,lease_until=p_now+30000
+ from candidate c where o.session_id=p_id and o.event_id=c.event_id
+ returning jsonb_build_object('eventId',o.event_id,'recipient',o.recipient,'kind',o.kind,'attempts',o.attempts) into result;
+ return result;
+end $$;
+create function pine_quiz_fixture.finish_reply(p_id uuid,p_hash text,p_event text,p_claim uuid,p_now bigint,p_outcome text,p_delay bigint) returns boolean
+language plpgsql security definer set search_path=pg_catalog as $$
+declare changed integer;
+begin
+ if p_now is null or p_now<0 or p_now>9007199254700000 or p_event is null or p_claim is null or p_outcome is null
+    or p_outcome not in ('sent','retry','failed','uncertain') or p_delay is null or p_delay<0 or p_delay>3600000
+    or (p_outcome='retry' and p_delay<1000) or (p_outcome<>'retry' and p_delay<>0) then raise exception 'invalid outcome'; end if;
+ update pine_quiz_fixture.reply_outbox o set
+  state=case when p_outcome='retry' and attempts<3 then 'pending' when p_outcome='retry' then 'failed' else p_outcome end,
+  due_at=p_now+p_delay,claim_id=null,lease_until=null
+ where session_id=p_id and event_id=p_event and claim_id=p_claim and state='inflight' and lease_until>p_now
+ and exists(select 1 from pine_quiz_fixture.sessions s where s.session_id=p_id and s.setup_hash=p_hash);
+ get diagnostics changed=row_count;
+ return changed=1;
+end $$;
+revoke all on function pine_quiz_fixture.claim_reply(uuid,text,bigint,uuid),pine_quiz_fixture.finish_reply(uuid,text,text,uuid,bigint,text,bigint) from public;
+grant execute on function pine_quiz_fixture.claim_reply(uuid,text,bigint,uuid),pine_quiz_fixture.finish_reply(uuid,text,text,uuid,bigint,text,bigint) to pine_quiz_fixture_worker;
 commit;
