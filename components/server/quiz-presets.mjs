@@ -1,5 +1,6 @@
 import { SecretQuizSession } from './quiz-session.mjs';
 import { QuizScoring } from './quiz-scoring.mjs';
+import { QuizTeamScoring } from './quiz-team-scoring.mjs';
 
 /** Private quiz-format prototype. These are suggested defaults, not live game rules.
  * Content and answers remain server-side; caller must authenticate/authorise and bind roster.
@@ -14,7 +15,7 @@ export function listQuizPresets() {
   return Object.freeze(Object.entries(definitions).map(([id,settings])=>Object.freeze({id,...settings})));
 }
 const contentKeys=new Set(['id','clues','answer','variants']);
-export function createPresetQuiz(presetId,{rounds,roster,doubleRounds=[]}={}) {
+export function createPresetQuiz(presetId,{rounds,roster,doubleRounds=[],teams=null}={}) {
   if(typeof presetId!=='string'||!Object.hasOwn(definitions,presetId)) throw new Error('Unknown quiz preset');
   const {durationMs,attemptLimit,suspense,allowPass,correctPoints,speedBonus,maxClues}=definitions[presetId];
   if(!Array.isArray(rounds)||!rounds.length||rounds.length>100)throw new RangeError('Invalid rounds');
@@ -27,5 +28,8 @@ export function createPresetQuiz(presetId,{rounds,roster,doubleRounds=[]}={}) {
   const knownRounds=new Set(prepared.map(r=>r.id.trim()));
   if(!Array.isArray(doubleRounds)||doubleRounds.some(id=>!knownRounds.has(id)))throw new Error('Unknown double points round');
   const scoring=new QuizScoring(session,{roster,correctPoints,speedBonus,doubleRounds});
-  return Object.freeze({session,scoring});
+  // No team scoring unless a host explicitly supplies a complete team assignment.
+  if(teams===null)return Object.freeze({session,scoring});
+  const teamScoring=new QuizTeamScoring(session,{roster,teams,correctPoints,speedBonus,doubleRounds});
+  return Object.freeze({session,scoring,teamScoring});
 }
