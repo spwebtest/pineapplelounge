@@ -20,7 +20,7 @@ try{
  assert.equal(await store.loadRuntime('worker','2000-01-02'),null);
  const date='2000-01-02';
  const t=Number((await owner`select floor(extract(epoch from clock_timestamp())*1000)::bigint as t`)[0].t);
- await owner`insert into pine_teaser_private.reservations(day,prepared,release_at,close_at,active) values(${date},${JSON.stringify({id:'sample'})}::jsonb,${t-60000},${t+60000},true)`;
+ await owner`insert into pine_teaser_private.reservations(day,prepared,release_at,close_at,active) values(${date},${owner.json({id:'sample'})}::jsonb,${t-60000},${t+60000},true)`;
  assert.equal(await store.loadRuntime('worker',date),null);
  await owner`update pine_teaser_private.control set intake_enabled=true where singleton`;
  const snapshot=await store.loadRuntime('worker',date);
