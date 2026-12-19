@@ -18,3 +18,22 @@ await bot(u(4,101,'wrong'),{api,relay});assert.equal(calls.length,1);
 await bot(u(5,101,'pear'),{api,relay});await bot(u(6,102,'pear'),{api,relay});assert.equal(calls.length,2);assert.ok(calls[1].text.includes('Someone has got it right'));assert.ok(!calls[1].text.includes('pear'));
 await bot(u(7,101,'/pinereveal'),{api,relay});await bot(u(8,101,'/pinereveal'),{api,relay});assert.equal(calls.length,3);assert.ok(calls[2].text.includes('PEAR'));assert.ok(calls.every(m=>m.chat_id===testChatId&&m.message_thread_id===topicId));
 console.log('PASS full public group game: host question, plain repeated guesses, one suspense, host reveal, no private/group-other messages');
+
+// All-members is explicit, still verifies real membership, never broadens host controls.
+phase='draft';notice='none';guesses=[];calls=[];events.clear();
+const broadRelay=createPublicTopicRelay({store,roundId,allowedIds:[hostId],allMembers:true,until,now:()=>now});
+const broadBot=createPublicTopicBot({testChatId,topicId,roundId,allowedIds:[hostId],allMembers:true,hostId,question:'What fruit?',until,now:()=>now});
+const memberApi=async(method,body)=>method==='getChatMember'&&body.user_id===404?{user:{id:404,is_bot:false},status:'left'}:api(method,body);
+const invoke=x=>broadBot(x,{api:memberApi,relay:broadRelay});
+assert.equal(await invoke(u(20,303,'/pinegame')),false);
+await invoke(u(21,hostId,'/pinegame'));
+await invoke(u(22,404,'pear'));await invoke(u(23,303,'pear',{message_thread_id:9}));
+await invoke(u(24,303,'pear',{chat:{id:-999,type:'supergroup'}}));
+await invoke(u(25,303,'pear',{from:{id:303,is_bot:true}}));
+assert.equal(guesses.length,0);
+await invoke(u(26,303,'pear'));await invoke(u(27,304,'pear'));
+assert.equal(guesses.length,2);assert.equal(calls.length,2);
+assert.equal(await invoke(u(28,303,'/pinereveal')),false);
+await invoke(u(29,hostId,'/pinereveal'));assert.equal(calls.length,3);
+assert.equal((await broadRelay({op:'accept',params:{roundId,eventId:'telegram:30',playerId:-1,guess:'pear'}})).ok,false);
+console.log('PASS all-member topic: previously unknown current members may guess, left/bot/other topic rejected, host-only reveal, one suspense');
