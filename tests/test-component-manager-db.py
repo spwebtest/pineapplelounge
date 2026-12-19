@@ -48,11 +48,24 @@ try:
         expect(other.locator('#status')).to_contain_text('Test draft saved.')
         first.reload();expect(first.locator('#status')).to_contain_text('Test draft loaded')
         expect(first.locator('#draftCount')).to_have_text('1')
-        headers={'X-Fixture-Host':info['tokens'][0]}
+        headers={'Authorization':'Bearer '+info['tokens'][0]}
         saved=first.request.get(base+'/fixture/draft',headers=headers).json()
         assert saved['plan']['assignments']['polo-game']==['intro']
         assert saved['plan']['assignments']['pineapple-fortunes']==[]
         assert first.request.get(base+'/fixture/draft').status==403
+        restricted={'Authorization':'Bearer '+info['tokens'][2]}
+        assert first.request.get(base+'/fixture/draft',headers=restricted).status==403
+        assert first.request.post(base+'/fixture/draft',headers=restricted,data={'revision':0,'plan':{'version':1,'assignments':{}}}).status==403
+        assert first.request.get(base+'/fixture/draft',headers={'X-Fixture-Host':info['tokens'][0]}).status==403
+        assert first.request.get(base+'/fixture/draft',headers={'Authorization':'Bearer invalid'}).status==403
+        # Browser cannot select another owner's identity by sending an extra header.
+        spoofed=first.request.get(base+'/fixture/draft',headers={**headers,'X-Fixture-Owner':'00000000-0000-0000-0000-000000000002'}).json()
+        assert spoofed==saved
+        denied=context(info['tokens'][2],390,844)
+        dp=denied.new_page();dp.goto(base+'/game-component-manager.html')
+        expect(dp.locator('#status')).to_contain_text('Test storage unavailable')
+        expect(dp.locator('#save')).to_be_disabled()
+        denied.close()
         assert first.request.get(base+'/tests/fixtures/component-manager-server.mjs').status==404
         for plan in [
             {'version':1,'assignments':{'polo-game':['not-a-component']}},
