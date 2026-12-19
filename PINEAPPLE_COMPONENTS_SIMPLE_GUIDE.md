@@ -15,6 +15,8 @@ Imagine a box of LEGO bricks. Instead of making everything from scratch for ever
 
 - **Complete practice game:** the pieces now work together in a simulated two-round game, with separate host and public screens, private guesses, suspense, reveals and a host-controlled final results board. Both mobile and desktop browser tests passed. This is not connected to the real bot or live website.
 
+- **Save and resume:** a fictional quiz can now be saved and recovered in a fresh process, including its round, timer, attempts, scores and final results. Actual private guess text is not saved. This is a private local-file test; secure real database saving still needs integration.
+
 ## Where we are going
 1. Check everything on a phone and desktop with real test media.
 2. Connect the pieces to compatible existing engines, one at a time, keeping their existing features.
