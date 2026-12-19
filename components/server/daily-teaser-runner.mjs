@@ -1,7 +1,9 @@
 /** Isolated composition of a saved daily selection and the existing quiz controller.
  * No timer, cron, network, live identity, or message delivery. All dependencies are trusted
  * server-side adapters. The store MUST atomically compare revision, approval and cancellation
- * and call canCommit inside its write lock. The checkpoint is private and never returned. */
+ * and call canCommit inside its write lock. When used by the bot route the store must
+ * atomically queue accepted-event acknowledgement intents in that same commit.
+ * The checkpoint is private and never returned. */
 import {createHash} from 'node:crypto';
 import {bindTeaserDate} from './daily-teaser-library.mjs';
 import {createTestQuizController} from './quiz-host-controller.mjs';
@@ -56,7 +58,8 @@ export function createDailyTeaserRunner({environment,store,workerPrincipal,date,
    // A lost race/clock crossing discards the speculative journal and recomputes on reload.
    const committed=await store.commitRuntime(workerPrincipal,date,{revision:saved.revision,setupHash,checkpoint,
     canCommit:()=>!windowRequired||plan.acceptsAt(clock())});
-   if(committed)return {status:'ok',action,reply,view:result};
+   if(committed==='event-conflict')return {status:'event-conflict',reply:null};
+   if(committed===true)return {status:'ok',action,reply,view:result};
   }
   throw Error('Daily teaser contention limit; retry later');
  }
