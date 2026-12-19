@@ -32,6 +32,8 @@ on:
       - 'tests/test-dedicated-test-bot.mjs'
       - 'tests/test-shared-bot-game-router.mjs'
       - 'tests/test-daily-teaser-plan.mjs'
+      - 'tests/test-daily-teaser-store.mjs'
+      - 'tests/fixtures/daily-teaser-store.mjs'
       - 'tests/test-quiz-scoring.mjs'
       - 'tests/test-component-preview.mjs'
       - 'tests/test-quiz-presets.mjs'
@@ -152,3 +154,13 @@ jobs:
           PGPASSWORD: fixture-only
           PGDATABASE: pineapple_fixture
         run: python tests/test-component-manager-db.py
+
+  teaser-persistence:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: node tests/test-daily-teaser-store.mjs
