@@ -4,6 +4,7 @@ import {readFile} from 'node:fs/promises';
 import {randomBytes} from 'node:crypto';
 import {createTestQuizController} from '../../components/server/quiz-host-controller.mjs';
 import {createHostAuthorizer} from '../../components/server/host-authorizer.mjs';
+import {createTestTelegramMembership,createTestTelegramWebhook} from '../../components/server/telegram-test-gateway.mjs';
 import {createQuizHostAccess} from '../../components/server/quiz-host-access.mjs';
 // Fictional identities and ephemeral credentials. No actual auth or Telegram calls.
 const roles=['owner','restricted-host','owner','restricted-host','member','restricted-host'];
@@ -24,13 +25,20 @@ const verifyHost=createQuizHostAccess({authorize,sessionId:'fixture-quiz-1',quiz
  // Both permitted hosts are assigned to this quiz; another owner is not.
  lookupSessionGrant:async ({sessionId,owner})=>sessionId==='fixture-quiz-1'&&[ids[0],ids[1],ids[3],ids[5]].includes(owner)
 });
+const testGroupId='-12345',webhookSecret=randomBytes(32).toString('hex'),botId=999;
+const verifyTestMember=createTestTelegramMembership({environment:'isolated-test',testGroupId,forbiddenGroupIds:['-99999'],botId,
+ callBot:async (method,{chat_id,user_id})=>{
+  if(method!=='getChatMember'||chat_id!==testGroupId)throw Error('Unexpected test bot method');
+  return {ok:true,result:{user:{id:user_id,is_bot:user_id===botId},status:user_id===botId?'administrator':[101,102].includes(user_id)?'member':'left'}};
+ }});
 const controller=createTestQuizController({
  environment:'isolated-test',presetId:'clue-lock-in',testGroupId:'-12345',
  rounds:[{id:'fruit',clues:['A fruit','Green and grows on trees'],answer:'pear'},
  {id:'colour',clues:['A colour'],answer:'blue'}],
  roster:[{playerId:'101',alias:'Pine Star'},{playerId:'102',alias:'Pine Rocket'}],
- verifyHost,verifyTestMember:({playerId})=>['101','102'].includes(playerId),serverNow:Date.now
+ verifyHost,verifyTestMember,serverNow:Date.now
 });
+const webhook=createTestTelegramWebhook({environment:'isolated-test',secret:webhookSecret,intake:controller.intake});
 const assets=new Map([
  ['/host.html',new URL('./quiz-host-fixture.html',import.meta.url)],
  ['/game-results-board.js',new URL('../../game-results-board.js',import.meta.url)]
@@ -51,8 +59,9 @@ const server=createServer(async(req,res)=>{
    if(!await verifyHost(req.headers.authorization))return send(res,403,{error:'Host access denied'});
    const {playerId,roundId,guess}=await body(req);
    if(![101,102].includes(playerId)||typeof guess!=='string'||guess.length>256)throw Error('Invalid fictional guess');
-   const reply=await controller.intake({update_id:++eventId,message:{from:{id:playerId},chat:{id:playerId,type:'private'},text:'/guess '+roundId+' '+guess}},{verifiedWebhook:true});
-   return send(res,200,{text:reply?.text??'Ignored'}); // Never send any real message.
+   const result=await webhook({method:'POST',secretHeader:webhookSecret,contentType:'application/json',body:JSON.stringify({update_id:++eventId,message:{from:{id:playerId,is_bot:false},chat:{id:playerId,type:'private'},text:'/guess '+roundId+' '+guess}})});
+   if(result.status!==200)return send(res,result.status,{error:'Test webhook unavailable'});
+   return send(res,200,{text:result.replyIntent?.text??'Ignored'}); // No actual sendMessage call.
   }
   return send(res,404,{error:'Not found'});
  }catch(e){return send(res,400,{error:e.message})}
