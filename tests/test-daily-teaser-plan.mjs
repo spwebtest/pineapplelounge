@@ -1,0 +1,36 @@
+import assert from 'node:assert/strict';
+import {createDailyTeaserPlan} from '../components/server/daily-teaser-plan.mjs';
+import {createTestQuizController} from '../components/server/quiz-host-controller.mjs';
+const date='2026-12-19',roundId='teaser-dec19',base={environment:'isolated-test',enabled:true,approved:true,date,roundId,clueCount:3,hints:['12:00','16:00']};
+const plan=createDailyTeaserPlan(base);
+assert.equal(new Date(plan.releaseAt).toISOString(),'2026-12-19T07:00:00.000Z');
+assert.equal(new Date(createDailyTeaserPlan({...base,date:'2027-07-01'}).releaseAt).toISOString(),'2027-07-01T06:00:00.000Z');
+for(const bad of [{date:'2026-02-30'},{hints:['16:00','12:00']},{date:'2027-03-28',release:'01:30'},{date:'2027-10-31',release:'01:30'},{environment:'production'},{clueCount:1}])assert.throws(()=>createDailyTeaserPlan({...base,...bad}));
+const ready={phase:'ready',totalRounds:1};
+assert.equal(createDailyTeaserPlan({...base,enabled:false}).nextDue(plan.releaseAt,ready),null);
+assert.equal(createDailyTeaserPlan({...base,approved:false}).nextDue(plan.releaseAt,ready),null);
+assert.equal(plan.nextDue(plan.releaseAt-1,ready),null);
+assert.equal(plan.nextDue(plan.closeAt,ready),null);
+assert.equal(plan.acceptsAt(plan.closeAt),false);
+let now=plan.releaseAt;
+const config={environment:'isolated-test',presetId:'clue-lock-in',testGroupId:'-12345',rounds:[{id:roundId,clues:['A fruit','Often green','Grows on trees'],answer:'pear'}],roster:[{playerId:'101',alias:'Pine Star'},{playerId:'102',alias:'Pine Rocket'}],verifyHost:p=>p==='scheduler',verifyTestMember:()=>true,serverNow:()=>now};
+let q=createTestQuizController(config);
+const tick=async(p=plan)=>{
+ const d=p.nextDue(now,q.publicView().quiz);
+ if(d)await q.hostAction('scheduler',d.command);
+ return d;
+};
+const guess=(id,player,value)=>plan.acceptsAt(now)?q.intake({update_id:id,message:{chat:{type:'private',id:player},from:{id:player},text:'/guess '+roundId+' '+value}},{verifiedWebhook:true}):null;
+const start=await tick();assert.equal(start.command.action,'start');assert.equal(await tick(),null);
+assert.deepEqual(q.publicView().quiz.round.clues,['A fruit']);
+assert.equal(await guess(1,101,'pear').then(x=>x.text),'Your guess is recorded. Watch for the host’s reveal.');
+assert.equal(q.publicView().quiz.round.suspense,true);assert.ok(!JSON.stringify(q.publicView()).includes('pear'));
+now=plan.hintTimes[0];assert.equal((await tick()).command.action,'next-clue');assert.equal(await tick(),null);
+q=createTestQuizController({...config,recovery:q.checkpoint()});assert.equal(await tick(),null);
+now=plan.hintTimes[1];assert.equal((await tick()).command.action,'next-clue');assert.equal(q.publicView().quiz.round.clues.length,3);
+now=plan.closeAt;assert.equal(guess(2,102,'pear'),null); // no late guess even before worker closes
+assert.equal((await tick()).command.action,'close');assert.equal(await tick(),null);assert.ok(!q.publicView().quiz.round.answer);
+const auto=createDailyTeaserPlan({...base,reveal:'scheduled'});
+assert.equal((await tick(auto)).command.action,'reveal');assert.equal(await tick(auto),null);assert.equal(q.publicView().quiz.round.answer,'pear');assert.equal(q.publicView().published,null);
+assert.throws(()=>plan.nextDue(now,{phase:'active',totalRounds:1,round:{roundId:'other',clues:['x'],phase:'open'}}));
+console.log('PASS daily teaser: local date, DST, approved/paused, start, clues, repeat/restart, hard close gate, explicit scheduled reveal, no publication');
