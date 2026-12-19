@@ -26,6 +26,9 @@ with sync_playwright() as p:
         page.locator('#category').select_option('Results')
         assert page.locator('#components .prototype').count()==4
         assert page.locator('#components .tested').count()==0
+        page.locator('#category').select_option('Players')
+        assert page.locator('#components .prototype').count()==3
+        assert page.locator('#components .tested').count()==0
         page.locator('#category').select_option('all')
         page.locator('#gameScope').select_option('pilot')
         assert page.locator('#games .game').count()==8
