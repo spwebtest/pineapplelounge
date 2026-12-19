@@ -27,6 +27,28 @@ export function createTeaserFixtureStore({environment,path,verifyHost}={}){
  function summary(row){if(!row)return null;const active=row.status==='approved'&&row.day_status==='reserved';
   return {...teaserScheduleSummary(JSON.parse(row.content),row.day,{active}),status:row.day_status==='cancelled'?'cancelled':row.status==='revoked'?'revoked':'reserved'};
  }
+ function candidate(date){
+   const candidates=db.prepare(`SELECT r.id,r.revision,r.content,MAX(d.day) AS last_day
+    FROM teaser_revision r LEFT JOIN teaser_day d ON d.id=r.id
+    WHERE r.status='approved' GROUP BY r.id,r.revision,r.content
+    ORDER BY last_day IS NOT NULL,last_day,r.id,r.revision`).all();
+   for(const r of candidates){
+    try{teaserScheduleSummary(JSON.parse(r.content),date,{active:true});}
+    catch(e){if(e.message==='Ambiguous or nonexistent local time')continue;throw e;}
+    return r;
+   }
+   return null;
+ }
+ function preview(row,date,proposed=false){
+  if(!row)return null;
+  const prepared=JSON.parse(row.content);
+  const plan=proposed?{...teaserScheduleSummary(prepared,date,{active:false}),status:'proposed'}:summary(row);
+  return {...plan,firstClue:prepared.round.clues[0]};
+ }
+ function expectedMatches(expected,row){
+  return expected===undefined||(expected&&typeof expected==='object'&&
+    expected.teaserId===row?.id&&expected.revision===row?.revision);
+ }
  return Object.freeze({
   add(principal,value){host(principal);const prepared=prepareTeaserRevision(value);
    db.prepare("INSERT INTO teaser_revision VALUES (?,?,?,'draft')").run(prepared.id,prepared.revision,JSON.stringify(prepared));},
@@ -41,21 +63,22 @@ export function createTeaserFixtureStore({environment,path,verifyHost}={}){
   });},
   revoke(principal,id,revision){host(principal);
    if(db.prepare("UPDATE teaser_revision SET status='revoked' WHERE id=? AND revision=? AND status='approved'").run(id,revision).changes!==1)throw Error('Expected approved revision');},
-  reserve(principal,date){host(principal);day(date);return tx(()=>{
-   const existing=get.get(date);if(existing)return summary(existing);
-   // Prefer least-used content: unused first, then least recently reserved, stable ID tie-break.
-   // Count all reservations (even cancelled) to avoid quietly substituting an already planned date.
-   const candidates=db.prepare(`SELECT r.id,r.revision,r.content,MAX(d.day) AS last_day
-    FROM teaser_revision r LEFT JOIN teaser_day d ON d.id=r.id
-    WHERE r.status='approved' GROUP BY r.id,r.revision,r.content
-    ORDER BY last_day IS NOT NULL,last_day,r.id,r.revision`).all();
-   for(const r of candidates){
-    try{teaserScheduleSummary(JSON.parse(r.content),date,{active:true});}
-    catch(e){if(e.message==='Ambiguous or nonexistent local time')continue;throw e;}
-    db.prepare("INSERT INTO teaser_day VALUES (?,?,?,'reserved')").run(date,r.id,r.revision);
-    return summary(get.get(date));
+  preview(principal,date){host(principal);day(date);return tx(()=>{
+   const existing=get.get(date);
+   return existing?preview(existing,date):preview(candidate(date),date,true);
+  });},
+  reserve(principal,date,expected){host(principal);day(date);return tx(()=>{
+   const existing=get.get(date);
+   if(existing){
+    const saved=summary(existing);
+    if(expected!==undefined&&!expectedMatches(expected,{id:saved.teaserId,revision:saved.revision}))throw Error('Preview changed; refresh');
+    return saved;
    }
-   return null;
+   const r=candidate(date);
+   if(!expectedMatches(expected,r))throw Error('Preview changed; refresh');
+   if(!r)return null;
+   db.prepare("INSERT INTO teaser_day VALUES (?,?,?,'reserved')").run(date,r.id,r.revision);
+   return summary(get.get(date));
   });},
   read(principal,date){host(principal);day(date);return summary(get.get(date));},
   cancel(principal,date){host(principal);day(date);
