@@ -33,6 +33,8 @@ Imagine a box of LEGO bricks. Instead of making everything from scratch for ever
 
 - **Teaser of the Day:** a practice schedule now tells the quiz when to open, add optional clues and close guesses, using UK local time. You choose whether to reveal manually (default) or at the scheduled close. The test keeps late guesses out and avoids repeating a completed stage. No live schedule or Telegram posts created.
 
+- **Teaser library practice:** save draft questions, approve them and reserve one for each date. The practice database remembers the choice, rotates unused questions first and prevents two workers selecting different teasers for the same date. Cancelled or withdrawn questions stay stopped. No real database or automatic posting yet.
+
 ## Where we are going
 1. Check everything on a phone and desktop with real test media.
 2. Connect the pieces to compatible existing engines, one at a time, keeping their existing features.
