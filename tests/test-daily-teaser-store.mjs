@@ -25,6 +25,11 @@ if(!isMainThread){
   assert.equal(s.reserve('host','2026-12-19'),null);
   s.approve('host','a',1);s.approve('host','b',1);
   const date='2026-12-19';
+  const proposed=s.preview('host',date);
+  assert.equal(proposed.status,'proposed');assert.equal(proposed.active,false);
+  assert.equal(proposed.firstClue,'Fruit');assert.equal(s.read('host',date),null);
+  assert.throws(()=>s.reserve('host',date,{teaserId:'b',revision:1}),/Preview changed/);
+  assert.equal(s.read('host',date),null);
   const reserveWorker=()=>new Promise((resolve,reject)=>{
    const w=new Worker(new URL(import.meta.url),{workerData:{path,date}});
    w.once('message',resolve);w.once('error',reject);w.once('exit',code=>{if(code!==0)reject(Error('Worker failed'));});
@@ -33,6 +38,7 @@ if(!isMainThread){
   assert.deepEqual(first,second);
   assert.equal(first.teaserId,'a');assert.equal(first.active,true);
   assert.equal(first.roundId,'a-'+date);assert.ok(!JSON.stringify(first).includes('pear'));assert.ok(!JSON.stringify(first).includes('Fruit'));
+  assert.throws(()=>s.reserve('host','2026-12-20',{teaserId:proposed.teaserId,revision:proposed.revision}),/Preview changed/);
   assert.equal(s.reserve('host','2026-12-20').teaserId,'b');
   assert.equal(s.reserve('host','2026-12-21').teaserId,'a');
   s.close();s=open(path);
