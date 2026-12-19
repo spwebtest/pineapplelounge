@@ -4,7 +4,7 @@ from pathlib import Path
 from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
 from functools import partial
 from threading import Thread
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import sync_playwright, expect
 root = Path(__file__).resolve().parent.parent
 server = subprocess.Popen(['node', 'tests/fixtures/daily-teaser-preview-server.mjs'], cwd=root, stdout=subprocess.PIPE, text=True)
 static = ThreadingHTTPServer(('127.0.0.1',0),partial(SimpleHTTPRequestHandler,directory=root))
@@ -29,30 +29,30 @@ try:
             day=f'2026-12-{20+i}'
             page.locator('#day').fill(day)
             page.locator('#preview').click()
-            page.wait_for_function("document.querySelector('#status').textContent.includes('Could not')")
+            expect(page.locator("#status")).to_contain_text("Could not")
             page.evaluate("(token)=>sessionStorage.setItem('pine.teaser.fixture',token)",info['token'])
             page.reload()
             page.on('response',lambda r:responses.append(r) if '/fixture/' in r.url else None)
             page.locator('#day').fill(day)
             page.locator('#preview').click()
-            page.wait_for_function("document.querySelector('#selection').textContent.includes('Proposed')")
+            expect(page.locator("#selection")).to_contain_text("Proposed")
             assert page.locator('#reserve').is_visible()
             assert page.locator('#clue').inner_text() in ['I have keys but no locks. What am I?','I travel around the world while staying in a corner.']
             assert '07:00' in page.locator('#timeline').inner_text() and 'Host-controlled' in page.locator('#timeline').inner_text()
             page.locator('#reserve').click()
-            page.wait_for_function("document.querySelector('#selection').textContent.includes('saved')")
+            expect(page.locator("#selection")).to_contain_text("saved")
             for response in responses:
                 if response.ok:
                     raw=json.dumps(response.json())
                     assert not any(x in raw for x in ['piano','stamp','UNAPPROVED TEST CLUE','I can play music.','"answer"','"variants"'])
             responses.clear()
             page.reload();page.locator('#day').fill(day);page.locator('#preview').click()
-            page.wait_for_function("document.querySelector('#selection').textContent.includes('saved')")
+            expect(page.locator("#selection")).to_contain_text("saved")
             page.once('dialog',lambda d:d.accept())
             page.locator('#cancel').click()
-            page.wait_for_function("document.querySelector('#selection').textContent==='Cancelled'")
+            expect(page.locator("#selection")).to_have_text("Cancelled")
             page.locator('#preview').click()
-            page.wait_for_function("document.querySelector('#status').textContent==='Preview ready.'")
+            expect(page.locator("#status")).to_have_text("Preview ready.")
             assert page.locator('#reserve').is_hidden()
             assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
             assert not errors and not external,(errors,external)
