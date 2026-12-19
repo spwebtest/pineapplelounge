@@ -36,5 +36,5 @@ const nonce='a'.repeat(64),token='fixture-not-real-secret-token',proof=await der
 assert.equal(await verifyTrialRelayProof(proof,digest),true);
 assert.equal(await verifyTrialRelayProof(await deriveTrialRelayProof(token,'b'.repeat(64)),digest),false);
 assert.equal(await verifyTrialRelayProof('fake',digest),false);
-assert.notEqual(proof,token);assert.notEqual(proof,digest);
+assert.notEqual(proof,await deriveTrialRelayProof(token,nonce,'public-topic'));assert.notEqual(proof,token);assert.notEqual(proof,digest);
 console.log('PASS domain-separated trial relay proof');
