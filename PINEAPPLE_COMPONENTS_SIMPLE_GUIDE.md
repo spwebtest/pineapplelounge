@@ -31,6 +31,8 @@ Imagine a box of LEGO bricks. Instead of making everything from scratch for ever
 
 - **One Pineapple bot:** Scott chose to keep the existing bot. A separate game-command handler has passed local tests with its switch off by default. It can eventually accept private guesses from test-group members without disturbing polls, attendance, themes or the group menu. Real shared-bot connection is not switched on yet.
 
+- **Teaser of the Day:** a practice schedule now tells the quiz when to open, add optional clues and close guesses, using UK local time. You choose whether to reveal manually (default) or at the scheduled close. The test keeps late guesses out and avoids repeating a completed stage. No live schedule or Telegram posts created.
+
 ## Where we are going
 1. Check everything on a phone and desktop with real test media.
 2. Connect the pieces to compatible existing engines, one at a time, keeping their existing features.
