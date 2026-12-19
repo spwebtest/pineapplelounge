@@ -41,6 +41,9 @@ on:
       - 'tests/test-daily-teaser-pg.mjs'
       - 'tests/test-private-teaser-db-adapter.mjs'
       - 'tests/test-staging-teaser-postgres.mjs'
+      - 'tests/test-staging-teaser-health.mjs'
+      - 'components/server/staging-teaser-health-edge.ts'
+      - 'components/server/staging-health-edge/**'
       - 'tests/test-staging-teaser-real-driver.mjs'
       - 'components/server/staging-db-driver/**'
       - 'database/candidates/pine-teaser-private.sql'
@@ -215,7 +218,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
-      - run: node tests/test-daily-teaser-store.mjs && node tests/test-daily-teaser-runner.mjs && node tests/test-daily-teaser-bot-route.mjs && node tests/test-shared-bot-test-transport.mjs && node tests/test-staging-teaser-postgres.mjs
+      - run: node tests/test-daily-teaser-store.mjs && node tests/test-daily-teaser-runner.mjs && node tests/test-daily-teaser-bot-route.mjs && node tests/test-shared-bot-test-transport.mjs && node tests/test-staging-teaser-postgres.mjs && node tests/test-staging-teaser-health.mjs
 
       - uses: actions/setup-python@v5
         with:
