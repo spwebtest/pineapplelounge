@@ -53,6 +53,8 @@ Imagine a box of LEGO bricks. Instead of making everything from scratch for ever
 
 - **Staging connection safety:** the new connector rejects the original database and anyone who is not the dedicated test worker. A disabled test identity has been created in the separate test database. It cannot log in yet; the real driver and private credential still need setting up. No messages sent.
 
+- **Actual database driver practice:** the real PostgreSQL connection software is now pinned and tested in a temporary database with encryption. A real software connection processed a fictional guess and reply. The test caught and fixed a formatting issue. It also refused a mismatched certificate. Our separate hosted staging account is still disabled, and nothing went to Telegram.
+
 ## Where we are going
 1. Check everything on a phone and desktop with real test media.
 2. Connect the pieces to compatible existing engines, one at a time, keeping their existing features.
