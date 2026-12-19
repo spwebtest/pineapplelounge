@@ -33,4 +33,11 @@ assert.equal(calls.at(-1)[0].includes("test:"),false);assert.deepEqual(calls.at(
 fail=true;await assert.rejects(store.loadRuntime('worker','2000-01-02'),err=>err.message==='Staging database connection unavailable'&&!err.message.includes(settings.password));fail=false;
 await close();await close();assert.equal(ended,1);
 await assert.rejects(store.loadRuntime('worker','2000-01-02'),/Staging database connection unavailable/);
+for(const code of ['28P01','must-not-leak']) {
+ const diagnostics=[];
+ const failing=createStagingTeaserPostgres({...settings,onDiagnostic:d=>diagnostics.push(d),postgresFactory:()=>({begin:async()=>{throw Object.assign(Error('secret '+settings.password),{code});},end:async()=>{}})});
+ await assert.rejects(failing.store.loadRuntime('worker','2000-01-02'),/Staging database connection unavailable/);
+ assert.deepEqual(diagnostics,[{phase:'query',code:code==='28P01'?code:'unknown'}]);
+ await failing.close();
+}
 console.log('PASS staging Postgres connector contract: host/project/role/TLS, identity per transaction, parameter binding, redacted failures, close');
