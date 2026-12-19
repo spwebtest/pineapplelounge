@@ -25,6 +25,8 @@ Imagine a box of LEGO bricks. Instead of making everything from scratch for ever
 
 - **Quiz host keys:** the practice quiz now checks that the person has both the right type of host account and permission for that particular game. Another fictional host cannot open answers or control a game they have not been assigned.
 
+- **Bot practice:** the simulated bot now checks that an incoming private guess really comes through its test-message gateway and that the person belongs to the designated test group. It prepares the same private acknowledgement for right and wrong guesses, and cannot prepare a group reply. No real bot messages have been sent.
+
 ## Where we are going
 1. Check everything on a phone and desktop with real test media.
 2. Connect the pieces to compatible existing engines, one at a time, keeping their existing features.
