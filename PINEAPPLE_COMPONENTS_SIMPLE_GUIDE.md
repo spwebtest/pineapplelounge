@@ -10,7 +10,8 @@ Imagine a box of LEGO bricks. Instead of making everything from scratch for ever
 - **Quiz rounds:** optional timers, progressive clues and reveal controls.
 - **Scores:** points, shared places for ties, optional fastest-answer and double-points bonuses.
 - **Quiz format presets:** classic, quick-fire, progressive clues/Lock-In and all-day guessing. Default rules are suggested settings for future integration, not new rules for existing games.
-- **Results preview:** a fictional sample scoreboard that shows no scores before reveal, then scores and final joint winners. Find it via Component Manager in the development branch.
+- **Players and teams:** optional fixed teams of equal size; each participant belongs to one team. Scores are for that game only, not the whole group. Still a test version.
+- **Results preview:** a fictional sample scoreboard that shows no scores before reveal, then individual or team scores and final winners, including ties. Find it via Component Manager in the development branch.
 
 ## Where we are going
 1. Check everything on a phone and desktop with real test media.
