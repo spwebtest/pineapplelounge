@@ -40,6 +40,7 @@ on:
       - 'tests/fixtures/daily-teaser-pg-store.mjs'
       - 'tests/test-daily-teaser-pg.mjs'
       - 'tests/test-private-teaser-db-adapter.mjs'
+      - 'tests/test-staging-teaser-postgres.mjs'
       - 'database/candidates/pine-teaser-private.sql'
       - 'database/candidates/pine-teaser-login-preflight.sql'
       - 'tests/test-teaser-login-preflight.mjs'
@@ -212,7 +213,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
-      - run: node tests/test-daily-teaser-store.mjs && node tests/test-daily-teaser-runner.mjs && node tests/test-daily-teaser-bot-route.mjs && node tests/test-shared-bot-test-transport.mjs
+      - run: node tests/test-daily-teaser-store.mjs && node tests/test-daily-teaser-runner.mjs && node tests/test-daily-teaser-bot-route.mjs && node tests/test-shared-bot-test-transport.mjs && node tests/test-staging-teaser-postgres.mjs
 
       - uses: actions/setup-python@v5
         with:
