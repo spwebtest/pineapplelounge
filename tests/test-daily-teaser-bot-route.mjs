@@ -113,3 +113,8 @@ await import("./test-pine-games-private-opt-in.mjs");
 // Run scoped direct-message ingress and cross-project trial regressions in CI.
 await import("./test-private-teaser-inbound-check.mjs");
 await import("./test-private-teaser-trial-relay.mjs");
+
+// Public-topic trial regressions: scope, durable suspense and host control.
+await import("./test-public-topic-game.mjs");
+await import("./test-staging-public-topic-postgres.mjs");
+await import("./test-public-topic-bot.mjs");
