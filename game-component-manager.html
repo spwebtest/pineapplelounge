@@ -12,41 +12,25 @@
 <section class="panel" aria-labelledby="components-title"><h2 id="components-title">2. Choose components</h2><div class="summary"><div><strong id="selectedCount">0</strong><span>games selected</span></div><div><strong id="draftCount">0</strong><span>draft assignments</span></div><div><strong id="testedCount">0</strong><span>tested matches in draft</span></div></div>
 <div class="toolbar"><select id="category" aria-label="Component category"><option value="all">All categories</option><option>Presentation</option><option>Participation</option><option>Game flow</option><option>Players</option><option>Results</option></select><select id="statusFilter" aria-label="Development status"><option value="all">All statuses</option><option value="tested">Browser tested</option><option value="prototype">Prototype tested</option><option value="planned">Planned</option></select></div>
 <div id="components" class="component-list"></div>
-<div class="footer"><button id="add" class="primary" type="button">Add to draft</button><button id="remove" type="button">Remove from draft</button><button id="save" type="button">Save draft on device</button></div><p id="status" role="status" class="status" aria-live="polite">Select one or more games.</p>
+<div class="footer"><button id="add" class="primary" type="button">Add to draft</button><button id="remove" type="button">Remove from draft</button><button id="save" type="button">Save draft on device</button><button id="reloadDraft" type="button" hidden>Reload saved draft</button></div><p id="status" role="status" class="status" aria-live="polite">Select one or more games.</p>
 <p class="help">A tested component is only a tested match for games with a verified adapter. Other assignments are future integration requests, not enabled features.</p></section>
 </div></main>
 <script src="master-games.js"></script>
 <script src="game-component-catalogue.js"></script>
+<script src="game-component-registry.js"></script>
 <script>
 'use strict';
 const catalogue=window.PineComponentCatalogue.build(window.PineMasterGames);
 const registry=catalogue.games;
-const testedGames=['polo-game','pineapple-catchphrase','pineapple-fortunes'];
-const make=(id,name,category,state,description,supported=[])=>({id,name,category,state,description,supported});
-const components=[
- make('intro','Intro video','Presentation','tested','Opening video, preview and skip.',testedGames),
- make('outro','Outro video','Presentation','tested','Closing video or artwork.',testedGames),
- make('background','Background music','Presentation','tested','Looping soundtrack and volume.',testedGames),
- make('celebration','Winner celebration','Presentation','tested','Winner video and victory music.',testedGames),
- make('secret-guess','Secret Guess','Participation','prototype','Private guess, lock-in and suspense.'),
- make('private-intake','Private bot intake','Participation','prototype','Test-only private submission handling.'),
- make('poll','Poll voting','Participation','planned','Reusable poll format integration.'),
- make('countdown','Countdown','Game flow','prototype','Timed entry windows; no automatic reveal.'),
- make('progressive-clues','Progressive clues','Game flow','prototype','Host releases clues one at a time.'),
- make('reveal','Answer reveal','Game flow','prototype','Host-controlled close and reveal.'),
- make('round-manager','Round manager','Game flow','prototype','Multi-round quiz progression.'),
- make('player-roster','Player roster','Players','prototype','Fixed verified roster; no automatic member lookup.'),
- make('team-selection','Team selection','Players','prototype','Optional equal-size teams; one team per player.'),
- make('team-scoring','Team scoring','Players','prototype','Scores for this game only; no group leaderboard.'),
- make('score-manager','Score manager','Results','prototype','Points from revealed quiz rounds only.'),
- make('leaderboard','Leaderboard','Results','prototype','Host-only PinePal scores and shared ranks.'),
- make('speed-bonus','Speed bonus','Results','prototype','Optional bonus; equal fastest times share it.'),
- make('double-points','Double points','Results','prototype','Optional designated rounds multiply scoring.')
-];
+const components=window.PineComponentRegistry.components;
 const byId=id=>document.getElementById(id),storeKey='pineapple.component-manager.drafts.v1';
 const gameIds=new Set(registry.map(g=>g.id)),componentIds=new Set(components.map(c=>c.id));
+const testStore=location.hostname==='127.0.0.1'&&window.PineFixtureDraftStore?.mode==='isolated-test'?window.PineFixtureDraftStore:null;
+let remoteReady=!testStore,remoteBusy=false,revision=0;
 let draft=Object.fromEntries(registry.map(g=>[g.id,new Set()])),selectedGames=new Set(),selectedComponents=new Set(),dirty=false;const unavailableDrafts=Object.create(null);
-try{const saved=JSON.parse(localStorage.getItem(storeKey)||'null');if(saved?.version===1&&saved.assignments&&typeof saved.assignments==='object'){for(const g of registry){const a=saved.assignments[g.id];if(Array.isArray(a))draft[g.id]=new Set(a.filter(x=>componentIds.has(x)));}for(const [id,a] of Object.entries(saved.assignments))if(!gameIds.has(id)&&Array.isArray(a))unavailableDrafts[id]=a.filter(x=>componentIds.has(x));}}catch{}
+function importDraft(saved){draft=Object.fromEntries(registry.map(g=>[g.id,new Set()]));for(const key of Object.keys(unavailableDrafts))delete unavailableDrafts[key];if(saved?.version===1&&saved.assignments&&typeof saved.assignments==='object'){for(const g of registry){const a=saved.assignments[g.id];if(Array.isArray(a))draft[g.id]=new Set(a.filter(x=>componentIds.has(x)));}for(const [id,a] of Object.entries(saved.assignments))if(!gameIds.has(id)&&Array.isArray(a))unavailableDrafts[id]=a.filter(x=>componentIds.has(x));}}
+if(!testStore)try{importDraft(JSON.parse(localStorage.getItem(storeKey)||'null'))}catch{}
+function draftPlan(){return {version:1,assignments:{...unavailableDrafts,...Object.fromEntries(registry.map(g=>[g.id,[...draft[g.id]]]))}}}
 function el(tag,cls,text){const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n}
 function checkbox(checked,label,fn){const n=el('input');n.type='checkbox';n.checked=checked;n.setAttribute('aria-label',label);n.addEventListener('change',()=>fn(n.checked));return n}
 function status(text){byId('status').textContent=text;}
@@ -55,16 +39,22 @@ function catalogueInfo(){byId('catalogueInfo').textContent=catalogue.ready?visib
 function visibleComponents(){return components.filter(c=>(byId('category').value==='all'||c.category===byId('category').value)&&(byId('statusFilter').value==='all'||c.state===byId('statusFilter').value))}
 function renderGames(){const root=byId('games');root.replaceChildren();for(const g of visibleGames()){const row=el('label','game'),check=checkbox(selectedGames.has(g.id),'Select '+g.name,on=>{on?selectedGames.add(g.id):selectedGames.delete(g.id);renderComponents();renderCounts()});const copy=el('div');copy.append(el('strong','',g.name),el('small','',g.kind));if(g.status)copy.append(el('small','',g.status));row.append(check,copy,el('span','meta',draft[g.id].size+' draft'));root.append(row)}if(!root.children.length)root.append(el('p','empty','No games match.'));byId('selectVisible').disabled=!visibleGames().length;catalogueInfo()}
 function renderComponents(){const root=byId('components');root.replaceChildren();for(const c of visibleComponents()){const row=el('label','component'),check=checkbox(selectedComponents.has(c.id),'Select '+c.name,on=>{on?selectedComponents.add(c.id):selectedComponents.delete(c.id);renderCounts()});const copy=el('div');copy.append(el('strong','',c.name),el('small','',c.description));const right=el('div','meta');right.append(el('span','pill '+c.state,({tested:'Browser tested',prototype:'Prototype tested',planned:'Planned'})[c.state]));if(selectedGames.size){const matches=[...selectedGames].filter(id=>c.supported.includes(id)).length;const assigned=[...selectedGames].filter(id=>draft[id].has(c.id)).length;right.append(el('small','',assigned+'/'+selectedGames.size+' drafted'),el('small','',matches+'/'+selectedGames.size+' tested match'))}row.append(check,copy,right);root.append(row)}if(!root.children.length)root.append(el('p','empty','No components match.'))}
-function renderCounts(){byId('selectedCount').textContent=selectedGames.size;byId('draftCount').textContent=Object.values(draft).reduce((n,s)=>n+s.size,0);byId('testedCount').textContent=registry.reduce((n,g)=>n+components.filter(c=>c.supported.includes(g.id)&&draft[g.id].has(c.id)).length,0);for(const id of ['add','remove'])byId(id).disabled=!selectedGames.size||!selectedComponents.size;byId('save').disabled=!dirty||!catalogue.ready}
+function renderCounts(){byId('selectedCount').textContent=selectedGames.size;byId('draftCount').textContent=Object.values(draft).reduce((n,s)=>n+s.size,0);byId('testedCount').textContent=registry.reduce((n,g)=>n+components.filter(c=>c.supported.includes(g.id)&&draft[g.id].has(c.id)).length,0);for(const id of ['add','remove'])byId(id).disabled=!selectedGames.size||!selectedComponents.size||!remoteReady||remoteBusy;byId('save').disabled=!dirty||!catalogue.ready||!remoteReady||remoteBusy;byId('reloadDraft').disabled=remoteBusy}
 function render(){renderGames();renderComponents();renderCounts()}
-function change(add){let count=0;for(const g of selectedGames)for(const c of selectedComponents){if(!gameIds.has(g)||!componentIds.has(c))continue;if(add&&!draft[g].has(c)){draft[g].add(c);count++}else if(!add&&draft[g].delete(c))count++}if(count)dirty=true;render();status(count?count+' draft assignment'+(count===1?'':'s')+(add?' added.':' removed.')+' Save to keep on this device.':'No changes needed.')}
+function change(add){if(!remoteReady||remoteBusy)return;let count=0;for(const g of selectedGames)for(const c of selectedComponents){if(!gameIds.has(g)||!componentIds.has(c))continue;if(add&&!draft[g].has(c)){draft[g].add(c);count++}else if(!add&&draft[g].delete(c))count++}if(count)dirty=true;render();status(count?count+' draft assignment'+(count===1?'':'s')+(add?' added.':' removed.')+(testStore?' Save the test draft.':' Save to keep on this device.'):'No changes needed.')}
 byId('gameSearch').addEventListener('input',()=>{selectedGames.clear();render();status('Game selection cleared when search changed.')});
 byId('gameScope').onchange=()=>{selectedGames.clear();render();status('Game selection cleared when list changed.')};
 byId('selectVisible').onclick=()=>{for(const g of visibleGames())selectedGames.add(g.id);render();status(selectedGames.size+' games selected.')};
 byId('clearGames').onclick=()=>{selectedGames.clear();render();status('Game selection cleared.')};
 for(const id of ['category','statusFilter'])byId(id).onchange=()=>{selectedComponents.clear();renderComponents();renderCounts();status('Component selection cleared when filter changed.')};
 byId('add').onclick=()=>change(true);byId('remove').onclick=()=>change(false);
-byId('save').onclick=()=>{if(!catalogue.ready){status('Master catalogue unavailable. No draft was saved.');return;}try{localStorage.setItem(storeKey,JSON.stringify({version:1,assignments:{...unavailableDrafts,...Object.fromEntries(registry.map(g=>[g.id,[...draft[g.id]]]))}}));dirty=false;renderCounts();status('Draft saved on this device. Nothing has been activated.')}catch{status('Draft could not be saved. Browser storage is unavailable.')}};
+async function loadRemote(){remoteBusy=true;remoteReady=false;renderCounts();try{const saved=await testStore.load();if(!Number.isSafeInteger(saved.revision)||saved.revision<0)throw Error('Invalid revision');revision=saved.revision;importDraft(saved.plan);dirty=false;remoteReady=true;status('Test draft loaded. Nothing has been activated.');}catch{status('Test storage unavailable. Local drafts were not changed.');}finally{remoteBusy=false;render();}}
+byId('reloadDraft').onclick=()=>{if(!testStore||remoteBusy)return;if(dirty&&!confirm('Discard unsaved test draft changes and reload?'))return;loadRemote()};
+byId('save').onclick=async()=>{if(!catalogue.ready||!remoteReady||remoteBusy){status('Draft unavailable. No draft was saved.');return;}if(!testStore){try{localStorage.setItem(storeKey,JSON.stringify(draftPlan()));dirty=false;renderCounts();status('Draft saved on this device. Nothing has been activated.')}catch{status('Draft could not be saved. Browser storage is unavailable.')}return;}
+remoteBusy=true;renderCounts();try{const result=await testStore.save(revision,draftPlan());if(result.conflict){status('A newer test draft exists. Your unsaved changes are still here; reload only when ready.');return;}if(result.revision!==revision+1)throw Error('Invalid revision');revision=result.revision;dirty=false;status('Test draft saved. Nothing has been activated.');}catch{status('Test draft could not be saved. Your unsaved changes remain.');}finally{remoteBusy=false;renderCounts();}};
+if(testStore){byId('save').textContent='Save test draft';byId('reloadDraft').hidden=false;document.querySelector('.notice').textContent='Isolated test storage only. No live assignments, uploads or Telegram posting.';loadRemote();}
+
 render();
 </script></body></html>
+
 
