@@ -33,6 +33,7 @@ on:
       - 'tests/test-shared-bot-game-router.mjs'
       - 'tests/test-daily-teaser-plan.mjs'
       - 'tests/test-daily-teaser-store.mjs'
+      - 'tests/test-daily-teaser-runner.mjs'
       - 'daily-teaser-preview.html'
       - 'daily-teaser-preview.js'
       - 'tests/fixtures/daily-teaser-preview-server.mjs'
@@ -167,7 +168,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
-      - run: node tests/test-daily-teaser-store.mjs
+      - run: node tests/test-daily-teaser-store.mjs && node tests/test-daily-teaser-runner.mjs
 
       - uses: actions/setup-python@v5
         with:
