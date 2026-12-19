@@ -27,6 +27,8 @@ Imagine a box of LEGO bricks. Instead of making everything from scratch for ever
 
 - **Bot practice:** the simulated bot now checks that an incoming private guess really comes through its test-message gateway and that the person belongs to the designated test group. It prepares the same private acknowledgement for right and wrong guesses, and cannot prepare a group reply. No real bot messages have been sent.
 
+- **Bot reply queue:** the test database now saves an acknowledgement with each accepted guess or pass. If a simulated delivery definitely fails temporarily, it can retry; an uncertain send is held instead of being blindly repeated. The real bot is not connected. The future main-group games topic is called **Pineapple Games**; automatic posting remains disabled.
+
 ## Where we are going
 1. Check everything on a phone and desktop with real test media.
 2. Connect the pieces to compatible existing engines, one at a time, keeping their existing features.
