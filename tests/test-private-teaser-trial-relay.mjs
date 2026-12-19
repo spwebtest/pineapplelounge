@@ -1,0 +1,37 @@
+import assert from 'node:assert/strict';
+import {mkdtempSync,rmSync} from 'node:fs';
+import {tmpdir} from 'node:os';
+import {join} from 'node:path';
+import {createTeaserFixtureStore} from './fixtures/daily-teaser-store.mjs';
+import {createPrivateTeaserTrialRelay} from '../components/server/private-teaser-trial-relay.mjs';
+import {createPrivateTeaserTrialBot} from '../components/server/private-teaser-trial-bot.mjs';
+const dir=mkdtempSync(join(tmpdir(),'pine-trial-relay-')),store=createTeaserFixtureStore({environment:'isolated-test',path:join(dir,'trial.fixture.sqlite'),verifyHost:p=>p==='private-trial'});
+const date='2026-12-19',trialId='trial',roundId=trialId+'-'+date;
+let now=Date.parse(date+'T12:00:00Z'),calls=[],member=true,failSend=false;
+const expiresAt=now+360000,recipient=101,testGroupId='-123';
+const relay=createPrivateTeaserTrialRelay({store,date,trialId,recipient,testGroupId,excludedGroupId:'-456',expiresAt,now:()=>now});
+const bot=createPrivateTeaserTrialBot({recipient,roundId,testGroupId,expiresAt,now:()=>now});
+const api=async(method,body)=>{calls.push({method,body});if(method==='getChatMember')return {user:{id:recipient,is_bot:false},status:member?'member':'left'};if(failSend)throw Error('ambiguous');return {chat:{id:recipient,type:'private'},message_id:123};};
+const event=(id=1,from=recipient,text='/guess '+roundId+' pear',type='private')=>({update_id:id,message:{chat:{id:from,type},from:{id:from,is_bot:false},text}});
+try{
+ store.add('private-trial',{id:trialId,revision:1,clues:['A fruit'],answer:'pear',release:'00:00',close:'23:59'});
+ store.approve('private-trial',trialId,1);store.reserve('private-trial',date);
+ for(const u of [event(1,102),event(1,recipient,'/menu'),event(1,recipient,'/guess '+roundId+' pear','supergroup')])assert.equal(await bot(u,{api,relay}),false);
+ assert.equal(calls.length,0);
+ member=false;assert.equal(await bot(event(),{api,relay}),true);assert.equal(store.replyStates('private-trial',date).length,0);
+ member=true;assert.equal(await bot(event(),{api,relay}),true);
+ const sent=calls.filter(c=>c.method==='sendMessage');assert.equal(sent.length,1);assert.deepEqual(sent[0].body,{chat_id:recipient,text:'Your guess is recorded. Watch for the host’s reveal.',disable_notification:true});
+ assert.equal(store.replyStates('private-trial',date)[0].state,'sent');assert.equal(store.loadRuntime('private-trial',date).checkpoint.entries.filter(e=>e.kind==='accepted').length,1);
+ await bot(event(),{api,relay});assert.equal(calls.filter(c=>c.method==='sendMessage').length,1);
+ assert.deepEqual(await relay({op:'intake',update:event(2,102)}),{ok:false});
+ now=expiresAt;const prev=calls.length;assert.equal(await bot(event(2),{api,relay}),true);assert.equal(calls.length,prev);
+ assert.deepEqual(await relay({op:'intake',update:event(2)}),{ok:false});
+ console.log('PASS trial relay: allowlisted private user, membership, exact round, persisted uniform acknowledgement, duplicate suppressed, no group route, expiry');
+}finally{store.close();rmSync(dir,{recursive:true,force:true});}
+const {deriveTrialRelayProof,trialRelayDigest,verifyTrialRelayProof}=await import('../components/server/private-teaser-trial-proof.mjs');
+const nonce='a'.repeat(64),token='fixture-not-real-secret-token',proof=await deriveTrialRelayProof(token,nonce),digest=await trialRelayDigest(proof);
+assert.equal(await verifyTrialRelayProof(proof,digest),true);
+assert.equal(await verifyTrialRelayProof(await deriveTrialRelayProof(token,'b'.repeat(64)),digest),false);
+assert.equal(await verifyTrialRelayProof('fake',digest),false);
+assert.notEqual(proof,token);assert.notEqual(proof,digest);
+console.log('PASS domain-separated trial relay proof');
