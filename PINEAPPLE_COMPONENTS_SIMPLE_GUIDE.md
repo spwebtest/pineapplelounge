@@ -19,11 +19,13 @@ Imagine a box of LEGO bricks. Instead of making everything from scratch for ever
 
 - **Database practice:** the save-and-resume logic now also works in a disposable database. Two workers deliberately tried to save at the same time; neither guess was lost and repeat guesses were not counted twice. Real database roles, member identity and test-bot delivery still need verification.
 
+- **Manager database practice:** the actual manager has passed tests saving and reopening plans for two fictional hosts. Neither can see the other's plan, and an older tab cannot overwrite newer settings. Normal use remains device-local; nothing becomes a live game when a plan is saved.
+
 ## Where we are going
 1. Check everything on a phone and desktop with real test media.
 2. Connect the pieces to compatible existing engines, one at a time, keeping their existing features.
 3. Add more player, team and game-show presentation components where suitable.
-4. Give the Component Manager secure saved settings. A saved draft is not a published game configuration.
+4. Connect the tested Component Manager saving system to real, authorised host accounts. A saved draft is not a published game configuration.
 5. Connect private guessing to an isolated test bot/database, with retries, privacy and identity checks.
 6. Release only verified features; keep untested components in development.
 
