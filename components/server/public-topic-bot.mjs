@@ -1,8 +1,8 @@
 import {createPublicTopicGame,createPublicTopicNoticeWorker} from './public-topic-game.mjs';
 /** Authenticated original webhook adapter. Group/topic and allowed test members
  * are fixed by the trusted operator, not embedded in a request. */
-export function createPublicTopicBot({testChatId,topicId,roundId,allowedIds,hostId,question,until,now=Date.now,onDiagnostic=()=>{}}={}){
- if(!Array.isArray(allowedIds)||!allowedIds.length||!allowedIds.includes(hostId)||typeof question!=='string'||!question.trim()||question.length>1000)throw Error('Explicit roster required');
+export function createPublicTopicBot({testChatId,topicId,roundId,allowedIds,allMembers=false,hostId,question,until,now=Date.now,onDiagnostic=()=>{}}={}){
+ if(typeof allMembers!=='boolean'||!Array.isArray(allowedIds)||!allowedIds.length||!allowedIds.includes(hostId)||typeof question!=='string'||!question.trim()||question.length>1000)throw Error('Explicit roster required');
  const report=p=>{try{onDiagnostic(p);}catch{}};
  return async (u,{api,relay}={})=>{
   if(typeof api!=='function'||typeof relay!=='function')return false;
@@ -33,7 +33,7 @@ export function createPublicTopicBot({testChatId,topicId,roundId,allowedIds,host
    return true;
   }
   const store={accept:p=>call('accept',p),claimNotice:p=>call('claimNotice',p),readyNotice:p=>call('readyNotice',p),finishNotice:p=>call('finishNotice',p)};
-  const config={environment:'isolated-test',enabled:true,testChatId,topicId,roundId,allowedIds,until,now,store};
+  const config={environment:'isolated-test',enabled:true,testChatId,topicId,roundId,allowedIds,allMembers,until,now,store};
   const route=createPublicTopicGame({...config,verifyMember:member});
   const result=await route(u,{verifiedWebhook:true});
   if(!result.handled)return false;
