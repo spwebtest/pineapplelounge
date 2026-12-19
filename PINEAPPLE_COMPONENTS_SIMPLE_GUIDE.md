@@ -55,6 +55,8 @@ Imagine a box of LEGO bricks. Instead of making everything from scratch for ever
 
 - **Actual database driver practice:** the real PostgreSQL connection software is now pinned and tested in a temporary database with encryption. A real software connection processed a fictional guess and reply. The test caught and fixed a formatting issue. It also refused a mismatched certificate. Our separate hosted staging account is still disabled, and nothing went to Telegram.
 
+- **Real hosted health screen:** a tiny staging-only server function is installed and responds safely when credentials are missing. It does not accept guesses or send messages. The next real connection check needs private credentials in the provider's secret settings, not in chat. Both game switches remain off.
+
 ## Where we are going
 1. Check everything on a phone and desktop with real test media.
 2. Connect the pieces to compatible existing engines, one at a time, keeping their existing features.
