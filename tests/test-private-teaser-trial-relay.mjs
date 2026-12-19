@@ -5,6 +5,7 @@ import {join} from 'node:path';
 import {createTeaserFixtureStore} from './fixtures/daily-teaser-store.mjs';
 import {createPrivateTeaserTrialRelay} from '../components/server/private-teaser-trial-relay.mjs';
 import {createPrivateTeaserTrialBot} from '../components/server/private-teaser-trial-bot.mjs';
+import {revealPrivateTrial} from './fixtures/private-teaser-trial-host.mjs';
 const dir=mkdtempSync(join(tmpdir(),'pine-trial-relay-')),store=createTeaserFixtureStore({environment:'isolated-test',path:join(dir,'trial.fixture.sqlite'),verifyHost:p=>p==='private-trial'});
 const date='2026-12-19',trialId='trial',roundId=trialId+'-'+date;
 let now=Date.parse(date+'T12:00:00Z'),calls=[],member=true,failSend=false;
@@ -26,6 +27,8 @@ try{
  assert.deepEqual(await relay({op:'intake',update:event(2,102)}),{ok:false});
  now=expiresAt;const prev=calls.length;assert.equal(await bot(event(2),{api,relay}),true);assert.equal(calls.length,prev);
  assert.deepEqual(await relay({op:'intake',update:event(2)}),{ok:false});
+ const reveal=()=>revealPrivateTrial({store,date,trialId,recipient,testGroupId,excludedGroupId:'-456',now:()=>now});
+ await assert.rejects(reveal(),/not closed/);now=Date.parse(date+'T23:59:00Z');assert.deepEqual(await reveal(),{ok:true,answer:'pear',suspense:true,published:false});
  console.log('PASS trial relay: allowlisted private user, membership, exact round, persisted uniform acknowledgement, duplicate suppressed, no group route, expiry');
 }finally{store.close();rmSync(dir,{recursive:true,force:true});}
 const {deriveTrialRelayProof,trialRelayDigest,verifyTrialRelayProof}=await import('../components/server/private-teaser-trial-proof.mjs');
