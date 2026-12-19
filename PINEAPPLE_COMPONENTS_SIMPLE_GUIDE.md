@@ -23,6 +23,8 @@ Imagine a box of LEGO bricks. Instead of making everything from scratch for ever
 
 - **Account permission checks:** the new server-side check has passed a fictional-account test. Full owners can manage saved plans; restricted hosts can only run approved quiz formats. The real account connection is not switched on yet.
 
+- **Quiz host keys:** the practice quiz now checks that the person has both the right type of host account and permission for that particular game. Another fictional host cannot open answers or control a game they have not been assigned.
+
 ## Where we are going
 1. Check everything on a phone and desktop with real test media.
 2. Connect the pieces to compatible existing engines, one at a time, keeping their existing features.
