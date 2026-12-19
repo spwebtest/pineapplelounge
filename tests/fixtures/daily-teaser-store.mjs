@@ -20,13 +20,27 @@ export function createTeaserFixtureStore({environment,path,verifyHost}={}){
  FOREIGN KEY(id,revision) REFERENCES teaser_revision(id,revision));
  CREATE TABLE IF NOT EXISTS teaser_runtime(
  day TEXT PRIMARY KEY REFERENCES teaser_day(day), setup_hash TEXT NOT NULL,
- revision INTEGER NOT NULL CHECK(revision>0), checkpoint TEXT NOT NULL);`);
+ revision INTEGER NOT NULL CHECK(revision>0), checkpoint TEXT NOT NULL);
+ CREATE TABLE IF NOT EXISTS teaser_reply(
+ event_id TEXT PRIMARY KEY, day TEXT NOT NULL REFERENCES teaser_day(day),
+ recipient INTEGER NOT NULL CHECK(recipient>0), kind TEXT NOT NULL CHECK(kind IN ('recorded','passed')),
+ state TEXT NOT NULL CHECK(state IN ('queued','inflight','sent','failed','uncertain')),
+ attempts INTEGER NOT NULL DEFAULT 0 CHECK(attempts BETWEEN 0 AND 3),
+ available_at INTEGER NOT NULL, claim TEXT, expires_at INTEGER);
+ CREATE INDEX IF NOT EXISTS teaser_reply_due ON teaser_reply(day,state,available_at,event_id);`);
  function host(principal){if(verifyHost(principal)!==true)throw Error('Host access denied');}
  function tx(fn){db.exec('BEGIN IMMEDIATE');try{const result=fn();db.exec('COMMIT');return result;}catch(e){db.exec('ROLLBACK');throw e;}}
  function day(date){
   createDailyTeaserPlan({environment:'isolated-test',date,roundId:'validation'});
  }
  const get=db.prepare('SELECT d.day,d.status AS day_status,r.status,r.content FROM teaser_day d JOIN teaser_revision r USING(id,revision) WHERE d.day=?');
+ function active(date){const r=get.get(date);return r?.status==='approved'&&r?.day_status==='reserved';}
+ function replyScope(date,now){day(date);if(!Number.isSafeInteger(now)||now<0||now>Number.MAX_SAFE_INTEGER-3600000)throw Error('Invalid reply clock');}
+ function claimToken(claim){if(typeof claim!=='string'||!/^[a-f0-9-]{36}$/.test(claim))throw Error('Invalid claim');}
+ function expire(date,now){
+  db.prepare("UPDATE teaser_reply SET state='uncertain',claim=NULL,expires_at=NULL WHERE day=? AND state='inflight' AND expires_at<=?").run(date,now);
+  if(!active(date))db.prepare("UPDATE teaser_reply SET state='failed' WHERE day=? AND state='queued'").run(date);
+ }
  function summary(row){if(!row)return null;const active=row.status==='approved'&&row.day_status==='reserved';
   return {...teaserScheduleSummary(JSON.parse(row.content),row.day,{active}),status:row.day_status==='cancelled'?'cancelled':row.status==='revoked'?'revoked':'reserved'};
  }
@@ -102,14 +116,53 @@ export function createTeaserFixtureStore({environment,path,verifyHost}={}){
    return tx(()=>{
     const row=get.get(date);
     if(!row||row.status!=='approved'||row.day_status!=='reserved')return false;
-    const saved=db.prepare('SELECT setup_hash,revision FROM teaser_runtime WHERE day=?').get(date);
+    const saved=db.prepare('SELECT setup_hash,revision,checkpoint FROM teaser_runtime WHERE day=?').get(date);
     if((saved?.revision??0)!==revision||(saved&&saved.setup_hash!==setupHash))return false;
     if(canCommit()!==true)return false; // trusted clock check inside the write lock
+    const prior=saved?JSON.parse(saved.checkpoint):{lastTime:0,entries:[]};
+    if(checkpoint.lastTime<prior.lastTime||checkpoint.entries.length<prior.entries.length||
+       JSON.stringify(checkpoint.entries.slice(0,prior.entries.length))!==JSON.stringify(prior.entries))throw Error('Non-append-only checkpoint');
+    const accepted=checkpoint.entries.slice(prior.entries.length).filter(e=>e.kind==='accepted');
+    if(accepted.length>1)throw Error('Expected at most one accepted event');
+    for(const event of accepted){
+     const recipient=Number(event.playerId);
+     if(typeof event.eventId!=='string'||!/^telegram:[0-9]{1,16}$/.test(event.eventId)||!Number.isSafeInteger(recipient)||recipient<=0||
+        typeof event.passed!=='boolean'||!Number.isSafeInteger(event.time)||event.time<prior.lastTime||event.time>checkpoint.lastTime)throw Error('Unsafe reply event');
+     // One event ID across the entire simulated bot, not merely within one date.
+     if(db.prepare('SELECT 1 FROM teaser_reply WHERE event_id=?').get(event.eventId))return 'event-conflict';
+     db.prepare("INSERT INTO teaser_reply(event_id,day,recipient,kind,state,available_at) VALUES(?,?,?,?,'queued',?)")
+       .run(event.eventId,date,recipient,event.passed?'passed':'recorded',event.time);
+    }
     if(saved)db.prepare('UPDATE teaser_runtime SET revision=?,checkpoint=? WHERE day=?').run(revision+1,json,date);
     else db.prepare('INSERT INTO teaser_runtime VALUES(?,?,?,?)').run(date,setupHash,1,json);
     return true;
    });
   },
+  // Outbox is deliberately private and has no network methods.
+  claimReply(principal,date,now,claim){host(principal);replyScope(date,now);claimToken(claim);return tx(()=>{
+   expire(date,now);if(!active(date))return null;
+   const r=db.prepare("SELECT event_id,recipient,kind,attempts FROM teaser_reply WHERE day=? AND state='queued' AND available_at<=? ORDER BY available_at,event_id LIMIT 1").get(date,now);
+   if(!r)return null;
+   db.prepare("UPDATE teaser_reply SET state='inflight',attempts=attempts+1,claim=?,expires_at=? WHERE event_id=?").run(claim,now+30000,r.event_id);
+   return {eventId:r.event_id,recipient:r.recipient,kind:r.kind,attempts:r.attempts+1};
+  });},
+  readyReply(principal,date,eventId,claim,now){host(principal);replyScope(date,now);claimToken(claim);return tx(()=>{
+   expire(date,now);
+   return active(date)&&!!db.prepare("SELECT 1 FROM teaser_reply WHERE day=? AND event_id=? AND state='inflight' AND claim=? AND expires_at>?").get(date,eventId,claim,now);
+  });},
+  finishReply(principal,date,eventId,claim,now,outcome,delay=0){host(principal);replyScope(date,now);claimToken(claim);
+   if(!['sent','failed','retry','uncertain'].includes(outcome)||!Number.isSafeInteger(delay)||
+      (outcome==='retry'?(delay<1000||delay>3600000):delay!==0))throw Error('Invalid reply outcome');
+   return tx(()=>{
+    expire(date,now);
+    const r=db.prepare("SELECT attempts FROM teaser_reply WHERE day=? AND event_id=? AND state='inflight' AND claim=? AND expires_at>?").get(date,eventId,claim,now);
+    if(!r)return 'uncertain';
+    const state=outcome==='retry'?(r.attempts<3&&active(date)?'queued':'failed'):outcome;
+    db.prepare('UPDATE teaser_reply SET state=?,available_at=?,claim=NULL,expires_at=NULL WHERE event_id=?').run(state,now+delay,eventId);
+    return state==='queued'?'retry':state;
+   });
+  },
+  replyStates(principal,date){host(principal);day(date);return db.prepare('SELECT event_id AS eventId,recipient,kind,state,attempts FROM teaser_reply WHERE day=? ORDER BY event_id').all(date);},
   close(){db.close();}
  });
 }
