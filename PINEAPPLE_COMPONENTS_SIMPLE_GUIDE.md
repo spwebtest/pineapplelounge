@@ -41,6 +41,8 @@ Imagine a box of LEGO bricks. Instead of making everything from scratch for ever
 
 - **Teaser bot practice:** the saved daily game now accepts test-bot commands and saves a private reply with each accepted guess or pass. It can restart without forgetting the reply and won't deliberately send it twice. Uncertain sends are held for review. Ordinary bot commands and group messages are left alone. This is still a simulation, with no real bot messages sent.
 
+- **Database dress rehearsal:** the daily teaser now passes the same practice tests in a separate PostgreSQL database. It blocks unauthorised access, can refuse a late guess even when a worker's clock is wrong, and preserves replies. The real database and bot have not been changed. A safe test and emergency-stop checklist is documented.
+
 ## Where we are going
 1. Check everything on a phone and desktop with real test media.
 2. Connect the pieces to compatible existing engines, one at a time, keeping their existing features.
