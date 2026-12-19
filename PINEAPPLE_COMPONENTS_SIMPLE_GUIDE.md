@@ -51,6 +51,8 @@ Imagine a box of LEGO bricks. Instead of making everything from scratch for ever
 
 - **Separate real testing database:** Pineapple Games Test is now set up separately from your live site, with no copied data. A fictional guess and reply passed a database-only practice run; the practice data was rolled back, both switches are off, and nothing was sent to Telegram. The project creation quote was zero per month. The existing bot is not connected yet.
 
+- **Staging connection safety:** the new connector rejects the original database and anyone who is not the dedicated test worker. A disabled test identity has been created in the separate test database. It cannot log in yet; the real driver and private credential still need setting up. No messages sent.
+
 ## Where we are going
 1. Check everything on a phone and desktop with real test media.
 2. Connect the pieces to compatible existing engines, one at a time, keeping their existing features.
