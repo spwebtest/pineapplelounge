@@ -242,17 +242,21 @@ jobs:
           --health-retries 10
     env:
       PGHOST: 127.0.0.1
-      PGPORT: ${{ job.services.postgres.ports[5432] }}
       PGUSER: postgres
       PGPASSWORD: fixture-only
       PGDATABASE: postgres
       PINE_STAGING_DRIVER_FIXTURE: '1'
-      PINE_FIXTURE_CA: ${{ runner.temp }}/pine-fixture-server.crt
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
+      - name: Bind disposable fixture environment
+        env:
+          FIXTURE_PORT: ${{ job.services.postgres.ports[5432] }}
+        run: |
+          echo "PGPORT=$FIXTURE_PORT" >> "$GITHUB_ENV"
+          echo "PINE_FIXTURE_CA=$RUNNER_TEMP/pine-fixture-server.crt" >> "$GITHUB_ENV"
       - run: npm ci --ignore-scripts --no-audit --no-fund --prefix components/server/staging-db-driver
       - name: Enable TLS on disposable PostgreSQL only
         env:
