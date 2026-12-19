@@ -17,6 +17,8 @@ Imagine a box of LEGO bricks. Instead of making everything from scratch for ever
 
 - **Save and resume:** a fictional quiz can now be saved and recovered in a fresh process, including its round, timer, attempts, scores and final results. Actual private guess text is not saved. This is a private local-file test; secure real database saving still needs integration.
 
+- **Database practice:** the save-and-resume logic now also works in a disposable database. Two workers deliberately tried to save at the same time; neither guess was lost and repeat guesses were not counted twice. Real database roles, member identity and test-bot delivery still need verification.
+
 ## Where we are going
 1. Check everything on a phone and desktop with real test media.
 2. Connect the pieces to compatible existing engines, one at a time, keeping their existing features.
