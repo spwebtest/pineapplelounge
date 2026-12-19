@@ -35,6 +35,7 @@ on:
       - 'tests/test-daily-teaser-store.mjs'
       - 'tests/test-daily-teaser-runner.mjs'
       - 'tests/test-daily-teaser-bot-route.mjs'
+      - 'tests/test-shared-bot-test-transport.mjs'
       - 'tests/fixtures/daily-teaser-pg-storage.sql'
       - 'tests/fixtures/daily-teaser-pg-store.mjs'
       - 'tests/test-daily-teaser-pg.mjs'
@@ -200,7 +201,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
-      - run: node tests/test-daily-teaser-store.mjs && node tests/test-daily-teaser-runner.mjs && node tests/test-daily-teaser-bot-route.mjs
+      - run: node tests/test-daily-teaser-store.mjs && node tests/test-daily-teaser-runner.mjs && node tests/test-daily-teaser-bot-route.mjs && node tests/test-shared-bot-test-transport.mjs
 
       - uses: actions/setup-python@v5
         with:
