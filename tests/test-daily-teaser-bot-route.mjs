@@ -109,3 +109,7 @@ try {
 
 // Exercise the bounded private-message opt-in without a real bot.
 await import("./test-pine-games-private-opt-in.mjs");
+
+// Run scoped direct-message ingress and cross-project trial regressions in CI.
+await import("./test-private-teaser-inbound-check.mjs");
+await import("./test-private-teaser-trial-relay.mjs");
