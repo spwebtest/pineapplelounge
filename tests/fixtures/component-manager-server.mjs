@@ -4,6 +4,7 @@ import {readFile} from 'node:fs/promises';
 import {randomBytes} from 'node:crypto';
 import {createRequire} from 'node:module';
 import {runInNewContext} from 'node:vm';
+import {createHostAuthorizer} from '../../components/server/host-authorizer.mjs';
 import {fixtureSql} from './quiz-db-store.mjs';
 const require=createRequire(import.meta.url),root=new URL('../../',import.meta.url);
 const catalogueCode=await readFile(new URL('master-games.js',root),'utf8');
@@ -13,8 +14,19 @@ if(!catalogue.ready)throw Error('Fixture catalogue missing');
 const games=new Set(catalogue.games.map(g=>g.id));
 const components=new Set(require('../../game-component-registry.js').components.map(c=>c.id));
 const hosts=['00000000-0000-0000-0000-000000000001','00000000-0000-0000-0000-000000000002'];
-const tokens=hosts.map(()=>randomBytes(24).toString('hex'));
-const auth=new Map(tokens.map((t,i)=>[t,hosts[i]]));
+const restricted='00000000-0000-0000-0000-000000000003';
+const tokens=[...hosts,restricted].map(()=>randomBytes(24).toString('hex'));
+const auth=new Map(tokens.map((t,i)=>[t,[...hosts,restricted][i]]));
+const authorize=createHostAuthorizer({
+ authOrigin:'https://fixture.invalid',publishableKey:'fictional',
+ // Synthetic provider: no network or actual credentials.
+ fetchImpl:async (url,options)=>{
+  if(url!=='https://fixture.invalid/auth/v1/user')throw Error('Unexpected auth destination');
+  const id=auth.get(options.headers.Authorization.slice(7));
+  return new Response(JSON.stringify(id?{id,user_metadata:{role:'owner'}}:{}),{status:id?200:401});
+ },
+ lookupGrant:async id=>hosts.includes(id)?{enabled:true,role:'owner'}:id===restricted?{enabled:true,role:'restricted-host',quizScopes:['movie-lock-in']}:null
+});
 const assets=new Set(['master-games.js','game-component-catalogue.js','game-component-registry.js']);
 function send(res,status,body,type='application/json'){
  res.writeHead(status,{'Content-Type':type,'Cache-Control':'no-store','X-Content-Type-Options':'nosniff'});
@@ -24,7 +36,7 @@ const adapter=`
 window.PineFixtureDraftStore=Object.freeze({mode:'isolated-test',
  async load(){return request('GET')},async save(revision,plan){return request('POST',{revision,plan})}});
 async function request(method,body){
- const r=await fetch('/fixture/draft',{method,headers:{'X-Fixture-Host':sessionStorage.getItem('pine.fixture.host')||'','Content-Type':'application/json'},...(body?{body:JSON.stringify(body)}:{})});
+ const r=await fetch('/fixture/draft',{method,headers:{'Authorization':'Bearer '+(sessionStorage.getItem('pine.fixture.host')||''),'Content-Type':'application/json'},...(body?{body:JSON.stringify(body)}:{})});
  if(r.status===409)return {conflict:true};if(!r.ok)throw Error('Test draft request failed');return r.json();
 }`;
 function query(owner,sql){
@@ -58,7 +70,9 @@ const server=createServer(async(req,res)=>{
   if(req.method==='GET'&&path==='/fixture/adapter.js')return send(res,200,adapter,'text/javascript');
   if(req.method==='GET'&&assets.has(path.slice(1)))return send(res,200,await readFile(new URL(path.slice(1),root)),'text/javascript');
   if(path!=='/fixture/draft')return send(res,404,{error:'Not found'});
-  const owner=auth.get(req.headers['x-fixture-host']);if(!owner)return send(res,403,{error:'Host access denied'});
+  const grant=await authorize(req.headers.authorization,'manage-component-drafts');
+  if(!grant.allowed)return send(res,403,{error:'Host access denied'});
+  const owner=grant.owner;
   const old=await load(owner);
   if(req.method==='GET')return send(res,200,old);
   if(req.method!=='POST')return send(res,405,{error:'Method not allowed'});
