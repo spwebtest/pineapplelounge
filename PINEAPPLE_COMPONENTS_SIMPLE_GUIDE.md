@@ -39,6 +39,8 @@ Imagine a box of LEGO bricks. Instead of making everything from scratch for ever
 
 - **Saved teaser runs:** the practice date now drives the existing quiz engine. The test worker opens guesses, adds clues and closes them at the chosen times; the database remembers what happened if it restarts. Two workers cannot start the same round twice, and late guesses are refused. Still no actual timer or Telegram delivery.
 
+- **Teaser bot practice:** the saved daily game now accepts test-bot commands and saves a private reply with each accepted guess or pass. It can restart without forgetting the reply and won't deliberately send it twice. Uncertain sends are held for review. Ordinary bot commands and group messages are left alone. This is still a simulation, with no real bot messages sent.
+
 ## Where we are going
 1. Check everything on a phone and desktop with real test media.
 2. Connect the pieces to compatible existing engines, one at a time, keeping their existing features.
