@@ -43,6 +43,8 @@ Imagine a box of LEGO bricks. Instead of making everything from scratch for ever
 
 - **Database dress rehearsal:** the daily teaser now passes the same practice tests in a separate PostgreSQL database. It blocks unauthorised access, can refuse a late guess even when a worker's clock is wrong, and preserves replies. The real database and bot have not been changed. A safe test and emergency-stop checklist is documented.
 
+- **Real-clock database candidate:** the next database version uses the database clock, separate default-off intake and reply switches, and a restricted server-only connection. All practice checks passed. It has not been installed on the live site or bot.
+
 ## Where we are going
 1. Check everything on a phone and desktop with real test media.
 2. Connect the pieces to compatible existing engines, one at a time, keeping their existing features.
