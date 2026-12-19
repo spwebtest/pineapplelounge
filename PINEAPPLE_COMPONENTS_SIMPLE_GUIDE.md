@@ -35,6 +35,8 @@ Imagine a box of LEGO bricks. Instead of making everything from scratch for ever
 
 - **Teaser library practice:** save draft questions, approve them and reserve one for each date. The practice database remembers the choice, rotates unused questions first and prevents two workers selecting different teasers for the same date. Cancelled or withdrawn questions stay stopped. No real database or automatic posting yet.
 
+- **Daily teaser screen:** a development preview in Component Manager shows a date, first clue and release/hint/close times. The practice version lets a fictional host save or cancel the date without exposing the answer. The normal static page shows an example only. Nothing is posted to Telegram.
+
 ## Where we are going
 1. Check everything on a phone and desktop with real test media.
 2. Connect the pieces to compatible existing engines, one at a time, keeping their existing features.
