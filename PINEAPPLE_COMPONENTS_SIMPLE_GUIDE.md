@@ -37,6 +37,8 @@ Imagine a box of LEGO bricks. Instead of making everything from scratch for ever
 
 - **Daily teaser screen:** a development preview in Component Manager shows a date, first clue and release/hint/close times. The practice version lets a fictional host save or cancel the date without exposing the answer. The normal static page shows an example only. Nothing is posted to Telegram.
 
+- **Saved teaser runs:** the practice date now drives the existing quiz engine. The test worker opens guesses, adds clues and closes them at the chosen times; the database remembers what happened if it restarts. Two workers cannot start the same round twice, and late guesses are refused. Still no actual timer or Telegram delivery.
+
 ## Where we are going
 1. Check everything on a phone and desktop with real test media.
 2. Connect the pieces to compatible existing engines, one at a time, keeping their existing features.
