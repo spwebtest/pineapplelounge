@@ -1,0 +1,66 @@
+/** Disposable local SQLite fixture, NOT a production adapter or migration.
+ * Trusted synthetic host only. No network, scheduler, real content or credentials.
+ * SQLite BEGIN IMMEDIATE serialises selection and the unique date key prevents duplicates. */
+import {DatabaseSync} from 'node:sqlite';
+import {prepareTeaserRevision,teaserScheduleSummary} from '../../components/server/daily-teaser-library.mjs';
+import {createDailyTeaserPlan} from '../../components/server/daily-teaser-plan.mjs';
+
+export function createTeaserFixtureStore({environment,path,verifyHost}={}){
+ if(environment!=='isolated-test'||typeof verifyHost!=='function'||typeof path!=='string'||!path.endsWith('.fixture.sqlite'))
+  throw Error('Disposable isolated teaser fixture only');
+ const db=new DatabaseSync(path);
+ db.exec(`PRAGMA foreign_keys=ON; PRAGMA busy_timeout=5000;
+ CREATE TABLE IF NOT EXISTS teaser_revision(
+ id TEXT NOT NULL, revision INTEGER NOT NULL, content TEXT NOT NULL,
+ status TEXT NOT NULL CHECK(status IN ('draft','approved','revoked')),
+ PRIMARY KEY(id,revision));
+ CREATE TABLE IF NOT EXISTS teaser_day(
+ day TEXT PRIMARY KEY, id TEXT NOT NULL, revision INTEGER NOT NULL,
+ status TEXT NOT NULL CHECK(status IN ('reserved','cancelled')),
+ FOREIGN KEY(id,revision) REFERENCES teaser_revision(id,revision));`);
+ function host(principal){if(verifyHost(principal)!==true)throw Error('Host access denied');}
+ function tx(fn){db.exec('BEGIN IMMEDIATE');try{const result=fn();db.exec('COMMIT');return result;}catch(e){db.exec('ROLLBACK');throw e;}}
+ function day(date){
+  createDailyTeaserPlan({environment:'isolated-test',date,roundId:'validation'});
+ }
+ const get=db.prepare('SELECT d.day,d.status AS day_status,r.status,r.content FROM teaser_day d JOIN teaser_revision r USING(id,revision) WHERE d.day=?');
+ function summary(row){if(!row)return null;const active=row.status==='approved'&&row.day_status==='reserved';
+  return {...teaserScheduleSummary(JSON.parse(row.content),row.day,{active}),status:row.day_status==='cancelled'?'cancelled':row.status==='revoked'?'revoked':'reserved'};
+ }
+ return Object.freeze({
+  add(principal,value){host(principal);const prepared=prepareTeaserRevision(value);
+   db.prepare("INSERT INTO teaser_revision VALUES (?,?,?,'draft')").run(prepared.id,prepared.revision,JSON.stringify(prepared));},
+  approve(principal,id,revision){host(principal);return tx(()=>{
+   const row=db.prepare('SELECT status FROM teaser_revision WHERE id=? AND revision=?').get(id,revision);
+   if(row?.status!=='draft')throw Error('Expected draft revision');
+   // New approval supersedes earlier approved revisions, invalidating their reserved dates.
+   const newer=db.prepare("SELECT 1 FROM teaser_revision WHERE id=? AND revision>? AND status IN ('approved','revoked')").get(id,revision);
+   if(newer)throw Error('Cannot approve superseded revision');
+   db.prepare("UPDATE teaser_revision SET status='revoked' WHERE id=? AND status='approved'").run(id);
+   db.prepare("UPDATE teaser_revision SET status='approved' WHERE id=? AND revision=?").run(id,revision);
+  });},
+  revoke(principal,id,revision){host(principal);
+   if(db.prepare("UPDATE teaser_revision SET status='revoked' WHERE id=? AND revision=? AND status='approved'").run(id,revision).changes!==1)throw Error('Expected approved revision');},
+  reserve(principal,date){host(principal);day(date);return tx(()=>{
+   const existing=get.get(date);if(existing)return summary(existing);
+   // Prefer least-used content: unused first, then least recently reserved, stable ID tie-break.
+   // Count all reservations (even cancelled) to avoid quietly substituting an already planned date.
+   const candidates=db.prepare(`SELECT r.id,r.revision,r.content,MAX(d.day) AS last_day
+    FROM teaser_revision r LEFT JOIN teaser_day d ON d.id=r.id
+    WHERE r.status='approved' GROUP BY r.id,r.revision,r.content
+    ORDER BY last_day IS NOT NULL,last_day,r.id,r.revision`).all();
+   for(const r of candidates){
+    try{teaserScheduleSummary(JSON.parse(r.content),date,{active:true});}
+    catch(e){if(e.message==='Ambiguous or nonexistent local time')continue;throw e;}
+    db.prepare("INSERT INTO teaser_day VALUES (?,?,?,'reserved')").run(date,r.id,r.revision);
+    return summary(get.get(date));
+   }
+   return null;
+  });},
+  read(principal,date){host(principal);day(date);return summary(get.get(date));},
+  cancel(principal,date){host(principal);day(date);
+   if(db.prepare("UPDATE teaser_day SET status='cancelled' WHERE day=? AND status='reserved'").run(date).changes!==1)throw Error('No active reservation');
+   return summary(get.get(date));},
+  close(){db.close();}
+ });
+}
