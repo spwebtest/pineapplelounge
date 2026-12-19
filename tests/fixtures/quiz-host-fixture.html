@@ -25,7 +25,7 @@ function renderPublic(data){
  byId('submit').disabled=r?.phase!=='open';
 }
 async function api(path,data){
- const res=await fetch(path,{method:'POST',headers:{'Content-Type':'application/json','X-Fixture-Host':byId('token').value},body:JSON.stringify(data)});
+ const res=await fetch(path,{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+byId('token').value},body:JSON.stringify(data)});
  const value=await res.json();if(!res.ok)throw Error(value.error);return value;
 }
 async function refresh(){const res=await fetch('/public');renderPublic(await res.json())}
