@@ -28,6 +28,9 @@ on:
       - 'tests/test-quiz-teams.mjs'
       - 'tests/test-quiz-host-controller.mjs'
       - 'tests/test-quiz-recovery.mjs'
+      - 'tests/test-quiz-db-recovery.mjs'
+      - 'tests/fixtures/quiz-db-storage.sql'
+      - 'tests/fixtures/quiz-db-store.mjs'
       - 'tests/fixtures/quiz-recovery-store.mjs'
       - 'tests/test-quiz-host-fixture.py'
       - 'tests/fixtures/quiz-host-*'
@@ -86,3 +89,21 @@ jobs:
           PGPASSWORD: fixture-only
           PGDATABASE: pineapple_fixture
         run: psql -v ON_ERROR_STOP=1 -f tests/fixtures/component-draft-storage.sql
+
+      - name: Set up disposable quiz checkpoint store
+        env:
+          PGHOST: 127.0.0.1
+          PGPORT: ${{ job.services.postgres.ports[5432] }}
+          PGUSER: postgres
+          PGPASSWORD: fixture-only
+          PGDATABASE: pineapple_fixture
+        run: psql -v ON_ERROR_STOP=1 -f tests/fixtures/quiz-db-storage.sql
+      - name: Test concurrent quiz workers against disposable PostgreSQL
+        env:
+          PINE_QUIZ_FIXTURE_DB: '1'
+          PGHOST: 127.0.0.1
+          PGPORT: ${{ job.services.postgres.ports[5432] }}
+          PGUSER: postgres
+          PGPASSWORD: fixture-only
+          PGDATABASE: pineapple_fixture
+        run: node tests/test-quiz-db-recovery.mjs
