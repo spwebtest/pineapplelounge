@@ -35,7 +35,10 @@ export function createStagingTeaserPostgres({environment,projectRef,host,usernam
    // No arbitrary SQL can come from the adapter or webhook.
    return await client.begin(async tx=>{
     if(!correctIdentity(await tx.unsafe(identity,[],{prepare:false})))throw reject();
-    return await tx.unsafe(statement,args,{prepare:false});
+    // Postgres.js serializes a parameter described as JSONB itself. The
+    // generic adapter supplies encoded JSON; decode it once to avoid a JSON string.
+    const bound=args.length===4&&statement.includes('.commit_runtime(')?[...args.slice(0,3),JSON.parse(args[3])]:args;
+    return await tx.unsafe(statement,bound,{prepare:false});
    });
   }catch{throw reject();} // Driver failures can contain credentials or query arguments.
  }
