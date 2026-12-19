@@ -27,6 +27,8 @@ on:
       - 'tests/test-quiz-presets.mjs'
       - 'tests/test-quiz-teams.mjs'
       - 'tests/test-quiz-host-controller.mjs'
+      - 'tests/test-quiz-recovery.mjs'
+      - 'tests/fixtures/quiz-recovery-store.mjs'
       - 'tests/test-quiz-host-fixture.py'
       - 'tests/fixtures/quiz-host-*'
       - 'game-results-board.js'
@@ -44,7 +46,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: node --check game-show-media.js && node --check game-media-storage.js && node --check game-component-assignments.js
-      - run: node tests/test-show-media.cjs && node tests/test-component-assignments.cjs && node tests/test-secret-guess.mjs && node tests/test-quiz-session.mjs && node tests/test-private-guess-intake.mjs && node tests/test-component-catalogue.cjs && node tests/test-quiz-scoring.mjs && node tests/test-component-preview.mjs && node tests/test-quiz-presets.mjs && node tests/test-results-board.cjs && node tests/test-quiz-teams.mjs && node tests/test-quiz-host-controller.mjs
+      - run: node tests/test-show-media.cjs && node tests/test-component-assignments.cjs && node tests/test-secret-guess.mjs && node tests/test-quiz-session.mjs && node tests/test-private-guess-intake.mjs && node tests/test-component-catalogue.cjs && node tests/test-quiz-scoring.mjs && node tests/test-component-preview.mjs && node tests/test-quiz-presets.mjs && node tests/test-results-board.cjs && node tests/test-quiz-teams.mjs && node tests/test-quiz-host-controller.mjs && node tests/test-quiz-recovery.mjs
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
