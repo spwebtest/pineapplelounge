@@ -30,6 +30,6 @@ export function createPgTeaserFixtureStore({environment,verifyHost}={}){
   },
   async claimReply(p,d,_now,claim){host(p);return parsed(await query('select pine_teaser_fixture.claim_reply('+dateSql(d)+','+uuid(claim)+');'));},
   async readyReply(p,d,e,claim,_now){host(p);return (await query('select pine_teaser_fixture.ready_reply('+dateSql(d)+','+event(e)+','+uuid(claim)+');'))==='t';},
-  async finishReply(p,d,e,claim,_now,outcome,delay){host(p);return query('select pine_teaser_fixture.finish_reply('+dateSql(d)+','+event(e)+','+uuid(claim)+','+quoted(outcome,/^(sent|retry|failed|uncertain)$/)+','+integer(delay)+');');}
+  async finishReply(p,d,e,claim,_now,outcome,delay=0){host(p);return query('select pine_teaser_fixture.finish_reply('+dateSql(d)+','+event(e)+','+uuid(claim)+','+quoted(outcome,/^(sent|retry|failed|uncertain)$/)+','+integer(delay)+');');}
  });
 }
