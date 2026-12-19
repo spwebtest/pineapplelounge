@@ -5,15 +5,15 @@
 const goodId=n=>Number.isSafeInteger(n)&&n>0;
 const norm=s=>s.normalize('NFKC').trim().replace(/\s+/gu,' ').toLowerCase();
 const NOTICE='👀 Someone has got it right! Keep guessing — the answer will be revealed when the round closes.';
-export function createPublicTopicGame({environment,enabled=false,testChatId,topicId,roundId,allowedIds,until,now=Date.now,verifyMember,store}={}){
+export function createPublicTopicGame({environment,enabled=false,testChatId,topicId,roundId,allowedIds,allMembers=false,until,now=Date.now,verifyMember,store}={}){
  if(environment!=='isolated-test'||typeof enabled!=='boolean'||!Number.isSafeInteger(testChatId)||testChatId>=0||!goodId(topicId)||
-    typeof roundId!=='string'||!/^[a-z0-9-]{1,64}$/.test(roundId)||!Array.isArray(allowedIds)||!allowedIds.length||allowedIds.some(x=>!goodId(x))||
+    typeof roundId!=='string'||!/^[a-z0-9-]{1,64}$/.test(roundId)||typeof allMembers!=='boolean'||!Array.isArray(allowedIds)||(!allMembers&&!allowedIds.length)||allowedIds.some(x=>!goodId(x))||
     !Number.isSafeInteger(until)||typeof now!=='function'||typeof verifyMember!=='function'||!store||typeof store.accept!=='function')throw Error('Explicit public test topic scope required');
  const playerIds=new Set(allowedIds);
  return async (u,{verifiedWebhook=false}={})=>{
   if(!enabled||verifiedWebhook!==true||now()>=until)return {handled:false};
   const m=u?.message;
-  if(!m||m.chat?.id!==testChatId||m.chat?.type!=='supergroup'||m.message_thread_id!==topicId||!playerIds.has(m.from?.id)||m.from.is_bot!==false||m.sender_chat||m.forward_origin||!Number.isSafeInteger(u.update_id)||u.update_id<0||typeof m.text!=='string')return {handled:false};
+  if(!m||m.chat?.id!==testChatId||m.chat?.type!=='supergroup'||m.message_thread_id!==topicId||!goodId(m.from?.id)||(!allMembers&&!playerIds.has(m.from.id))||m.from.is_bot!==false||m.sender_chat||m.forward_origin||!Number.isSafeInteger(u.update_id)||u.update_id<0||typeof m.text!=='string')return {handled:false};
   const guess=norm(m.text);
   if(!guess||guess.length>256||guess.startsWith('/'))return {handled:false};
   try{
