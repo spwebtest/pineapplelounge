@@ -36,6 +36,8 @@ on:
       - 'tests/test-quiz-host-controller.mjs'
       - 'tests/test-quiz-recovery.mjs'
       - 'tests/test-quiz-db-recovery.mjs'
+      - 'tests/test-quiz-reply-outbox.mjs'
+      - 'tests/fixtures/quiz-reply-worker.mjs'
       - 'tests/fixtures/quiz-db-storage.sql'
       - 'tests/fixtures/quiz-db-store.mjs'
       - 'tests/fixtures/quiz-recovery-store.mjs'
@@ -114,6 +116,16 @@ jobs:
           PGPASSWORD: fixture-only
           PGDATABASE: pineapple_fixture
         run: node tests/test-quiz-db-recovery.mjs
+
+      - name: Test private reply outbox and simulated retry handling
+        env:
+          PINE_QUIZ_FIXTURE_DB: '1'
+          PGHOST: 127.0.0.1
+          PGPORT: ${{ job.services.postgres.ports[5432] }}
+          PGUSER: postgres
+          PGPASSWORD: fixture-only
+          PGDATABASE: pineapple_fixture
+        run: node tests/test-quiz-reply-outbox.mjs
 
       - name: Set up isolated manager draft schema
         env:
