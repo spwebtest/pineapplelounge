@@ -35,6 +35,9 @@ on:
       - 'tests/test-daily-teaser-store.mjs'
       - 'tests/test-daily-teaser-runner.mjs'
       - 'tests/test-daily-teaser-bot-route.mjs'
+      - 'tests/fixtures/daily-teaser-pg-storage.sql'
+      - 'tests/fixtures/daily-teaser-pg-store.mjs'
+      - 'tests/test-daily-teaser-pg.mjs'
       - 'tests/fixtures/daily-teaser-reply-worker.mjs'
       - 'daily-teaser-preview.html'
       - 'daily-teaser-preview.js'
@@ -138,6 +141,18 @@ jobs:
           PGPASSWORD: fixture-only
           PGDATABASE: pineapple_fixture
         run: node tests/test-quiz-reply-outbox.mjs
+
+      - name: Test isolated PostgreSQL daily teaser runtime, permissions and outbox
+        env:
+          PINE_QUIZ_FIXTURE_DB: '1'
+          PGHOST: 127.0.0.1
+          PGPORT: ${{ job.services.postgres.ports[5432] }}
+          PGUSER: postgres
+          PGPASSWORD: fixture-only
+          PGDATABASE: pineapple_fixture
+        run: |
+          psql -v ON_ERROR_STOP=1 -f tests/fixtures/daily-teaser-pg-storage.sql
+          node tests/test-daily-teaser-pg.mjs
 
       - name: Set up isolated manager draft schema
         env:
