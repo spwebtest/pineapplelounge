@@ -21,6 +21,8 @@ Imagine a box of LEGO bricks. Instead of making everything from scratch for ever
 
 - **Manager database practice:** the actual manager has passed tests saving and reopening plans for two fictional hosts. Neither can see the other's plan, and an older tab cannot overwrite newer settings. Normal use remains device-local; nothing becomes a live game when a plan is saved.
 
+- **Account permission checks:** the new server-side check has passed a fictional-account test. Full owners can manage saved plans; restricted hosts can only run approved quiz formats. The real account connection is not switched on yet.
+
 ## Where we are going
 1. Check everything on a phone and desktop with real test media.
 2. Connect the pieces to compatible existing engines, one at a time, keeping their existing features.
