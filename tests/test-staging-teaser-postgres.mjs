@@ -14,10 +14,14 @@ const postgresFactory=options=>{
   return [{value:response}];
  }}),end:async()=>{ended++;}};
 };
-for(const invalid of [{environment:'production'},{projectRef:'gbmsovbnvokdqxvihyek'},{host:'db.gbmsovbnvokdqxvihyek.supabase.co'},{host:settings.host+'.invalid'},{username:'postgres'},{password:'short'},{ca:'invalid'}]){
+for(const invalid of [{environment:'production'},{projectRef:'gbmsovbnvokdqxvihyek'},{host:'db.gbmsovbnvokdqxvihyek.supabase.co'},{host:settings.host+'.invalid'},{username:'postgres'},{password:'short'},{password:'x'.repeat(15)},{ca:'invalid'}]){
  assert.throws(()=>createStagingTeaserPostgres({...settings,postgresFactory,...invalid}),/staging-only/);
 }
 assert.equal(opened,0);
+const generatedLengthConnection=createStagingTeaserPostgres({...settings,password:'x'.repeat(16),postgresFactory});
+await generatedLengthConnection.close();
+assert.equal(opened,1);
+opened=0;ended=0;
 const {store,close}=createStagingTeaserPostgres({...settings,postgresFactory});
 await assert.rejects(store.loadRuntime('other','2000-01-02'),/Worker access denied/);
 assert.equal(calls.length,0);
