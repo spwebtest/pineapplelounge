@@ -1,0 +1,56 @@
+import assert from 'node:assert/strict';
+import {createDbQuizFixture,fixtureSql,quizSetup} from './fixtures/quiz-db-store.mjs';
+import {createDbReplyWorker} from './fixtures/quiz-reply-worker.mjs';
+let time=1000;
+const id='00000000-0000-0000-0000-000000000222';
+const config={environment:'isolated-test',presetId:'clue-lock-in',testGroupId:'-12345',rounds:[{id:'r1',clues:['Fruit'],answer:'pear'},{id:'r2',clues:['Colour'],answer:'blue'}],
+ roster:[101,102,103,104,105].map(i=>({playerId:String(i),alias:'Pine '+i})),verifyHost:p=>p==='host',verifyTestMember:()=>true,serverNow:()=>time};
+const setupHash=quizSetup(config).hash,scope="'"+id+"'::uuid,'"+setupHash+"'";
+await fixtureSql("insert into pine_quiz_fixture.sessions(session_id,setup_hash) values ("+scope+");");
+const make=()=>createDbQuizFixture({id,config});
+const guess=(w,event,player,text)=>w.intake({update_id:event,message:{from:{id:player},chat:{id:player,type:'private'},text}},{verifiedWebhook:true});
+const count=async()=>JSON.parse(await fixtureSql("select coalesce(jsonb_agg(jsonb_build_object('event',event_id,'recipient',recipient,'state',state,'attempts',attempts,'kind',kind) order by event_id),'[]') from pine_quiz_fixture.reply_outbox where session_id='"+id+"';"));
+let q=make();await q.hostAction('host',{action:'start'});
+await Promise.all([guess(make(),1,101,'/guess r1 pear'),guess(make(),1,101,'/guess r1 pear')]);
+assert.equal((await count()).length,1);
+await guess(q,2,102,'/guess r1 wrong');
+await guess(q,3,103,'/pass r1');
+await guess(q,4,104,'/guess r1 pear');
+await guess(q,5,105,'/guess r1 pear');
+assert.equal((await count()).length,5);
+const counts=(await q.hostAction('host',{action:'view'})).counts;
+assert.equal(counts.answered,4);assert.equal(counts.passed,1);
+assert.ok(!JSON.stringify(await count()).includes('pear'));
+for(const role of ['pine_quiz_fixture_worker','pine_quiz_fixture_host','pine_quiz_fixture_anon'])await assert.rejects(fixtureSql('set role '+role+'; select * from pine_quiz_fixture.reply_outbox;'),/permission denied/);
+for(const role of ['pine_quiz_fixture_host','pine_quiz_fixture_anon'])await assert.rejects(fixtureSql('set role '+role+'; select pine_quiz_fixture.claim_reply('+scope+",1000,'00000000-0000-0000-0000-000000000001');"),/permission denied/);
+const sends=[];let retryCount=0;
+const worker=()=>createDbReplyWorker({environment:'isolated-test',id,setupHash,now:()=>time,verifyRecipient:async recipient=>recipient!==105,simulateSend:async intent=>{
+ assert.equal(intent.method,'sendMessage');assert.ok(intent.chat_id>0);sends.push(intent);
+ if(intent.chat_id===102&&retryCount++<3)return {status:'rejected-retry',retryAfterMs:1000};
+ if(intent.chat_id===104)throw Error('ambiguous disconnect');
+ return {status:'sent'};
+}});
+const first=await Promise.all([worker().runOne(),worker().runOne(),worker().runOne()]);
+assert.equal(first.filter(x=>x==='sent').length,2);assert.equal(first.filter(x=>x==='retry').length,1);
+assert.equal(new Set(sends.map(x=>x.chat_id)).size,3);
+assert.equal(sends.find(x=>x.chat_id===101).text,sends.find(x=>x.chat_id===102).text);
+assert.equal(sends.find(x=>x.chat_id===103).text,'Pass recorded.');
+assert.equal(await worker().runOne(),'uncertain');
+assert.equal(await worker().runOne(),'failed');
+assert.equal(await worker().runOne(),'idle');
+time=2000;assert.equal(await worker().runOne(),'retry');
+time=3000;assert.equal(await worker().runOne(),'failed');
+time=6000;assert.equal(await worker().runOne(),'idle');
+assert.deepEqual((await count()).map(x=>[x.recipient,x.state,x.attempts]),[[101,'sent',1],[102,'failed',3],[103,'sent',1],[104,'uncertain',1],[105,'failed',1]]);
+assert.equal(sends.filter(x=>x.chat_id===104).length,1);
+assert.equal(sends.filter(x=>x.chat_id===105).length,0);
+// A duplicate delivery cannot resurrect a sent acknowledgement.
+await guess(make(),1,101,'/guess r1 pear');assert.equal(await worker().runOne(),'idle');
+await q.hostAction('host',{action:'close',roundId:'r1'});await q.hostAction('host',{action:'reveal',roundId:'r1'});await q.hostAction('host',{action:'advance',roundId:'r1'});
+await guess(q,6,101,'/guess r2 blue');
+// Simulated crash after claim: no acknowledgement from transport, no blind resend.
+assert.ok(await fixtureSql("set role pine_quiz_fixture_worker; select pine_quiz_fixture.claim_reply("+scope+",6000,'00000000-0000-0000-0000-000000000099');"));
+time=36000;assert.equal(await worker().runOne(),'idle');
+assert.equal((await count()).at(-1).state,'uncertain');
+assert.equal(await fixtureSql("set role pine_quiz_fixture_worker; select pine_quiz_fixture.finish_reply("+scope+",'telegram:6','00000000-0000-0000-0000-000000000099',36000,'sent',0);"),'f');
+console.log('PASS disposable quiz outbox: atomic accepted acknowledgements, concurrent claims, retry limit, membership denial, ambiguous send and expired claim quarantine, duplicate prevention');

@@ -1,0 +1,4 @@
+{
+  "lock": "deno.lock",
+  "compilerOptions": { "checkJs": false }
+}

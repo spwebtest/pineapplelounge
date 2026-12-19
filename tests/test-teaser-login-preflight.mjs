@@ -1,0 +1,34 @@
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {spawnSync} from 'node:child_process';
+if(process.env.PINE_QUIZ_FIXTURE_DB!=='1'||process.env.PGHOST!=='127.0.0.1'||process.env.PGDATABASE!=='pineapple_fixture'||process.env.PGUSER!=='postgres')throw Error('Disposable fixture only');
+const sql=readFileSync(new URL('../database/candidates/pine-teaser-login-preflight.sql',import.meta.url),'utf8');
+function query(input){
+ const res=spawnSync('psql',['-X','-v','ON_ERROR_STOP=1','-At','-F','|'],{input,encoding:'utf8'});
+ if(res.status!==0)throw Error(res.stderr);
+ return res.stdout.trim().split('\n').filter(Boolean);
+}
+query(`create schema mock_http;
+create table mock_http.queue(payload text);
+create sequence mock_http.queue_id;
+create function mock_http.send() returns integer language sql as 'select 1';
+create function mock_http.read_secret() returns integer language sql security definer as 'select 1';
+grant usage on schema mock_http to public;
+grant select,insert on mock_http.queue to public;
+grant update(payload) on mock_http.queue to public;
+grant usage on sequence mock_http.queue_id to public;
+create role mock_teaser_login nologin;
+create schema mock_hidden;
+create function mock_hidden.read_secret() returns integer language sql security definer as 'select 1';
+create schema mock_writable;
+grant create on schema mock_writable to public;`);
+const found=query(sql);
+for(const finding of ['mock_http|relation|queue|SELECT','mock_http|relation|queue|INSERT','mock_http|column|queue.payload|UPDATE','mock_http|relation|queue_id|USAGE','mock_http|invoker-function|send()|EXECUTE','mock_http|definer-function|read_secret()|EXECUTE','mock_writable|schema-create|mock_writable|CREATE']) assert(found.includes(finding),finding);
+assert(!found.some(x=>x.startsWith('mock_hidden|')));
+query('revoke all on mock_http.queue from mock_teaser_login;');
+assert(query("select has_table_privilege('mock_teaser_login','mock_http.queue','SELECT');").includes('t'));
+assert.deepEqual(query(sql),found);
+query('revoke usage on schema mock_http from public; revoke create on schema mock_writable from public;');
+assert(!query(sql).some(x=>x.startsWith('mock_')));
+query('drop schema mock_http cascade; drop schema mock_hidden cascade; drop schema mock_writable cascade; drop role mock_teaser_login;');
+console.log('PASS read-only login preflight: inherited PUBLIC schema/relation/column/sequence/function grants, hidden schemas, per-role revoke cannot subtract PUBLIC, reviewed fixture cleanup');

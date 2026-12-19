@@ -1,0 +1,13 @@
+import assert from 'node:assert/strict';
+import {createPineGamesPrivateOptIn} from '../components/server/pine-games-private-opt-in.mjs';
+let now=0,status='administrator',calls=[];
+const api=async(method,body)=>{calls.push({method,body});if(method==='getChatMember')return {status};return {ok:true};};
+const route=createPineGamesPrivateOptIn({api,expiresAt:10000,now:()=>now});
+const update=(id=1,overrides={})=>({update_id:id,message:{text:'/pinegametest',chat:{id:-1003721235759,type:'supergroup'},message_thread_id:806,from:{id:101,is_bot:false},...overrides}});
+assert.equal(await route(update(0,{text:'/menu'})),false);
+for(const [i,m] of [{chat:{id:-999,type:'supergroup'}},{message_thread_id:722},{from:{id:101,is_bot:true}},{sender_chat:{id:-1003721235759}},{forward_origin:{type:'user'}},{from:{id:-1,is_bot:false}}].entries())assert.equal(await route(update(i+10,m)),true);
+assert.equal(calls.length,0);
+status='member';await route(update(2));assert.equal(calls.length,1);
+status='administrator';await route(update());await route(update());assert.equal(calls.length,3);assert.equal(calls[2].method,'sendMessage');assert.equal(calls[2].body.chat_id,101);assert.equal(Object.hasOwn(calls[2].body,'message_thread_id'),false);
+now=10000;await route(update(3));assert.equal(calls.length,3);
+console.log('PASS private opt-in: exact topic, admin, positive private destination, expiry, duplicate suppression, legacy passthrough');

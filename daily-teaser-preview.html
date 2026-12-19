@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Teaser of the Day — Pineapple</title>
+<style>
+:root{color-scheme:dark;--bg:#171024;--card:#271c38;--input:#322442;--border:#50405e;--gold:#f5cc69;--text:#fff8ef;--muted:#c5b7d1;--mint:#91e4c2}*{box-sizing:border-box}body{margin:0;color:var(--text);background:var(--bg);font:15px/1.5 system-ui,sans-serif}main{max-width:960px;margin:auto;padding:24px}a{color:var(--gold)}h1{font-size:clamp(26px,5vw,36px);letter-spacing:-.03em;margin:8px 0}h2{font-size:18px;margin:0 0 12px}p{margin:6px 0 12px;color:var(--muted)}.notice{padding:10px 14px;background:#362b2b;border:1px solid #6d593c;border-radius:8px;color:#ffe4aa;margin:16px 0}.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}.panel{background:var(--card);border:1px solid var(--border);padding:18px;border-radius:12px;min-width:0}.toolbar{display:flex;gap:8px;align-items:end;flex-wrap:wrap}.field{display:grid;gap:5px;min-width:0;flex:1 1 150px}input,button{font:inherit;background:var(--input);color:var(--text);border:1px solid var(--border);padding:8px 12px;border-radius:8px;min-height:40px;max-width:100%}button{cursor:pointer;font-weight:650}button.primary{background:var(--gold);color:#251b1e;border-color:var(--gold)}button:disabled{opacity:.45;cursor:default}input:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offset:3px}.timeline{list-style:none;padding:0;margin:12px 0}.timeline li{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid var(--border);padding:9px 0}.timeline time{color:var(--gold);white-space:nowrap;font-variant-numeric:tabular-nums}.clue{font-size:clamp(20px,4vw,28px);font-weight:650;overflow-wrap:anywhere;line-height:1.35;color:var(--text);margin:16px 0}.tag{color:var(--mint);font-weight:650}.status{min-height:24px;color:var(--gold)}.actions{margin-top:16px}small{color:var(--muted)}[hidden]{display:none!important}@media(max-width:660px){main{padding:16px 12px}.layout{grid-template-columns:1fr}.panel{padding:14px}button,input{min-height:44px}.toolbar button{flex:1 1 auto}}
+</style></head>
+<body><main><a href="game-component-manager.html">‹ Component Manager</a>
+<h1>🍍 Teaser of the Day</h1>
+<div class="notice" role="note">Development preview · synthetic questions only. Nothing is sent to Telegram.</div>
+<section id="example" class="panel">
+<h2>Example schedule</h2><p>The practice connection is not active on this page. This example is not saved or scheduled.</p>
+<div class="layout"><div><p class="tag">Morning teaser</p><p class="clue">I have keys but no locks. What am I?</p><small>Answer and later clues are hidden.</small></div><ul class="timeline"><li>Open <time>07:00</time></li><li>Optional hint <time>12:00</time></li><li>Close guesses <time>20:00</time></li><li>Reveal <span>Host-controlled</span></li></ul></div>
+</section>
+<div id="workspace" class="layout" hidden>
+<section class="panel" aria-labelledby="plan-title"><h2 id="plan-title">Choose a date</h2>
+<div class="toolbar"><label class="field" for="day">UK calendar date<input type="date" id="day" required></label><button id="preview" type="button">Preview selection</button></div>
+<p id="selection" class="tag"></p><ul id="timeline" class="timeline"></ul>
+<div class="toolbar actions"><button id="reserve" class="primary" type="button" hidden>Save practice date</button><button id="cancel" type="button" hidden>Cancel reservation</button></div>
+<p id="status" role="status" aria-live="polite" class="status"></p></section>
+<section class="panel" aria-labelledby="clue-title"><h2 id="clue-title">Member-facing preview</h2>
+<p id="previewDate"></p><div id="clue" class="clue">Select a date to preview a teaser.</div><small>First clue only. No answers, private guesses or later clues are included.</small></section>
+</div>
+</main><script src="daily-teaser-preview.js" defer></script></body></html>

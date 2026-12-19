@@ -1,0 +1,20 @@
+const assert=require('node:assert/strict');
+const {project}=require('../game-results-board.js');
+const row={rank:1,alias:'Pine Star',points:2,correct:1};
+const data=project({revealedRounds:1,rows:[{...row,playerId:'private',guess:'answer'}]});
+assert.deepEqual(data.rows,[row]);assert.throws(()=>data.rows.push(row));
+assert.throws(()=>project({revealedRounds:0,rows:[row]}));
+assert.throws(()=>project({revealedRounds:1,rows:[row,{...row,alias:'pine star'}]}));
+assert.throws(()=>project({revealedRounds:1,rows:[row,{...row,alias:'Other',rank:2}]}));
+assert.throws(()=>project({revealedRounds:1,rows:[{...row,correct:2}]}));
+assert.throws(()=>project({revealedRounds:1,rows:[row,{...row,alias:'Other',points:3}]}));
+console.log('PASS: validated read-only result projection, tie ranks and discarded private fields');
+
+const {projectTeams}=require('../game-results-board.js');
+const team={rank:1,alias:'Ruby',points:8,correctAnswers:4,players:2};
+const teams={revealedRounds:2,rows:[team,{...team,alias:'Sapphire'}]};
+assert.deepEqual(projectTeams(teams).rows,teams.rows);
+assert.throws(()=>projectTeams({...teams,rows:[team,{...team,alias:'Sapphire',players:3}]}));
+assert.throws(()=>projectTeams({...teams,rows:[{...team,correctAnswers:5},teams.rows[1]]}));
+assert.throws(()=>projectTeams({...teams,rows:[team]}));
+console.log('PASS: separate team projection, equal sizes and aggregate scoring bounds');
