@@ -49,6 +49,8 @@ Imagine a box of LEGO bricks. Instead of making everything from scratch for ever
 
 - **Safety check before real testing:** we found that a brand-new login in the current database would inherit access it should not have. The new automated test detects this. We will not change existing automation permissions just to get the new game running. A separately isolated test database is the safer next step; any cost needs Scott’s approval. The existing bot and games still work as before (not changed by this audit).
 
+- **Separate real testing database:** Pineapple Games Test is now set up separately from your live site, with no copied data. A fictional guess and reply passed a database-only practice run; the practice data was rolled back, both switches are off, and nothing was sent to Telegram. The project creation quote was zero per month. The existing bot is not connected yet.
+
 ## Where we are going
 1. Check everything on a phone and desktop with real test media.
 2. Connect the pieces to compatible existing engines, one at a time, keeping their existing features.
