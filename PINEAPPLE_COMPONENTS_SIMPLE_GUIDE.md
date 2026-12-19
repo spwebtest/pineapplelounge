@@ -29,6 +29,8 @@ Imagine a box of LEGO bricks. Instead of making everything from scratch for ever
 
 - **Bot reply queue:** the test database now saves an acknowledgement with each accepted guess or pass. If a simulated delivery definitely fails temporarily, it can retry; an uncertain send is held instead of being blindly repeated. The real bot is not connected. The future main-group games topic is called **Pineapple Games**; automatic posting remains disabled.
 
+- **Dedicated test bot preparation:** the connection code now checks that the test bot is the expected one, has no existing webhook, and can only use the separate test group and named private testers. Its sending switch starts off. These checks were tested with a pretend Telegram server; the real test bot and separate backend still need setup.
+
 ## Where we are going
 1. Check everything on a phone and desktop with real test media.
 2. Connect the pieces to compatible existing engines, one at a time, keeping their existing features.
