@@ -17,7 +17,8 @@ export function createTeaserReplyWorker({environment,store,workerPrincipal,date,
    if(!await store.readyReply(workerPrincipal,date,r.eventId,claim,clock()))
     return store.finishReply(workerPrincipal,date,r.eventId,claim,clock(),'failed');
    try{
-    const sent=await simulateSend(Object.freeze({method:'sendMessage',chat_id:r.recipient,text:texts[r.kind]}));
+    const sent=await simulateSend(Object.freeze({method:'sendMessage',chat_id:r.recipient,text:texts[r.kind]}),
+     {canDispatch:()=>store.readyReply(workerPrincipal,date,r.eventId,claim,clock())});
     if(sent?.status==='sent')outcome='sent';
     else if(sent?.status==='rejected-permanent')outcome='failed';
     else if(sent?.status==='rejected-retry'&&Number.isSafeInteger(sent.retryAfterMs)&&sent.retryAfterMs>=1000&&sent.retryAfterMs<=3600000){outcome='retry';delay=sent.retryAfterMs;}
