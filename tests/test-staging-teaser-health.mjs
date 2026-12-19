@@ -20,4 +20,12 @@ let release;wait=new Promise(r=>release=r);
 const first=handler(req(env.PINE_TEASER_HEALTH_KEY));
 while(opens<4)await new Promise(r=>setImmediate(r));
 await expect(req(env.PINE_TEASER_HEALTH_KEY),503,false);release();assert.equal((await first).status,200);assert.equal(opens,4);assert.equal(closes,4);
+// Exact existing staging administrator JWT is allowed; public/forged JWTs aren't.
+const admin='eyJ'+'a'.repeat(30)+'.'+'b'.repeat(30)+'.'+'c'.repeat(30);
+env.SUPABASE_SERVICE_ROLE_KEY=admin;wait=null;
+const adminReq=jwt=>new Request('https://fixture.invalid/',{method:'POST',headers:{authorization:'Bearer '+jwt}});
+await expect(adminReq(admin.slice(0,-1)+'d'),404,false);
+await expect(adminReq(admin),200,true);
+assert.equal(opens,5);assert.equal(closes,5);
+env.PINE_TEASER_STAGE_HEALTH_ENABLED='false';await expect(adminReq(admin),404,false);
 console.log('PASS staging health: default off, independent secret, stage-only, fixed date, no response data, fail-closed, concurrency and cleanup');
