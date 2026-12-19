@@ -45,12 +45,14 @@ Imagine a box of LEGO bricks. Instead of making everything from scratch for ever
 
 - **Real-clock database candidate:** the next database version uses the database clock, separate default-off intake and reply switches, and a restricted server-only connection. All practice checks passed. It has not been installed on the live site or bot.
 
+- **Existing bot connection practice:** the new test-only connector checks the bot's identity, existing webhook, test-group membership and an explicit list of private recipients. It refuses all group/topic replies and checks that a reply is still authorised just before sending. These tests use a pretend Telegram service; your existing bot is unchanged.
+
 ## Where we are going
 1. Check everything on a phone and desktop with real test media.
 2. Connect the pieces to compatible existing engines, one at a time, keeping their existing features.
 3. Add more player, team and game-show presentation components where suitable.
 4. Connect the tested Component Manager saving system to real, authorised host accounts. A saved draft is not a published game configuration.
-5. Connect private guessing to an isolated test bot/database, with retries, privacy and identity checks.
+5. Connect private guessing to the existing bot using an isolated test database and an explicit private-recipient allowlist, with retries, privacy and identity checks.
 6. Release only verified features; keep untested components in development.
 
 ## How it will eventually work
