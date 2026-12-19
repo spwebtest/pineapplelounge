@@ -1,10 +1,13 @@
 import assert from 'node:assert/strict';
 import {createDbQuizFixture,fixtureSql,quizSetup} from './fixtures/quiz-db-store.mjs';
+import {createTestTelegramMembership,createTestTelegramWebhook} from '../components/server/telegram-test-gateway.mjs';
 let now=1000;
+const testGroupId='-12345',secret='fictional_secret_abcdefghijklmnopqrstuvwxyz',botId=999;
+const verifyTestMember=createTestTelegramMembership({environment:'isolated-test',testGroupId,forbiddenGroupIds:['-99999'],botId,callBot:async (method,{chat_id,user_id})=>{assert.equal(method,'getChatMember');assert.equal(chat_id,testGroupId);return {ok:true,result:{user:{id:user_id,is_bot:user_id===botId},status:user_id===botId?'administrator':[101,102,103].includes(user_id)?'member':'left'}}}});
 const config={environment:'isolated-test',presetId:'quick-fire',testGroupId:'-12345',
  rounds:[{id:'r1',clues:['Fruit'],answer:'pear',variants:['pears']},{id:'r2',clues:['Colour'],answer:'blue'}],
  roster:[{playerId:'101',alias:'Pine Star'},{playerId:'102',alias:'Pine Rocket'},{playerId:'103',alias:'Pine Comet'}],
- verifyHost:p=>p==='fixture-host',verifyTestMember:()=>true,serverNow:()=>now};
+ verifyHost:p=>p==='fixture-host',verifyTestMember,serverNow:()=>now};
 const id='00000000-0000-0000-0000-000000000111',hash=quizSetup(config).hash;
 const scope="'"+id+"'::uuid,'"+hash+"'";
 await fixtureSql("insert into pine_quiz_fixture.sessions(session_id,setup_hash) values ("+scope+");");
@@ -19,9 +22,18 @@ let conflicts=0;
 const make=opts=>createDbQuizFixture({id,config,onConflict:()=>conflicts++,...opts});
 let a=make(),b=make();
 const host=(w,action,roundId,mode)=>w.hostAction('fixture-host',{action,roundId,mode});
-const guess=(w,event,player,round,answer)=>w.intake({update_id:event,message:{from:{id:player},chat:{id:player,type:'private'},text:'/guess '+round+' '+answer}},{verifiedWebhook:true});
+const gateway=w=>createTestTelegramWebhook({environment:'isolated-test',secret,intake:w.intake});
+const guess=async(w,event,player,round,answer)=>{
+ const response=await gateway(w)({method:'POST',secretHeader:secret,contentType:'application/json',body:JSON.stringify({update_id:event,message:{from:{id:player,is_bot:false},chat:{id:player,type:'private'},text:'/guess '+round+' '+answer}})});
+ assert.equal(response.status,200);
+ assert.equal(response.replyIntent.chat_id,player);
+ return response.replyIntent;
+};
 await assert.rejects(a.hostAction('intruder',{action:'start'}),/Host access denied/);
 await host(a,'start');
+const invalidBefore=await host(a,'view');
+assert.deepEqual(await gateway(a)({method:'POST',secretHeader:'incorrect_secret_abcdefghijklmnopqrstuvwxyz',contentType:'application/json',body:JSON.stringify({update_id:1,message:{from:{id:101,is_bot:false},chat:{id:101,type:'private'},text:'/guess r1 pear'}})}),{status:403});
+assert.deepEqual((await host(a,'view')).counts,invalidBefore.counts);
 function barrier(n){
  let arrived=0,release;
  const ready=new Promise(r=>release=r);
