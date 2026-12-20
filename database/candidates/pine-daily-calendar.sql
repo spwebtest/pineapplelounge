@@ -73,4 +73,34 @@ returns jsonb language sql security definer set search_path=pg_catalog as $$
 $$;
 revoke all on function pine_daily_queue_test.current_calendar_round(bigint,bigint) from public,anon,authenticated,service_role,pine_teaser_worker;
 grant execute on function pine_daily_queue_test.current_calendar_round(bigint,bigint) to pine_teaser_worker;
+-- Answer-free next wake for a finite calendar; read only, no send.
+-- The scheduler must re-evaluate after writes/guesses and after each worker step.
+-- Running the existing tick/claim/finish remains the only way to deliver.
+create function pine_daily_queue_test.next_calendar_wake(p_chat bigint,p_topic bigint)
+returns jsonb language sql security definer set search_path=pg_catalog as $$
+ with clock as materialized (select pine_daily_queue_test.ms() as t),
+ candidates as (
+  select r.round_id,r.revision,
+   case
+    when a.status='queued' then c.t
+    when a.status='inflight' then greatest(c.t,least(a.lease,r.ends+case when a.kind='reveal' then 3600000 else 0 end))
+    when r.phase='draft' and c.t<r.ends then greatest(c.t,r.starts)
+    when r.phase='open' then greatest(c.t,least(r.ends,
+     case when r.released<cardinality(r.hints) then r.hint_times[r.released+1] else r.ends end,
+     case when r.suspense and exists(select 1 from pine_daily_queue_test.guesses g where g.round_id=r.round_id and g.correct)
+     and not exists(select 1 from pine_daily_queue_test.actions n where n.round_id=r.round_id and n.kind='notice') then c.t else r.ends end))
+    when r.phase='closed' and c.t<r.ends+3600000 and (r.reveal_mode='scheduled' or r.reveal_requested) then greatest(c.t,r.ends)
+    else null
+   end as due
+  from pine_daily_queue_test.rounds r cross join clock c
+  left join pine_daily_queue_test.actions a on a.round_id=r.round_id and a.status in ('queued','inflight')
+  where p_chat=-1003721235759 and p_topic=806 and r.chat_id=p_chat and r.topic_id=p_topic
+  and r.round_id ~ '^daily-[0-9]{4}-[0-9]{2}-[0-9]{2}$' and r.enabled and r.approved and not r.held
+  and r.phase not in ('cancelled','revealed')
+ )
+ select jsonb_build_object('roundId',round_id,'revision',revision,'testChatId',p_chat,'topicId',p_topic,'dueAt',due)
+ from candidates where due is not null order by due,round_id limit 1
+$$;
+revoke all on function pine_daily_queue_test.next_calendar_wake(bigint,bigint) from public,anon,authenticated,service_role,pine_teaser_worker;
+grant execute on function pine_daily_queue_test.next_calendar_wake(bigint,bigint) to pine_teaser_worker;
 commit;
