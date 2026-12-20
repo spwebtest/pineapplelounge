@@ -31,7 +31,7 @@ export function openPublicTeaserFixture(path,{clock,teaser,seed=false}){
    db.prepare("INSERT INTO queue VALUES(?,?,?,'queued',NULL,NULL)").run(due.id,due.kind,body);
    db.prepare("UPDATE state SET phase=CASE WHEN ?='start' THEN 'starting' ELSE phase END,version=version+1 WHERE id=1").run(due.kind);return true
   })},
-  claim(k,claim){return tx(()=>{if(!match(k))return null;expire();const r=row(),p=pending();
+  claim(k){const claim=k.claim;return tx(()=>{if(!match(k))return null;expire();const r=row(),p=pending();
    if(!r?.active||r.held||!p||p.status!=='queued')return null;
    db.prepare("UPDATE queue SET status='inflight',claim=?,lease=? WHERE id=?").run(claim,clock()+30000,p.id);return {id:p.id,kind:p.kind,body:p.body}
   })},
