@@ -1,0 +1,22 @@
+const assert=require('node:assert/strict'),vm=require('node:vm'),fs=require('node:fs'),path=require('node:path');
+const {build}=require('../game-component-catalogue.js');
+const ctx={window:{}};vm.runInNewContext(fs.readFileSync(path.join(__dirname,'../master-games.js'),'utf8'),ctx);
+const master=ctx.window.PineMasterGames,r=build(master),rows=r.games;
+assert.equal(r.ready,true);assert.equal(r.sourceCount,master.data.length);assert.equal(r.excludedSuggestions,master.ideas.length);
+assert.equal(new Set(rows.map(x=>x.id)).size,rows.length);
+assert.equal(rows.filter(x=>x.pilot).length,8);
+assert(rows.find(x=>x.id==='polo-game').searchNames.includes('The Polo Game – Kiss or Miss'));
+assert.equal(rows.filter(x=>x.searchNames.includes('The Polo Game – Kiss or Miss')).length,1);
+assert(rows.find(x=>x.id==='horse-race').searchNames.includes('Horse Racing / Sweepstake'));
+assert(rows.find(x=>x.id==='lock-in-movie').searchNames.includes('Guess the Movie — Lock In or Pass'));
+assert(rows.find(x=>x.id==='wordle').canonical);
+assert(rows.find(x=>x.name==='Christmas Quiz').id.startsWith('catalogue:'));
+assert.equal(rows.find(x=>x.name==='Christmas Quiz').canonical,false);
+assert(rows.some(x=>x.historical));
+assert(!rows.some(x=>x.name==='Higher or Lower')); // unreviewed ideas stay outside the manager
+assert.equal(build(null).ready,false);
+const collision=build({data:[['A B','','Approved',''],['AB','','Approved',''],['A B','','Approved','']]});
+assert.equal(collision.games.filter(x=>x.name==='A B').length,1);
+assert.equal(collision.games.filter(x=>x.name==='AB').length,1);
+assert.notEqual(collision.games.find(x=>x.name==='A B').id,collision.games.find(x=>x.name==='AB').id);
+console.log('PASS: '+r.sourceCount+' master rows, '+rows.length+' unique draft entries, '+rows.filter(x=>x.historical).length+' historical, '+r.excludedSuggestions+' excluded suggestions; stable pilot aliases and no invented runtime IDs');

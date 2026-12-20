@@ -1,0 +1,12 @@
+import assert from 'node:assert/strict';
+import {createPrivateTeaserInboundCheck} from '../components/server/private-teaser-inbound-check.mjs';
+let now=0,calls=[],diagnostics=[];
+const check=createPrivateTeaserInboundCheck({recipient:101,expiresAt:99,now:()=>now,onDiagnostic:d=>diagnostics.push(d)});
+const api=async(method,body)=>{calls.push({method,body});return {chat:{id:101,type:'private'},message_id:1}};
+const update=(id=1,who=101,type='private',text='/pinecheck')=>({update_id:id,message:{text,chat:{id:who,type},from:{id:who,is_bot:false}}});
+assert.equal(await check(update(1,101,'private','/menu'),api),false);
+assert.equal(await check(update(2,102),api),true);
+assert.equal(await check(update(3,101,'supergroup'),api),true);
+assert.deepEqual(diagnostics,['recipient-mismatch','not-private']);assert.equal(calls.length,0);
+await check(update(),api);await check(update(),api);assert.equal(calls.length,1);assert.equal(calls[0].body.chat_id,101);assert.deepEqual(diagnostics.slice(-2),['inbound-confirmed','sent']);
+now=99;await check(update(4),api);assert.equal(calls.length,1);console.log('PASS private inbound check, exact user, private chat only, expiry, no group send');

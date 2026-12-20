@@ -1,0 +1,40 @@
+import assert from 'node:assert/strict';
+import {createDedicatedTestBot} from '../components/server/dedicated-test-bot.mjs';
+const token='999:fictional_test_token_abcdefghijklmnop',group='-12345',calls=[];
+let hook='',pending=0,bot=999,chatType='supergroup',status='administrator',recipientStatus='member',outcome='success';
+const ok=result=>new Response(JSON.stringify({ok:true,result}),{status:200});
+const fake=async(url,opts)=>{
+ assert.ok(url.startsWith('https://api.telegram.org/bot'+token+'/'));assert.equal(opts.redirect,'error');assert.equal(opts.method,'POST');assert.ok(opts.signal);
+ const method=url.split('/').at(-1),args=JSON.parse(opts.body);calls.push([method,args]);
+ if(method==='getMe')return ok({id:bot,is_bot:true});
+ if(method==='getWebhookInfo')return ok({url:hook,pending_update_count:pending});
+ if(method==='getChat')return ok({id:Number(group),type:chatType});
+ if(method==='getChatMember'){assert.equal(args.chat_id,group);return ok({user:{id:args.user_id,is_bot:args.user_id===999},status:args.user_id===999?status:recipientStatus})}
+ assert.equal(method,'sendMessage');assert.equal(args.chat_id,101);assert.deepEqual(Object.keys(args).sort(),['chat_id','text']);
+ if(outcome==='timeout')throw Error('fictional network failure');
+ if(outcome==='rate')return new Response(JSON.stringify({ok:false,error_code:429,parameters:{retry_after:2}}),{status:429});
+ if(outcome==='blocked')return new Response(JSON.stringify({ok:false,error_code:403}),{status:403});
+ if(outcome==='server')return new Response(JSON.stringify({ok:false,error_code:500}),{status:500});
+ return ok({message_id:1,chat:{id:outcome==='wrong-recipient'?102:101,type:'private'}});
+};
+const cfg={environment:'isolated-test',token,botId:999,testGroupId:group,excludedBotIds:[888],excludedGroupIds:['-99999'],allowedPrivateIds:[101],fetchImpl:fake};
+for(const invalid of [{environment:'production'},{testGroupId:'-99999'},{excludedBotIds:[999]},{excludedGroupIds:[]},{token:'888:fictional_test_token_abcdefghijklmnop'},{allowedPrivateIds:[-99999]},{allowedPrivateIds:[888]}])assert.throws(()=>createDedicatedTestBot({...cfg,...invalid}));
+assert.equal(calls.length,0);
+const intent={method:'sendMessage',chat_id:101,text:'Your guess is recorded. Watch for the host’s reveal.'};
+const disabled=createDedicatedTestBot(cfg);assert.deepEqual(await disabled.preflight(),{ready:true,privateSendsEnabled:false});
+assert.equal((await disabled.sendPrivate(intent)).status,'rejected-permanent');
+const client=createDedicatedTestBot({...cfg,enablePrivateSends:true});
+assert.equal((await client.sendPrivate(intent)).status,'rejected-permanent');
+bot=888;assert.equal((await client.preflight()).reason,'bot-identity');bot=999;
+hook='https://other-worker.invalid';assert.equal((await client.preflight()).reason,'bot-not-clean');hook='';
+pending=1;assert.equal((await client.preflight()).reason,'bot-not-clean');pending=0;
+chatType='channel';assert.equal((await client.preflight()).reason,'test-group');chatType='supergroup';
+status='member';assert.equal((await client.preflight()).reason,'test-bot-admin');status='administrator';
+assert.deepEqual(await client.preflight(),{ready:true,privateSendsEnabled:true});
+const n=calls.length;
+for(const bad of [{...intent,chat_id:-99999},{...intent,chat_id:102},{...intent,text:'arbitrary'},{...intent,message_thread_id:2}])assert.equal((await client.sendPrivate(bad)).status,'rejected-permanent');
+await assert.rejects(client.callBot('setWebhook',{}));await assert.rejects(client.callBot('getChatMember',{chat_id:'-99999',user_id:101}));assert.equal(calls.length,n);
+recipientStatus='left';assert.equal((await client.sendPrivate(intent)).status,'rejected-permanent');recipientStatus='member';
+for(const [value,expected] of [['success',{status:'sent'}],['rate',{status:'rejected-retry',retryAfterMs:2000}],['blocked',{status:'rejected-permanent'}],['server',{status:'uncertain'}],['timeout',{status:'uncertain'}],['wrong-recipient',{status:'uncertain'}]]){outcome=value;assert.deepEqual(await client.sendPrivate(intent),expected)}
+assert.ok(calls.every(([m,a])=>m!=='sendMessage'||a.chat_id===101));
+console.log('PASS dedicated test bot transport: identity, clean webhook, isolated group/admin, disabled default, private allowlist & fixed text, response classification, no real network');

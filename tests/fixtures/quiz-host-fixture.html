@@ -1,0 +1,38 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Isolated quiz host fixture</title>
+<style>
+*{box-sizing:border-box}body{background:#171024;color:#fff8ef;font:16px/1.4 system-ui,sans-serif;margin:0}main{max-width:780px;margin:auto;padding:16px}h1{font-size:28px;margin:0 0 10px}section{border:1px solid #50405e;background:#281e38;border-radius:12px;padding:12px;margin:12px 0}p{overflow-wrap:anywhere}button,input,select{font:inherit;padding:9px;border:1px solid #746087;border-radius:7px;background:#382749;color:inherit;min-height:44px;max-width:100%}button{cursor:pointer}button:disabled{opacity:.4;cursor:default}.controls{display:flex;gap:8px;flex-wrap:wrap}label{display:block;margin:8px 0}table{table-layout:fixed;width:100%;border-collapse:collapse}td,th{text-align:left;padding:5px;overflow-wrap:anywhere}#clues{font-size:23px;font-weight:700;color:#f5cc69}#answer{font-weight:700}#status{min-height:23px;color:#f5cc69}
+</style></head><body><main><h1>🍍 Quiz host — test fixture</h1><p>Fictional data only. No live bot, accounts or posting.</p>
+<section id="hostControls"><label>Fixture host key <input id="token" type="password" autocomplete="off"></label><div class="controls"><button data-action="start">Start quiz</button><button data-action="next-clue">Next clue</button><button data-action="close">Close guesses</button><button data-action="reveal">Reveal answer</button><button data-action="advance">Next round / finish</button><button data-action="publish-results">Publish final scores</button></div>
+<label>Simulate player <select id="player"><option value="101">Pine Star</option><option value="102">Pine Rocket</option></select></label><label>Guess <input id="guess"></label><button id="submit">Simulate private guess</button><p id="status" role="status"></p><p id="counts"></p><div id="hostScores"></div></section>
+<section aria-label="Public view"><p id="phase"></p><p id="clues"></p><p id="suspense"></p><p id="answer"></p><div id="publicScores"></div></section>
+<button id="refresh">Refresh view</button></main><script src="/game-results-board.js"></script><script>
+'use strict';
+const byId=id=>document.getElementById(id);
+const viewOnly=new URLSearchParams(location.search).get('view')==='public';
+byId('hostControls').hidden=viewOnly;
+let roundId;
+const actionButtons=[...document.querySelectorAll('[data-action]')];
+function renderPublic(data){
+ const q=data.quiz,r=q.round;roundId=r?.roundId;
+ byId('phase').textContent=q.phase==='active'?'Round '+q.roundNumber+' of '+q.totalRounds+' · '+r.phase:q.phase;
+ byId('clues').textContent=r?.clues.join(' · ')??'';
+ byId('suspense').textContent=r?.suspense?'Someone has the correct answer!':'';
+ byId('answer').textContent=r?.answer??'';
+ if(data.published)PineResultsBoard.render(byId('publicScores'),data.published.results,{mode:data.published.mode,final:true});
+ else byId('publicScores').textContent='Final scores not published.';
+ const allowed={start:q.phase==='ready','next-clue':r?.phase==='open',close:r?.phase==='open',reveal:r?.phase==='closed',advance:r?.phase==='revealed','publish-results':q.phase==='complete'&&!data.published};
+ for(const b of actionButtons)b.disabled=!allowed[b.dataset.action];
+ byId('submit').disabled=r?.phase!=='open';
+}
+async function api(path,data){
+ const res=await fetch(path,{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+byId('token').value},body:JSON.stringify(data)});
+ const value=await res.json();if(!res.ok)throw Error(value.error);return value;
+}
+async function refresh(){const res=await fetch('/public');renderPublic(await res.json())}
+function showHost(v){byId('counts').textContent=v.counts?'Answers: '+v.counts.answered+' · Correct: '+v.counts.correct:'';PineResultsBoard.render(byId('hostScores'),v.scores.individual)}
+function handle(fn){return async()=>{try{await fn()}catch(e){byId('status').textContent=e.message}}}
+for(const b of actionButtons)b.addEventListener('click',handle(async()=>{showHost(await api('/host',{action:b.dataset.action,roundId,mode:b.dataset.action==='publish-results'?'individual':undefined}));byId('status').textContent='Done';await refresh()}));
+byId('submit').addEventListener('click',handle(async()=>{const reply=await api('/simulate',{playerId:Number(byId('player').value),roundId,guess:byId('guess').value});byId('status').textContent=reply.text;byId('guess').value='';showHost(await api('/host',{action:'view'}));await refresh()}));
+byId('refresh').addEventListener('click',handle(refresh));
+refresh();
+</script></body></html>

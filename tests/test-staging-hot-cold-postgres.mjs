@@ -1,0 +1,20 @@
+import assert from 'node:assert/strict';
+import {createStagingHotColdPostgres} from '../components/server/staging-hot-cold-postgres.mjs';
+let seen=[],identity={effective:'pine_teaser_test_login',session:'pine_teaser_test_login',database:'postgres',member:true,restricted:true};
+const cfg={environment:'isolated-test',projectRef:'iiykbpyfgqnzuhapvubp',password:'synthetic-password',ca:'-----BEGIN CERTIFICATE----- fixture',roundId:'fixture',chatId:-123,topicId:806,postgresFactory:o=>{
+ assert.equal(o.ssl.rejectUnauthorized,true);assert.equal(o.host,'db.iiykbpyfgqnzuhapvubp.supabase.co');
+ return {begin:async cb=>cb({unsafe:async(sql,args)=>{seen.push({sql,args});return sql.startsWith('select current_user')?[identity]:[{value:sql.includes('claim_next')?{seq:1,kind:'start',body:'Synthetic'}:true}];}}),end:async()=>{}};
+}};
+assert.throws(()=>createStagingHotColdPostgres({...cfg,projectRef:'production'}));
+const c=createStagingHotColdPostgres(cfg),r={roundId:'fixture'},claim='00000000-0000-4000-8000-000000000001';
+assert.equal(await c.store.startRound(r),true);
+assert.equal(await c.store.accept({...r,eventId:'telegram:1',playerId:12,guess:'  London  '}),true);
+assert.deepEqual(seen.at(-1).args,['fixture',-123,806,'telegram:1',12,'london']);
+assert.ok(!seen.at(-1).sql.includes('london'));
+assert.deepEqual(await c.store.claimNext({...r,claim}),{seq:1,kind:'start',body:'Synthetic'});
+assert.equal(await c.store.readySend({...r,seq:1,claim}),true);
+await assert.rejects(()=>c.store.finishSend({...r,seq:1,claim,outcome:'retry'}));
+await assert.rejects(()=>c.store.accept({...r,eventId:'telegram:2',playerId:12,guess:'London',chatId:-999}));
+identity={...identity,restricted:false};await assert.rejects(()=>c.store.startRound(r),/unavailable/);
+await c.close();await assert.rejects(()=>c.store.startRound(r));
+console.log('PASS staging Hot or Cold TLS, role, fixed scope, exact binding, claims and closed connection');
