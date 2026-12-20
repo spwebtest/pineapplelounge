@@ -118,3 +118,5 @@ await import("./test-private-teaser-trial-relay.mjs");
 await import("./test-public-topic-game.mjs");
 await import("./test-staging-public-topic-postgres.mjs");
 await import("./test-public-topic-bot.mjs");
+
+await import("./test-public-guess-content.mjs");
