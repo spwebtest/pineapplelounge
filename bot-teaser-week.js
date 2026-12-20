@@ -14,7 +14,10 @@ const first=add(today,1);
 let start=first,selected=first,dates=new Map(),dirty=new Map(),batch=[],busy=false,connected=false;
 const fields=['question','answer','variants','hint','hintTime','release','close','suspense'];
 const empty=()=>({question:'',answer:'',variants:'',hint:'',hintTime:'13:00',release:'07:00',close:'20:00',suspense:true});
-const draft=()=>dirty.get(selected)??empty();
+const draft=()=>{
+ const old=dates.get(selected);
+ return dirty.get(selected)??(old?{...empty(),release:clock.format(old.releaseAt),close:clock.format(old.closeAt)}:empty());
+};
 const lines=v=>v.split(/\r?\n/).map(s=>s.trim()).filter(Boolean);
 const clean=v=>v.normalize('NFKC').trim().replace(/\s+/gu,' ').toLowerCase();
 function validTime(date,value){
@@ -83,6 +86,7 @@ function report(error){
 }
 async function connect(){
  if(busy)return;
+ if(dirty.size){state('Save or clear your changes before refreshing dates.');return;}
  busy=true;$('connect').disabled=true;
  try{
   const r=await calendarRequest({op:'dates'});
@@ -144,7 +148,8 @@ $('save').onclick=async()=>{
  finally{busy=false;$('approved').disabled=$('back').disabled=false;$('approved').checked=false;select(selected);}
 };
 window.addEventListener('beforeunload',e=>{if(dirty.size){e.preventDefault();e.returnValue=true;}});
-window.addEventListener('pagehide',()=>{dirty.clear();batch=[];$('summary').replaceChildren();$('planner').hidden=true;connected=false;for(const id of fields)if(id!=='suspense')$(id).value='';$('preview').textContent='';$('timeline').replaceChildren();});
+function scrub(){dirty.clear();batch=[];$('summary').replaceChildren();$('planner').hidden=true;connected=false;for(const id of fields)if(id!=='suspense')$(id).value='';$('preview').textContent='';$('timeline').replaceChildren();$('gate').hidden=false;$('identity').textContent='Owner access';if($('confirm').open)$('confirm').close();}
+window.addEventListener('pagehide',scrub);
 window.addEventListener('pageshow',e=>{if(e.persisted)location.reload();});
-window.addEventListener('storage',e=>{if((e.key===null||e.key==='pineapple.community.auth.v1')&&!e.newValue)location.reload();});
+window.addEventListener('storage',e=>{if((e.key===null||e.key==='pineapple.community.auth.v1')&&!e.newValue){scrub();location.reload();}});
 connect();
