@@ -1,0 +1,25 @@
+name: Public teaser queue checks
+on:
+  push:
+    branches: [components/presentation-v2]
+    paths:
+      - 'components/server/public-teaser-queue.mjs'
+      - 'components/server/public-daily-teaser.mjs'
+      - 'components/server/daily-teaser-plan.mjs'
+      - 'components/server/public-guess-content.mjs'
+      - 'tests/fixtures/public-teaser-sqlite.mjs'
+      - 'tests/test-public-teaser-queue.mjs'
+      - '.github/workflows/public-teaser-queue-checks.yml'
+permissions:
+  contents: read
+jobs:
+  rehearsal:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: node tests/test-public-teaser-queue.mjs
+      - run: node tests/test-public-daily-hot-cold.mjs
