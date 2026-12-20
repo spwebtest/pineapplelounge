@@ -14,6 +14,11 @@ const auth=createHostAuthorizer(config),draft='manage-component-drafts',quiz='ho
 assert.deepEqual(await auth('Bearer owner',draft),{allowed:true,owner});
 assert.deepEqual(await auth('Bearer limited',quiz,'movie-lock-in'),{allowed:true,owner:limited});
 for(const [token,cap,scope] of [['limited',draft],['limited',quiz,'other'],['member',draft],['member',quiz,'movie-lock-in'],['unknown',draft],['anonymous',draft],['invalid',draft],['expired',draft],['owner','publish'],['owner',quiz,'../x']])assert.deepEqual(await auth('Bearer '+token,cap,scope),{allowed:false});
+for(const cap of ['save-disabled-daily-calendar','enable-daily-calendar']){
+ assert.deepEqual(await auth('Bearer owner',cap,'pineapple-games-test-806'),{allowed:true,owner});
+ for(const token of ['limited','member'])assert.deepEqual(await auth('Bearer '+token,cap,'pineapple-games-test-806'),{allowed:false});
+ assert.deepEqual(await auth('Bearer owner',cap,'main-group'),{allowed:false});
+}
 const before=calls;
 for(const header of [undefined,null,[], 'owner','Bearer owner, Bearer limited','Bearer owner\n','Bearer '+ 'x'.repeat(8192)])assert.deepEqual(await auth(header,draft),{allowed:false});
 assert.equal(calls,before);
