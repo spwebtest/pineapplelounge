@@ -1,0 +1,10 @@
+const assert=require('node:assert/strict'),p=require('../bot-posting-plan.js');
+let d=p.makeDefault();assert.equal(Object.values(d.rows).filter(r=>r.enabled).length,0);assert.equal(p.workflows.length,6);
+assert.ok(p.workflows.every(w=>w.destination.includes('Test')&&!w.url.includes('http')));
+d.rows.teaser.enabled=true;assert.equal(new Date(p.nextRun(d,'teaser',Date.parse('2026-12-20T06:00:00Z'))).toISOString(),'2026-12-20T07:00:00.000Z');
+assert.equal(new Date(p.nextRun(d,'teaser',Date.parse('2027-07-20T05:00:00Z'))).toISOString(),'2027-07-20T06:00:00.000Z');
+d.rows.teaser.time='01:30';d.rows.teaser.reveal='20:00';assert.equal(new Date(p.nextRun(d,'teaser',Date.parse('2027-03-28T00:00:00Z'))).toISOString(),'2027-03-29T00:30:00.000Z');
+d.rows.clubs.enabled=true;assert.equal(new Date(p.nextRun(d,'clubs',Date.parse('2026-12-20T12:00:00Z'))).toISOString(),'2026-12-21T09:00:00.000Z');
+d.paused=true;assert.equal(p.nextRun(d,'clubs',Date.now()),null);d.paused=false;
+d.rows.teaser.reveal='00:30';assert.equal(p.validate(d),null);assert.equal(p.load(JSON.stringify(d)).rows.teaser.enabled,false);
+d=p.makeDefault();d.rows.themes.chat_id=-123;assert.equal(p.validate(d),null);assert.deepEqual(p.load('oops'),p.makeDefault());console.log('PASS default-off draft, fixed destinations, manual and weekly planning, UK/DST dates, global draft pause, validation');
