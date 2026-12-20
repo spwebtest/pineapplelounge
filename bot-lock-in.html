@@ -7,7 +7,7 @@
   <meta name="referrer" content="no-referrer">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src https://gbmsovbnvokdqxvihyek.supabase.co https://iiykbpyfgqnzuhapvubp.supabase.co; object-src 'none'; base-uri 'none'; form-action 'none'">
   <title>Lock In or Pass · Pineapple Bot Hub</title>
-  <link rel="stylesheet" href="bot-lock-in.css">
+  <link rel="stylesheet" href="bot-lock-in.css?v=bank1">
 </head>
 <body>
 <main>
@@ -62,6 +62,37 @@
           <div id="timing" aria-live="polite"></div>
           <p class="sub">All times are UK time. Schedule 2 minutes to 90 days ahead. Allow 5 minutes after the reveal before the next game.</p>
         </section>
+        <section class="panel" id="bank" aria-labelledby="bankHeading" hidden>
+          <div class="row">
+            <h2 id="bankHeading">Game bank</h2>
+            <span class="state" id="remaining"></span>
+          </div>
+          <p class="sub" id="bankIntro">Pick a round or write your own clues below. Only you can see the answers here.</p>
+          <div id="picker" hidden>
+            <div class="bank-grid">
+              <label>Round<select id="bankItem"></select></label>
+              <label>Difficulty for this round<select id="difficulty"></select></label>
+            </div>
+            <label class="check"><input type="checkbox" id="indirect" checked>Harder to Google</label>
+            <p class="sub" id="styleNote"></p>
+            <div class="row bank-actions">
+              <button type="button" id="loadRound" class="primary">Load six clues</button>
+              <button type="button" id="useDefaults" hidden>Use saved defaults</button>
+            </div>
+            <p id="pickStatus" role="status"></p>
+            <details id="settings">
+              <summary id="bankDefaults">Difficulty defaults</summary>
+              <p class="sub">Changes save automatically for future rounds. Scheduled games and edited clues stay as they are.</p>
+              <div class="bank-grid">
+                <label>Default difficulty<select id="defaultDifficulty"></select></label>
+                <label><span id="gamePrefLabel">This game</span><select id="gameDifficulty"></select></label>
+              </div>
+              <label class="check"><input type="checkbox" id="defaultIndirect" checked>Harder to Google by default</label>
+              <p id="saveStatus" role="status"></p>
+            </details>
+          </div>
+          <p id="bankError" role="status"></p>
+        </section>
         <section class="panel" aria-labelledby="clueHeading">
           <h2 id="clueHeading">Clues</h2>
           <p>Start with the hardest clue. Give a little more away each time.</p>
@@ -113,6 +144,6 @@
     </div>
   </dialog>
 </main>
-<script type="module" src="bot-lock-in.js"></script>
+<script type="module" src="bot-lock-in.js?v=bank1"></script>
 </body>
 </html>

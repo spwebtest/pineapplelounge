@@ -80,3 +80,18 @@ dialog h2{margin:6px 0}
  #jump{font-size:14px}
  .badge{padding:5px 8px}
 }
+#bank{background:linear-gradient(115deg,#30203f,var(--panel))}
+.bank-grid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:12px}
+.bank-grid label{display:grid;grid-template-rows:1fr auto;min-width:0;align-items:end}
+.bank-grid select{max-width:100%;text-overflow:ellipsis}
+.bank-actions{margin-top:15px}
+#settings{border-top:1px solid var(--line);margin-top:17px}
+#bankDefaults{padding:13px 0 4px;cursor:pointer;color:var(--gold);font-weight:650}
+#picker .check{min-height:32px}
+#saveStatus,#bankError,#pickStatus{font-size:14px;margin:12px 0 0;color:var(--gold)}
+#saveStatus:empty,#bankError:empty,#pickStatus:empty{display:none}
+@media(max-width:530px){
+ .bank-grid{grid-template-columns:minmax(0,1fr);gap:0}
+ .bank-actions button{flex:auto}
+ #bankDefaults{min-height:44px}
+}
