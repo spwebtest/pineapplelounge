@@ -1,6 +1,7 @@
 // Only owner responses contain titles or clues. No bank data is cached in browser storage.
 const levels = ['easy','medium','hard','expert','nightmare'];
 const supported = new Set(['lock-in-movie','lock-in-song','lock-in-scotty','lock-in-celebrity','lock-in-mystery-monday']);
+export const hasBank = id => supported.has(id);
 const name = level => level.charAt(0).toUpperCase() + level.slice(1);
 const choose = (array, random = Math.random) => array[Math.floor(random() * array.length)];
 const validLevel = value => value === 'random' || levels.includes(value);
@@ -20,7 +21,7 @@ function valid(p) {
     Object.entries(p.byGame).every(([key,v]) => supported.has(key) && validLevel(v));
 }
 
-export function createBank({$, fields, games, run}) {
+export function createBank({$, fields, games, run, manualOnly = false, initialLevel = null}) {
   const game = () => $('game').value;
   const title = () => games[game()].title;
   const select = $('bankItem');
@@ -64,7 +65,7 @@ export function createBank({$, fields, games, run}) {
     $('bankDefaults').textContent = 'Defaults · ' + summary();
   }
   function resetControls() {
-    level.value = effective();
+    level.value = manualOnly && validLevel(initialLevel) ? initialLevel : effective();
     style.checked = prefs.indirect;
     hints();
   }
@@ -72,6 +73,7 @@ export function createBank({$, fields, games, run}) {
     last = card = null;
     pickedLevel = '';
     status('');
+    if (manualOnly) $('cluePanel').hidden = $('answerPanel').hidden = $('manualAfterEdit').hidden = true;
   }
   function reset() {
     prefs = null;
@@ -125,7 +127,8 @@ export function createBank({$, fields, games, run}) {
     } else {
       prefs = null;
       all = [];
-      $('bankError').textContent = 'Game bank unavailable. Refresh the schedule to retry, or enter your own clues below.';
+      $('bankError').textContent = manualOnly ? 'Game bank unavailable. Reload this page to try again.' :
+        'Game bank unavailable. Refresh the schedule to retry, or enter your own clues below.';
     }
     showGame(preserve);
   }
@@ -136,6 +139,7 @@ export function createBank({$, fields, games, run}) {
     $('aliases').value = card.aliases.join('\n');
     pickedLevel = result.level;
     last = snapshot();
+    if (manualOnly) $('cluePanel').hidden = $('answerPanel').hidden = $('manualAfterEdit').hidden = false;
     status('Loaded · ' + name(pickedLevel) + (style.checked ? ' · Harder to Google' : ' · Standard') +
       '. Edit any clue below before reviewing.');
     hints();
@@ -147,7 +151,7 @@ export function createBank({$, fields, games, run}) {
       status('Your draft is unchanged. Load six clues to replace it with this selection.');
     } else fill();
   }
-  function load() {
+  function load(thenHost = false) {
     const pool = choices.filter(item => !item.used);
     const fresh = pool.filter(item => item.id !== card?.id);
     const choice = select.value ? choices.find(item => item.id === select.value) : choose(fresh.length ? fresh : pool);
@@ -159,11 +163,41 @@ export function createBank({$, fields, games, run}) {
       if (!result?.ok || next?.id !== choice.id || next.game !== game() || next.answer !== choice.answer ||
           !Array.isArray(next.aliases) || !Array.isArray(next.indirect) || next.indirect.length !== 10 ||
           !Array.isArray(next.direct) || next.direct.length !== 6) {
-        return status('Couldn’t load this round. Your draft is unchanged. Refresh the schedule and try again.');
+        return status('Couldn’t load this round. Your draft is unchanged. Please try again.');
       }
       card = next;
       select.value = card.id;
       fill();
+      if (thenHost) hostManually();
+    });
+  }
+  // Only a single-use reference crosses pages. The host retrieves the chosen
+  // draft through the same owner check. This action never calls the scheduler.
+  function hostManually() {
+    if (!card || select.value !== card.id) return load(true);
+    const clues = fields.map(field => field.value.trim());
+    const answer = $('answer').value.trim();
+    if (clues.some(x => !x || x.length > 300) ||
+        new Set(clues.map(x => x.normalize('NFKC').replace(/\s+/gu,' ').toLowerCase())).size !== 6 ||
+        !answer || answer.startsWith('/') || answer.length > 120) {
+      status('Check the answer and enter six different clues before opening the builder.');
+      $('pickStatus').scrollIntoView({block:'center'});
+      return;
+    }
+    const key = 'pineapple.lock-in.manual.ticket';
+    try { sessionStorage.removeItem(key); }
+    catch { return status('Allow session storage in this tab to open the builder.'); }
+    status('Opening the manual host…');
+    run({op:'manualPrepare',id:card.id,game:card.game,difficulty:pickedLevel,clues,answer}, result => {
+      if (!result?.ok || typeof result.ticket !== 'string' || !/^[a-f0-9-]{36}$/i.test(result.ticket)) {
+        status('Couldn’t open the builder. Check the six clues and answer, then try again.');
+        $('pickStatus').scrollIntoView({block:'center'});
+        return;
+      }
+      try {
+        sessionStorage.setItem(key,result.ticket);
+        location.assign('game-format-builder.html?from=bank');
+      } catch { status('Couldn’t open the builder. Allow session storage in this tab and try again.'); }
     });
   }
   function save() {
@@ -193,9 +227,11 @@ export function createBank({$, fields, games, run}) {
     else status('');
     hints();
   };
-  level.onchange = style.onchange = changeRoundControls;
-  $('loadRound').onclick = load;
-  $('useDefaults').onclick = () => { resetControls(); changeRoundControls(); };
+  level.onchange = () => { initialLevel = null; changeRoundControls(); };
+  style.onchange = changeRoundControls;
+  $('loadRound').onclick = () => load();
+  $('manualHost').onclick = $('manualAfterEdit').onclick = hostManually;
+  $('useDefaults').onclick = () => { initialLevel = null; resetControls(); changeRoundControls(); };
   defaults.onchange = gameDefault.onchange = defaultStyle.onchange = save;
   return {refresh,reset,changeGame,draftIssue};
 }
