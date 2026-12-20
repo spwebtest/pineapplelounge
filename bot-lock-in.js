@@ -1,5 +1,6 @@
 import {lockGames} from './bot-lock-in-games.mjs';
 import {lockRequest} from './bot-lock-session.js';
+import {createBank} from './bot-lock-bank.js?v=bank1';
 
 const $ = id => document.getElementById(id);
 const make = (tag, text) => {
@@ -222,10 +223,35 @@ function scrub() {
   $('gate').hidden = false;
   $('jump').hidden = $('editor').hidden = $('queue').hidden = true;
   $('editor').reset();
+  bank.reset();
   gameFields();
   setDefaultTime();
   controls();
 }
+
+// Share the schedule's sign-in and pending-action guard. Loading and editing clues never books a game.
+function endedSession(error) {
+  if (error?.message !== 'signin' && error?.message !== 'denied') return false;
+  scrub();
+  report(error.message === 'denied' ? 'Only the Pineapple owner can schedule games.' : 'Sign in through Admin Hub, then check your login again.', true);
+  return true;
+}
+
+async function runBank(data, done) {
+  if (!connected || busy || review) return;
+  const current = generation;
+  busy = true;
+  controls();
+  let result, error;
+  try { result = await lockRequest(data); }
+  catch (e) { error = e; }
+  if (current !== generation || endedSession(error)) return;
+  busy = false;
+  controls();
+  done(result,error?.message);
+}
+
+const bank = createBank({$,fields,games:lockGames,run:runBank});
 
 function validList(result) {
   return result?.ok === true && Array.isArray(result.rounds) && result.rounds.every(r =>
@@ -267,14 +293,15 @@ async function send(data) {
     } else {
       report('');
     }
+    // Updating the catalogue after a booking must never retry the booking.
+    let catalogue;
+    try { catalogue = await lockRequest({op:'bank'}); }
+    catch (e) { if (current !== generation || endedSession(e)) return; }
+    if (current === generation) bank.refresh(catalogue, data.op === 'schedule');
   } catch (e) {
     if (current !== generation) return;
     dismiss();
-    if (e.message === 'signin' || e.message === 'denied') {
-      scrub();
-      report(e.message === 'denied' ? 'Only the Pineapple owner can schedule games.' : 'Sign in through Admin Hub, then check your login again.', true);
-      return;
-    }
+    if (endedSession(e)) return;
     if (e.message === 'invalid') report('Check the clues, accepted answers and start time, then review again.', true);
     else if (e.message === 'conflict') report('This time is already in use or the schedule has changed. Refresh the schedule and check for other games, including Daily Teasers.', true);
     else {
@@ -291,7 +318,7 @@ async function send(data) {
 function connect() { return send({op:'list'}); }
 $('connect').onclick = $('refresh').onclick = connect;
 $('editor').onsubmit = e => e.preventDefault();
-$('game').onchange = gameFields;
+$('game').onchange = () => { if (bank.changeGame()) gameFields(); };
 for (const id of ['date','time','minutes']) $(id).oninput = updateTiming;
 $('review').onclick = showReview;
 $('edit').onclick = dismiss;

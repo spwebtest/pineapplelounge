@@ -14,12 +14,14 @@ FILES = {
     'bot-lock-in.html': 'text/html; charset=utf-8',
     'bot-lock-in.css': 'text/css',
     'bot-lock-in.js': 'application/javascript',
+    'bot-lock-bank.js': 'application/javascript',
     'bot-lock-in-games.mjs': 'application/javascript',
 }
 SESSION = """
 export async function lockRequest(payload) {
   const result = await globalThis.fixtureRequest(payload);
   if (result.error) throw new Error(result.error);
+  if (payload.op === 'preferences') globalThis.savedRevision = result.preferences.revision;
   return result;
 }
 """
@@ -27,6 +29,15 @@ GAMES = {
     'lock-in-movie', 'lock-in-scotty', 'lock-in-celebrity', 'lock-in-mystery-monday',
     'lock-in-mystery-member', 'lock-in-song', 'lock-in-custom'
 }
+ITEMS = [
+    dict(id='movie-01', game='lock-in-movie', answer='Fixture Film', used=False),
+    dict(id='song-01', game='lock-in-song', answer='Fixture Song', used=False),
+    dict(id='celebrity-01', game='lock-in-celebrity', answer='Fixture Star', used=False),
+    dict(id='scotty-01', game='lock-in-scotty', answer='Fixture Town', used=False),
+    dict(id='monday-01', game='lock-in-mystery-monday', answer='Fixture Mystery', used=False),
+]
+INDIRECT = [f'Puzzle hint number {n}' for n in range(10)]
+DIRECT = [f'Straight hint number {n}' for n in range(6)]
 
 
 def check(browser, width):
@@ -34,6 +45,7 @@ def check(browser, width):
                             timezone_id='America/New_York', service_workers='block')
     page.set_default_timeout(6000)
     errors, requests, rounds = [], [], []
+    preferences = dict(revision=0, difficulty='hard', indirect=True, byGame={})
     page.on('pageerror', lambda exc: errors.append(str(exc)))
 
     def route(r):
@@ -49,9 +61,21 @@ def check(browser, width):
         r.abort()
 
     def request(payload):
+        nonlocal preferences
         requests.append(payload)
         if len(requests) == 1 and payload['op'] == 'list':
             return {'error': 'signin'}
+        if payload == {'op': 'bank'}:
+            return dict(ok=True, preferences=preferences, items=ITEMS)
+        if payload == {'op': 'pick', 'id': 'movie-01'}:
+            return dict(ok=True, card=dict(id='movie-01', game='lock-in-movie', answer='Fixture Film',
+                                           aliases=['SecretAlias'], indirect=INDIRECT, direct=DIRECT))
+        if payload['op'] == 'preferences':
+            proposed = payload['preferences']
+            if proposed['revision'] != preferences['revision']:
+                return {'error': 'conflict'}
+            preferences = dict(proposed, revision=preferences['revision'] + 1)
+            return dict(ok=True, preferences=preferences)
         if payload['op'] == 'schedule':
             start = datetime.fromisoformat(payload['date'] + 'T' + payload['time']).replace(tzinfo=UK)
             ms = int(start.timestamp() * 1000)
@@ -72,21 +96,32 @@ def check(browser, width):
         assert page.evaluate('document.documentElement.scrollWidth <= innerWidth + 1'), width
 
     def writes():
-        return [payload for payload in requests if payload['op'] != 'list']
+        return [payload for payload in requests if payload['op'] not in ('list', 'bank', 'pick')]
 
     def private(text):
-        for secret in ('quietblue', 'hiddenpurple'):
+        for secret in ('quietblue', 'hiddenpurple', 'secretalias', 'fixture film', 'fixture song'):
             assert secret not in text.lower()
+
+    def check_clues(expected):
+        assert len(expected) == 6
+        for i, value in enumerate(expected, 1):
+            expect(page.locator(f'#clue{i}')).to_have_value(value)
 
     expect(page.locator('#status')).to_contain_text('Sign in')
     expect(page.locator('#connect')).to_be_enabled()
     expect(page.locator('#editor')).to_be_hidden()
+    expect(page.locator('#bankItem')).to_be_hidden()
+    assert requests == [{'op': 'list'}]
     page.click('#connect')
     expect(page.locator('#editor')).to_be_visible()
     values = page.locator('#game option').evaluate_all('opts=>opts.map(o=>o.value).filter(Boolean)')
     assert len(values) == 7 and set(values) == GAMES, values
+    expect(page.locator('#bankItem')).to_be_visible()
     fits()
+    page.select_option('#game', 'lock-in-custom')
+    expect(page.locator('#bankItem')).to_be_hidden()
     page.select_option('#game', 'lock-in-mystery-member')
+    expect(page.locator('#bankItem')).to_be_hidden()
     expect(page.locator('#consent')).to_be_visible()
     assert not page.is_checked('#consent')
     date = (datetime.now(UK) + timedelta(days=14)).date().isoformat()
@@ -135,8 +170,74 @@ def check(browser, width):
     expect(page.locator('[data-cancel]')).to_have_count(0)
     assert len(writes()) == 2 and writes()[1] == dict(op='cancel', roundId='lock-browser-fixture')
     assert not rounds and not errors, errors
+
+    # A bank pick fills the existing editor. Round-only controls never save settings or book a game.
+    page.reload()
+    bank, difficulty = page.locator('#bankItem'), page.locator('#difficulty')
+    expect(bank).to_be_visible()
+    for item in ITEMS:
+        page.select_option('#game', item['game'])
+        expect(bank.locator(f'option[value="{item["id"]}"]')).to_have_count(1)
+        if item['game'] != 'lock-in-movie':
+            expect(bank.locator('option[value="movie-01"]')).to_have_count(0)
+    page.select_option('#game', 'lock-in-movie')
+    expect(difficulty).to_have_value('hard')
+    expect(page.locator('#indirect')).to_be_checked()
+    assert set(difficulty.locator('option').evaluate_all('opts=>opts.map(o=>o.value)')) == {
+        'easy', 'medium', 'hard', 'expert', 'nightmare', 'random'
+    }
+    bank.select_option('movie-01')
+    page.click('#loadRound')
+    expect(page.locator('#answer')).to_have_value('Fixture Film')
+    expect(page.locator('#aliases')).to_have_value('SecretAlias')
+    check_clues(INDIRECT[2:8])
+    difficulty.select_option('nightmare')
+    check_clues(INDIRECT[:6])
+    difficulty.select_option('easy')
+    check_clues(INDIRECT[4:])
+    page.uncheck('#indirect')
+    check_clues(DIRECT)
+    page.fill('#date', date)
+    page.fill('#time', '21:07')
+    page.click('#review')
+    expect(preview).to_be_visible()
+    expect(preview).to_contain_text(DIRECT[0])
+    private(preview.inner_html())
+    private(page.inner_html('#rounds'))
+    private(page.evaluate('JSON.stringify(localStorage) + JSON.stringify(sessionStorage)'))
+    page.click('#edit')
+    assert len(writes()) == 2 and not rounds
+
+    # A fresh page should show saved defaults, not the last temporary overrides.
+    page.reload()
+    expect(bank).to_be_visible()
+    expect(difficulty).to_have_value('hard')
+    expect(page.locator('#indirect')).to_be_checked()
+    expect(page.locator('#answer')).to_have_value('')
+    page.click('summary#bankDefaults, #bankDefaults summary')
+    expect(page.locator('#defaultDifficulty')).to_have_value('hard')
+    expect(page.locator('#defaultIndirect')).to_be_checked()
+    expect(page.locator('#gameDifficulty')).to_have_value('')
+    fits()
+    page.select_option('#defaultDifficulty', 'medium')
+    page.wait_for_function('globalThis.savedRevision === 1')
+    page.select_option('#gameDifficulty', 'expert')
+    page.wait_for_function('globalThis.savedRevision === 2')
+    page.uncheck('#defaultIndirect')
+    page.wait_for_function('globalThis.savedRevision === 3')
+    assert preferences == dict(revision=3, difficulty='medium', indirect=False,
+                               byGame={'lock-in-movie': 'expert'})
+    page.reload()
+    expect(bank).to_be_visible()
+    expect(difficulty).to_have_value('expert')
+    expect(page.locator('#indirect')).not_to_be_checked()
+    page.select_option('#game', 'lock-in-song')
+    expect(difficulty).to_have_value('medium')
+    expect(page.locator('#indirect')).not_to_be_checked()
+    assert [p['op'] for p in writes()] == ['schedule', 'cancel', 'preferences', 'preferences', 'preferences']
+    assert not rounds and not errors, errors
     page.close()
-    print('PASS', width, 'seven variants, consent, private preview, explicit scheduling and cancellation')
+    print('PASS', width, 'seven games, consent, privacy, scheduling, cancellation, bank picks and saved defaults')
 
 
 with sync_playwright() as api:
