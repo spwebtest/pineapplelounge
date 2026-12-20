@@ -10,6 +10,8 @@ const components=[
  make('celebration','Winner celebration','Presentation','tested','Winner video and victory music.',testedGames),
  make('secret-guess','Secret Guess','Participation','prototype','Private guess, lock-in and suspense.'),
  make('public-guess','Public topic guessing','Participation','prototype','Test-topic ordinary answers, suspense and host reveal.'),
+ make('scotty-square-reveal','Progressive square reveal','Game flow','prototype','12/20 square boards, separate reviewed image exports.'),
+ make('clue-lock-in','Six-clue Lock-In','Participation','prototype','Private single answer, pass to next clue, earliest-clue winners.'),
  make('picture-guess','Picture guessing','Participation','prototype','Approved photo and question caption; live photo delivery not yet verified.'),
  make('private-intake','Private bot intake','Participation','prototype','Test-only private submission handling.'),
  make('poll','Poll voting','Participation','planned','Reusable poll format integration.'),
