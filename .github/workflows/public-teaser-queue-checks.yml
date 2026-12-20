@@ -9,6 +9,8 @@ on:
       - 'components/server/public-guess-content.mjs'
       - 'tests/fixtures/public-teaser-sqlite.mjs'
       - 'tests/test-public-teaser-queue.mjs'
+      - 'database/candidates/pine-public-daily-queue.sql'
+      - 'tests/fixtures/public-daily-queue-rehearsal.sql'
       - '.github/workflows/public-teaser-queue-checks.yml'
 permissions:
   contents: read
@@ -23,3 +25,30 @@ jobs:
           node-version: '24'
       - run: node tests/test-public-teaser-queue.mjs
       - run: node tests/test-public-daily-hot-cold.mjs
+  postgres:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    services:
+      db:
+        image: postgres:17
+        env:
+          POSTGRES_PASSWORD: fixture-only
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 5s
+          --health-timeout 3s
+          --health-retries 10
+    env:
+      PGHOST: 127.0.0.1
+      PGUSER: postgres
+      PGPASSWORD: fixture-only
+      PGDATABASE: postgres
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          psql -v ON_ERROR_STOP=1 -c 'create role anon; create role authenticated; create role service_role; create role pine_teaser_worker;'
+          psql -v ON_ERROR_STOP=1 -f database/candidates/pine-public-daily-queue.sql
+          psql -v ON_ERROR_STOP=1 -f tests/fixtures/public-daily-queue-rehearsal.sql
+          test "$(psql -Atc 'select count(*) from pine_daily_queue_test.rounds')" = 0
