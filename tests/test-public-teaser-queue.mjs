@@ -29,7 +29,7 @@ try{
  assert.equal(a.store.load({...teaser.scope,revision:2}),null);
  t=s.releaseAt;const c=fixture('uncertain',true),u=worker(c,{send:async()=>{throw Error('ambiguous')}});assert.equal(await u.tick(),'queued');assert.equal(await u.deliver(),'uncertain');
  const reopened=fixture('uncertain');assert.equal(await worker(reopened).deliver(),'idle');assert.equal(reopened.store.load(teaser.scope).held,true);
- const d=fixture('crash',true);assert.equal(await worker(d).tick(),'queued');assert.ok(d.store.claim(teaser.scope,'lost-claim'));t+=30001;const restarted=fixture('crash');assert.equal(await worker(restarted).deliver(),'idle');assert.equal(restarted.store.load(teaser.scope).held,true);
+ const d=fixture('crash',true);assert.equal(await worker(d).tick(),'queued');assert.ok(d.store.claim({...teaser.scope,claim:'lost-claim'}));t+=30001;const restarted=fixture('crash');assert.equal(await worker(restarted).deliver(),'idle');assert.equal(restarted.store.load(teaser.scope).held,true);
  t=s.releaseAt;const e=fixture('cancel',true);assert.equal(await worker(e).tick(),'queued');e.cancel();assert.equal(await worker(e).deliver(),'idle');
  t=s.closeAt;const f=fixture('late',true);assert.equal(await worker(f).tick(),'idle');
  console.log('PASS durable SQLite rehearsal: concurrent claims, restart, ordered start/hint/close/reveal, cancellation, expired lease and uncertain delivery held, test scope');
