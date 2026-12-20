@@ -6,6 +6,10 @@ on:
       - 'square-safe-export.js'
       - 'presentation-share.js'
       - 'tests/test-square-safe-export.*'
+      - 'bot-posting-plan.js'
+      - 'bot-posting-settings.html'
+      - 'bot-posting-settings.js'
+      - 'tests/test-bot-posting-*'
       - 'game-component-manager.html'
       - 'game-component-catalogue.js'
       - 'game-component-registry.js'
@@ -102,6 +106,8 @@ jobs:
       - run: python tests/test-show-media.py
       - run: python tests/test-show-adapters.py
       - run: python tests/test-component-manager.py
+      - run: node tests/test-bot-posting-plan.cjs
+      - run: python tests/test-bot-posting-settings.py
       - run: python tests/test-results-preview.py
       - run: python tests/test-quiz-host-fixture.py
 
