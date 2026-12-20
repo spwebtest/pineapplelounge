@@ -18,14 +18,17 @@ create table pine_daily_queue_test.rounds(
  check(starts<all(hint_times) and ends>all(hint_times)),
  phase text not null default 'draft' check(phase in ('draft','starting','open','closed','revealed','cancelled')),
  released integer not null default 0 check(released>=0 and released<=cardinality(hints)),
+ reveal_mode text not null default 'scheduled' check(reveal_mode in ('scheduled','host')),
+ reveal_requested boolean not null default false,
+ suspense boolean not null default true,
  held boolean not null default false,
  version bigint not null default 0
 );
 create table pine_daily_queue_test.actions(
  id text primary key,round_id text not null references pine_daily_queue_test.rounds(round_id),
- kind text not null check(kind ~ '^(start|hint-([1-9]|10)|reveal)$'),
+ kind text not null check(kind ~ '^(start|hint-([1-9]|10)|notice|reveal)$'),
  body text not null check(length(body) between 1 and 4096),
- status text not null default 'queued' check(status in ('queued','inflight','sent','uncertain')),
+ status text not null default 'queued' check(status in ('queued','inflight','sent','uncertain','expired')),
  claim uuid,lease bigint,
  check((status='inflight' and claim is not null and lease is not null) or (status<>'inflight' and claim is null and lease is null))
 );
@@ -44,7 +47,12 @@ create function pine_daily_queue_test.ms() returns bigint language sql volatile 
 create function pine_daily_queue_test.expire(p_round text,p_t bigint,p_end bigint) returns boolean
 language plpgsql set search_path=pg_catalog as $$
 begin
- update pine_daily_queue_test.actions set status='uncertain',claim=null,lease=null where round_id=p_round and status in ('queued','inflight')
+ -- A queued message has never been claimed, so it can safely expire.
+ update pine_daily_queue_test.actions set status='expired' where round_id=p_round and status='queued' and ((kind<>'reveal' and p_t>=p_end) or p_t>=p_end+3600000);
+ if exists(select 1 from pine_daily_queue_test.actions where round_id=p_round and kind='start' and status='expired') then
+  update pine_daily_queue_test.rounds set phase='cancelled',version=version+1 where round_id=p_round and phase='starting';return true;
+ end if;
+ update pine_daily_queue_test.actions set status='uncertain',claim=null,lease=null where round_id=p_round and status='inflight'
  and ((status='inflight' and lease<=p_t) or (kind<>'reveal' and p_t>=p_end) or p_t>=p_end+3600000);
  if found then update pine_daily_queue_test.rounds set held=true,version=version+1 where round_id=p_round;return true;end if;
  return false;
@@ -60,8 +68,11 @@ begin
  if pine_daily_queue_test.expire(p_round,t,r.ends) or exists(select 1 from pine_daily_queue_test.actions where round_id=p_round and status in ('queued','inflight')) then return false;end if;
  if r.phase='draft' and t>=r.starts and t<r.ends then k:='start';b:=r.start_body;
  elsif r.phase='open' and t>=r.ends then update pine_daily_queue_test.rounds set phase='closed',version=version+1 where round_id=p_round;return true;
+ elsif r.phase='open' and r.suspense and exists(select 1 from pine_daily_queue_test.guesses where round_id=p_round and correct)
+ and not exists(select 1 from pine_daily_queue_test.actions where round_id=p_round and kind='notice') then
+  k:='notice';b:='👀 Someone has got it right! Keep guessing — the answer will be revealed when the round closes.';
  elsif r.phase='open' and r.released<cardinality(r.hints) and t>=r.hint_times[r.released+1] then k:='hint-'||(r.released+1);b:=r.hints[r.released+1];
- elsif r.phase='closed' and t>=r.ends and t<r.ends+3600000 then
+ elsif r.phase='closed' and t>=r.ends and t<r.ends+3600000 and (r.reveal_mode='scheduled' or r.reveal_requested) then
   select count(distinct player_id) into w from pine_daily_queue_test.guesses where round_id=p_round and correct;
   k:='reveal';b:='🍍 Answer: '||r.answer||E'\nCorrect players: '||w;
  else return false;end if;
@@ -112,6 +123,17 @@ begin
  if (select count(*) from pine_daily_queue_test.guesses where round_id=p_round and player_id=p_player)>=30 then return false;end if;
  if not exists(select 1 from pine_daily_queue_test.guesses where round_id=p_round and player_id=p_player) and (select count(distinct player_id) from pine_daily_queue_test.guesses where round_id=p_round)>=500 then return false;end if;
  insert into pine_daily_queue_test.guesses values(p_event,p_round,p_player,p_guess=r.answer or p_guess=any(r.variants)) on conflict do nothing;return found;
+end $$;
+-- Owner/operator only rehearsal hook. Future host service must independently authenticate
+-- the host and confirm exact topic; this is deliberately not executable by the worker.
+create function pine_daily_queue_test.request_reveal(p_round text,p_chat bigint,p_topic bigint,p_revision integer) returns boolean
+language plpgsql security definer set search_path=pg_catalog as $$
+begin
+ update pine_daily_queue_test.rounds set reveal_requested=true,version=version+1
+ where round_id=p_round and chat_id=p_chat and topic_id=p_topic and revision=p_revision
+ and enabled and approved and not held and phase='closed' and reveal_mode='host' and not reveal_requested
+ and pine_daily_queue_test.ms()>=ends and pine_daily_queue_test.ms()<ends+3600000;
+ return found;
 end $$;
 revoke all on all functions in schema pine_daily_queue_test from public,anon,authenticated,service_role,pine_teaser_worker;
 grant execute on function pine_daily_queue_test.tick(text,bigint,bigint,integer),pine_daily_queue_test.claim(text,bigint,bigint,integer,uuid),pine_daily_queue_test.ready(text,bigint,bigint,integer,text,uuid),pine_daily_queue_test.finish(text,bigint,bigint,integer,text,uuid,text),pine_daily_queue_test.accept_guess(text,bigint,bigint,integer,text,bigint,text) to pine_teaser_worker;
