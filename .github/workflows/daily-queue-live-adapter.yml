@@ -1,0 +1,28 @@
+name: Daily queue live adapter rehearsal
+on:
+  push:
+    branches: [components/presentation-v2]
+    paths:
+      - 'components/server/daily-queue*.mjs'
+      - 'components/server/public-topic-game.mjs'
+      - 'components/server/public-daily-topic-intake.mjs'
+      - 'components/server/public-teaser-queue.mjs'
+      - 'components/server/private-teaser-trial-proof.mjs'
+      - 'tests/test-daily-queue*.mjs'
+      - '.github/workflows/daily-queue-live-adapter.yml'
+permissions:
+  contents: read
+jobs:
+  rehearsal:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: node tests/test-daily-queue-live-adapter.mjs
+      - run: node tests/test-daily-queue-relay.mjs
+      - run: node tests/test-public-teaser-queue.mjs
+      - run: node tests/test-public-daily-hot-cold.mjs
+      - run: node tests/test-staging-daily-queue-postgres.mjs
