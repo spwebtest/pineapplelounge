@@ -1,0 +1,18 @@
+import assert from 'node:assert/strict';
+import {prepareDailyTeaserCalendar} from '../components/server/daily-teaser-calendar.mjs';
+const entry={date:'2027-03-27',contentId:'riddle-a',revision:1,approved:true,question:'Synthetic question',answer:'Private secret',variants:[' Another answer ']};
+const next={...entry,date:'2027-03-28',contentId:'riddle-b',revision:2};
+const config={environment:'isolated-test',testChatId:-123,topicId:806,excludedChatIds:[-456],now:Date.parse('2027-03-26T12:00:00Z'),entries:[next,entry]};
+const p=prepareDailyTeaserCalendar(config);
+assert.equal(p.privateRows[0].round_id,'daily-2027-03-27');
+assert.equal(p.privateRows[1].round_id,'daily-2027-03-28');
+assert.equal(p.privateRows[0].enabled,false);
+assert.equal(p.privateRows[0].answer,'private secret');
+assert.deepEqual(p.privateRows[0].variants,['another answer']);
+assert.equal(new Date(p.privateRows[0].starts).getUTCHours(),7);
+assert.equal(new Date(p.privateRows[1].starts).getUTCHours(),6);
+assert.ok(!JSON.stringify(p.scheduleSummary).includes('secret'));
+assert.ok(!JSON.stringify(p.scheduleSummary).includes('Synthetic question'));
+assert.equal(prepareDailyTeaserCalendar({...config,enabled:true}).privateRows[0].enabled,true);
+for(const patch of [{environment:'production'},{topicId:123},{excludedChatIds:[-123]},{entries:[entry,{...next,date:entry.date}]},{entries:[entry,{...next,contentId:entry.contentId}]},{entries:[{...entry,approved:false}]},{entries:[{...entry,date:'2027-03-25'}]},{entries:[{...entry,date:'2027-05-01'}]}])assert.throws(()=>prepareDailyTeaserCalendar({...config,...patch}));
+console.log('PASS bounded approved daily calendar: stable date IDs, unique content, default off, UK DST, no past dates, no answer in summary');
