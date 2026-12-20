@@ -534,3 +534,15 @@ For another approved trial, use an isolated private round and fresh, separate ga
 The shared authenticated webhook checks the current game window, topic, message time, recognised spelling and membership. It leaves the seven-day teaser route in place. For this round the host commands are disabled. The operator creates one start intent in the isolated database. The signed clock can drain pending messages and request the deadline reveal. The relay restricts incoming guesses and delivery operations to separate credentials. The bot token remains in the original project.
 
 The test database adds pine-hot-cold-timeout.sql after pine-hot-cold.sql. Run both rollback fixtures and the Hot or Cold Node tests, including tests/test-hot-cold-test-bot.mjs. Hosted rollback checks covered the actual place list, alias deduplication, first-correct closure, timing, grants and duplicate reveals. The transport rehearsal used simulated guesses and receipts. Keep real player feedback and the timed result separate from the confirmed live opening when assessing readiness.
+
+### Illustrated Lock In or Pass trial, 20 December 2026
+
+The earlier Where’s Scotty round closed on a correct guess. It did not restart when the artwork changed.
+
+One Lock In or Pass movie game ran in Pineapple Games Test from 21:26 to 21:32 UK time. Telegram confirmed the opening photo with clue one, five more clues a minute apart and one automatic reveal. All seven sends were marked sent, with nothing pending. No private locks or passes registered, so there was no live winner. Private submissions and tied winners were checked in rehearsal only. No main-group delivery was enabled.
+
+The button under each clue opens the bot in private. A verified test group member can send `/lock 3 film title` or `/pass 3`, replacing 3 with the current clue number. Passing skips that clue. Locking fixes a single answer for the whole game. The earliest correct clue wins, with ties shared. The public reveal reports totals without names or guesses. The round closes to entries at 21:32. The dedicated clock is set to expire and remove its job and credential at 21:37. An uncertain delivery puts the round on hold for review.
+
+The three new PNGs are separate from the existing artwork in the private game-media bucket under `bot-openers/{lock-in-or-pass,daily-teaser,wheres-scotty-hot-cold}/20261220.png`. Only the opener uses a photo. The seven approved Daily Teasers remain armed from 07:00 UK on 21 December. Their new opener and the next Hot & Cold opener still need live photo confirmation. No further Lock In or Hot & Cold round was scheduled.
+
+Run the Lock In private, relay and bot Node tests and the rollback fixture in `tests/fixtures/lock-in-rehearsal.sql` after applying `database/candidates/pine-lock-in.sql` to the isolated test database. The rollback and repository checks passed for the trial implementation.
