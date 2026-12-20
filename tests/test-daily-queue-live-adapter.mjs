@@ -1,0 +1,40 @@
+import assert from 'node:assert/strict';
+import {createDailyQueueLiveAdapter,deriveDailyRelayProofs} from '../components/server/daily-queue-live-adapter.mjs';
+import {createDailyQueueRelay} from '../components/server/daily-queue-relay.mjs';
+import {trialRelayDigest} from '../components/server/private-teaser-trial-proof.mjs';
+const token='synthetic-token-never-forwarded',nonce='a'.repeat(64),operator='b'.repeat(64);
+const proofs=await deriveDailyRelayProofs(token,nonce);
+assert.notEqual(proofs.ingress,proofs.worker);
+assert.notEqual(proofs.ingress,(await deriveDailyRelayProofs(token,'c'.repeat(64))).ingress);
+const scope={roundId:'fixture-live',revision:1,testChatId:-123,topicId:806},excludedChatIds=[-456];
+let t=1000,accepted=0,posted=[],calls=0,claim=true,closed=0;
+const relay=createDailyQueueRelay({environment:'isolated-test',enabled:true,scope,excludedChatIds,until:10000,ingressDigest:proofs.ingressDigest,workerDigest:proofs.workerDigest,now:()=>t,connect:async()=>({close:async()=>closed++,store:{
+ accept:async()=>{accepted++;return true},tickDue:async()=>true,claim:async()=>{if(!claim)return null;claim=false;return {id:'public-teaser:fixture-live:1:start',kind:'start',body:'Synthetic question'}},ready:async()=>true,finish:async()=>true}})});
+const config={environment:'isolated-test',enabled:true,projectUrl:'https://gbmsovbnvokdqxvihyek.supabase.co',token,nonce,scope,excludedChatIds,releaseAt:2000,closeAt:8000,until:10000,operatorDigest:await trialRelayDigest(operator),now:()=>t,
+ api:async(method,p)=>{assert.equal(p.chat_id,-123);if(method==='getChatMember')return {user:{id:p.user_id,is_bot:false},status:'member'};assert.equal(method,'sendMessage');assert.equal(p.message_thread_id,806);posted.push(p.text);return {chat:{id:-123},message_thread_id:806,message_id:1}},
+ fetcher:async(url,opts)=>{calls++;assert.equal(url,'https://iiykbpyfgqnzuhapvubp.supabase.co/functions/v1/pineapple-daily-queue-relay-test');assert.equal(opts.redirect,'error');assert.ok(!JSON.stringify(opts).includes(token));assert.ok(!JSON.stringify(opts).includes(operator));return relay(new Request(url,opts))}};
+const client=await createDailyQueueLiveAdapter(config);
+const request=(p=operator,body='{}')=>new Request('https://runner.invalid',{method:'POST',headers:{'x-pine-daily-operator-proof':p},body});
+const update={update_id:1,message:{chat:{id:-123,type:'supergroup'},message_thread_id:806,from:{id:1,is_bot:false},text:'guess'}};
+assert.equal((await client.run(request())).status,404);
+t=2000;
+assert.equal((await client.run(request('f'.repeat(64)))).status,404);
+assert.equal((await client.run(request(proofs.worker))).status,404);
+assert.equal((await client.run(request(operator,'{"chat_id":-456}'))).status,400);
+assert.deepEqual(await client.routeVerified(update,{}),{handled:false});
+assert.deepEqual(await client.routeVerified({...update,message:{...update.message,chat:{id:-456,type:'supergroup'}}},{verifiedWebhook:true}),{handled:false});
+assert.equal(calls,0);
+assert.deepEqual(await client.routeVerified(update,{verifiedWebhook:true}),{handled:true});
+assert.equal(accepted,1);
+assert.deepEqual(await (await client.run(request())).json(),{ok:true,tick:'queued',delivery:'sent'});
+assert.deepEqual(posted,['Synthetic question']);
+assert.equal((await (await client.run(request())).json()).delivery,'idle');
+assert.equal(posted.length,1);assert.equal(calls,closed);
+t=10000;assert.equal((await client.run(request())).status,404);
+assert.deepEqual(await client.routeVerified(update,{verifiedWebhook:true}),{handled:false});
+await assert.rejects(createDailyQueueLiveAdapter({...config,projectUrl:'https://other.invalid'}));
+await assert.rejects(createDailyQueueLiveAdapter({...config,scope:{...scope,topicId:999}}));
+await assert.rejects(createDailyQueueLiveAdapter({...config,excludedChatIds:[-123]}));
+const disabled=await createDailyQueueLiveAdapter({...config,enabled:false});
+t=4000;assert.equal((await disabled.run(request())).status,404);
+console.log('PASS bounded live adapter: domain-separated capabilities, fixed remote endpoint, verified inbound, independent operator, isolated topic, expiry, no retry');
