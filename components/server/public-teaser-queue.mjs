@@ -24,7 +24,7 @@ export function createPublicTeaserQueue({environment,enabled=false,teaser,scope,
   const claim=makeClaim(),row=await store.claim({...key,claim});
   if(!row)return 'idle';
   if(typeof row.id!=='string'||!row.id.startsWith('public-teaser:'+key.roundId+':'+key.revision+':')||
-   !/^(start|hint-(?:[1-9]|10)|reveal)$/.test(row.kind)||typeof row.body!=='string'||!row.body.trim()||row.body.length>4096)throw Error('Invalid queue row');
+   !/^(start|hint-(?:[1-9]|10)|notice|reveal)$/.test(row.kind)||typeof row.body!=='string'||!row.body.trim()||row.body.length>4096)throw Error('Invalid queue row');
   const request={...key,id:row.id,claim};
   const canDispatch=async()=>await store.ready(request)===true;
   if(!await canDispatch())return 'held';
