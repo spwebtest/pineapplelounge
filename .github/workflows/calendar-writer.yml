@@ -30,6 +30,8 @@ jobs:
           node tests/test-staging-calendar-host.mjs
           node tests/test-staging-calendar-runner.mjs
           node tests/test-staging-calendar-discovery.mjs
+          node tests/test-staging-calendar-worker-store.mjs
+          node tests/test-calendar-wake-coordinator.mjs
           npm install --ignore-scripts --no-save --no-audit --no-fund postgres@3.4.7
       - env:
           PGPASSWORD: disposable-test-only
@@ -41,3 +43,4 @@ jobs:
             -f database/candidates/pine-calendar-writer.sql \
             -f database/candidates/pine-calendar-reload.sql
           node tests/rehearse-calendar-writer.mjs
+          node tests/rehearse-calendar-week.mjs
