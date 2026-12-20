@@ -590,3 +590,29 @@ In the [Lock-In Builder](game-format-builder.html) use Load from game bank, then
 The first clue or answer reveal marks the original bank entry in shared history. A preview or opening presentation alone does not. If the update fails, return to Host and retry saving play history. The random picker also skips active bookings and previously played bot rounds. Manual games created from scratch and guest sessions stay separate. The five bank categories use the original manual headers. Use Save named game explicitly for a local copy. Private transfers skip the normal automatic local resume copy to avoid saving answers on shared devices.
 
 Install database/candidates/pine-lock-manual.sql after pine-lock-bank.sql in the isolated test project. The owner gateway has three additional operations, manualPrepare, manualTake and manualPlayed. The first creates a one-use ticket valid for ten minutes. Only that reference travels through tab storage. The second consumes the draft. The third records the card ID and first play time. Expired transfers are cleared on the next prepare or take. These operations have no dependency on Telegram delivery. Keep the original webhook, scheduler and clocks unchanged. Rehearse with tests/fixtures/lock-in-manual.sql, tests/test-lock-in-manual.mjs and tests/test-bot-lock-manual.py. The browser rehearsal uses a simulated signed-in owner.
+
+## Weekly game planner and voice choices, 20 December 2026
+
+Open the [weekly game planner](bot-game-week.html) from Pineapple Bot Hub or either scheduler link. Sign in through Admin Hub. Pick a Monday, choose Cheeky, Friendly or Classic, then press Generate week. Expand a day to inspect its private answer and accepted spellings, or its two poll choices. Swap draws another unused round in that category. Adjust UK times, untick any days to skip, then use Review week. Only the final approval reserves the selected games in Pineapple Games Test. Moving away from this page discards unapproved drafts. The main group stays locked.
+
+| Day | Game | Timing |
+| --- | --- | --- |
+| Monday | Mystery Monday | Six clues |
+| Tuesday | Guess the Song | Six clues |
+| Wednesday | Where’s Scotty? | Six place clues |
+| Thursday | Guess the Celebrity | Six clues |
+| Friday | Guess the Movie | Six clues |
+| Saturday | Showdown Saturday | One anonymous two-choice poll, scheduled to close six minutes after opening |
+| Sunday | Mystery Box | Six clues about a hidden object |
+
+Each start defaults to 20:30 UK time. Six-clue games post every five minutes and reveal at 30 minutes. The planner leaves five minutes after any reveal or poll. Weekdays use the private bank, saved difficulty and Harder to Google setting. Saturday and Sunday use separate private sets of 24 rounds each. Existing standalone bookings retain their original settings. The [individual scheduler](bot-lock-in.html) offers the same three voices for all seven standalone formats and defaults to Classic. The week's suggested voice is Cheeky. A voice selection applies only to the games in that approval. It never changes scoring, eligibility, default posters, accepted spellings or the Daily Teaser.
+
+Use Manage or cancel games to remove an upcoming round before its start. An unused round becomes available again on cancellation. A conflicting booking, reused card or duplicate weekly day prevents the whole approval. After a lost response, refresh the schedule before retrying. If delivery is held, check the test topic before making another booking.
+
+### Implementation and verification
+
+Apply database/candidates/pine-game-week.sql after pine-lock-manual.sql in Games Test. Import weekend rows privately into pine_week_test.extra. Do not put answer sets in the site or repository. The restricted owner API now reads week and weekCards, and approves one batch through approveWeek. Private previews are served with no-store. The original role and login checks, fixed test destination, clock, proof-checked relay and Telegram webhook verification remain in place. For the owner, update lock-in-owner.mjs and lock-in-owner-edge.mjs. For the test clock and shared webhook, bundle bot-game-voice.mjs with lock-in-scheduled-bot.mjs, lock-in-test-bot.mjs, lock-in-private.mjs and game-opening-photo.mjs. Preserve the other modules, secrets and entry points. Use the flat relative imports in each deployed bundle.
+
+The weekly style record identifies a poll or hidden object without enlarging the standalone game selector. The poll uses a six-minute reservation, one outbound claim and a terminal state on confirmed delivery. It has no private guesses or separate reveal. Failed or uncertain sends remain held for review. Mystery Box uses the existing private entry and scored reveal flow. The two-way time check also covers later activation of an approved Daily Teaser.
+
+Rehearse with tests/fixtures/pine-game-week.sql, tests/game-week-owner.test.mjs, tests/game-week-bot.test.mjs, tests/game-week-delivery.mjs and tests/game-week-browser.py in the calendar workflows. The delivery test uses a disposable PostgreSQL instance, restricted logins, concurrent approvals and simulated Telegram delivery. Browser checks run at 320, 390 and 1280 pixels with synthetic owner data. No live posts are needed.
