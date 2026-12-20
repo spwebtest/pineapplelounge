@@ -1,5 +1,6 @@
-// Original bot project only. The clock can service a single operator-approved
-// test date. No arbitrary round, destination or message text comes from HTTP.
+// Original bot project only. An operator can seal a single test or up to seven
+// dates. No arbitrary round, destination or message text comes from HTTP.
+import {prepareTrialWeek} from './calendar-trial-week.mjs';
 import {deriveDailyRelayProofs,createDailyQueueLiveAdapter} from './daily-queue-live-adapter.mjs';
 import {verifyTrialRelayProof} from './private-teaser-trial-proof.mjs';
 import {createCalendarWakeCoordinator} from './calendar-wake-coordinator.mjs';
@@ -7,7 +8,18 @@ import {createTrialTransport} from './calendar-trial-transport.mjs';
 const relay='https://iiykbpyfgqnzuhapvubp.supabase.co/functions/v1/pineapple-daily-queue-relay-test';
 const denied=()=>new Response(null,{status:404});
 const reply=(value,status=200)=>Response.json(value,{status,headers:{'cache-control':'no-store'}});
-export function createCalendarTrialClock({conf,projectUrl,token,api,fetcher=fetch,telegramFetch=fetch,now=Date.now}={}){
+export function createCalendarTrialClock(options={}){
+ const {conf,now=Date.now}=options;
+ if(conf?.week===undefined)return dailyClock(options);
+ const calendar=prepareTrialWeek(conf.week);
+ const {week,...settings}=conf;
+ return async req=>{
+  const day=calendar.next(now());
+  if(!day)return denied();
+  return dailyClock({...options,conf:{...settings,...day}},calendar)(req);
+ };
+}
+function dailyClock({conf,projectUrl,token,api,fetcher=fetch,telegramFetch=fetch,now=Date.now},calendar){
  if(projectUrl!=='https://gbmsovbnvokdqxvihyek.supabase.co'||conf?.environment!=='isolated-test'||
   typeof conf.enabled!=='boolean'||conf.scope?.testChatId!==-1003721235759||conf.scope?.topicId!==806||
   !/^daily-\d{4}-\d{2}-\d{2}$/.test(conf.scope.roundId)||!Number.isSafeInteger(conf.releaseAt)||
@@ -37,12 +49,19 @@ export function createCalendarTrialClock({conf,projectUrl,token,api,fetcher=fetc
    };
    const timer={read:()=>remote('read'),replace:(version,next)=>remote('replace',{version,next})};
    const saved=await timer.read();
-   if(now()<config.releaseAt)return reply({ready:saved.status==='idle'&&(await remote('tickDue'))===false});
+   if(!calendar&&now()<config.releaseAt)return reply({ready:saved.status==='idle'&&(await remote('tickDue'))===false});
    if(saved.dueAt===null||saved.dueAt>now())return reply({ok:saved.status!=='review',status:saved.status,...summary()});
    const runner={async wake(){
     for(let i=0;i<4;i++){
      const due=await remote('nextWake');
      if(due===null)return {status:'idle'};
+     if(calendar){
+      if(!calendar.acceptsWake(due))return {status:'review'};
+      // The next morning's key may be discovered during tonight's reveal.
+      // Only its time can be used until a fresh invocation selects that day.
+      if(due.dueAt>now())return {status:'waiting',dueAt:due.dueAt};
+      if(now()<config.releaseAt)return {status:'review'};
+     }
      if(!Number.isSafeInteger(due.dueAt)||Object.keys(config.scope).some(k=>due[k]!==config.scope[k]))return {status:'review'};
      if(due.dueAt>now())return {status:'waiting',dueAt:due.dueAt};
      const response=await client.run(req.clone());
@@ -53,7 +72,7 @@ export function createCalendarTrialClock({conf,projectUrl,token,api,fetcher=fetc
     }
     return {status:'retry',dueAt:now()+15000};
    }};
-   const coordinator=createCalendarWakeCoordinator({environment:'isolated-test',enabled:true,until:config.until,runner,timer,now});
+   const coordinator=createCalendarWakeCoordinator({environment:'isolated-test',enabled:true,until:calendar?.until??config.until,runner,timer,now});
    const result=await coordinator.wake(saved.version);
    return reply({ok:!['review','unavailable'].includes(result.status),status:result.status,...summary()});
   }catch{return reply({ok:false,...summary()},503);}

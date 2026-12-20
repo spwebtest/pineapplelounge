@@ -1,15 +1,28 @@
 // Private test project. A signed-in host cannot call this relay with a browser
 // session. The original project's separately authenticated clock owns the timer.
 import {createDailyQueueRelay} from './daily-queue-relay.mjs';
+import {prepareTrialWeek} from './calendar-trial-week.mjs';
 import {createStagingDailyQueuePostgres} from './staging-daily-queue-postgres.mjs';
 import {createStagingCalendarTimer} from './staging-calendar-timer.mjs';
 import {createStagingCalendarDiscovery} from './staging-calendar-discovery.mjs';
 import {verifyTrialRelayProof} from './private-teaser-trial-proof.mjs';
 const denied=()=>new Response(null,{status:404});
-export function createCalendarTrialRelay({conf,db,projectUrl,now=Date.now}={}){
+export function createCalendarTrialRelay(options={}){
+ const {conf,now=Date.now}=options;
+ if(conf?.week===undefined)return dailyRelay(options);
+ const calendar=prepareTrialWeek(conf.week);
+ const {week,...settings}=conf;
+ return async req=>{
+  const day=calendar.next(now());
+  if(!day||day.until-now()>8*86400000)return denied();
+  if(req.headers.get('x-calendar-clock')!=='v1'&&now()<day.releaseAt)return denied();
+  return dailyRelay({...options,conf:{...settings,...day}},calendar)(req);
+ };
+}
+function dailyRelay({conf,db,projectUrl,now=Date.now},calendar){
  if(projectUrl!=='https://iiykbpyfgqnzuhapvubp.supabase.co'||conf?.scope?.testChatId!==-1003721235759||
   conf.scope.topicId!==806||!/^daily-\d{4}-\d{2}-\d{2}$/.test(conf.scope.roundId)||
-  !Number.isSafeInteger(conf.until)||conf.until-now()>86400000)throw Error('Invalid isolated relay');
+  !Number.isSafeInteger(conf.until)||(!calendar&&conf.until-now()>86400000))throw Error('Invalid isolated relay');
  const scope=Object.freeze({...conf.scope}),{enabled,until,workerDigest}=conf;
  const relay=createDailyQueueRelay({...conf,scope,now,connect:async key=>createStagingDailyQueuePostgres({...db,scope:key})});
  return async req=>{
@@ -27,7 +40,7 @@ export function createCalendarTrialRelay({conf,db,projectUrl,now=Date.now}={}){
    if(op==='nextWake'){
     conn=createStagingCalendarDiscovery(db);
     value=await conn.nextWake();
-    if(value!==null&&Object.keys(scope).some(k=>value[k]!==scope[k]))return denied();
+    if(value!==null&&(calendar?!calendar.acceptsWake(value):Object.keys(scope).some(k=>value[k]!==scope[k])))return denied();
    }else{
     conn=createStagingCalendarTimer(db);
     if(op==='read')value=await conn.read();
