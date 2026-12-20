@@ -9,6 +9,9 @@ on:
       - 'components/server/public-guess-content.mjs'
       - 'tests/fixtures/public-teaser-sqlite.mjs'
       - 'tests/test-public-teaser-queue.mjs'
+      - 'components/server/public-daily-topic-intake.mjs'
+      - 'components/server/public-topic-game.mjs'
+      - 'tests/test-public-daily-topic-intake.mjs'
       - 'components/server/staging-daily-queue-postgres.mjs'
       - 'tests/test-staging-daily-queue-postgres.mjs'
       - 'database/candidates/pine-public-daily-queue.sql'
@@ -28,6 +31,7 @@ jobs:
       - run: node tests/test-public-teaser-queue.mjs
       - run: node tests/test-public-daily-hot-cold.mjs
       - run: node tests/test-staging-daily-queue-postgres.mjs
+      - run: node tests/test-public-daily-topic-intake.mjs
   postgres:
     runs-on: ubuntu-24.04
     timeout-minutes: 5
