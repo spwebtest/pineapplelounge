@@ -21,9 +21,11 @@ try{
  assert.equal((await save({...entry,question:'EDIT'})).status,409);
  assert.equal((await (await save({...entry,question:'EDIT',revision:2})).json()).revised,1);
  const response=await (await call({op:'dates'})).json();
- assert.equal(response.dates.length,1);
- assert.equal(response.dates[0].locked,false);
- assert.equal(response.dates[0].revision,2);
+ assert.equal(response.dates.length,8);
+ const target=response.dates.find(r=>r.date===date);
+ assert.equal(response.dates.filter(r=>r.locked).length,7);
+ assert.equal(target.locked,false);
+ assert.equal(target.revision,2);
  assert.ok(!JSON.stringify(response).includes('secret'));
  const draft=connect();
  try{await assert.rejects(draft.materialize([{enabled:true}]));}finally{await draft.close();}
