@@ -40,7 +40,8 @@ function week(){return Array.from({length:7},(_,i)=>add(start,i));}
 function renderDays(){
  const days=week(),changed=days.filter(d=>dirty.has(d));
  const ready=changed.filter(d=>!issue(d,dirty.get(d)));
- $('progress').textContent=days.filter(d=>dates.has(d)).length+' of 7 saved';
+ const locked=days.filter(d=>dates.get(d)?.locked).length;
+ $('progress').textContent=days.filter(d=>dates.has(d)).length+' of 7 saved'+(locked?' · '+locked+' locked':'');
  $('count').textContent=changed.length?ready.length+' of '+changed.length+' changes ready':'No unsaved changes';
  $('review').disabled=!connected||!changed.length||busy;
  $('days').replaceChildren(...days.map(d=>{
@@ -54,10 +55,17 @@ function renderDays(){
 }
 function preview(){
  const e=draft(),old=dates.get(selected);
- $('postTime').textContent=e.release;
- $('preview').textContent=e.question.trim()||(old?'Saved question hidden':'Your question will appear here.');
+ // The dates API returns only times and a lock flag. Do not invent hint or
+ // first-correct settings for a saved date, or treat a lock as a delivery receipt.
+ const saved=old&&!dirty.has(selected);
+ $('previewTitle').textContent=saved?'Saved times (UK)':'Group preview';
+ $('message').hidden=!!saved;
+ $('postTime').textContent=saved?'':e.release;
+ $('preview').textContent=saved?'':e.question.trim()||'Your question will appear here.';
  const timeline=$('timeline');timeline.replaceChildren();
- for(const [time,label] of [[e.hintTime,e.hint.trim()],['First',e.suspense?'One anonymous correct guess notice':''],[e.close,'Answer and number of correct players']]){
+ const events=saved?[[e.release,'Question'],[e.close,'Reveal']]:
+  [[e.hintTime,e.hint.trim()],['First',e.suspense?'One anonymous correct guess notice':''],[e.close,'Answer and number of correct players']];
+ for(const [time,label] of events){
   if(!label)continue;
   const row=el('div','');row.append(el('time',time),el('span',label));timeline.append(row);
  }
@@ -69,8 +77,9 @@ function select(date){
  const old=dates.get(date);
  $('day').textContent=dateLabel.format(dateAt(date));
  $('previous').hidden=!old;
- $('previous').textContent=old?(old.locked?'This date is locked.':'Saving here replaces the existing draft.')+' Saved times '+clock.format(old.releaseAt)+' – '+clock.format(old.closeAt)+'.':'';
- $('editor').disabled=!!old?.locked;
+ $('previous').textContent=old?(old.locked?'This test date is read-only. The saved times don’t confirm delivery.':
+  'Saving here replaces the draft for '+clock.format(old.releaseAt)+' – '+clock.format(old.closeAt)+' UK time.'):'';
+ $('editor').disabled=$('editor').hidden=$('clear').hidden=!!old?.locked;
  const e=draft();
  for(const key of fields)$(key)[key==='suspense'?'checked':'value']=e[key];
  $('extras').open=!!(e.variants||e.hint);
@@ -109,7 +118,7 @@ for(const key of fields)$(key).oninput=()=>{
  dirty.set(selected,data);state('');preview();
 };
 $('clear').onclick=()=>{if(!dirty.has(selected)||confirm('Discard unsaved changes for this day? Any saved draft will stay in place.')){dirty.delete(selected);select(selected);state('');}};
-$('next').onclick=()=>{select(add(selected,1));$('question').focus();};
+$('next').onclick=()=>{select(add(selected,1));if(!$('editor').disabled)$('question').focus();};
 $('review').onclick=()=>{
  if(!connected||busy||!dirty.size)return;
  batch=[];$('summary').replaceChildren();
@@ -142,7 +151,7 @@ $('save').onclick=async()=>{
   if(r?.ok!==true||!Array.isArray(r.schedule)||r.schedule.length!==batch.length||
    !batch.every((d,i)=>r.schedule[i]?.date===d.date&&r.schedule[i]?.revision===d.revision&&r.schedule[i]?.enabled===false))throw Error();
   for(const d of r.schedule){dates.set(d.date,{...d,locked:false});dirty.delete(d.date);}
-  state(batch.length+(batch.length===1?' draft':' drafts')+' saved in Pineapple Games Test. Posting is off.');
+  state(batch.length+(batch.length===1?' draft':' drafts')+' saved in Pineapple Games Test. Scheduled games are unchanged.');
   $('confirm').close();$('status').scrollIntoView({block:'nearest'});
  }catch(e){$('notice').textContent=report(e);}
  finally{busy=false;$('approved').disabled=$('back').disabled=false;$('approved').checked=false;select(selected);}

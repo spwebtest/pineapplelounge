@@ -6,7 +6,7 @@
 <title>Daily Teaser · Pineapple Bot Hub</title>
 <link rel="stylesheet" href="bot-teaser-week.css"></head><body>
 <main>
-<nav><a href="bot-posting-settings.html">‹ Posting settings</a><span class="badge">Test only · Posting off</span></nav>
+<nav><a href="bot-posting-settings.html">‹ Posting settings</a><span class="badge">Test topic · Draft editor</span></nav>
 <header><div><div class="eyebrow">PINEAPPLE GAMES &nbsp; / &nbsp; BOT HUB</div><h1>Daily Teaser</h1><p>Plan up to seven days. All times are UK local time.</p></div>
 <div id="connection"><span id="identity">Owner access</span><button id="connect">Check login</button></div></header>
 <div id="status" role="status"></div>
@@ -27,22 +27,22 @@
 </details>
 <div class="pair"><label>Question time<input id="release" type="time" required></label><label>Reveal time<input id="close" type="time" required></label></div>
 <label class="check"><input type="checkbox" id="suspense">Announce the first correct guess anonymously</label>
-<div class="row"><button type="button" class="quiet" id="clear">Clear changes</button><button type="button" id="next">Next day →</button></div>
 </fieldset>
+<div class="row"><button type="button" class="quiet" id="clear">Clear changes</button><button type="button" id="next">Next day →</button></div>
 </section>
 <aside class="panel">
-<div class="row"><h2>Group preview</h2><span class="tag">Pineapple Games</span></div>
-<div class="message"><div class="row"><strong>🍍 PINEAPPLE GAMES — DAILY TEASER</strong><time id="postTime"></time></div>
+<div class="row"><h2 id="previewTitle">Group preview</h2><span class="tag">Pineapple Games</span></div>
+<div class="message" id="message"><div class="row"><strong>🍍 PINEAPPLE GAMES — DAILY TEASER</strong><time id="postTime"></time></div>
 <p id="preview"></p><p>Type your guesses right here in this topic. You can guess more than once. No private messages or commands needed!</p></div>
 <div id="timeline"></div>
-<p class="sub">The saved calendar shows dates and times only. Questions and answers stay hidden after you leave. To replace a draft, enter its details again.</p>
+<p class="sub">Saved questions and answers stay hidden in this calendar. To replace an unlocked draft, enter its details again.</p>
 </aside>
 </div>
-<footer><div><strong id="count">No changes</strong><p>Saving won't schedule or send Telegram posts.</p></div><button class="primary" id="review" disabled>Review drafts →</button></footer>
+<footer><div><strong id="count">No changes</strong><p>Saving a draft won’t start or stop any Telegram games.</p></div><button class="primary" id="review" disabled>Review drafts →</button></footer>
 </section>
 <dialog id="confirm"><h2>Review your drafts</h2><p>Check each question, answer and time. Existing drafts for these dates will be replaced.</p>
 <div id="summary"></div><label class="check"><input type="checkbox" id="approved">I've checked the answers and timings.</label>
 <p id="notice" role="status"></p>
 <div class="row"><button id="back">Keep editing</button><button class="primary" id="save" disabled>Save drafts</button></div></dialog>
 <noscript>Enable JavaScript to open the planner.</noscript>
-</main><script type="module" src="bot-teaser-week.js"></script></body></html>
+</main><script type="module" src="bot-teaser-week.js?v=20261220-testweek"></script></body></html>
