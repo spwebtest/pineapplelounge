@@ -9,6 +9,9 @@ on:
       - 'tests/*calendar*.mjs'
       - 'tests/test-lock-in-*.mjs'
       - 'bot-lock-in-games.mjs'
+      - 'bot-game-voice.mjs'
+      - 'tests/game-week-*.mjs'
+      - 'tests/fixtures/pine-game-week.sql'
       - 'tests/fixtures/lock-in-*.sql'
       - 'tests/test-game-opening-photo.mjs'
 permissions:
@@ -48,6 +51,8 @@ jobs:
           node tests/test-lock-in-bank.mjs
           node tests/test-lock-in-manual.mjs
           node tests/test-game-opening-photo.mjs
+          node tests/game-week-owner.test.mjs
+          node tests/game-week-bot.test.mjs
           npm install --ignore-scripts --no-save --no-audit --no-fund postgres@3.4.7
       - env:
           PGPASSWORD: disposable-test-only
@@ -67,7 +72,9 @@ jobs:
           psql -h 127.0.0.1 -U postgres -v ON_ERROR_STOP=1 -f database/candidates/pine-lock-in-scheduler.sql -f tests/fixtures/lock-in-scheduler.sql
           psql -h 127.0.0.1 -U postgres -v ON_ERROR_STOP=1 -f database/candidates/pine-lock-bank.sql -f tests/fixtures/lock-in-bank.sql
           psql -h 127.0.0.1 -U postgres -v ON_ERROR_STOP=1 -f database/candidates/pine-lock-manual.sql -f tests/fixtures/lock-in-manual.sql
+          psql -h 127.0.0.1 -U postgres -v ON_ERROR_STOP=1 -f database/candidates/pine-game-week.sql -f tests/fixtures/pine-game-week.sql
           node tests/rehearse-calendar-writer.mjs
           node tests/rehearse-calendar-timer.mjs
           node tests/rehearse-calendar-week.mjs
           node tests/rehearse-calendar-owner.mjs
+          node tests/game-week-delivery.mjs

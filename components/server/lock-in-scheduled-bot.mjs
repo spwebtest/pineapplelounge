@@ -18,7 +18,11 @@ export function createScheduledLockBot(options){
   const body=await response.json(),r=body.value;
   if(body.ok!==true)throw Error('Declined');
   if(r===null)return null;
-  if(Object.keys(r).sort().join(',')!=='closesAt,game,opensAt,roundId,stepMs,until'||!Object.hasOwn(lockGames,r.game)||
+  // Only the database can set a game kind and tone. Reject partial metadata
+  // and any unrecognised fields before merging the window with credentials.
+  const fields=Object.keys(r).sort().join(',');
+  if(!['closesAt,game,opensAt,roundId,stepMs,until','closesAt,game,kind,opensAt,roundId,stepMs,tone,until'].includes(fields)||
+   !Object.hasOwn(lockGames,r.game)||
    ![r.opensAt,r.stepMs,r.closesAt,r.until].every(Number.isSafeInteger)||r.opensAt%60000!==0||
    ![1,2,5,10,15,30,60].includes(r.stepMs/60000)||r.closesAt!==r.opensAt+6*r.stepMs||
    r.until!==r.closesAt+300000||now()<r.opensAt||now()>=r.until)throw Error('Invalid window');

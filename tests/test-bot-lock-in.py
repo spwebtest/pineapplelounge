@@ -16,6 +16,7 @@ FILES = {
     'bot-lock-in.js': 'application/javascript',
     'bot-lock-bank.js': 'application/javascript',
     'bot-lock-in-games.mjs': 'application/javascript',
+    'bot-game-voice.mjs': 'application/javascript',
 }
 SESSION = """
 export async function lockRequest(payload) {
@@ -118,6 +119,12 @@ def check(browser, width):
     values = page.locator('#game option').evaluate_all('opts=>opts.map(o=>o.value).filter(Boolean)')
     assert len(values) == 7 and set(values) == GAMES, values
     expect(page.locator('#bankItem')).to_be_visible()
+    expect(page.locator('#tone')).to_have_value('classic')
+    page.select_option('#tone', 'friendly')
+    expect(page.locator('#toneHint')).to_contain_text('Sample opening')
+    page.select_option('#tone', 'cheeky')
+    expect(page.locator('#toneHint')).to_contain_text('Sample opening')
+    expect(page.locator('#botNav a[href="bot-game-week.html"]')).to_be_visible()
     fits()
     page.select_option('#game', 'lock-in-custom')
     expect(page.locator('#bankItem')).to_be_hidden()
@@ -146,6 +153,7 @@ def check(browser, width):
     expect(preview).to_contain_text(clues[0])
     expect(page.locator('#previewTitle')).to_contain_text('Guess the Song')
     expect(page.locator('#reviewTime')).to_contain_text('21:07 UK time')
+    expect(page.locator('#reviewTime')).to_contain_text('Cheeky')
     assert page.locator('#timeline time').all_inner_texts() == ['21:09', '21:11', '21:13', '21:15', '21:17', '21:19']
     private(preview.inner_html())
     assert preview.evaluate('dialog=>dialog.scrollWidth <= dialog.clientWidth + 1')
@@ -158,7 +166,8 @@ def check(browser, width):
     expect(page.locator('[data-cancel]')).to_be_visible()
     expect(page.locator('#rounds')).to_contain_text('21:19')
     assert writes() == [dict(op='schedule', game='lock-in-song', date=date, time='21:07',
-                             minutes=2, clues=clues, answer='QuietBlue', aliases=['HiddenPurple'])]
+                             minutes=2, tone='cheeky', clues=clues, answer='QuietBlue', aliases=['HiddenPurple'])]
+    expect(page.locator('#tone')).to_have_value('classic')
     private(page.inner_html('#rounds'))
     private(page.evaluate('JSON.stringify(localStorage) + JSON.stringify(sessionStorage)'))
     fits()

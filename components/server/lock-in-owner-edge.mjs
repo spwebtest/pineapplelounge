@@ -22,12 +22,29 @@ export function lockOwnerStore({getEnv,postgresFactory}){
    const [role]=await tx.unsafe(`select current_user=session_user and current_user='pine_lock_owner_login'
     and not (rolsuper or rolcreatedb or rolcreaterole or rolreplication or rolbypassrls or rolinherit)
     and not exists(select from pg_auth_members where member=r.oid)
-    and not exists(select from pg_class c where c.relnamespace='pine_lock_in_test'::regnamespace
+    and not exists(select from pg_class c where c.relnamespace in ('pine_lock_in_test'::regnamespace,'pine_week_test'::regnamespace)
       and relkind in ('r','p','m','v') and has_table_privilege(c.oid,'SELECT,INSERT,UPDATE,DELETE,TRUNCATE'))
     and not exists(select from pg_proc f where f.pronamespace='pine_lock_in_test'::regnamespace
       and proname not in ('owner_schedule','owner_list','owner_cancel') and has_function_privilege(f.oid,'EXECUTE'))
+    and not exists(select from pg_proc f where f.pronamespace='pine_week_test'::regnamespace
+      and proname not in ('overview','cards','approve','schedule') and has_function_privilege(f.oid,'EXECUTE'))
     as ok from pg_roles r where rolname=current_user`);
    if(!role?.ok)throw Error('Wrong role');
+   // Generation is read-only. Only explicit approval may reserve any dates,
+   // in one transaction with answer and weekend data resolved by the server.
+   if(p.op==='week'){
+    const [row]=await tx.unsafe('select pine_week_test.overview() as value');
+    return row.value;
+   }
+   if(p.op==='weekCards'){
+    const [row]=await tx.unsafe('select pine_week_test.cards($1::text::jsonb) as value',[JSON.stringify(p.ids)],{prepare:false});
+    return row.value;
+   }
+   if(p.op==='approveWeek'){
+    const [row]=await tx.unsafe('select pine_week_test.approve($1::text,$2::text::jsonb) as value',
+     [p.tone,JSON.stringify(p.days)],{prepare:false});
+    return row.value;
+   }
    // A manual game never enters the bot queue. Only manualPlayed updates shared usage.
    if(p.op==='manualPrepare'){
     const [row]=await tx.unsafe(`select pine_lock_bank_test.manual_prepare($1::text,$2::text,$3::text,
@@ -58,9 +75,16 @@ export function lockOwnerStore({getEnv,postgresFactory}){
     return row.value;
    }
    if(p.op==='schedule'){
-    await tx.unsafe(`select pine_lock_in_test.owner_schedule($1::text,$2::bigint,$3::integer,
-     array(select jsonb_array_elements_text($4::text::jsonb)),$5::text,array(select jsonb_array_elements_text($6::text::jsonb)))`,
-     [p.game,p.opensAt,p.minutes,JSON.stringify(p.clues),p.answer,JSON.stringify(p.aliases)],{prepare:false});
+    const args=[p.game,p.opensAt,p.minutes,JSON.stringify(p.clues),p.answer,JSON.stringify(p.aliases)];
+    if(p.tone==='friendly'||p.tone==='cheeky'){
+     await tx.unsafe(`select pine_week_test.schedule($1::text,$2::bigint,$3::integer,
+      array(select jsonb_array_elements_text($4::text::jsonb)),$5::text,array(select jsonb_array_elements_text($6::text::jsonb)),$7::text)`,
+      [...args,p.tone],{prepare:false});
+    }else{
+     await tx.unsafe(`select pine_lock_in_test.owner_schedule($1::text,$2::bigint,$3::integer,
+      array(select jsonb_array_elements_text($4::text::jsonb)),$5::text,array(select jsonb_array_elements_text($6::text::jsonb)))`,
+      args,{prepare:false});
+    }
    }else if(p.op==='cancel'){
     const [row]=await tx.unsafe('select pine_lock_in_test.owner_cancel($1::text) as cancelled',[p.roundId],{prepare:false});
     if(!row.cancelled)throw Object.assign(Error('Conflict'),{code:'23P01'});

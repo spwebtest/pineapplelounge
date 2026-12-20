@@ -13,6 +13,7 @@
 <main>
   <nav id="botNav">
     <a href="bot-posting-settings.html">‹ Bot Hub</a>
+    <a href="bot-game-week.html">Plan a week →</a>
     <span class="badge">Pineapple Games Test only</span>
   </nav>
   <nav id="manualNav" hidden>
@@ -66,6 +67,13 @@
           </div>
           <div id="timing" aria-live="polite"></div>
           <p class="sub">All times are UK time. Schedule 2 minutes to 90 days ahead. Allow 5 minutes after the reveal before the next game.</p>
+          <label for="tone">Bot personality for this game</label>
+          <select id="tone" aria-describedby="toneHint">
+            <option value="classic">Classic</option>
+            <option value="friendly">Friendly</option>
+            <option value="cheeky">Cheeky</option>
+          </select>
+          <p class="sub" id="toneHint" aria-live="polite"></p>
           </div>
         </section>
         <section class="panel" id="bank" aria-labelledby="bankHeading" hidden>
@@ -155,6 +163,6 @@
     </div>
   </dialog>
 </main>
-<script type="module" src="bot-lock-in.js?v=manual1"></script>
+<script type="module" src="bot-lock-in.js?v=week1"></script>
 </body>
 </html>

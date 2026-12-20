@@ -1,15 +1,26 @@
 // Private Telegram messages only. The caller authenticates Telegram.
 // The database checks the published clue, both timestamps and duplicate events.
 import { lockGames } from '../../bot-lock-in-games.mjs';
+import { voiceLine } from '../../bot-game-voice.mjs';
 
 const testChat = -1003721235759;
 const natural = n => Number.isSafeInteger(n) && n >= 0;
 
 // Only the original one-off movie tests used buttons without a round tag.
-export function lockInVariant({game, opensAt}) {
+export function lockInVariant({game, opensAt, kind, tone, stepMs}) {
  const id = game === undefined ? 'lock-in-movie' : game;
  if (typeof id !== 'string' || !Object.hasOwn(lockGames, id)) throw Error('Unsupported Lock In game');
- return { ...lockGames[id], roundTag: game === undefined ? '' : opensAt.toString(36) };
+ const roundTag = game === undefined ? '' : opensAt.toString(36);
+ if (kind !== undefined || tone !== undefined) {
+  const validMode = kind === 'lock' ? game && [1,2,5,10,15,30,60].includes(stepMs/60000) :
+   id === 'lock-in-custom' && ((kind === 'box' && stepMs === 300000) || (kind === 'showdown' && stepMs === 60000));
+  if (!validMode || !['classic','friendly','cheeky'].includes(tone)) {
+   throw Error('Unsupported game or tone');
+  }
+  if (kind === 'box') return {title:'Mystery Box', answerLabel:'hidden object', roundTag};
+  if (kind === 'showdown') return {title:'Showdown Saturday', roundTag};
+ }
+ return { ...lockGames[id], roundTag };
 }
 
 function prompt(game, clue, incomplete = false) {
@@ -78,6 +89,8 @@ export function createLockInPrivate({ config, now = Date.now } = {}) {
  const active = t => natural(t) && t >= opensAt && t < closesAt;
  const clueAt = t => Math.min(6, Math.floor((t - opensAt) / stepMs) + 1);
  const game = lockInVariant(config);
+ // A Showdown is a single group poll. It never takes private entries.
+ if (config.kind === 'showdown') return async () => false;
  return async function route(update, { verifiedWebhook, api, submit } = {}) {
   const m = update?.message, playerId = m?.from?.id, at = now();
   if (!enabled || verifiedWebhook !== true || !active(at) || typeof api !== 'function' ||
@@ -111,6 +124,11 @@ export function createLockInPrivate({ config, now = Date.now } = {}) {
     try { result = await submit({ eventId, playerId, clue, sentAt, guess }); }
     catch { result = 'unconfirmed'; }
     text = receipt(result, clue);
+    if (result === 'locked' || result === 'passed') {
+     const stage = result === 'passed' && clue === 6 ? 'finalPass' : result;
+     const line = voiceLine(config.tone, stage, roundId + '/' + clue);
+     if (line) text += ' ' + line;
+    }
    }
    if (text && now() < until) await api('sendMessage', { chat_id: playerId, text, disable_notification: true,
      ...(reply_markup ? { reply_markup } : {}) });

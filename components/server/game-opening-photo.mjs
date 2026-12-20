@@ -90,11 +90,32 @@ export async function deliverGamePost({token,text,cover=null,clue=0,roundTag='',
   options.body=JSON.stringify({...fields,text});
  }
  if(await canDispatch()!==true)throw Error('Claim inactive');
+ return sendGameRequest(token,cover?'sendPhoto':'sendMessage',options,telegramFetch,
+  msg=>!cover||(Array.isArray(msg.photo)&&msg.photo.length));
+}
+
+// No generic poll API. The only destination is the existing test topic.
+export async function deliverShowdownPoll({token,question,choices,closesAt,now,canDispatch,telegramFetch=fetch}){
+ if(typeof token!=='string'||token.length<25||typeof question!=='string'||!question.trim()||question.length>300||
+    !Array.isArray(choices)||choices.length!==2||
+    choices.some(x=>typeof x!=='string'||!x.trim()||x.length>60||/[\r\n\0]/.test(x))||
+    choices[0].trim().toLowerCase()===choices[1].trim().toLowerCase())throw Error('Invalid Showdown');
+ if(await canDispatch()!==true)throw Error('Claim inactive');
+ const seconds=Math.floor((closesAt-now())/1000);
+ if(!Number.isSafeInteger(seconds)||seconds<5||seconds>360)throw Error('Invalid poll window');
+ const fields={chat_id:chat,message_thread_id:topic,disable_notification:true,question,
+  options:choices.map(text=>({text})),is_anonymous:true,type:'regular',allows_multiple_answers:false,open_period:seconds};
+ return sendGameRequest(token,'sendPoll',{method:'POST',redirect:'error',headers:{'Content-Type':'application/json'},
+  body:JSON.stringify(fields)},telegramFetch,({poll})=>poll?.type==='regular'&&poll.is_anonymous===true&&
+  poll.allows_multiple_answers===false&&Array.isArray(poll.options)&&poll.options.length===2&&
+  poll.options.every((option,i)=>option.text===choices[i]));
+}
+
+async function sendGameRequest(token,method,options,telegramFetch,confirmed){
  options.signal=AbortSignal.timeout(12000);
- const response=await telegramFetch('https://api.telegram.org/bot'+token+(cover?'/sendPhoto':'/sendMessage'),options);
+ const response=await telegramFetch('https://api.telegram.org/bot'+token+'/'+method,options);
  const data=await response.json(),msg=data?.result;
  if(!response.ok||data?.ok!==true||msg?.chat?.id!==chat||msg.message_thread_id!==topic||
-    !Number.isSafeInteger(msg.message_id)||msg.message_id<1||
-    (cover&&(!Array.isArray(msg.photo)||!msg.photo.length)))throw Error('Unconfirmed game post');
+    !Number.isSafeInteger(msg.message_id)||msg.message_id<1||!confirmed(msg))throw Error('Unconfirmed game post');
  return {chat:{id:chat},message_thread_id:topic,message_id:msg.message_id};
 }

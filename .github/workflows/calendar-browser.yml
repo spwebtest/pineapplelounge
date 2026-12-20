@@ -9,6 +9,9 @@ on:
       - 'tests/test-bot-teaser-week.py'
       - 'tests/test-bot-posters.py'
       - 'bot-lock-*'
+      - 'bot-game-week.*'
+      - 'bot-game-voice.mjs'
+      - 'tests/game-week-browser.py'
       - 'tests/test-bot-lock-in.py'
       - 'tests/test-bot-lock-manual.py'
       - 'game-format-builder.html'
@@ -32,3 +35,4 @@ jobs:
       - run: python tests/test-bot-posters.py
       - run: python tests/test-bot-lock-in.py
       - run: python tests/test-bot-lock-manual.py
+      - run: python tests/game-week-browser.py

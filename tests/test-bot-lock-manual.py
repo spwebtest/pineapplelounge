@@ -32,6 +32,7 @@ FILES = {
     'bot-lock-in.css': 'text/css',
     'bot-lock-in.js': 'application/javascript',
     'bot-lock-in-games.mjs': 'application/javascript',
+    'bot-game-voice.mjs': 'application/javascript',
     'bot-lock-bank.js': 'application/javascript',
     'bot-lock-manual.js': 'application/javascript',
 }

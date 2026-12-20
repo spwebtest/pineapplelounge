@@ -1,4 +1,5 @@
 import {lockGames} from './bot-lock-in-games.mjs';
+import {voiceLine} from './bot-game-voice.mjs';
 import {lockRequest} from './bot-lock-session.js';
 import {createBank,hasBank} from './bot-lock-bank.js?v=manual1';
 
@@ -152,23 +153,32 @@ function renderQueue() {
     const item = document.createElement('article');
     const heading = make('div', '');
     heading.className = 'row';
-    const state = make('span', statusNames[round.phase] || 'Check status');
+    const poll = round.kind === 'showdown';
+    const state = make('span', poll && round.phase === 'revealed' ? 'Poll posted' : statusNames[round.phase] || 'Check status');
     state.className = 'state' + (history(round) ? '' : ' active');
     heading.append(make('time',timeLabel(round.opensAt)), state);
     const reveal = ukDate(round.opensAt) === ukDate(round.closesAt) ? clock.format(round.closesAt) : timeLabel(round.closesAt);
-    const title = lockGames[round.game]?.title || 'Lock In or Pass';
-    item.append(heading, make('strong',title), make('p', 'Reveal ' + reveal + ' · ' + round.minutes + ' min per clue'));
-    if (round.phase === 'open') item.append(make('p', round.published + ' of 6 clues posted'));
+    const title = poll ? 'Showdown Saturday' : round.kind === 'box' ? 'Mystery Box' : lockGames[round.game]?.title || 'Lock In or Pass';
+    const details = poll ? 'Anonymous poll · Closes ' + reveal : 'Reveal ' + reveal + ' · ' + round.minutes + ' min per clue';
+    const voice = round.tone ? ' · ' + round.tone[0].toUpperCase() + round.tone.slice(1) : '';
+    item.append(heading, make('strong',title), make('p', details + voice));
+    if (!poll && round.phase === 'open') item.append(make('p', round.published + ' of 6 clues posted'));
     if (round.phase === 'held') item.append(make('p','Delivery is on hold. Check the test topic before scheduling another round.'));
     if (round.phase === 'draft' && round.opensAt > Date.now()) item.append(cancelControls(round));
     list.append(item);
   }
 }
 
+function sampleTone() {
+  const sample = voiceLine($('tone').value, 'opening', $('game').value);
+  $('toneHint').textContent = sample ? 'Sample opening · ' + sample : 'Straight to the clues and results.';
+}
+
 function payload() {
   const game = $('game').value;
   return {
     op:'schedule', game, date:$('date').value, time:$('time').value,
+    ...($('tone').value !== 'classic' ? {tone:$('tone').value} : {}),
     ...(game === 'lock-in-mystery-member' && $('consent').checked ? {consent:true} : {}),
     minutes:Number($('minutes').value), clues:fields.map(el => el.value.trim()),
     answer:$('answer').value.trim(), aliases:$('aliases').value.split(/\r?\n/).map(s => s.trim()).filter(Boolean)
@@ -207,7 +217,7 @@ function showReview() {
   const {starts, interval, ends} = timing();
   $('previewTitle').textContent = '🍍 ' + lockGames[data.game].title + ' · Clue 1 of 6';
   $('previewClue').textContent = data.clues[0];
-  $('reviewTime').textContent = 'First clue ' + timeLabel(starts) + ' UK time';
+  $('reviewTime').textContent = 'First clue ' + timeLabel(starts) + ' UK time · ' + $('tone').selectedOptions[0].text;
   const timeline = $('timeline');
   timeline.replaceChildren();
   for (let i = 1; i < data.clues.length; i++) {
@@ -242,6 +252,7 @@ function scrub() {
   $('gate').hidden = false;
   $('jump').hidden = $('editor').hidden = $('queue').hidden = true;
   $('editor').reset();
+  sampleTone();
   bank.reset();
   gameFields();
   setDefaultTime();
@@ -305,6 +316,7 @@ async function send(data) {
     if (data.op === 'schedule') {
       dismiss();
       $('editor').reset();
+      sampleTone();
       gameFields();
       setDefaultTime();
       report(lockGames[data.game].title + ' scheduled for ' + timeLabel(instant(data.date,data.time)) + ' UK time in Pineapple Games Test.', true);
@@ -359,7 +371,9 @@ async function connect() {
 }
 $('connect').onclick = $('refresh').onclick = connect;
 $('editor').onsubmit = e => e.preventDefault();
-$('game').onchange = () => { if (bank.changeGame()) gameFields(); };
+$('game').onchange = () => { if (bank.changeGame()) { gameFields(); sampleTone(); } };
+$('tone').onchange = sampleTone;
+sampleTone();
 for (const id of ['date','time','minutes']) $(id).oninput = updateTiming;
 $('review').onclick = showReview;
 $('edit').onclick = dismiss;
