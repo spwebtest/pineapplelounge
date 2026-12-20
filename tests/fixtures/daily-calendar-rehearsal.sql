@@ -20,6 +20,10 @@ begin
  upd:=a||'{"revision":2,"enabled":true}';
  result:=pine_daily_queue_test.materialize_calendar(jsonb_build_array(upd),chat,topic);
  if result<>'{"inserted":0,"revised":1,"unchanged":0}'::jsonb then raise exception 'revision failed';end if;
+ result:=pine_daily_queue_test.next_calendar_wake(chat,topic);
+ if result is distinct from jsonb_build_object('roundId',id1,'revision',2,'testChatId',chat,'topicId',topic,'dueAt',t)
+ then raise exception 'future wake wrong';end if;
+ if pine_daily_queue_test.next_calendar_wake(-123,topic) is not null then raise exception 'wake scope leak';end if;
  -- A mixed batch must roll back even the first successful revision if the second fails.
  begin
   perform pine_daily_queue_test.materialize_calendar(jsonb_build_array(upd||'{"revision":3}',b||'{"revision":3}'),chat,topic);
@@ -54,12 +58,18 @@ begin
  result:=pine_daily_queue_test.current_calendar_round(chat,topic);
  if result is distinct from jsonb_build_object('roundId',id1,'revision',2,'testChatId',chat,'topicId',topic) then raise exception 'wrong routing key';end if;
  if pine_daily_queue_test.current_calendar_round(chat,807) is not null then raise exception 'scope leak';end if;
+ result:=pine_daily_queue_test.next_calendar_wake(chat,topic);
+ if result->>'roundId' is distinct from id1 or (result->>'dueAt')::bigint<=pine_daily_queue_test.ms() then raise exception 'close wake wrong';end if;
+ if not pine_daily_queue_test.accept_guess(id1,chat,topic,2,'telegram:999001',101,'synthetic secret') then raise exception 'synthetic correct guess failed';end if;
+ result:=pine_daily_queue_test.next_calendar_wake(chat,topic);
+ if result->>'roundId' is distinct from id1 or (result->>'dueAt')::bigint>pine_daily_queue_test.ms() then raise exception 'notice not immediately due';end if;
  update pine_daily_queue_test.rounds set enabled=true,phase='open',starts=pine_daily_queue_test.ms()-1000,ends=pine_daily_queue_test.ms()+60000,
  hint_times='{}',hints='{}' where round_id=id2;
  if pine_daily_queue_test.current_calendar_round(chat,topic) is not null then raise exception 'ambiguous route';end if;
  if has_function_privilege('pine_teaser_worker','pine_daily_queue_test.materialize_calendar(jsonb,bigint,bigint)','EXECUTE')
  or has_function_privilege('authenticated','pine_daily_queue_test.current_calendar_round(bigint,bigint)','EXECUTE')
  or has_function_privilege('service_role','pine_daily_queue_test.materialize_calendar(jsonb,bigint,bigint)','EXECUTE')
+ or has_function_privilege('authenticated','pine_daily_queue_test.next_calendar_wake(bigint,bigint)','EXECUTE')
  then raise exception 'privilege leak';end if;
 end $$;
 set local role pine_teaser_worker;
