@@ -550,3 +550,13 @@ Run the Lock In private, relay and bot Node tests and the rollback fixture in `t
 For a new isolated game, keep the private webhook gate open to direct replies to the bot, bare lock and pass commands and the game start link during the round. The private handler checks the prompt author, same chat, message time and text before accepting a plain title. Ordinary private messages cannot lock an answer. The bot infers the clue from the Telegram message time. The database also checks the published clue and receipt time. A late answer cannot move to a later clue. The reveal distinguishes no locks from incorrect locks.
 
 Run `tests/fixtures/lock-in-title-replay.sql` alongside the existing rollback fixture. The regression case checks a correct lock on clue 2, a repeat on clue 5, exactly one winner and the difference between an empty game, passes and incorrect locks. The updated command path has been rehearsed without posting a second Telegram game.
+
+### Game Artwork Library defaults, 20 December 2026
+
+The second movie trial ran with text in Pineapple Games Test after the first photo delivery could not be confirmed and the host verified it was missing. The bot posted all six clues and the automatic reveal. Two players locked correct answers, on clues 2 and 3, and the clue 2 player won. The trial ended and its timer was removed.
+
+The Telegram game opener now reads the latest Original (thumbnail) from the private game-media bucket at the start of a round. The two movie folders are guess-the-movie-lock-in-or-pass and lock-in-movie. Hot & Cold uses the three Where’s Scotty spelling variants supported by the library. Daily Teaser has its own daily-teaser folder. Teaser Tuesday is a separate game. No daily photo theme or public posting settings changed.
+
+Use the [Bot posters view](game-media-lab.html?artwork=bot) to check or save Original and Alternative posters independently. Tonight’s three illustrations have verified copies in thumbnail-alternative. No main file was replaced. The movie and location games had a main poster. Daily Teaser will start with text until an Original is uploaded. Missing artwork, oversize captions and pre-send storage failures use text. An ambiguous Telegram photo receipt still holds the message for review. No live game was posted to test artwork selection.
+
+Run tests/test-game-opening-photo.mjs and tests/test-lock-in-test-bot.mjs with Node and tests/test-bot-posters.py with Playwright.

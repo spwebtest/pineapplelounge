@@ -36,11 +36,14 @@ export function createLockInTestBot({config,token,projectUrl,mediaKey,now=Date.n
     !await verifyTrialRelayProof(req.headers.get('x-pine-lock-clock'),operatorDigest)||
     (await req.text()).trim()!=='{}')return denied();
   try{
-   const cover=()=>loadCover('lock-in-or-pass',{key:mediaKey,projectUrl,fetcher});
+   const cover=async()=>{
+    try{return await loadCover('lock-in-or-pass',{key:mediaKey,projectUrl,fetcher});}
+    catch{return null;}
+   };
    if(now()<opensAt){
     const preflight=await remote('tick');
     const art=await cover();
-    return reply({ok:preflight===false&&art.size>0,status:'ready',withPhoto:true});
+    return reply({ok:preflight===false,status:'ready',withPhoto:!!art});
    }
    await remote('tick');
    const claim=crypto.randomUUID();
@@ -56,13 +59,15 @@ export function createLockInTestBot({config,token,projectUrl,mediaKey,now=Date.n
    };
    const canDispatch=async()=>valid()&&await remote('readySend',{seq,claim})===true&&valid();
    let messageId=null;
+   const text=clue?caption(row):body;
+   const art=clue===1&&text.length<=1024?await cover():null;
    try{
-    const msg=await deliverGamePost({token,text:clue?caption(row):body,cover:clue===1?await cover():null,clue,canDispatch,telegramFetch});
+    const msg=await deliverGamePost({token,text,cover:art,clue,canDispatch,telegramFetch});
     messageId=msg.message_id;
    }catch{/* Never repeat an ambiguous send. */}
    const done=await remote('finishSend',{seq,claim,outcome:messageId?'sent':'uncertain'});
    const ok=done===true&&messageId!==null;
-   return reply({ok,status:ok?'sent':'review',clue,messageId,withPhoto:clue===1&&ok});
+   return reply({ok,status:ok?'sent':'review',clue,messageId,withPhoto:!!art&&ok});
   }catch{return reply({ok:false,status:'unavailable'},503);}
  }
  return Object.freeze({clock,route});

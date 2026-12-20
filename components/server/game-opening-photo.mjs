@@ -1,43 +1,82 @@
-// Fixed, reviewed game covers in the original project's private media bucket.
-// Only the verified Telegram test topic can receive an illustrated post.
+// Game Artwork Library is the source of truth. Only the server selects the
+// game and poster slot. Never accept a storage path or URL from a player.
 const origin='https://gbmsovbnvokdqxvihyek.supabase.co';
 const chat=-1003721235759,topic=806;
-const photos=Object.freeze({
- 'lock-in-or-pass':'7deb87a2f6a1143c0e656267e12864c998b6127d87207a84080dd6b0650d360e',
- 'wheres-scotty-hot-cold':'c2cbd7eb54783d8938af2951889893b0a0deb3ded332cef345e199ab86e5d285',
- 'daily-teaser':'369a9500dcf4684ae0cec2006e5ace8372e7e4af70610cd35d393b7be6cb8bb6'
+const games=Object.freeze({
+ 'lock-in-or-pass':['guess-the-movie-lock-in-or-pass','lock-in-movie'],
+ 'wheres-scotty-hot-cold':['wheres-scotty-hot-cold','wheres-scotty-hot-and-cold','wheres-scotty-hot-or-cold'],
+ 'daily-teaser':['daily-teaser']
 });
-// Only a pre-send storage failure may fall back to text. A network fault while
-// posting to Telegram has an unknown outcome and must go through normal review.
-export function openingPhotoFor(game,{key,projectUrl,fetcher=fetch}){
- if(!['daily-teaser','wheres-scotty-hot-cold'].includes(game))throw Error('Unknown game');
- return async options=>{
-  let cover;
-  try{cover=await loadGameCover(game,{key,projectUrl,fetcher});}catch{return null;}
-  return deliverGamePost({...options,cover,clue:0});
- };
+const slots=Object.freeze({main:'thumbnail',alternative:'thumbnail-alternative',christmas:'thumbnail-christmas'});
+const formats=Object.freeze({'image/png':'png','image/jpeg':'jpg','image/webp':'webp'});
+const fileName=/^([1-9]\d{12})-(?:([a-f0-9]{64})-)?[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}\.(png|jpe?g|webp)$/i;
+const maxBytes=10000000;
+function imageType(bytes){
+ const u=new Uint8Array(bytes);
+ if(u.length<12)return '';
+ if([137,80,78,71,13,10,26,10].every((b,i)=>u[i]===b))return 'image/png';
+ if(u[0]===255&&u[1]===216&&u[2]===255)return 'image/jpeg';
+ if([82,73,70,70,87,69,66,80].every((b,i)=>u[i<4?i:i+4]===b))return 'image/webp';
+ return '';
 }
-export async function loadGameCover(game,{key,projectUrl,fetcher=fetch}){
- if(!Object.hasOwn(photos,game)||projectUrl!==origin||typeof key!=='string'||key.length<16)throw Error('Invalid media source');
- const r=await fetcher(origin+'/storage/v1/object/game-media/bot-openers/'+game+'/20261220.png',{
-  headers:{apikey:key,Authorization:'Bearer '+key},redirect:'error',signal:AbortSignal.timeout(8000)});
- if(!r.ok||Number(r.headers.get('content-length'))>4000000)throw Error('Missing cover');
+export async function loadGameCover(game,{key,projectUrl,fetcher=fetch,version='main'}){
+ if(!Object.hasOwn(games,game)||!Object.hasOwn(slots,version)||projectUrl!==origin||
+    typeof key!=='string'||key.length<16)throw Error('Invalid media source');
+ const signal=AbortSignal.timeout(8000);
+ const auth={apikey:key,Authorization:'Bearer '+key};
+ const folder=slots[version];
+ // Match Creative Hub's newest upload, including earlier titles of the same
+ // game. Archived names start with 0000000000000 and are never candidates.
+ const candidates=await Promise.all(games[game].map(async id=>{
+  const prefix=id+'/'+folder;
+  const r=await fetcher(origin+'/storage/v1/object/list/game-media',{
+   method:'POST',headers:{...auth,'Content-Type':'application/json'},redirect:'error',signal,
+   body:JSON.stringify({prefix,limit:1,sortBy:{column:'name',order:'desc'}})});
+  if(!r.ok)throw Error('Poster list unavailable');
+  const rows=await r.json();
+  if(!Array.isArray(rows)||rows.length>1)throw Error('Invalid poster list');
+  if(!rows.length||rows[0]?.name?.startsWith('0000000000000-'))return null;
+  const {name,metadata}=rows[0];
+  const match=typeof name==='string'&&fileName.exec(name);
+  if(!match)throw Error('Invalid poster filename');
+  return {prefix,name,hash:match[2]?.toLowerCase(),ext:match[3].toLowerCase().replace('jpeg','jpg'),size:Number(metadata?.size)};
+ }));
+ const main=candidates.filter(Boolean).sort((a,b)=>b.name.localeCompare(a.name))[0];
+ if(!main)return null; // No other slot, weekday theme or old bot image is a default.
+ if(main.size>maxBytes)throw Error('Poster too large');
+ const r=await fetcher(origin+'/storage/v1/object/game-media/'+main.prefix+'/'+encodeURIComponent(main.name),
+  {headers:auth,redirect:'error',signal});
+ if(!r.ok||Number(r.headers.get('content-length'))>maxBytes)throw Error('Missing cover');
  const bytes=await r.arrayBuffer();
- const hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),n=>n.toString(16).padStart(2,'0')).join('');
- if(hash!==photos[game])throw Error('Cover changed');
- return new Blob([bytes],{type:'image/png'});
+ const type=imageType(bytes);
+ if(!type||formats[type]!==main.ext||bytes.byteLength>maxBytes||
+    (Number.isFinite(main.size)&&main.size!==bytes.byteLength))throw Error('Invalid poster');
+ if(main.hash){
+  const actual=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),n=>n.toString(16).padStart(2,'0')).join('');
+  if(main.hash!==actual)throw Error('Poster content changed');
+ }
+ return new Blob([bytes],{type});
+}
+
+// Only a problem before contacting Telegram can fall back to a text opener.
+export function openingPhotoFor(game,options){
+ if(!['daily-teaser','wheres-scotty-hot-cold'].includes(game))throw Error('Unknown game');
+ return async post=>{
+  const cover=await loadGameCover(game,options).catch(()=>null);
+  return cover?deliverGamePost({...post,cover,clue:0}):null;
+ };
 }
 export async function deliverGamePost({token,text,cover=null,clue=0,canDispatch,telegramFetch=fetch}){
  if(typeof token!=='string'||token.length<25||typeof text!=='string'||!text.trim()||
    text.length>(cover?1024:4096)||!Number.isInteger(clue)||clue<0||clue>6||
-   (cover&&(!(cover instanceof Blob)||cover.type!=='image/png'||cover.size>4000000)))throw Error('Invalid post');
+   (cover&&(!(cover instanceof Blob)||!Object.hasOwn(formats,cover.type)||!cover.size||cover.size>maxBytes)))throw Error('Invalid post');
  const fields={chat_id:chat,message_thread_id:topic,disable_notification:true};
  if(clue)fields.reply_markup={inline_keyboard:[[{text:'🔒 Lock or pass privately',url:'https://t.me/PineappleLoungeBot?start=pine_lock_'+clue}]]};
  const options={method:'POST',redirect:'error'};
  if(cover){
   const data=new FormData();
   for(const [k,v] of Object.entries(fields))data.set(k,typeof v==='object'?JSON.stringify(v):String(v));
-  data.set('photo',cover,'pineapple-games.png');
+  data.set('photo',cover,'pineapple-games.'+formats[cover.type]);
   data.set('caption',text);options.body=data;
  }else{
   options.headers={'Content-Type':'application/json'};

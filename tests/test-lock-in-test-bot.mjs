@@ -32,7 +32,7 @@ function fixture(fault=''){
    assert.deepEqual(params,{});
    if(held||queued||published>=7||now<opensAt+published*stepMs)return ok(false);
    const seq=published+1;
-   queued=seq===7?{seq,clue:0,kind:'reveal',body:final}:{seq,clue:seq,kind:'clue',body:'Fixture '+seq};
+   queued=seq===7?{seq,clue:0,kind:'reveal',body:final}:{seq,clue:seq,kind:'clue',body:fault==='long'?'x'.repeat(900):'Fixture '+seq};
    return ok(true);
   }
   if(op==='claimNext'){
@@ -59,6 +59,7 @@ function fixture(fault=''){
   assert.equal(options.projectUrl,projectUrl);
   assert.equal(options.key,mediaKey);
   art++;
+  if(fault==='unassigned')return null;
   if(fault==='missing')throw Error('private storage failure');
   return new Blob(['fixture image'],{type:'image/png'});
  }
@@ -155,11 +156,22 @@ assert.deepEqual(f.outcomes,Array(7).fill('sent'));
 f.at(until);assert.equal((await f.wake()).status,404);
 console.log('PASS Lock In preflight, photo, six private links, private locking and passing, text reveal, duplicates and expiry');
 
-for(const fault of ['lost','no-photo','wrong-topic','inactive','late','missing']){
+for(const fault of ['missing','unassigned','long']){
+ const b=fixture(fault);
+ if(fault!=='long')assert.deepEqual(await (await b.wake()).json(),{ok:true,status:'ready',withPhoto:false});
+ b.at(opensAt);
+ assert.deepEqual(await (await b.wake()).json(),{ok:true,status:'sent',clue:1,messageId:1,withPhoto:false});
+ assert.deepEqual(b.outcomes,['sent']);
+ assert.equal(b.publicPosts.length,1);
+ assert.equal(b.publicPosts[0].photo,false);
+ assert.match(b.publicPosts[0].markup.inline_keyboard[0][0].url,/pine_lock_1$/);
+ if(fault==='long')assert.equal(b.covers,0);
+}
+for(const fault of ['lost','no-photo','wrong-topic','inactive','late']){
  const b=fixture(fault);b.at(opensAt);
  assert.deepEqual(await (await b.wake()).json(),{ok:false,status:'review',clue:1,messageId:null,withPhoto:false});
  assert.equal((await (await b.wake()).json()).status,'idle');
  assert.deepEqual(b.outcomes,['uncertain']);
  assert.equal(b.publicPosts.length,['lost','no-photo','wrong-topic'].includes(fault)?1:0);
 }
-console.log('PASS lost or invalid receipts, inactive and late claims and missing artwork never trigger a duplicate send');
+console.log('PASS missing art or long caption uses text, uncertain Telegram uploads never trigger a duplicate send');
