@@ -116,7 +116,8 @@ for(let i=1;i<=6;i++){
  assert.equal(post.photo,i===1);
  assert.ok(post.text.includes('Clue '+i+' of 6'));
  assert.ok(post.text.includes('Fixture '+i));
- assert.ok(post.text.includes('/lock '+i)&&post.text.includes('/pass '+i));
+ assert.ok(post.text.includes('/lock followed by the title')&&post.text.includes('/pass to skip'));
+ assert.match(post.text,/No clue number needed/);
  assert.ok(post.text.includes('13:06 UK time'));
  assert.equal(post.markup.inline_keyboard[0][0].url,'https://t.me/PineappleLoungeBot?start=pine_lock_'+i);
  assert.equal((await (await f.wake()).json()).status,'idle');
@@ -130,21 +131,21 @@ for(let i=1;i<=6;i++){
   assert.equal(f.privatePosts.length,0);
   await f.input(5,'/start pine_lock_1');
   assert.equal(f.submissions.length,0);
-  await f.input(6,'/pass 1');
+  await f.input(6,'/pass');
   assert.match(f.privatePosts.at(-1).text,/passed clue 1/);
   assert.deepEqual(f.submissions[0],{eventId:'telegram:6',playerId:player,clue:1,sentAt:opensAt,guess:null});
  }
  if(i===2){
-  await f.input(7,'/lock 2 PRIVATE  Guess');
-  assert.deepEqual(f.submissions[1],{eventId:'telegram:7',playerId:player,clue:2,sentAt:opensAt+stepMs,guess:'private guess'});
+  await f.input(7,'/lock home alone');
+  assert.deepEqual(f.submissions[1],{eventId:'telegram:7',playerId:player,clue:2,sentAt:opensAt+stepMs,guess:'home alone'});
   assert.match(f.privatePosts.at(-1).text,/locked on clue 2/);
  }
 }
 assert.equal(f.covers,2);
 assert.ok(f.privatePosts.every(p=>p.chat_id===player&&p.disable_notification===true));
 assert.ok(f.members.every(p=>p.chat_id===chat));
-assert.doesNotMatch(JSON.stringify(f.privatePosts),/private guess|example film|correct/i);
-assert.doesNotMatch(JSON.stringify(f.publicPosts),/private guess|example film|23456781|synthetic-cover-access/i);
+assert.doesNotMatch(JSON.stringify(f.privatePosts),/home alone|example film|correct/i);
+assert.doesNotMatch(JSON.stringify(f.publicPosts),/home alone|example film|23456781|synthetic-cover-access/i);
 f.at(closesAt);
 assert.equal(await f.input(8,'/lock 6 Secret'),false);
 assert.deepEqual(await (await f.wake()).json(),{ok:true,status:'sent',clue:0,messageId:7,withPhoto:false});

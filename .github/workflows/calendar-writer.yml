@@ -8,7 +8,7 @@ on:
       - 'database/candidates/**'
       - 'tests/*calendar*.mjs'
       - 'tests/test-lock-in-*.mjs'
-      - 'tests/fixtures/lock-in-rehearsal.sql'
+      - 'tests/fixtures/lock-in-*.sql'
       - 'tests/test-game-opening-photo.mjs'
 permissions:
   contents: read
@@ -58,7 +58,8 @@ jobs:
             -f database/candidates/pine-calendar-drafts.sql
           psql -h 127.0.0.1 -U postgres -v ON_ERROR_STOP=1 \
             -f database/candidates/pine-lock-in.sql \
-            -f tests/fixtures/lock-in-rehearsal.sql
+            -f tests/fixtures/lock-in-rehearsal.sql \
+            -f tests/fixtures/lock-in-title-replay.sql
           node tests/rehearse-calendar-writer.mjs
           node tests/rehearse-calendar-timer.mjs
           node tests/rehearse-calendar-week.mjs

@@ -107,10 +107,12 @@ begin
  select count(*) into winners from pine_lock_in_test.entries
  where round_id=p_round and correct and clue=best;
  result:='🍍 LOCK IN OR PASS'||chr(10)||'The answer was '||r.answer||'.'||chr(10)
-   ||case when best is null then 'No correct locks this time.'
+   ||case when not exists(select from pine_lock_in_test.entries where round_id=p_round and not passed)
+           then 'No answers were locked in.'
+          when best is null then 'No correct locks this time.'
           when winners=1 then '🏆 1 winner on clue '||best||'!'
           else '🏆 '||winners||' joint winners on clue '||best||'!' end
-   ||chr(10)||'Correct answers · '||correct_count;
+   ||case when correct_count>0 then chr(10)||'Correct answers · '||correct_count else '' end;
  insert into pine_lock_in_test.outbox(round_id,kind,clue,body)
   values(p_round,'reveal',0,result) on conflict do nothing;
  if not found then return false; end if;

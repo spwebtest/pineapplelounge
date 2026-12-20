@@ -26,7 +26,7 @@ export function createLockInTestBot({config,token,projectUrl,mediaKey,now=Date.n
   const n=row.clue;
   const title='🍍 LOCK IN OR PASS · GUESS THE MOVIE';
   const clue='🎬 Clue '+n+' of 6\n'+row.body;
-  const how='Tap below and message the bot privately. Send /lock '+n+' followed by the film title, or /pass '+n+' to skip.';
+  const how='Tap below and reply to the private prompt with just the film title. You can also send /lock followed by the title, or /pass to skip. No clue number needed.';
   const end=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/London',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(closesAt);
   const rules=n===1?'One answer for the whole game. Fewest clues wins, with ties shared. New clue every '+(stepMs===60000?'minute':stepMs/60000+' minutes')+'.':'';
   return [title,clue,how,rules,(n===6?'Last chance! ':'')+'Answer at '+end+' UK time. Keep guesses out of the group.'].filter(Boolean).join('\n\n');

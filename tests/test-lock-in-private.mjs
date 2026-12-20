@@ -27,9 +27,8 @@ const services = (result = 'locked', membership = member) => ({
 assert.throws(() => createLockInPrivate({ config: { ...config, environment: 'live' } }));
 assert.throws(() => createLockInPrivate({ config: { ...config, closesAt: 400000 } }));
 assert.equal(await createLockInPrivate({ config: { ...config, enabled: false }, now })(update('/pass 1'), services()), false);
-for (const text of ['Hello', '/start', '/start pineapple', '/start pine_lock_0', '/start pine_lock_7',
- '/lock 1', '/lock 1   ', '/lock 1answer', '/lock 7 text', '/lock 11 text', '/lock 1 /pass 1',
- '/pass', '/pass 2 extra', '/lock 1 ' + 'x'.repeat(257), '/lock 1 x\0y', 'pass 1']) {
+for (const text of ['Hello', 'Home alone', '/start', '/start pineapple', '/start pine_lock_0', '/start pine_lock_7',
+ '/locks', '/passing', '/start other', '/menu', 'pass 1']) {
  assert.equal(await route(update(text), services()), false, text);
 }
 const command = '/lock 1 Secret';
@@ -55,7 +54,10 @@ assert.equal(replies.length, 0);
 for (let n = 1; n <= 6; n++) {
  t = config.opensAt + (n - 1) * config.stepMs;
  assert.equal(await route(update('/start pine_lock_' + n), services()), true);
- assert.ok(replies.at(-1).text.includes('/lock ' + n) && replies.at(-1).text.includes('/pass ' + n));
+ assert.match(replies.at(-1).text, new RegExp('Clue ' + n + ' of 6'));
+ assert.match(replies.at(-1).text, /Reply here with just the film title/);
+ assert.ok(replies.at(-1).text.includes('/lock followed') && replies.at(-1).text.includes('/pass to skip'));
+ assert.equal(replies.at(-1).reply_markup.force_reply, true);
 }
 assert.equal(entries.length, 0);
 assert.equal(replies.length, 6);
@@ -82,11 +84,63 @@ await route(update(command), { ...services(), api: async () => { t = config.clos
 assert.equal(entries.length, count);
 t = config.opensAt;
 await route(update(command), { ...services(), submit: async () => { throw Error('private'); } });
+assert.match(replies.at(-1).text, /couldn’t confirm/);
+const afterError = replies.length;
 await route(update(command), services('unexpected'));
-assert.equal(replies.length, 11);
+assert.equal(replies.length, afterError);
+const beforeInvalid = entries.length;
+for (const text of ['/lock', '/lock 1', '/lock 1   ', '/lock 1answer', '/lock 7 text', '/lock 11 text',
+ '/lock 1 /pass 1', '/pass 2 extra', '/lock 1 ' + 'x'.repeat(257), '/lock 1 x\0y']) {
+ const before = replies.length;
+ assert.equal(await route(update(text), services()), true);
+ assert.equal(replies.length, before + 1);
+ assert.match(replies.at(-1).text, /Nothing changed/);
+ assert.equal(replies.at(-1).reply_markup.force_reply, true);
+ assert.equal(entries.length, beforeInvalid);
+}
+
+// Replay a private conversation with a fresh update ID per message.
+const send = (id, text, result, extra) => route({ ...update(text, extra), update_id:id }, services(result));
+t = config.opensAt + config.stepMs + 9000;
+await send(100, '/start pine_lock_2');
+const quote = { chat: { id:91, type:'private' }, from:{ is_bot:true, username:'PineappleLoungeBot' },
+ date: Math.floor(t / 1000), text: replies.at(-1).text };
+await send(101, '/lock home alone', 'locked');
+assert.deepEqual(entries.at(-1), { eventId:'telegram:101', playerId:91, clue:2, sentAt:t, guess:'home alone' });
+assert.match(replies.at(-1).text, /Answer locked on clue 2/);
+const previous = entries.length;
+for (const change of [{from:{is_bot:false,username:'PineappleLoungeBot'}}, {from:{is_bot:true,username:'OtherBot'}},
+ {date:99}, {date:quote.date+1}, {text:'Other game'}, {forward_origin:{}}, {chat:{id:100,type:'private'}}]) {
+ assert.equal(await send(102, 'Home alone', 'locked', {reply_to_message:{...quote,...change}}), false);
+}
+assert.equal(await send(103, '/menu', 'locked', {reply_to_message:quote}), false);
+assert.equal(entries.length, previous);
+for (const [id, title] of [[104,'Home alone'],[105,'2 Fast 2 Furious'],[106,'1917']]) {
+ await send(id, title, 'locked', {reply_to_message:quote});
+ assert.deepEqual(entries.at(-1), {eventId:'telegram:'+id,playerId:91,clue:2,sentAt:t,guess:title.toLowerCase()});
+ assert.match(replies.at(-1).text,/locked on clue 2/);
+}
+await send(107, '/pass', 'passed');
+assert.deepEqual(entries.at(-1),{eventId:'telegram:107', playerId:91,clue:2,sentAt:t,guess:null});
+await send(108, '/lock 2 HOME   ALONE', 'locked');
+assert.equal(entries.at(-1).guess,'home alone');
+t += 3 * config.stepMs;
+await send(109, '/start pine_lock_5');
+await send(110, '/lock home alone', 'already');
+assert.equal(entries.at(-1).clue, 5);
+assert.match(replies.at(-1).text,/already locked/);
+const afterRetry = entries.length;
+for (const [text,extra] of [['Home Alone',{reply_to_message:quote}],['/lock 2 home alone',{}],
+ ['/lock home alone',{date:quote.date}],['/pass 2',{}]]) {
+ await send(111,text,'locked',extra);
+ assert.equal(entries.length, afterRetry);
+ assert.match(replies.at(-1).text,/isn’t open/);
+}
 for (const body of lookups) assert.deepEqual(body, { chat_id: -1003721235759, user_id: 91 });
 for (const reply of replies) {
- assert.deepEqual(reply, { method: 'sendMessage', chat_id: 91, text: reply.text, disable_notification: true });
- assert.doesNotMatch(reply.text, /secret|cinema|correct|wrong|private/i);
+ const { reply_markup, ...rest } = reply;
+ assert.deepEqual(rest, { method: 'sendMessage', chat_id: 91, text: reply.text, disable_notification: true });
+ if (reply_markup) assert.ok(reply_markup.force_reply && reply.text.includes('Reply here'));
+ assert.doesNotMatch(reply.text, /secret|cinema|correct|wrong|private|home alone|furious/i);
 }
-console.log('PASS private commands, six clue links, timestamps, verified members, silent duplicates and spoiler-free receipts');
+console.log('PASS automatic and numbered commands, prompt replies, timestamps, verified members, retry guidance and spoiler-free receipts');
