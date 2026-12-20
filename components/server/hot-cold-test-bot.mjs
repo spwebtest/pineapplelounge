@@ -8,7 +8,7 @@ const endpoint='https://iiykbpyfgqnzuhapvubp.supabase.co/functions/v1/pineapple-
 const deny=()=>new Response(null,{status:404});
 const report=(payload,status=200)=>Response.json(payload,{status,headers:{'cache-control':'no-store'}});
 
-export function createHotColdTestBot({config,projectUrl,token,aliases=[],now=Date.now,fetcher=fetch,telegramFetch=fetch}){
+export function createHotColdTestBot({config,projectUrl,token,aliases=[],now=Date.now,fetcher=fetch,telegramFetch=fetch,openingPhoto}){
  const scope=testScope(config);
  const {ingressNonce,workerNonce,operatorDigest}=config;
  if(projectUrl!=='https://gbmsovbnvokdqxvihyek.supabase.co'||ingressNonce===workerNonce||
@@ -16,7 +16,7 @@ export function createHotColdTestBot({config,projectUrl,token,aliases=[],now=Dat
  const known=new Set(aliases);
  const active=()=>now()>=scope.opensAt&&now()<scope.until;
  const transport=()=>createTrialTransport({token,releaseAt:scope.opensAt,closeAt:scope.deadline,
-  until:scope.until,now,fetcher:telegramFetch});
+  until:scope.until,now,fetcher:telegramFetch,openingPhoto});
  async function relay(body){
   const proof=await deriveTrialRelayProof(token,body.op==='accept'?ingressNonce:workerNonce,'public-topic');
   if(!active())throw Error('Expired');
@@ -57,9 +57,9 @@ export function createHotColdTestBot({config,projectUrl,token,aliases=[],now=Dat
    if(now()>=scope.deadline)await invoke('deadline',{roundId:scope.roundId});
    const run=createHotColdOutbox({...scope,now,
     store:{claimNext:p=>invoke('claimNext',p),readySend:p=>invoke('readySend',p),finishSend:p=>invoke('finishSend',p)},
-    send:async(payload,{canDispatch})=>{
+    send:async(payload,{canDispatch,kind})=>{
      if(!await canDispatch())throw Error('Expired claim');
-     const receipt=await sender.api('sendMessage',payload);
+     const receipt=await sender.api('sendMessage',payload,{canDispatch,kind});
      messageId=receipt.message_id;
      return receipt;
     }});

@@ -30,7 +30,7 @@ export function createPublicTeaserQueue({environment,enabled=false,teaser,scope,
   if(!await canDispatch())return 'held';
   let outcome='uncertain';
   try{
-   const r=await send({chat_id:key.testChatId,message_thread_id:key.topicId,text:row.body,disable_notification:true},{canDispatch});
+   const r=await send({chat_id:key.testChatId,message_thread_id:key.topicId,text:row.body,disable_notification:true},{canDispatch,kind:row.kind});
    if(r?.chat?.id===key.testChatId&&r.message_thread_id===key.topicId&&Number.isSafeInteger(r.message_id)&&r.message_id>0)outcome='sent';
   }catch{}
   return await store.finish({...request,outcome})===true?outcome:'held';

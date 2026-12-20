@@ -23,9 +23,9 @@ export function createDailyQueueClient({environment,enabled=false,teaser,exclude
  const queue=createPublicTeaserQueue({environment,enabled,teaser,scope:key,excludedChatIds,now,
  store:{tickDue:()=>invoke(callWorker,'tickDue',{}),claim:({claim})=>invoke(callWorker,'claim',{claim}),
  ready:({id,claim})=>invoke(callWorker,'ready',{id,claim}),finish:({id,claim,outcome})=>invoke(callWorker,'finish',{id,claim,outcome})},
- send:async(payload,{canDispatch})=>{
+ send:async(payload,{canDispatch,kind})=>{
   if(!active()||payload.chat_id!==key.testChatId||payload.message_thread_id!==key.topicId||!await canDispatch()||!active())throw Error('Daily dispatch denied');
-  return api('sendMessage',payload);
+  return api('sendMessage',payload,{canDispatch,kind});
  }});
  return Object.freeze({async route(update,verification){if(!active())return {handled:false};return intake(update,verification)},
  // A trusted scheduler calls a bounded step, not an unbounded loop.

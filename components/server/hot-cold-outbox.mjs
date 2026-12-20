@@ -12,7 +12,7 @@ export function createHotColdOutbox({environment,testChatId,topicId,roundId,unti
   if(!await canDispatch())return 'held';
   let outcome='uncertain';
   try{
-   const result=await send({chat_id:testChatId,message_thread_id:topicId,text:row.body,disable_notification:true},{canDispatch});
+   const result=await send({chat_id:testChatId,message_thread_id:topicId,text:row.body,disable_notification:true},{canDispatch,kind:row.kind});
    if(result?.chat?.id===testChatId&&result.message_thread_id===topicId&&Number.isSafeInteger(result.message_id)&&result.message_id>0)outcome='sent';
   }catch{}
   if(await store.finishSend({...key,outcome})!==true)return 'held';

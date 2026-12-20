@@ -19,7 +19,7 @@ export function createCalendarTrialClock(options={}){
   return dailyClock({...options,conf:{...settings,...day}},calendar)(req);
  };
 }
-function dailyClock({conf,projectUrl,token,api,fetcher=fetch,telegramFetch=fetch,now=Date.now},calendar){
+function dailyClock({conf,projectUrl,token,api,fetcher=fetch,telegramFetch=fetch,now=Date.now,openingPhoto},calendar){
  if(projectUrl!=='https://gbmsovbnvokdqxvihyek.supabase.co'||conf?.environment!=='isolated-test'||
   typeof conf.enabled!=='boolean'||conf.scope?.testChatId!==-1003721235759||conf.scope?.topicId!==806||
   !/^daily-\d{4}-\d{2}-\d{2}$/.test(conf.scope.roundId)||!Number.isSafeInteger(conf.releaseAt)||
@@ -36,7 +36,7 @@ function dailyClock({conf,projectUrl,token,api,fetcher=fetch,telegramFetch=fetch
   try{
    if((await req.clone().text()).trim()!=='{}')return reply({ok:false},400);
    const {worker}=await deriveDailyRelayProofs(token,config.nonce);
-   if(!api)transport=createTrialTransport({token,releaseAt:config.releaseAt,closeAt:config.closeAt,until:config.until,fetcher:telegramFetch,now});
+   if(!api)transport=createTrialTransport({token,releaseAt:config.releaseAt,closeAt:config.closeAt,until:config.until,fetcher:telegramFetch,now,openingPhoto});
    const client=await createDailyQueueLiveAdapter({...config,projectUrl,token,api:api??transport.api,now,fetcher});
    const remote=async(op,params={})=>{
     if(now()>=config.until)throw Error('Expired');
