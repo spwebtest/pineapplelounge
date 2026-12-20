@@ -6,7 +6,7 @@ import {createPublicTeaserQueue} from './public-teaser-queue.mjs';
 const testChatId=-1003721235759,topicId=806;
 export function createStagingCalendarRunner({environment,enabled=false,schedule,discovery,
  excludedChatIds,allowedIds=[],allMembers=false,verifyMember,store,send,until,now=Date.now}={}){
- if(environment!=='isolated-test'||typeof enabled!=='boolean'||!Array.isArray(schedule)||!schedule.length||schedule.length>31||
+ if(environment!=='isolated-test'||typeof enabled!=='boolean'||!Array.isArray(schedule)||!schedule.length||schedule.length>35||
  !Number.isSafeInteger(until)||typeof now!=='function'||typeof discovery?.current!=='function'||
  typeof discovery.nextWake!=='function'||typeof send!=='function'||typeof store?.accept!=='function'||
  typeof store.tickDue!=='function')throw Error('Invalid calendar runner');
@@ -67,4 +67,37 @@ export function createStagingCalendarRunner({environment,enabled=false,schedule,
   finally{busy=false;}
  }
  return Object.freeze({routeVerified,wake});
+}
+
+
+// Reload at each verified ingress or scheduled wake, including a cold start.
+// The restricted queue rechecks revision, destination, time and approval under lock.
+export function createReloadingCalendarRunner(options={}){
+ const {discovery,enabled=false,environment,until,now=Date.now}=options;
+ if(environment!=='isolated-test'||typeof enabled!=='boolean'||typeof discovery?.schedule!=='function'||
+    typeof now!=='function'||!Number.isSafeInteger(until))throw Error('Invalid reload configuration');
+ const config=Object.freeze({...options});
+ const active=()=>{const t=now();return enabled&&Number.isSafeInteger(t)&&t>=0&&t<until;};
+ let busy=false;
+ async function reload(){
+  const schedule=await discovery.schedule();
+  if(!Array.isArray(schedule))throw Error('Invalid schedule');
+  return active()&&schedule.length?createStagingCalendarRunner({...config,schedule}):null;
+ }
+ return Object.freeze({
+  async routeVerified(update,verification){
+   const m=update?.message,skip={handled:false};
+   if(!active()||verification?.verifiedWebhook!==true||m?.chat?.id!==testChatId||
+      m.message_thread_id!==topicId||typeof m.text!=='string'||m.from?.is_bot!==false)return skip;
+   try{const runner=await reload();return runner?await runner.routeVerified(update,verification):skip;}
+   catch{return skip;}
+  },
+  async wake(){
+   if(!active()||busy)return {status:'inactive'};
+   busy=true;
+   try{const runner=await reload();return runner?await runner.wake():{status:'idle'};}
+   catch{return {status:'review'};}
+   finally{busy=false;}
+  }
+ });
 }

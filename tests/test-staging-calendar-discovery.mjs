@@ -6,7 +6,7 @@ const config={environment:'isolated-test',projectRef:'iiykbpyfgqnzuhapvubp',pass
  assert.equal(opts.ssl.rejectUnauthorized,true);assert.equal(opts.username,'pine_teaser_test_login');
  return {begin:fn=>fn({unsafe:async(sql,args)=>{
  if(sql.startsWith('select current_user'))return [{effective:opts.username,session:opts.username,database:'postgres',member:true,restricted}];
- calls++;assert.deepEqual(args,[-1003721235759,806]);assert.match(sql,/^select pine_daily_queue_test\.(current_calendar_round|next_calendar_wake)\(/);return [{value}];
+ calls++;assert.deepEqual(args,[-1003721235759,806]);assert.match(sql,/^select pine_daily_queue_test\.(current_calendar_round|next_calendar_wake|calendar_windows)\(/);return [{value}];
  }}),end:async()=>{ended=true}};
 }};
 const x=createStagingCalendarDiscovery(config);
@@ -14,6 +14,12 @@ assert.deepEqual(await x.current(),key);
 value={...key,dueAt:1790000000000};assert.deepEqual(await x.nextWake(),value);
 value=null;assert.equal(await x.current(),null);
 for(const bad of [{...key,topicId:807},{...key,testChatId:-1},{...key,answer:'private'},{...key,revision:0}]){value=bad;await assert.rejects(x.current(),/unavailable/);}
+const row={roundId:key.roundId,revision:1,enabled:true,releaseAt:Date.parse('2027-03-27T07:00Z'),closeAt:Date.parse('2027-03-27T18:00Z')};
+value=[row];const schedule=await x.schedule();assert.deepEqual(schedule,[row]);assert.ok(Object.isFrozen(schedule[0]));
+value=[];assert.deepEqual(await x.schedule(),[]);
+for(const bad of [null,[row,row],[{...row,answer:'hidden'}],[{...row,enabled:false}],[{...row,roundId:'daily-2027-03-28'}],[{...row,closeAt:row.releaseAt}]]){
+ value=bad;await assert.rejects(x.schedule(),/unavailable/);
+}
 restricted=false;const before=calls;await assert.rejects(x.current());assert.equal(calls,before);
 assert.throws(()=>createStagingCalendarDiscovery({...config,excludedChatIds:[key.testChatId]}));
 await x.close();assert.equal(ended,true);await assert.rejects(x.nextWake(),/closed/);

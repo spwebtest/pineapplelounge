@@ -38,5 +38,6 @@ jobs:
             -c 'create role anon; create role authenticated; create role service_role; create role pine_teaser_worker;' \
             -f database/candidates/pine-public-daily-queue.sql \
             -f database/candidates/pine-daily-calendar.sql \
-            -f database/candidates/pine-calendar-writer.sql
+            -f database/candidates/pine-calendar-writer.sql \
+            -f database/candidates/pine-calendar-reload.sql
           node tests/rehearse-calendar-writer.mjs
