@@ -5,6 +5,10 @@ on:
     paths:
       - 'components/server/daily-queue*.mjs'
       - 'components/server/daily-teaser-calendar.mjs'
+      - 'components/server/daily-calendar-host.mjs'
+      - 'components/server/host-authorizer.mjs'
+      - 'tests/test-daily-calendar-host.mjs'
+      - 'tests/test-host-authorizer.mjs'
       - 'tests/test-daily-teaser-calendar.mjs'
       - 'components/server/public-topic-game.mjs'
       - 'components/server/public-daily-topic-intake.mjs'
@@ -33,3 +37,6 @@ jobs:
       - run: node tests/test-staging-daily-queue-edge.mjs
       - run: node tests/test-daily-queue-clock-plan.mjs
       - run: node tests/test-daily-teaser-calendar.mjs
+
+      - run: node tests/test-host-authorizer.mjs
+      - run: node tests/test-daily-calendar-host.mjs
