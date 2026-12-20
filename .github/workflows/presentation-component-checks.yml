@@ -56,6 +56,9 @@ on:
       - 'components/server/staging-db-driver/**'
       - 'database/candidates/pine-hot-cold.sql'
       - 'tests/fixtures/hot-cold-durable-rehearsal.sql'
+      - 'database/candidates/pine-hot-cold-timeout.sql'
+      - 'tests/fixtures/hot-cold-timeout-rehearsal.sql'
+      - 'tests/test-*hot-cold*.mjs'
       - 'database/candidates/pine-teaser-private.sql'
       - 'database/candidates/pine-teaser-login-preflight.sql'
       - 'tests/test-teaser-login-preflight.mjs'
@@ -202,6 +205,12 @@ jobs:
           node tests/test-private-teaser-db-adapter.mjs
           psql -v ON_ERROR_STOP=1 -f database/candidates/pine-hot-cold.sql
           psql -v ON_ERROR_STOP=1 -f tests/fixtures/hot-cold-durable-rehearsal.sql
+          psql -v ON_ERROR_STOP=1 -f database/candidates/pine-hot-cold-timeout.sql
+          psql -v ON_ERROR_STOP=1 -f tests/fixtures/hot-cold-timeout-rehearsal.sql
+          node tests/test-hot-cold-game.mjs
+          node tests/test-staging-hot-cold-postgres.mjs
+          node tests/test-durable-hot-cold-topic.mjs
+          node tests/test-hot-cold-test-bot.mjs
 
       - name: Set up isolated manager draft schema
         env:

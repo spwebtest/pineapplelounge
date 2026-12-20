@@ -6,6 +6,7 @@ const ops=Object.freeze({
  startRound:'select pine_hot_cold_test.start_round($1::text,$2::bigint,$3::bigint) as value',
  accept:'select pine_hot_cold_test.accept_guess($1::text,$2::bigint,$3::bigint,$4::text,$5::bigint,$6::text) as value',
  revealRound:'select pine_hot_cold_test.reveal_round($1::text,$2::bigint,$3::bigint) as value',
+ deadline:'select pine_hot_cold_test.reveal_if_unsolved($1::text,$2::bigint,$3::bigint) as value',
  claimNext:'select pine_hot_cold_test.claim_next($1::text,$2::bigint,$3::bigint,$4::uuid) as value',
  readySend:'select pine_hot_cold_test.ready_send($1::text,$2::bigint,$3::bigint,$4::bigint,$5::uuid) as value',
  finishSend:'select pine_hot_cold_test.finish_send($1::text,$2::bigint,$3::bigint,$4::bigint,$5::uuid,$6::text) as value'
@@ -21,7 +22,7 @@ export function createStagingHotColdPostgres({environment,projectRef,password,ca
   if(op==='accept'){
    if(Object.keys(p).sort().join(',')!=='eventId,guess,playerId,roundId'||!Number.isSafeInteger(p.playerId)||p.playerId<=0||typeof p.eventId!=='string'||!/^telegram:[0-9]{1,16}$/.test(p.eventId)||typeof p.guess!=='string'||!p.guess.trim()||p.guess.length>120)throw Error('Invalid guess');
    const normalized=p.guess.normalize('NFKC').trim().replace(/\s+/gu,' ').toLowerCase();if(normalized.length>120)throw Error('Invalid normalized guess');args.push(p.eventId,p.playerId,normalized);
-  }else if(['startRound','revealRound'].includes(op)){if(Object.keys(p).join(',')!=='roundId')throw Error('Invalid host command');}
+  }else if(['startRound','revealRound','deadline'].includes(op)){if(Object.keys(p).join(',')!=='roundId')throw Error('Invalid host command');}
   else{
    const expected=op==='claimNext'?'claim,roundId':op==='readySend'?'claim,roundId,seq':'claim,outcome,roundId,seq';
    if(Object.keys(p).sort().join(',')!==expected||!uuid(p.claim))throw Error('Invalid claim');

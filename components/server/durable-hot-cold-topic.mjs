@@ -3,7 +3,8 @@ import {createHotColdOutbox} from './hot-cold-outbox.mjs';
 /** Trusted authenticated webhook composition; no registration or network credentials.
  * The relay must enforce the configured staging scope and fixed operation set. */
 export function createDurableHotColdTopic({environment,testChatId,topicId,hostId,roundId,until,now=Date.now,onDiagnostic=()=>{}}={}){
- if(environment!=='isolated-test'||!Number.isSafeInteger(testChatId)||testChatId>=0||!Number.isSafeInteger(topicId)||topicId<=0||!Number.isSafeInteger(hostId)||hostId<=0||typeof roundId!=='string'||!Number.isSafeInteger(until))throw Error('Explicit test topic required');
+ // A null host explicitly disables chat commands for scheduler-owned games.
+ if(environment!=='isolated-test'||!Number.isSafeInteger(testChatId)||testChatId>=0||!Number.isSafeInteger(topicId)||topicId<=0||(hostId!==null&&(!Number.isSafeInteger(hostId)||hostId<=0))||typeof roundId!=='string'||!Number.isSafeInteger(until))throw Error('Explicit test topic required');
  return async(u,{verifiedWebhook=false,api,relay}={})=>{
   const m=u?.message;
   if(verifiedWebhook!==true||now()>=until||typeof api!=='function'||typeof relay!=='function'||m?.chat?.id!==testChatId||m.chat.type!=='supergroup'||m.message_thread_id!==topicId||!Number.isSafeInteger(m.from?.id)||m.from.id<=0||m.from.is_bot!==false||m.sender_chat||m.forward_origin||!Number.isSafeInteger(u.update_id)||u.update_id<0||typeof m.text!=='string')return false;
