@@ -50,6 +50,8 @@ on:
       - 'components/server/staging-health-edge/**'
       - 'tests/test-staging-teaser-real-driver.mjs'
       - 'components/server/staging-db-driver/**'
+      - 'database/candidates/pine-hot-cold.sql'
+      - 'tests/fixtures/hot-cold-durable-rehearsal.sql'
       - 'database/candidates/pine-teaser-private.sql'
       - 'database/candidates/pine-teaser-login-preflight.sql'
       - 'tests/test-teaser-login-preflight.mjs'
@@ -192,6 +194,8 @@ jobs:
           psql -v ON_ERROR_STOP=1 -c "CREATE ROLE anon NOLOGIN; CREATE ROLE authenticated NOLOGIN; CREATE ROLE service_role NOLOGIN;"
           psql -v ON_ERROR_STOP=1 -f database/candidates/pine-teaser-private.sql
           node tests/test-private-teaser-db-adapter.mjs
+          psql -v ON_ERROR_STOP=1 -f database/candidates/pine-hot-cold.sql
+          psql -v ON_ERROR_STOP=1 -f tests/fixtures/hot-cold-durable-rehearsal.sql
 
       - name: Set up isolated manager draft schema
         env:
