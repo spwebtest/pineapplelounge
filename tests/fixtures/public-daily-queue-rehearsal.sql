@@ -33,7 +33,9 @@ begin
  perform pine_daily_queue_test.tick('round-c',-123,806,1);
  a:=pine_daily_queue_test.claim('round-c',-123,806,1,c);
  update pine_daily_queue_test.actions set lease=pine_daily_queue_test.ms()-1 where round_id='round-c';
- if pine_daily_queue_test.claim('round-c',-123,806,1,d) is not null or not (select held from pine_daily_queue_test.rounds where round_id='round-c') then raise exception 'expired lease retried';end if;
+ a:=pine_daily_queue_test.claim('round-c',-123,806,1,d);
+ if a is not null then raise exception 'expired lease retried';end if;
+ if not (select held from pine_daily_queue_test.rounds where round_id='round-c') then raise exception 'expired lease not held';end if;
  if has_schema_privilege('anon','pine_daily_queue_test','USAGE') or has_table_privilege('pine_teaser_worker','pine_daily_queue_test.rounds','SELECT') or has_function_privilege('authenticated','pine_daily_queue_test.tick(text,bigint,bigint,integer)','EXECUTE') or not has_function_privilege('pine_teaser_worker','pine_daily_queue_test.tick(text,bigint,bigint,integer)','EXECUTE') then raise exception 'privilege boundary';end if;
 end $$;
 select 'PASS public daily queue: ordered delivery, scoped guesses, distinct results, uncertainty and privileges' as result;
