@@ -9,6 +9,8 @@ const components=[
  make('background','Background music','Presentation','tested','Looping soundtrack and volume.',testedGames),
  make('celebration','Winner celebration','Presentation','tested','Winner video and victory music.',testedGames),
  make('secret-guess','Secret Guess','Participation','prototype','Private guess, lock-in and suspense.'),
+ make('public-guess','Public topic guessing','Participation','prototype','Test-topic ordinary answers, suspense and host reveal.'),
+ make('picture-guess','Picture guessing','Participation','prototype','Approved photo and question caption; live photo delivery not yet verified.'),
  make('private-intake','Private bot intake','Participation','prototype','Test-only private submission handling.'),
  make('poll','Poll voting','Participation','planned','Reusable poll format integration.'),
  make('countdown','Countdown','Game flow','prototype','Timed entry windows; no automatic reveal.'),
