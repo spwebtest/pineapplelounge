@@ -81,6 +81,12 @@ dialog h2{margin:6px 0}
  .badge{padding:5px 8px}
 }
 #bank{background:linear-gradient(115deg,#30203f,var(--panel))}
+body.manual main{max-width:745px}
+body.manual .layout{grid-template-columns:minmax(0,1fr)}
+body.manual #gameTitleRow+label{margin-top:0}
+body.manual header{margin:16px 0}
+#manualHint{margin-top:10px}
+#manualAfterEdit{margin-bottom:10px}
 .bank-grid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:12px}
 .bank-grid label{display:grid;grid-template-rows:1fr auto;min-width:0;align-items:end}
 .bank-grid select{max-width:100%;text-overflow:ellipsis}

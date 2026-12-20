@@ -7,13 +7,17 @@
   <meta name="referrer" content="no-referrer">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src https://gbmsovbnvokdqxvihyek.supabase.co https://iiykbpyfgqnzuhapvubp.supabase.co; object-src 'none'; base-uri 'none'; form-action 'none'">
   <title>Lock In or Pass · Pineapple Bot Hub</title>
-  <link rel="stylesheet" href="bot-lock-in.css?v=bank1">
+  <link rel="stylesheet" href="bot-lock-in.css?v=manual1">
 </head>
 <body>
 <main>
-  <nav>
+  <nav id="botNav">
     <a href="bot-posting-settings.html">‹ Bot Hub</a>
     <span class="badge">Pineapple Games Test only</span>
+  </nav>
+  <nav id="manualNav" hidden>
+    <a href="game-format-builder.html">‹ Lock-In Builder</a>
+    <span class="badge">Manual · No bot posts</span>
   </nav>
   <header class="row">
     <div>
@@ -37,12 +41,13 @@
     <form id="editor" hidden autocomplete="off">
       <fieldset id="fields">
         <section class="panel" aria-labelledby="setupHeading">
-          <div class="row">
+          <div class="row" id="gameTitleRow">
             <h2 id="setupHeading">New game</h2>
             <a href="game-media-lab.html?artwork=bot" class="small" target="_blank" rel="noopener">Manage bot posters ↗</a>
           </div>
           <label for="game">Game</label>
           <select id="game" required></select>
+          <div id="botTiming">
           <p class="sub">The bot uses the game’s original poster when available. Otherwise it opens with text.</p>
           <div class="timing">
             <label>Date <input id="date" type="date" required></label>
@@ -61,6 +66,7 @@
           </div>
           <div id="timing" aria-live="polite"></div>
           <p class="sub">All times are UK time. Schedule 2 minutes to 90 days ahead. Allow 5 minutes after the reveal before the next game.</p>
+          </div>
         </section>
         <section class="panel" id="bank" aria-labelledby="bankHeading" hidden>
           <div class="row">
@@ -76,9 +82,11 @@
             <label class="check"><input type="checkbox" id="indirect" checked>Harder to Google</label>
             <p class="sub" id="styleNote"></p>
             <div class="row bank-actions">
-              <button type="button" id="loadRound" class="primary">Load six clues</button>
+              <button type="button" id="manualHost" class="primary">Host manually →</button>
+              <button type="button" id="loadRound">Load six clues</button>
               <button type="button" id="useDefaults" hidden>Use saved defaults</button>
             </div>
+            <p class="sub" id="manualHint">Host manually opens the builder with all six clues locked. Use Load six clues to edit first or schedule with the bot.</p>
             <p id="pickStatus" role="status"></p>
             <details id="settings">
               <summary id="bankDefaults">Difficulty defaults</summary>
@@ -93,28 +101,31 @@
           </div>
           <p id="bankError" role="status"></p>
         </section>
-        <section class="panel" aria-labelledby="clueHeading">
+        <section class="panel" id="cluePanel" aria-labelledby="clueHeading">
           <h2 id="clueHeading">Clues</h2>
           <p>Start with the hardest clue. Give a little more away each time.</p>
           <div id="clues"></div>
         </section>
-        <section class="panel" aria-labelledby="answerHeading">
+        <section class="panel" id="answerPanel" aria-labelledby="answerHeading">
           <h2 id="answerHeading">Private answer</h2>
-          <p>The bot will reveal the answer at the end. Capital letters and extra spaces don’t matter.</p>
+          <p id="botAnswerHelp">The bot will reveal the answer at the end. Capital letters and extra spaces don’t matter.</p>
           <label id="answerLabel" for="answer">Answer</label>
           <input id="answer" maxlength="120" required autocomplete="off" autocorrect="off" spellcheck="false">
+          <div id="botAliases">
           <label for="aliases">Other accepted answers <span class="sub">Optional</span></label>
           <textarea id="aliases" rows="2" maxlength="1464" placeholder="One spelling or variation per line" autocomplete="off" autocorrect="off" spellcheck="false"></textarea>
           <p class="sub">Up to 12 variations, each 120 characters or fewer.</p>
+          </div>
           <label id="permission" class="check" hidden>
             <input id="consent" type="checkbox">
             <span>I have this member’s permission to share these clues and reveal their chosen PinePal name.</span>
           </label>
         </section>
-        <div class="row actions">
+        <div class="row actions" id="botActions">
           <a href="#queue">View schedule</a>
-          <button id="review" class="primary" type="button">Review game →</button>
+          <button id="review" class="primary" type="button">Review for bot →</button>
         </div>
+        <button class="primary" id="manualAfterEdit" type="button" hidden>Host this round manually →</button>
       </fieldset>
     </form>
     <aside id="queue" class="panel" hidden>
@@ -144,6 +155,6 @@
     </div>
   </dialog>
 </main>
-<script type="module" src="bot-lock-in.js?v=bank1"></script>
+<script type="module" src="bot-lock-in.js?v=manual1"></script>
 </body>
 </html>

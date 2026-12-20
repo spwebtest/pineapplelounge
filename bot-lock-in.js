@@ -1,6 +1,6 @@
 import {lockGames} from './bot-lock-in-games.mjs';
 import {lockRequest} from './bot-lock-session.js';
-import {createBank} from './bot-lock-bank.js?v=bank1';
+import {createBank,hasBank} from './bot-lock-bank.js?v=manual1';
 
 const $ = id => document.getElementById(id);
 const make = (tag, text) => {
@@ -21,7 +21,25 @@ const statusNames = {
 };
 let queue = [], connected = false, busy = false, review = null, uncertain = false, generation = 0;
 
-for (const [id, game] of Object.entries(lockGames)) $('game').add(new Option(game.title, id));
+const query = new URLSearchParams(location.search);
+const manualOnly = query.get('host') === 'manual';
+for (const [id, game] of Object.entries(lockGames)) {
+  if (!manualOnly || hasBank(id)) $('game').add(new Option(game.title, id));
+}
+if (manualOnly) {
+  document.body.classList.add('manual');
+  document.title = 'Lock In game bank · Manual host';
+  $('manualNav').hidden = false;
+  for (const id of ['botNav','botActions','botTiming','gameTitleRow','botAliases','botAnswerHelp','cluePanel','answerPanel'])
+    $(id).hidden = true;
+  document.querySelector('header .eyebrow').textContent = 'Pineapple Games / Lock In';
+  document.querySelector('header h1').textContent = 'Choose a round';
+  document.querySelector('header p').textContent = 'Pick a round or let us choose an unused one. Your first reveal marks it as played.';
+  $('gate').querySelector('p').textContent = 'Sign in through Admin Hub, then return to the game bank.';
+  $('bankIntro').textContent = 'Only you can see the answers here.';
+  $('manualHint').textContent = 'Host manually opens the builder with all six clues locked. To edit them first, tap Load six clues.';
+  if (hasBank(query.get('game'))) $('game').value = query.get('game');
+}
 const fields = Array.from({length:6}, (_, i) => {
   const number = i + 1;
   const row = make('label', '');
@@ -181,7 +199,7 @@ function issue(data) {
 }
 
 function showReview() {
-  if (!connected || busy || uncertain || $('preview').open) return;
+  if (manualOnly || !connected || busy || uncertain || $('preview').open) return;
   const data = payload();
   const error = issue(data);
   if (error) return report(error, true);
@@ -252,7 +270,7 @@ async function runBank(data, done) {
   done(result,error?.message);
 }
 
-const bank = createBank({$,fields,games:lockGames,run:runBank});
+const bank = createBank({$,fields,games:lockGames,run:runBank,manualOnly});
 
 function validList(result) {
   return result?.ok === true && Array.isArray(result.rounds) && result.rounds.every(r =>
@@ -262,6 +280,7 @@ function validList(result) {
 }
 
 async function send(data) {
+  if (manualOnly) return;
   const read = data.op === 'list';
   if (busy || (!read && (!connected || uncertain))) return;
   const current = generation;
@@ -316,7 +335,28 @@ async function send(data) {
   }
 }
 
-function connect() { return send({op:'list'}); }
+async function connect() {
+  if (!manualOnly) return send({op:'list'});
+  if (busy) return;
+  const current = generation;
+  busy = true;
+  controls();
+  report('Loading the game bank…');
+  try {
+    const result = await lockRequest({op:'bank'});
+    if (current !== generation) return;
+    if (!result?.ok || !Array.isArray(result.items)) throw Error();
+    bank.refresh(result);
+    connected = true;
+    $('gate').hidden = true;
+    $('editor').hidden = false;
+    report('');
+  } catch (e) {
+    if (current === generation && !endedSession(e)) report('Couldn’t load the game bank. Tap Check login to retry.',true);
+  } finally {
+    if (current === generation) { busy = false; controls(); }
+  }
+}
 $('connect').onclick = $('refresh').onclick = connect;
 $('editor').onsubmit = e => e.preventDefault();
 $('game').onchange = () => { if (bank.changeGame()) gameFields(); };

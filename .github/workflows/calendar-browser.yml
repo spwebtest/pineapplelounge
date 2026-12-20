@@ -10,6 +10,8 @@ on:
       - 'tests/test-bot-posters.py'
       - 'bot-lock-*'
       - 'tests/test-bot-lock-in.py'
+      - 'tests/test-bot-lock-manual.py'
+      - 'game-format-builder.html'
       - 'game-artwork-library.html'
       - 'game-media-lab.html'
       - 'game-media-storage.js'
@@ -29,3 +31,4 @@ jobs:
       - run: python tests/test-bot-teaser-week.py
       - run: python tests/test-bot-posters.py
       - run: python tests/test-bot-lock-in.py
+      - run: python tests/test-bot-lock-manual.py
