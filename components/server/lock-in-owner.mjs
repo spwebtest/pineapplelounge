@@ -19,6 +19,18 @@ const clean=(v,max)=>{
  if(!text||text.length>max)throw Error();
  return text;
 };
+const validTicket=v=>typeof v==='string'&&/^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/i.test(v);
+function bankRef({id,game}){
+ if(typeof id!=='string'||!/^[a-z][a-z0-9-]{1,39}$/.test(id)||!bankGames.has(game))throw Error();
+ return {id,game};
+}
+function manualRound(b){
+ const {id,game}=bankRef(b);
+ if(!levels.has(b.difficulty)||b.difficulty==='random'||!Array.isArray(b.clues)||b.clues.length!==6)throw Error();
+ const clues=Array.from(b.clues,c=>clean(c,300)),answer=clean(b.answer,120);
+ if(new Set(clues.map(c=>c.toLowerCase())).size!==6||answer.startsWith('/'))throw Error();
+ return {id,game,difficulty:b.difficulty,clues,answer};
+}
 function instant(date,time){
  if(typeof date!=='string'||typeof time!=='string'||!/^\d{4}-\d\d-\d\d$/.test(date)||!/^\d\d:\d\d$/.test(time))throw Error();
  const utc=Date.parse(date+'T'+time+':00Z');
@@ -33,6 +45,9 @@ export function parseLockRequest(b,now){
  const keys=Object.keys(b).sort().join(',');
  if(keys==='op'&&b.op==='list')return {op:'list'};
  if(keys==='op'&&b.op==='bank')return {op:'bank'};
+ if(keys==='answer,clues,difficulty,game,id,op'&&b.op==='manualPrepare')return {op:b.op,...manualRound(b)};
+ if(keys==='op,ticket'&&b.op==='manualTake'&&validTicket(b.ticket))return {op:b.op,ticket:b.ticket};
+ if(keys==='game,id,op'&&b.op==='manualPlayed')return {op:b.op,...bankRef(b)};
  if(keys==='id,op'&&b.op==='pick'&&typeof b.id==='string'&&/^[a-z][a-z0-9-]{1,39}$/.test(b.id))return {op:'pick',id:b.id};
  if(keys==='op,preferences'&&b.op==='preferences')return {op:'preferences',preferences:preferences(b.preferences)};
  if(keys==='op,roundId'&&b.op==='cancel'&&typeof b.roundId==='string'&&/^lock-[\da-f-]{36}$/.test(b.roundId))return b;
@@ -69,6 +84,9 @@ export function createLockOwner({ownerId,publishableKey,execute,fetchImpl,now=Da
   }catch{return reply(400);}
   try{
    const rows=await execute(payload);
+   if(payload.op==='manualPrepare')return validTicket(rows)?reply(200,{ok:true,ticket:rows}):reply(400);
+   if(payload.op==='manualTake')return rows?reply(200,{ok:true,round:manualRound(rows)}):reply(400);
+   if(payload.op==='manualPlayed')return rows===true?reply(200,{ok:true,used:true}):reply(400);
    if(payload.op==='bank'){
     const items=rows.items.map(({id,game,answer,used})=>({id,game,answer,used}));
     return reply(200,{ok:true,preferences:preferences(rows.preferences),items});

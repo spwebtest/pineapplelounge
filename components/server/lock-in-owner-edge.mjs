@@ -28,6 +28,21 @@ export function lockOwnerStore({getEnv,postgresFactory}){
       and proname not in ('owner_schedule','owner_list','owner_cancel') and has_function_privilege(f.oid,'EXECUTE'))
     as ok from pg_roles r where rolname=current_user`);
    if(!role?.ok)throw Error('Wrong role');
+   // A manual game never enters the bot queue. Only manualPlayed updates shared usage.
+   if(p.op==='manualPrepare'){
+    const [row]=await tx.unsafe(`select pine_lock_bank_test.manual_prepare($1::text,$2::text,$3::text,
+     array(select jsonb_array_elements_text($4::text::jsonb)),$5::text) as value`,
+     [p.id,p.game,p.difficulty,JSON.stringify(p.clues),p.answer],{prepare:false});
+    return row.value;
+   }
+   if(p.op==='manualTake'){
+    const [row]=await tx.unsafe('select pine_lock_bank_test.manual_take($1::uuid) as value',[p.ticket],{prepare:false});
+    return row.value;
+   }
+   if(p.op==='manualPlayed'){
+    const [row]=await tx.unsafe('select pine_lock_bank_test.manual_played($1::text,$2::text) as value',[p.id,p.game],{prepare:false});
+    return row.value;
+   }
    if(p.op==='bank'){
     const [row]=await tx.unsafe('select pine_lock_bank_test.catalogue() as value');
     return row.value;
