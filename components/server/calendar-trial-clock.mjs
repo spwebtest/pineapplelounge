@@ -3,24 +3,29 @@
 import {deriveDailyRelayProofs,createDailyQueueLiveAdapter} from './daily-queue-live-adapter.mjs';
 import {verifyTrialRelayProof} from './private-teaser-trial-proof.mjs';
 import {createCalendarWakeCoordinator} from './calendar-wake-coordinator.mjs';
+import {createTrialTransport} from './calendar-trial-transport.mjs';
 const relay='https://iiykbpyfgqnzuhapvubp.supabase.co/functions/v1/pineapple-daily-queue-relay-test';
 const denied=()=>new Response(null,{status:404});
 const reply=(value,status=200)=>Response.json(value,{status,headers:{'cache-control':'no-store'}});
-export function createCalendarTrialClock({conf,projectUrl,token,api,fetcher=fetch,now=Date.now}={}){
+export function createCalendarTrialClock({conf,projectUrl,token,api,fetcher=fetch,telegramFetch=fetch,now=Date.now}={}){
  if(projectUrl!=='https://gbmsovbnvokdqxvihyek.supabase.co'||conf?.environment!=='isolated-test'||
   typeof conf.enabled!=='boolean'||conf.scope?.testChatId!==-1003721235759||conf.scope?.topicId!==806||
   !/^daily-\d{4}-\d{2}-\d{2}$/.test(conf.scope.roundId)||!Number.isSafeInteger(conf.releaseAt)||
   !Number.isSafeInteger(conf.closeAt)||!Number.isSafeInteger(conf.until)||conf.releaseAt>=conf.closeAt||
   conf.until<=conf.closeAt||conf.until-conf.closeAt>3600000||conf.until-conf.releaseAt>86400000||
-  typeof api!=='function'||typeof now!=='function'||typeof fetcher!=='function')throw Error('Isolated clock configuration required');
+  (api!==undefined&&typeof api!=='function')||typeof telegramFetch!=='function'||typeof now!=='function'||typeof fetcher!=='function')throw Error('Isolated clock configuration required');
  const config=Object.freeze({...conf,scope:Object.freeze({...conf.scope}),excludedChatIds:Object.freeze([...conf.excludedChatIds])});
  return async req=>{
   if(config.enabled!==true||now()>=config.until||req.method!=='POST'||
     !await verifyTrialRelayProof(req.headers.get('x-pine-daily-operator-proof'),config.operatorDigest))return denied();
+  // Request-local summary only. Never retry a missing receipt from here.
+  let transport;
+  const summary=()=>transport?{transport:transport.diagnostic()}:{};
   try{
    if((await req.clone().text()).trim()!=='{}')return reply({ok:false},400);
    const {worker}=await deriveDailyRelayProofs(token,config.nonce);
-   const client=await createDailyQueueLiveAdapter({...config,projectUrl,token,api,now,fetcher});
+   if(!api)transport=createTrialTransport({token,releaseAt:config.releaseAt,closeAt:config.closeAt,until:config.until,fetcher:telegramFetch,now});
+   const client=await createDailyQueueLiveAdapter({...config,projectUrl,token,api:api??transport.api,now,fetcher});
    const remote=async(op,params={})=>{
     if(now()>=config.until)throw Error('Expired');
     const headers={'Content-Type':'application/json','x-pine-daily-relay-proof':worker};
@@ -33,7 +38,7 @@ export function createCalendarTrialClock({conf,projectUrl,token,api,fetcher=fetc
    const timer={read:()=>remote('read'),replace:(version,next)=>remote('replace',{version,next})};
    const saved=await timer.read();
    if(now()<config.releaseAt)return reply({ready:saved.status==='idle'&&(await remote('tickDue'))===false});
-   if(saved.dueAt===null||saved.dueAt>now())return reply({ok:true,status:saved.status});
+   if(saved.dueAt===null||saved.dueAt>now())return reply({ok:saved.status!=='review',status:saved.status,...summary()});
    const runner={async wake(){
     for(let i=0;i<4;i++){
      const due=await remote('nextWake');
@@ -50,7 +55,7 @@ export function createCalendarTrialClock({conf,projectUrl,token,api,fetcher=fetc
    }};
    const coordinator=createCalendarWakeCoordinator({environment:'isolated-test',enabled:true,until:config.until,runner,timer,now});
    const result=await coordinator.wake(saved.version);
-   return reply({ok:true,status:result.status});
-  }catch{return reply({ok:false},503);}
+   return reply({ok:!['review','unavailable'].includes(result.status),status:result.status,...summary()});
+  }catch{return reply({ok:false,...summary()},503);}
  };
 }

@@ -7,7 +7,7 @@ const environment='isolated-test',nonce='a'.repeat(64),operator='b'.repeat(64),t
 const scope={roundId:'daily-2026-12-20',revision:1,testChatId:-1003721235759,topicId:806};
 const {ingress,worker,ingressDigest,workerDigest}=await deriveDailyRelayProofs(token,nonce);
 const conf={environment,enabled:true,scope,excludedChatIds:[-1],releaseAt:1000,closeAt:601000,until:841000,nonce,operatorDigest:await trialRelayDigest(operator)};
-let t=100,scheduled=null,overlap=false;
+let t=100,scheduled=null,overlap=false,simulateFailure=false;
 let timer={version:0,status:'idle',dueAt:null,retries:0},queued=null,phase='draft';
 const now=()=>t;
 const sql=async(query,args)=>{
@@ -31,7 +31,7 @@ const sql=async(query,args)=>{
  if(op==='claim')return response(queued);
  if(op==='ready')return response(!!queued);
  if(op==='finish'){
-  assert.equal(args[6],'sent');
+  assert.equal(args[6],simulateFailure?'uncertain':'sent');
   if(queued.kind==='start'){phase='open';scheduled=301000;}
   else if(queued.kind==='hint-1')scheduled=601000;
   else {phase='revealed';scheduled=null;}
@@ -68,3 +68,17 @@ timer={version:10,status:'armed',dueAt:t,retries:0};scheduled=t;overlap=true;
 assert.equal((await (await fire()).json()).status,'review');assert.equal(sent.length,3);
 t=conf.until;assert.equal((await fire()).status,404);
 console.log('PASS remote trial clock with separate proofs, early and repeated wakes, timed hint, same-tick close and reveal, stale scope and expiry');
+
+// A real transport error must reach the operator without disclosing the raw
+// response or causing another send on a subsequent scheduler invocation.
+t=conf.closeAt;phase='closed';scheduled=t;overlap=false;simulateFailure=true;
+timer={version:40,status:'armed',dueAt:t,retries:0};
+let attempts=0;
+const guarded=createCalendarTrialClock({conf,projectUrl:'https://gbmsovbnvokdqxvihyek.supabase.co',token,now,
+ fetcher:async (url,options)=>stage(new Request(url,options)),
+ telegramFetch:async()=>{attempts++;return Response.json({ok:false,error_code:429,description:'private reason'},{status:429});}});
+const check=async()=> (await guarded(new Request('https://fixture.invalid',{method:'POST',headers:{'x-pine-daily-operator-proof':operator},body:'{}'}))).json();
+assert.deepEqual(await check(),{ok:false,status:'review',transport:'rejected_429'});
+assert.deepEqual(await check(),{ok:false,status:'review',transport:'not_attempted'});
+assert.equal(attempts,1);
+console.log('PASS unconfirmed reveal triggers review, safe diagnostics, no automatic resend');
