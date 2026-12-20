@@ -1,30 +1,43 @@
 // Private Telegram messages only. The caller authenticates Telegram.
 // The database checks the published clue, both timestamps and duplicate events.
+import { lockGames } from '../../bot-lock-in-games.mjs';
+
 const testChat = -1003721235759;
 const natural = n => Number.isSafeInteger(n) && n >= 0;
 
-function prompt(clue, incomplete = false) {
+// Only the original one-off movie tests used buttons without a round tag.
+export function lockInVariant({game, opensAt}) {
+ const id = game === undefined ? 'lock-in-movie' : game;
+ if (typeof id !== 'string' || !Object.hasOwn(lockGames, id)) throw Error('Unsupported Lock In game');
+ return { ...lockGames[id], roundTag: game === undefined ? '' : opensAt.toString(36) };
+}
+
+function prompt(game, clue, incomplete = false) {
  const warning = incomplete ? 'I couldn’t read that choice. Nothing changed.\n' : '';
- return `🍍 Lock In or Pass · Clue ${clue} of 6\n${warning}Reply here with just the film title to lock it in. You get one answer for the whole game.\nYou can also send /lock followed by the title, or /pass to skip this clue.`;
+ return `🍍 ${game.title} · Clue ${clue} of 6\n${warning}Reply here with just the ${game.answerLabel} to lock it in. You get one answer for the whole game.\nYou can also send /lock followed by your answer, or /pass to skip this clue.`;
 }
 
 // An ordinary message to the shared bot must never spend a player's only guess.
-// Only a direct reply to our own in-round game prompt can be a plain title.
-function promptClue(m, active, clueAt) {
+// Only a direct reply to our own in-round game prompt can be a plain answer.
+function promptClue(m, active, clueAt, game) {
  const p = m.reply_to_message;
  if (p?.from?.is_bot !== true || p.from.username?.toLowerCase() !== 'pineappleloungebot' ||
      p.chat?.type !== 'private' || p.chat.id !== m.chat.id || p.forward_origin || p.forward_date ||
      p.via_bot || p.sender_chat || !natural(p.date) || p.date > m.date || !active(p.date * 1000)) return null;
  const n = clueAt(p.date * 1000);
- return p.text === prompt(n) || p.text === prompt(n, true) ? n : null;
+ return p.text === prompt(game, n) || p.text === prompt(game, n, true) ? n : null;
 }
 
-function parse(m, active, clueAt) {
+function parse(m, active, clueAt, game) {
  if (typeof m.text !== 'string' || m.text.length > 4096) return null;
  const command = m.text.trim();
- const start = /^\/start\s+pine_lock_([1-6])$/i.exec(command);
- if (start) return { clue: Number(start[1]), help: true };
- const reply = promptClue(m, active, clueAt);
+ const start = /^\/start\s+pine_lock_([1-6])(?:_([a-z0-9]{1,12}))?$/i.exec(command);
+ if (start) return { clue: Number(start[1]), help: true, stale: (start[2] ?? '') !== game.roundTag };
+ const reply = promptClue(m, active, clueAt, game);
+ // Even an explicit /lock or /pass must not consume a new round if the
+ // player was still typing in the previous round's reply box.
+ if (reply === null && /^\/(lock|pass)(?:\s|$)/i.test(command) &&
+     /^🍍 [^\n]+ · Clue [1-6] of 6\n/.test(m.reply_to_message?.text)) return { stale: true };
  const clue = reply ?? clueAt(m.date * 1000);
  const invalid = { clue, help: true, incomplete: true };
  const pass = /^\/pass(?:\s+([1-6]))?$/i.exec(command);
@@ -64,6 +77,7 @@ export function createLockInPrivate({ config, now = Date.now } = {}) {
  }
  const active = t => natural(t) && t >= opensAt && t < closesAt;
  const clueAt = t => Math.min(6, Math.floor((t - opensAt) / stepMs) + 1);
+ const game = lockInVariant(config);
  return async function route(update, { verifiedWebhook, api, submit } = {}) {
   const m = update?.message, playerId = m?.from?.id, at = now();
   if (!enabled || verifiedWebhook !== true || !active(at) || typeof api !== 'function' ||
@@ -72,7 +86,7 @@ export function createLockInPrivate({ config, now = Date.now } = {}) {
       m.sender_chat || m.via_bot || m.forward_origin || m.forward_date || m.forward_from ||
       m.forward_from_chat || m.forward_sender_name || m.is_automatic_forward ||
       !natural(m.date) || !active(m.date * 1000) || m.date * 1000 > at) return false;
-  const action = parse(m, active, clueAt);
+  const action = parse(m, active, clueAt, game);
   if (!action) return false;
   const { clue, guess, help, incomplete } = action;
   const sentAt = m.date * 1000;
@@ -84,11 +98,13 @@ export function createLockInPrivate({ config, now = Date.now } = {}) {
           (member.status === 'restricted' && member.is_member === true))) return true;
    const checked = now();
    let text, reply_markup;
-   if (!active(checked) || clue !== clueAt(checked) || clue !== clueAt(sentAt)) {
+   if (action.stale || !active(checked) || clue !== clueAt(checked) || clue !== clueAt(sentAt)) {
     text = receipt('stale', clue);
    } else if (help) {
-    text = prompt(clue, incomplete);
-    reply_markup = { force_reply: true, input_field_placeholder: incomplete ? 'Try again with just the film title' : 'Film title or /pass' };
+    text = prompt(game, clue, incomplete);
+    const label = game.answerLabel;
+    reply_markup = { force_reply: true, input_field_placeholder:
+      incomplete ? 'Try again with just the ' + label : label[0].toUpperCase() + label.slice(1) + ' or /pass' };
    } else {
     if (typeof submit !== 'function') return true;
     let result;

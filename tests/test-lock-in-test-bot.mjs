@@ -3,6 +3,7 @@
 import assert from 'node:assert/strict';
 import {createLockInTestBot} from '../components/server/lock-in-test-bot.mjs';
 import {deriveTrialRelayProof,trialRelayDigest} from '../components/server/private-teaser-trial-proof.mjs';
+import {lockGames} from '../bot-lock-in-games.mjs';
 
 const token='fixture-for-lock-in-offline-test',operator='c'.repeat(64);
 const ingressNonce='a'.repeat(64),workerNonce='b'.repeat(64);
@@ -14,13 +15,18 @@ const config={environment:'isolated-test',enabled:true,roundId:'lock-test',opens
  ingressNonce,workerNonce,operatorDigest:await trialRelayDigest(operator)};
 const chat=-1003721235759,topic=806,player=23456781;
 const final='The answer was Example Film. One winner on clue 2.';
-function fixture(fault=''){
+function fixture(fault='',game,minutes=1){
+ const stepMs=minutes*60000,closesAt=opensAt+stepMs*6;
+ const settings={...config,stepMs,closesAt,until:closesAt+300000};
+ if(game!==undefined)Object.assign(settings,{game,roundId:'lock-scheduled-'+game});
  let now=opensAt-1000,queued=null,claimed=null,held=false,published=0,art=0;
  const calls=[],publicPosts=[],privatePosts=[],submissions=[],outcomes=[],members=[];
  async function fetcher(url,opts){
   assert.equal(url,'https://iiykbpyfgqnzuhapvubp.supabase.co/functions/v1/pineapple-lock-in-relay-test');
   assert.equal(opts.redirect,'error');
-  const {op,params}=JSON.parse(opts.body);
+  const request=JSON.parse(opts.body);
+  const {op,params}=request;
+  assert.deepEqual(request,game===undefined?{op,params}:{op,params,roundId:settings.roundId});
   assert.equal(opts.headers['x-pine-lock-proof'],op==='submit'?ingress:worker);
   calls.push(op);
   const ok=value=>Response.json({ok:true,value});
@@ -32,7 +38,7 @@ function fixture(fault=''){
    assert.deepEqual(params,{});
    if(held||queued||published>=7||now<opensAt+published*stepMs)return ok(false);
    const seq=published+1;
-   queued=seq===7?{seq,clue:0,kind:'reveal',body:final}:{seq,clue:seq,kind:'clue',body:fault==='long'?'x'.repeat(900):'Fixture '+seq};
+   queued=seq===7?{seq,clue:0,kind:'reveal',body:game?'🍍 LOCK IN OR PASS\n'+final:final}:{seq,clue:seq,kind:'clue',body:fault==='long'?'x'.repeat(900):'Fixture '+seq};
    return ok(true);
   }
   if(op==='claimNext'){
@@ -54,8 +60,8 @@ function fixture(fault=''){
   queued=claimed=null;
   return ok(true);
  }
- async function loadCover(game,options){
-  assert.equal(game,'lock-in-or-pass');
+ async function loadCover(artwork,options){
+  assert.equal(artwork,game===undefined?'lock-in-or-pass':lockGames[game].artwork);
   assert.equal(options.projectUrl,projectUrl);
   assert.equal(options.key,mediaKey);
   art++;
@@ -89,7 +95,7 @@ function fixture(fault=''){
   assert.equal(method,'sendMessage');
   privatePosts.push(body);
  };
- const bot=createLockInTestBot({token,config,mediaKey,projectUrl,now:()=>now,fetcher,telegramFetch,loadCover});
+ const bot=createLockInTestBot({token,config:settings,mediaKey,projectUrl,now:()=>now,fetcher,telegramFetch,loadCover});
  return {
   calls,publicPosts,privatePosts,submissions,outcomes,members,get covers(){return art;},
   at:t=>{now=t;},
@@ -117,7 +123,7 @@ for(let i=1;i<=6;i++){
  assert.equal(post.photo,i===1);
  assert.ok(post.text.includes('Clue '+i+' of 6'));
  assert.ok(post.text.includes('Fixture '+i));
- assert.ok(post.text.includes('/lock followed by the title')&&post.text.includes('/pass to skip'));
+ assert.ok(post.text.includes('/lock followed by your answer')&&post.text.includes('/pass to skip'));
  assert.match(post.text,/No clue number needed/);
  assert.ok(post.text.includes('13:06 UK time'));
  assert.equal(post.markup.inline_keyboard[0][0].url,'https://t.me/PineappleLoungeBot?start=pine_lock_'+i);
@@ -175,3 +181,50 @@ for(const fault of ['lost','no-photo','wrong-topic','inactive','late']){
  assert.equal(b.publicPosts.length,['lost','no-photo','wrong-topic'].includes(fault)?1:0);
 }
 console.log('PASS missing art or long caption uses text, uncertain Telegram uploads never trigger a duplicate send');
+
+const variants=['lock-in-movie','lock-in-scotty','lock-in-celebrity','lock-in-mystery-monday','lock-in-mystery-member','lock-in-song','lock-in-custom'];
+assert.deepEqual(Object.keys(lockGames).sort(),[...variants].sort());
+assert.throws(()=>fixture('','lock-in-unknown'),/Unsupported/);
+assert.throws(()=>fixture('',variants[0],61),/Invalid game settings/);
+for(const [index,slug] of variants.entries()){
+ const minutes=[1,2,5,10,15,30,60][index],step=minutes*60000;
+ const game=lockGames[slug],b=fixture('',slug,minutes);
+ const tag=opensAt.toString(36);
+ const showClock=n=>new Date(opensAt+n*step+3600000).toISOString().slice(11,16); // July BST
+ for(let n=1;n<=6;n++){
+  b.at(opensAt+(n-1)*step);
+  assert.deepEqual(await (await b.wake()).json(),{ok:true,status:'sent',clue:n,messageId:n,withPhoto:n===1});
+  const post=b.publicPosts[n-1];
+  assert.ok(post.text.includes(game.title)&&post.text.includes(game.answerLabel));
+  assert.ok(post.text.includes('Clue '+n+' of 6'));
+  assert.ok(post.text.includes('Answer at '+showClock(6)+' UK time'));
+  assert.ok(post.text.includes(n===6?'Last chance!':'Next clue at '+showClock(n)));
+  assert.doesNotMatch(post.text,/Example Film|fixture guess/i);
+  if(slug!=='lock-in-movie')assert.doesNotMatch(post.text,/film title|guess the movie/i);
+  const payload='pine_lock_'+n+'_'+tag;
+  assert.equal(post.markup.inline_keyboard[0][0].url,'https://t.me/PineappleLoungeBot?start='+payload);
+  if(n===1){
+   await b.input(201,'/start '+payload);
+   assert.ok(b.privatePosts.at(-1).text.includes(game.title));
+   assert.equal(b.privatePosts.at(-1).reply_markup.force_reply,true);
+   await b.input(202,'/pass');
+   assert.equal(b.submissions.at(-1).guess,null);
+  }
+  if(n===2){
+   await b.input(203,'/lock Fixture  GUESS');
+   assert.deepEqual(b.submissions.at(-1),{eventId:'telegram:203',playerId:player,clue:n,sentAt:opensAt+step,guess:'fixture guess'});
+   assert.match(b.privatePosts.at(-1).text,/locked on clue 2/);
+   assert.doesNotMatch(b.privatePosts.at(-1).text,/fixture guess|correct|wrong/i);
+  }
+ }
+ b.at(opensAt+6*step);
+ assert.equal(await b.input(204,'/lock too late'),false);
+ assert.deepEqual(await (await b.wake()).json(),{ok:true,status:'sent',clue:0,messageId:7,withPhoto:false});
+ const reveal=b.publicPosts.at(-1);
+ assert.ok(reveal.text.includes(game.title)&&reveal.text.endsWith(final));
+ assert.equal(reveal.markup,undefined);
+ assert.equal(b.submissions.length,2);
+ assert.equal(b.covers,1);
+ assert.deepEqual(b.outcomes,Array(7).fill('sent'));
+}
+console.log('PASS all seven games, artwork selection, round-bound relay payloads and private buttons, one minute to one hour per clue, UK timing and anonymous reveals');

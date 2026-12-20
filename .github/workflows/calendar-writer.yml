@@ -8,6 +8,7 @@ on:
       - 'database/candidates/**'
       - 'tests/*calendar*.mjs'
       - 'tests/test-lock-in-*.mjs'
+      - 'bot-lock-in-games.mjs'
       - 'tests/fixtures/lock-in-*.sql'
       - 'tests/test-game-opening-photo.mjs'
 permissions:
@@ -43,6 +44,7 @@ jobs:
           node tests/test-lock-in-private.mjs
           node tests/test-lock-in-test-relay.mjs
           node tests/test-lock-in-test-bot.mjs
+          node tests/test-lock-in-scheduler.mjs
           node tests/test-game-opening-photo.mjs
           npm install --ignore-scripts --no-save --no-audit --no-fund postgres@3.4.7
       - env:
@@ -60,6 +62,7 @@ jobs:
             -f database/candidates/pine-lock-in.sql \
             -f tests/fixtures/lock-in-rehearsal.sql \
             -f tests/fixtures/lock-in-title-replay.sql
+          psql -h 127.0.0.1 -U postgres -v ON_ERROR_STOP=1 -f database/candidates/pine-lock-in-scheduler.sql -f tests/fixtures/lock-in-scheduler.sql
           node tests/rehearse-calendar-writer.mjs
           node tests/rehearse-calendar-timer.mjs
           node tests/rehearse-calendar-week.mjs

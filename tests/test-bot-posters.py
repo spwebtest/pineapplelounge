@@ -36,13 +36,13 @@ def check(browser, width):
     p.get_by_role('link', name='Bot posters', exact=True).click()
     p.wait_for_url('**/game-media-lab.html?artwork=bot')
     cards=p.locator('#thumbCards .art-game-card')
-    expect(cards).to_have_count(3)
+    expect(cards).to_have_count(9)
     expect(cards.nth(2)).to_contain_text('Text only')
     expect(p.locator('#thumbVersion')).to_have_value('thumbnail')
-    expect(p.locator('#thumbCards img')).to_have_count(2)
+    expect(p.locator('#thumbCards img')).to_have_count(8)
     print('Loaded',width,errors,flush=True)
     assert p.evaluate('document.documentElement.scrollWidth<=innerWidth+1'),p.evaluate('document.documentElement.scrollWidth')
-    for cue,label,n in [('thumbnail-alternative','Save alternative',3),('thumbnail','Save original',2)]:
+    for cue,label,n in [('thumbnail-alternative','Save alternative',9),('thumbnail','Save original',8)]:
         p.select_option('#thumbVersion',cue)
         expect(p.locator('#thumbCards img')).to_have_count(n)
         daily=cards.nth(2)

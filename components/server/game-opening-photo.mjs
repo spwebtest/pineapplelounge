@@ -4,6 +4,12 @@ const origin='https://gbmsovbnvokdqxvihyek.supabase.co';
 const chat=-1003721235759,topic=806;
 const games=Object.freeze({
  'lock-in-or-pass':['guess-the-movie-lock-in-or-pass','lock-in-movie'],
+ 'lock-in-song':['lock-in-song','guess-the-song'],
+ 'lock-in-celebrity':['lock-in-celebrity','celebrity-lock-in','guess-the-celebrity'],
+ 'lock-in-scotty':['lock-in-scotty','wheres-scotty-lock-in','wheres-scotty'],
+ 'lock-in-mystery-monday':['lock-in-mystery-monday'],
+ 'lock-in-mystery-member':['lock-in-mystery-member'],
+ 'lock-in-custom':['lock-in-custom','custom-lock-in'],
  'wheres-scotty-hot-cold':['wheres-scotty-hot-cold','wheres-scotty-hot-and-cold','wheres-scotty-hot-or-cold'],
  'daily-teaser':['daily-teaser']
 });
@@ -66,12 +72,13 @@ export function openingPhotoFor(game,options){
   return cover?deliverGamePost({...post,cover,clue:0}):null;
  };
 }
-export async function deliverGamePost({token,text,cover=null,clue=0,canDispatch,telegramFetch=fetch}){
+export async function deliverGamePost({token,text,cover=null,clue=0,roundTag='',canDispatch,telegramFetch=fetch}){
+ if(typeof roundTag!=='string'||!/^[a-z0-9]{0,12}$/.test(roundTag))throw Error('Invalid round tag');
  if(typeof token!=='string'||token.length<25||typeof text!=='string'||!text.trim()||
    text.length>(cover?1024:4096)||!Number.isInteger(clue)||clue<0||clue>6||
    (cover&&(!(cover instanceof Blob)||!Object.hasOwn(formats,cover.type)||!cover.size||cover.size>maxBytes)))throw Error('Invalid post');
  const fields={chat_id:chat,message_thread_id:topic,disable_notification:true};
- if(clue)fields.reply_markup={inline_keyboard:[[{text:'🔒 Lock or pass privately',url:'https://t.me/PineappleLoungeBot?start=pine_lock_'+clue}]]};
+ if(clue)fields.reply_markup={inline_keyboard:[[{text:'🔒 Lock or pass privately',url:'https://t.me/PineappleLoungeBot?start=pine_lock_'+clue+(roundTag?'_'+roundTag:'')}]]};
  const options={method:'POST',redirect:'error'};
  if(cover){
   const data=new FormData();

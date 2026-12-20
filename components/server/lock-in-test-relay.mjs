@@ -42,16 +42,18 @@ function valid(op,v){
 }
 export function createLockInTestRelay({config,db,projectUrl,now=Date.now}){
  const {environment,enabled,roundId,opensAt,stepMs,closesAt,until,ingressDigest,workerDigest}=config;
+ const scheduled=config.mode==='schedule';
  const {projectRef,password,ca,postgresFactory}=db;
  if(environment!=='isolated-test'||enabled!==true||projectUrl!=='https://'+ref+'.supabase.co'||projectRef!==ref||
-    typeof roundId!=='string'||!/^lock-[a-zA-Z0-9_-]{1,59}$/.test(roundId)||
+    (!scheduled&&(typeof roundId!=='string'||!/^lock-[a-zA-Z0-9_-]{1,59}$/.test(roundId)||
     ![opensAt,stepMs,closesAt,until].every(Number.isSafeInteger)||opensAt<0||stepMs<1||stepMs>2147483647||
-    closesAt!==opensAt+6*stepMs||until!==closesAt+300000||typeof now!=='function'||
+    closesAt!==opensAt+6*stepMs||until!==closesAt+300000))||typeof now!=='function'||
     !digest(ingressDigest)||!digest(workerDigest)||ingressDigest===workerDigest||
     typeof password!=='string'||password.length<16||password.length>512||
     typeof ca!=='string'||!ca.startsWith('-----BEGIN CERTIFICATE-----')||ca.length>20000||
     typeof postgresFactory!=='function')throw Error('Invalid isolated lock-in configuration');
  const inTime=op=>{
+  if(scheduled)return true; // Postgres checks its clock in this invocation's transaction.
   const t=now();
   return Number.isSafeInteger(t)&&t>=0&&t<until&&(op==='tick'||op==='claimNext'||
    (t>=opensAt&&(op!=='submit'||t<closesAt)));
@@ -67,10 +69,12 @@ export function createLockInTestRelay({config,db,projectUrl,now=Date.now}){
    const raw=await req.text();
    if(raw.length>2048)return deny();
    const body=JSON.parse(raw);
-   if(!keys(body,'op,params'))return deny();
+   const discover=scheduled&&body?.op==='discover';
+   if(!keys(body,scheduled&&!discover?'op,params,roundId':'op,params'))return deny();
    const {op,params}=body;
-   if(typeof op!=='string'||!Object.hasOwn(sql,op)||ingress!==(op==='submit')||!inTime(op))return deny();
-   const args=argsFor(op,params);
+   if(!discover&&(typeof op!=='string'||!Object.hasOwn(sql,op)||ingress!==(op==='submit')||!inTime(op)))return deny();
+   if(scheduled&&!discover&&(typeof body.roundId!=='string'||!/^lock-[a-zA-Z0-9_-]{1,59}$/.test(body.roundId)))return deny();
+   const args=discover?(keys(params,'')?[]:null):argsFor(op,params);
    if(!args)return deny();
    client=postgresFactory({host:'db.'+ref+'.supabase.co',port:5432,database:'postgres',username,password,
     ssl:{ca,rejectUnauthorized:true},prepare:false,max:1,connect_timeout:5,idle_timeout:10,
@@ -79,7 +83,15 @@ export function createLockInTestRelay({config,db,projectUrl,now=Date.now}){
     const ids=await tx.unsafe(identity,[],{prepare:false}),r=ids[0];
     if(ids.length!==1||r.effective!==username||r.session!==username||r.database!=='postgres'||
        r.member!==true||r.restricted!==true||r.direct!==false||!inTime(op))throw Error();
-    const rows=await tx.unsafe(sql[op],[roundId,chat,topic,...args],{prepare:false});
+    let bound=roundId;
+    if(scheduled){
+     const [row]=await tx.unsafe('select pine_lock_in_test.active_round() as active',[],{prepare:false});
+     const active=row.active;
+     if(discover)return active;
+     if(!active||active.roundId!==body.roundId)throw Error('Inactive');
+     bound=active.roundId;
+    }
+    const rows=await tx.unsafe(sql[op],[bound,chat,topic,...args],{prepare:false});
     if(rows.length!==1||!valid(op,rows[0].value))throw Error();
     return rows[0].value;
    });

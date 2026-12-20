@@ -1,0 +1,63 @@
+import {lockGames} from '../../bot-lock-in-games.mjs';
+import {createHostAuthorizer} from './host-authorizer.mjs';
+const origins=new Set(['https://thepineapplelounge.co.uk','https://www.thepineapplelounge.co.uk']);
+const issuer='https://gbmsovbnvokdqxvihyek.supabase.co';
+const fmt=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/London',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'});
+const clean=(v,max)=>{
+ if(typeof v!=='string'||v.includes('\0'))throw Error();
+ const text=v.normalize('NFKC').trim().replace(/\s+/gu,' ');
+ if(!text||text.length>max)throw Error();
+ return text;
+};
+function instant(date,time){
+ if(typeof date!=='string'||typeof time!=='string'||!/^\d{4}-\d\d-\d\d$/.test(date)||!/^\d\d:\d\d$/.test(time))throw Error();
+ const utc=Date.parse(date+'T'+time+':00Z');
+ const times=[utc,utc-3600000].filter(t=>{
+  const d=Object.fromEntries(fmt.formatToParts(t).map(x=>[x.type,x.value]));
+  return d.year+'-'+d.month+'-'+d.day===date&&d.hour+':'+d.minute===time;
+ });
+ if(times.length!==1)throw Error();
+ return times[0];
+}
+export function parseLockRequest(b,now){
+ const keys=Object.keys(b).sort().join(',');
+ if(keys==='op'&&b.op==='list')return {op:'list'};
+ if(keys==='op,roundId'&&b.op==='cancel'&&typeof b.roundId==='string'&&/^lock-[\da-f-]{36}$/.test(b.roundId))return b;
+ const member=b.game==='lock-in-mystery-member';
+ if(b.op!=='schedule'||keys!==(member?'aliases,answer,clues,consent,date,game,minutes,op,time':'aliases,answer,clues,date,game,minutes,op,time')||
+    typeof b.game!=='string'||!Object.hasOwn(lockGames,b.game)||(member&&b.consent!==true)||
+    ![1,2,5,10,15,30,60].includes(b.minutes)||!Array.isArray(b.clues)||b.clues.length!==6||
+    !Array.isArray(b.aliases)||b.aliases.length>12)throw Error();
+ const opensAt=instant(b.date,b.time);
+ if(opensAt<now+120000||opensAt>now+90*86400000)throw Error();
+ const clues=b.clues.map(c=>clean(c,300));
+ if(new Set(clues.map(c=>c.toLowerCase())).size!==6)throw Error();
+ return {op:b.op,game:b.game,opensAt,minutes:b.minutes,clues,answer:clean(b.answer,120),aliases:b.aliases.map(s=>clean(s,120))};
+}
+export function createLockOwner({ownerId,publishableKey,execute,fetchImpl,now=Date.now}){
+ if(!/^[a-f0-9-]{36}$/.test(ownerId)||typeof execute!=='function')throw Error('Missing owner');
+ const auth=createHostAuthorizer({authOrigin:issuer,publishableKey,fetchImpl,lookupGrant:async id=>id===ownerId?{role:'owner',enabled:true}:null});
+ return async req=>{
+  const origin=req.headers.get('origin');
+  const headers={'Cache-Control':'no-store',Vary:'Origin'};
+  const reply=(status,data={ok:false})=>Response.json(data,{status,headers});
+  if(!origins.has(origin))return reply(403);
+  Object.assign(headers,{'Access-Control-Allow-Origin':origin,'Access-Control-Allow-Headers':'authorization, content-type','Access-Control-Allow-Methods':'POST, OPTIONS'});
+  if(req.method==='OPTIONS')return new Response(null,{status:204,headers});
+  if(req.method!=='POST')return reply(405);
+  const token=req.headers.get('authorization');
+  if(!token)return reply(401);
+  if(!(await auth(token,'schedule-lock-in-test','pineapple-games-test-806')).allowed)return reply(403);
+  let payload;
+  try{
+   if(!/^application\/json(?:;|$)/i.test(req.headers.get('content-type')??'')||Number(req.headers.get('content-length'))>24576)throw Error();
+   const raw=await req.text();if(raw.length>24576)throw Error();
+   payload=parseLockRequest(JSON.parse(raw),now());
+  }catch{return reply(400);}
+  try{
+   const rows=await execute(payload);
+   const rounds=rows.map(({game,roundId,opensAt,closesAt,minutes,phase,published})=>({game,roundId,opensAt,closesAt,minutes,phase,published}));
+   return reply(200,{ok:true,rounds});
+  }catch(e){return reply(e?.code==='23P01'?409:e?.code==='22023'?400:503);}
+ };
+}

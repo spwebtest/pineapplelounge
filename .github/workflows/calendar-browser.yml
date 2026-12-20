@@ -8,6 +8,8 @@ on:
       - 'bot-posting-settings.*'
       - 'tests/test-bot-teaser-week.py'
       - 'tests/test-bot-posters.py'
+      - 'bot-lock-*'
+      - 'tests/test-bot-lock-in.py'
       - 'game-artwork-library.html'
       - 'game-media-lab.html'
       - 'game-media-storage.js'
@@ -26,3 +28,4 @@ jobs:
       - run: python -m pip install playwright==1.56.0
       - run: python tests/test-bot-teaser-week.py
       - run: python tests/test-bot-posters.py
+      - run: python tests/test-bot-lock-in.py

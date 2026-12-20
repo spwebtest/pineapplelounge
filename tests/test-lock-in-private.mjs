@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { createLockInPrivate } from '../components/server/lock-in-private.mjs';
+import { lockGames } from '../bot-lock-in-games.mjs';
 
 const config = { environment: 'isolated-test', enabled: true, roundId: 'lock-fixture',
  opensAt: 100000, stepMs: 60000, closesAt: 500000, until: 560000 };
@@ -144,3 +145,47 @@ for (const reply of replies) {
  assert.doesNotMatch(reply.text, /secret|cinema|correct|wrong|private|home alone|furious/i);
 }
 console.log('PASS automatic and numbered commands, prompt replies, timestamps, verified members, retry guidance and spoiler-free receipts');
+
+for (const game of ['__proto__','constructor','',null,[],'lock-in-unapproved']) {
+ assert.throws(() => createLockInPrivate({ config: { ...config, game }, now }), /Unsupported/);
+}
+const scheduled = { ...config, closesAt:config.opensAt+config.stepMs*6, until:config.opensAt+config.stepMs*6+300000 };
+const tag = scheduled.opensAt.toString(36);
+for (const [game,variant] of Object.entries(lockGames)) {
+ const handle = createLockInPrivate({config:{...scheduled,game},now});
+ t=scheduled.opensAt;
+ const before = entries.length;
+ for (const start of ['/start pine_lock_1','/start pine_lock_1_'+(scheduled.opensAt-1000).toString(36),'/start pine_lock_3_'+tag]) {
+  await handle(update(start),services());
+  assert.match(replies.at(-1).text,/isn’t open/);
+  assert.equal(replies.at(-1).reply_markup,undefined);
+ }
+ const current='/start pine_lock_1_'+tag;
+ await handle(update(current),services('locked',{...member,status:'left'}));
+ assert.match(replies.at(-1).text,/isn’t open/);
+ assert.equal(entries.length,before);
+ await handle(update(current),services());
+ const help=replies.at(-1);
+ assert.ok(help.text.includes(variant.title));
+ assert.ok(help.text.includes(variant.answerLabel));
+ assert.equal(help.reply_markup.force_reply,true);
+ assert.ok(help.reply_markup.input_field_placeholder.length<=64);
+ const thisPrompt={...quote,text:help.text,date:t/1000};
+ await handle(update('Fixture  Answer',{reply_to_message:thisPrompt}),services());
+ assert.equal(entries.at(-1).guess,'fixture answer');
+ assert.equal(entries.at(-1).clue,1);
+ assert.match(replies.at(-1).text,/locked on clue 1/);
+ assert.doesNotMatch(replies.at(-1).text,/fixture|correct|wrong/i);
+ const oldPrompt={...thisPrompt,date:t/1000-1};
+ for(const text of ['/lock Another','/pass']){
+  await handle(update(text,{reply_to_message:oldPrompt}),services());
+  assert.match(replies.at(-1).text,/isn’t open/);
+ }
+ assert.equal(entries.length,before+1);
+ assert.equal(await handle(update('Another',{reply_to_message:oldPrompt}),services()),false);
+ t+=scheduled.stepMs;
+ await handle(update('Too late',{reply_to_message:thisPrompt}),services());
+ assert.match(replies.at(-1).text,/isn’t open/);
+ assert.equal(entries.length,before+1);
+}
+console.log('PASS scheduled game prompts, member checks, stale round links and old replies across all variants');

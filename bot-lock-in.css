@@ -1,0 +1,82 @@
+:root{color-scheme:dark;--ink:#faf4ff;--muted:#c7b7d5;--gold:#ffda89;--line:#513864;--panel:#251930;--accent:#39254b}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;min-height:100vh;color:var(--ink);font:15px/1.48 system-ui,sans-serif;background:radial-gradient(ellipse at 80% 0,#302041,transparent 50%),#161020}
+main{max-width:1080px;margin:auto;padding:20px 26px 60px}
+a,.eyebrow,time,#timing,.badge,#notice{color:var(--gold)}
+a{font-weight:650;text-decoration:none}
+a:hover{text-decoration:underline}
+nav,.row,.clue,.check,.step{display:flex;align-items:center;gap:12px}
+nav,.row{justify-content:space-between;flex-wrap:wrap}
+nav{border-bottom:1px solid var(--line);padding-bottom:16px}
+header{margin:22px 0}
+header>div{max-width:690px}
+.eyebrow{font-size:11px;font-weight:750;letter-spacing:.15em;text-transform:uppercase}
+h1{font-size:clamp(32px,5vw,42px);line-height:1.15;letter-spacing:-.04em;margin:5px 0}
+h2{font-size:19px;line-height:1.3;margin:0}
+p{margin:6px 0;color:var(--muted)}
+.sub,.small,time{font-size:13px}
+.sub{color:var(--muted);font-weight:400}
+.badge,.state{font-size:12px;font-weight:650;border-radius:25px;background:#422e32;padding:5px 11px}
+.state{background:#403051;color:#eadbf7}
+.active{background:#4e3938;color:var(--gold)}
+.layout{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(310px,1fr);gap:16px;align-items:start}
+fieldset{margin:0;border:0;padding:0;display:grid;gap:14px}
+form,fieldset,.panel,.timing>*,.clue>*,.step>*{min-width:0}
+.panel,dialog{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:19px}
+#gate .row{margin-top:15px}
+#status:not(:empty),#timing{background:#3c2c38;border-radius:9px;color:#ffe0a6;margin:0 0 15px;padding:11px 14px}
+#timing{margin:12px 0 8px;font-size:14px;font-weight:600;font-variant-numeric:tabular-nums}
+button,input,select,textarea{min-height:44px;border-radius:9px;border:1px solid #634b76;color:inherit;background:#1b1325;min-width:0;padding:9px 11px;font:inherit}
+button{font-size:14px;background:var(--accent);padding-inline:15px;font-weight:650;cursor:pointer}
+button:enabled:hover{border-color:var(--gold)}
+button:disabled,fieldset:disabled{opacity:.58;cursor:default}
+.primary{background:var(--gold);border-color:var(--gold);color:#251931}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+label{display:block;margin-top:13px;font-size:14px;font-weight:650}
+input,textarea,select{width:100%;display:block;margin-top:5px;font:400 16px/1.35 system-ui,sans-serif}
+input[type=time],input[type=date]{appearance:none;max-width:100%}
+textarea{resize:vertical}
+.timing{display:grid;grid-template-columns:1.2fr 1fr 1.15fr;gap:10px}
+.clue{margin-top:10px}
+.clue textarea{flex:1;margin:0}
+.index{display:grid;place-items:center;flex:0 0 28px;height:28px;background:var(--accent);color:var(--gold);border-radius:50%;font-weight:700}
+.check{font-weight:500;cursor:pointer}
+input[type=checkbox]{margin:0;min-height:19px;width:19px;flex:0 0 19px;accent-color:var(--gold)}
+.actions{padding:3px 0 8px}
+#queue,#editor{scroll-margin-top:15px}
+#rounds{margin-top:15px}
+#rounds article{border-top:1px solid var(--line);padding:15px 0}
+#rounds strong,.step span,.message p,#status,p{overflow-wrap:anywhere}
+#rounds strong{display:block;margin:7px 0 4px}
+#rounds button{margin-top:7px}
+#rounds time,.step time{font-variant-numeric:tabular-nums}
+#rounds .row{gap:6px}
+#rounds .cancel{justify-content:flex-start}
+.back{display:none}
+dialog{max-width:min(94vw,580px);max-height:90vh;max-height:90dvh;color:inherit;width:100%}
+dialog::backdrop{background:#0e071acd}
+dialog h2{margin:6px 0}
+.message{background:var(--accent);border-radius:14px 14px 14px 3px;margin:15px 0;padding:15px}
+.message strong{color:#ffedc9}
+#previewClue{color:var(--ink);white-space:pre-wrap;font-weight:550;margin:10px 0}
+.step{align-items:baseline;margin:12px 0}
+.step time{flex:0 0 57px}
+.step:last-child{border-top:1px solid var(--line);padding-top:12px;font-weight:650}
+#notice:empty{display:none}
+@media(max-width:760px){
+ main{padding:14px 12px 35px}
+ .layout{grid-template-columns:minmax(0,1fr)}
+ .panel,dialog{padding:14px}
+ header{margin:16px 0}
+ .row,.clue{gap:9px}
+ h2{font-size:18px}
+ .back{display:inline-block;padding:6px 0}
+}
+@media(max-width:530px){
+ .timing{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:0 8px}
+ .timing label:last-child{grid-column:1/-1}
+ dialog .actions button{flex:1 0 auto}
+ #jump{font-size:14px}
+ .badge{padding:5px 8px}
+}

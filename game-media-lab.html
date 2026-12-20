@@ -5,10 +5,16 @@ const botArt=new URLSearchParams(location.search).get('artwork')==='bot';
 const botPosters=[
  {id:'guess-the-movie-lock-in-or-pass',name:'Guess the Movie — Lock In or Pass'},
  {id:'wheres-scotty-hot-cold',name:'Where’s Scotty? — Hot & Cold'},
- {id:'daily-teaser',name:'Daily Teaser'}
+ {id:'daily-teaser',name:'Daily Teaser'},
+ {id:'lock-in-song',name:'Guess the Song'},
+ {id:'lock-in-celebrity',name:'Guess the Celebrity'},
+ {id:'lock-in-scotty',name:'Where’s Scotty? — Lock In'},
+ {id:'lock-in-mystery-monday',name:'Mystery Monday'},
+ {id:'lock-in-mystery-member',name:'Mystery Member'},
+ {id:'lock-in-custom',name:'Custom Lock In'}
 ];
 async function botPoster(game,cue){
- const ids=game==='guess-the-movie-lock-in-or-pass'?[game,'lock-in-movie']:[game];
+ const ids=[game,...({'guess-the-movie-lock-in-or-pass':['lock-in-movie'],'lock-in-song':['guess-the-song'],'lock-in-celebrity':['celebrity-lock-in','guess-the-celebrity'],'lock-in-custom':['custom-lock-in']}[game]||[])];
  const files=(await Promise.all(ids.map(id=>PineMedia.artworkFiles(id,cue)))).flat()
    .filter(file=>!file.name.startsWith('0000000000000-')).sort((a,b)=>b.name.localeCompare(a.name));
  if(!files.length)return null;
