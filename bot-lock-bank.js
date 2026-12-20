@@ -51,6 +51,11 @@ export function createBank({$, fields, games, run}) {
     $('useDefaults').hidden = level.value === effective() && style.checked === prefs.indirect;
     $('loadRound').textContent = card && card.id === select.value ? 'Reload six clues' : 'Load six clues';
   }
+  function draftIssue() {
+    if (card && prefs && select.value !== card.id)
+      return 'You selected a different round. Load its clues or reselect the round you were editing before reviewing.';
+    return '';
+  }
   function showDefaults() {
     defaults.value = prefs.difficulty;
     defaultStyle.checked = prefs.indirect;
@@ -192,5 +197,5 @@ export function createBank({$, fields, games, run}) {
   $('loadRound').onclick = load;
   $('useDefaults').onclick = () => { resetControls(); changeRoundControls(); };
   defaults.onchange = gameDefault.onchange = defaultStyle.onchange = save;
-  return {refresh,reset,changeGame};
+  return {refresh,reset,changeGame,draftIssue};
 }

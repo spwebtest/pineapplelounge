@@ -46,3 +46,18 @@ assert.equal((await (await run(sample)).json()).preferences.revision,1);
 assert.deepEqual(calls.at(-1).params,[0,'hard',true,'{}']);
 assert.ok(calls.every(c=>!c.q.includes('owner_schedule')&&!c.q.includes('owner_cancel')));
 console.log('PASS private catalogue, single card, strict preferences and owner-only database actions');
+
+const {readFile} = await import('node:fs/promises');
+const script = await readFile(new URL('../bot-lock-bank.js', import.meta.url));
+const {buildClues} = await import('data:text/javascript;base64,' + script.toString('base64'));
+const clues = {indirect:Array.from({length:10},(_,i)=>'I'+i),direct:Array.from({length:6},(_,i)=>'D'+i)};
+for(const indirect of [true,false]){
+ const sequence = indirect ? clues.indirect : [...clues.indirect.slice(0,4),...clues.direct];
+ ['easy','medium','hard','expert','nightmare'].forEach((level,i)=>{
+  const plan = {level,clues:sequence.slice(4-i,10-i)};
+  assert.deepEqual(buildClues(clues,level,indirect),plan);
+  assert.deepEqual(buildClues(clues,'random',indirect,()=> (i+.5)/5),plan);
+ });
+}
+assert.throws(()=>buildClues(clues,'unknown',true));
+console.log('PASS both styles and every fixed and random level produce the expected ordered set of six');

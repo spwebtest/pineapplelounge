@@ -160,6 +160,7 @@ function payload() {
 function issue(data) {
   const {starts, ends} = timing();
   if (!Object.hasOwn(lockGames, data.game)) return 'Choose a game.';
+  if (bank.draftIssue()) return bank.draftIssue();
   if (starts == null) return 'Choose a valid UK start time. Avoid missing or repeated hours when the clocks change.';
   if (starts < Date.now() + 2 * minute || starts > Date.now() + 90 * day)
     return 'Choose a start time at least 2 minutes and up to 90 days from now.';

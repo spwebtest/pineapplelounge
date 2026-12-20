@@ -36,6 +36,7 @@ ITEMS = [
     dict(id='scotty-01', game='lock-in-scotty', answer='Fixture Town', used=False),
     dict(id='monday-01', game='lock-in-mystery-monday', answer='Fixture Mystery', used=False),
 ]
+USED = dict(id='movie-02', game='lock-in-movie', answer='Earlier Film', used=True)
 INDIRECT = [f'Puzzle hint number {n}' for n in range(10)]
 DIRECT = [f'Straight hint number {n}' for n in range(6)]
 
@@ -66,7 +67,7 @@ def check(browser, width):
         if len(requests) == 1 and payload['op'] == 'list':
             return {'error': 'signin'}
         if payload == {'op': 'bank'}:
-            return dict(ok=True, preferences=preferences, items=ITEMS)
+            return dict(ok=True, preferences=preferences, items=[USED, *ITEMS])
         if payload == {'op': 'pick', 'id': 'movie-01'}:
             return dict(ok=True, card=dict(id='movie-01', game='lock-in-movie', answer='Fixture Film',
                                            aliases=['SecretAlias'], indirect=INDIRECT, direct=DIRECT))
@@ -207,6 +208,22 @@ def check(browser, width):
     private(page.evaluate('JSON.stringify(localStorage) + JSON.stringify(sessionStorage)'))
     page.click('#edit')
     assert len(writes()) == 2 and not rounds
+    bank.select_option('movie-02')
+    page.click('#review')
+    expect(preview).to_be_hidden()
+    expect(page.locator('#status')).to_contain_text('different round')
+    bank.select_option('')
+    page.click('#loadRound')
+    expect(bank).to_have_value('movie-01')
+    assert [p['id'] for p in requests if p['op'] == 'pick'] == ['movie-01', 'movie-01']
+    page.fill('#clue1', 'My edited clue')
+    difficulty.select_option('random')
+    expect(page.locator('#clue1')).to_have_value('My edited clue')
+    expect(page.locator('#pickStatus')).to_contain_text('unchanged')
+    page.once('dialog', lambda d: d.dismiss())
+    page.click('#loadRound')
+    expect(page.locator('#clue1')).to_have_value('My edited clue')
+    assert len(writes()) == 2 and not rounds
 
     # A fresh page should show saved defaults, not the last temporary overrides.
     page.reload()
@@ -243,6 +260,6 @@ def check(browser, width):
 with sync_playwright() as api:
     browser = api.chromium.launch(executable_path=shutil.which('google-chrome') or shutil.which('chromium'),
                                   args=['--no-sandbox'])
-    for viewport in (390, 1280):
+    for viewport in (320, 390, 1280):
         check(browser, viewport)
     browser.close()
