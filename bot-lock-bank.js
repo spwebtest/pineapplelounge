@@ -21,7 +21,7 @@ function valid(p) {
     Object.entries(p.byGame).every(([key,v]) => supported.has(key) && validLevel(v));
 }
 
-export function createBank({$, fields, games, run, manualOnly = false}) {
+export function createBank({$, fields, games, run, manualOnly = false, initialLevel = null}) {
   const game = () => $('game').value;
   const title = () => games[game()].title;
   const select = $('bankItem');
@@ -65,7 +65,7 @@ export function createBank({$, fields, games, run, manualOnly = false}) {
     $('bankDefaults').textContent = 'Defaults · ' + summary();
   }
   function resetControls() {
-    level.value = effective();
+    level.value = manualOnly && validLevel(initialLevel) ? initialLevel : effective();
     style.checked = prefs.indirect;
     hints();
   }
@@ -227,10 +227,11 @@ export function createBank({$, fields, games, run, manualOnly = false}) {
     else status('');
     hints();
   };
-  level.onchange = style.onchange = changeRoundControls;
+  level.onchange = () => { initialLevel = null; changeRoundControls(); };
+  style.onchange = changeRoundControls;
   $('loadRound').onclick = () => load();
   $('manualHost').onclick = $('manualAfterEdit').onclick = hostManually;
-  $('useDefaults').onclick = () => { resetControls(); changeRoundControls(); };
+  $('useDefaults').onclick = () => { initialLevel = null; resetControls(); changeRoundControls(); };
   defaults.onchange = gameDefault.onchange = defaultStyle.onchange = save;
   return {refresh,reset,changeGame,draftIssue};
 }

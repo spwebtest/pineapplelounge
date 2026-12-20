@@ -64,7 +64,7 @@ def check(browser, width):
             if name in FILES:
                 return r.fulfill(path=ROOT / name, content_type=FILES[name])
             if name == 'game-media-storage.js':
-                return r.fulfill(body='window.PineMedia = {url: () => new Promise(() => {})};',
+                return r.fulfill(body='window.PineMedia = {url: async (game, cue) => {window.testHeader = [game, cue];return "data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=";}};',
                                  content_type='application/javascript')
             if name == 'presentation-common.css':
                 return r.fulfill(body='', content_type='text/css')
@@ -111,6 +111,7 @@ def check(browser, width):
         expect(page.locator('#version')).to_have_value(title)
         expect(page.locator('#difficulty')).to_have_value(level.capitalize())
         expect(page.locator('#answer')).to_have_value(item['answer'])
+        assert page.evaluate('window.testHeader') == [item['game'], 'header']
         assert page.locator('#fields textarea').evaluate_all('ts=>ts.map(t=>t.value)') == clues
         assert not transfers
         assert [r for r in requests if r['op'].startswith('manual')] == [
@@ -165,6 +166,19 @@ def check(browser, width):
     assert page.evaluate('document.documentElement.scrollWidth <= innerWidth + 1')
     play(ITEMS[1], 'Guess the Song', 'easy', INDIRECT[4:])
     assert used == {'movie-01', 'song-01'}
+
+    page.goto(BANK + '?host=manual&difficulty=easy')
+    expect(page.locator('#bankItem')).to_be_visible()
+    expect(page.locator('#difficulty')).to_have_value('easy')
+    page.select_option('#game','lock-in-song')
+    expect(page.locator('#difficulty')).to_have_value('easy')
+    page.click('#useDefaults')
+    expect(page.locator('#difficulty')).to_have_value('hard')
+    assert requests == [dict(op='bank')]
+    requests.clear()
+    page.goto(HOST + '?from=bank')
+    expect(page.locator('#manualBankNote')).to_contain_text('couldn’t be opened')
+    expect(page.locator('#cards .clue')).to_have_count(0)
 
     for query in ('?mode=word', '?guest=1'):
         page.goto(HOST + query)

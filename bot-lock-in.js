@@ -270,7 +270,7 @@ async function runBank(data, done) {
   done(result,error?.message);
 }
 
-const bank = createBank({$,fields,games:lockGames,run:runBank,manualOnly});
+const bank = createBank({$,fields,games:lockGames,run:runBank,manualOnly,initialLevel:query.get('difficulty')});
 
 function validList(result) {
   return result?.ok === true && Array.isArray(result.rounds) && result.rounds.every(r =>

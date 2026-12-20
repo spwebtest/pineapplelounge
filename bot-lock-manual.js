@@ -9,6 +9,7 @@ const byId = id => document.getElementById(id);
 const link = byId('openLockBank');
 const note = byId('manualBankNote');
 const retry = byId('manualBankRetry');
+let importedDraft;
 const owner = !word && !byId('app').hidden && !document.documentElement.classList.contains('coralSimple') &&
   sessionStorage.getItem('pineappleHostUnlocked') === 'yes';
 const currentGame = () => Object.keys(lockGames).find(id => lockGames[id].title === byId('version').value && hasBank(id));
@@ -79,12 +80,14 @@ async function receive() {
     applyGame({version, difficulty, count:'6', items:round.clues, answer:round.answer,
       theme:'pineapple',headerChoice:'header',clueMedia:[],category:'',title:''},makeHistory(round,version));
     byId('editDetails').open = false;
-    byId('headerChoice').dispatchEvent(new Event('change'));
+    byId('tempHeaderTools').hidden = true;
     byId('resumeCurrentGame').hidden = true;
+    importedDraft = JSON.stringify(draft());
     link.href = href();
     link.textContent = 'Choose another round';
     showNote(version + ' · ' + difficulty + ' · Six clues locked. Tap Host Game when ready.');
-    byId('quickPresent').focus({preventScroll:true});
+    // Keep the launch button near the top on a phone without replacing its handler.
+    link.before(note, byId('quickPresent'));
   } catch (e) {
     if (!live) return;
     showNote(e.message === 'signin' || e.message === 'denied' ?
@@ -104,7 +107,10 @@ if (owner) {
   link.href = href();
   byId('version').addEventListener('change',() => { link.href = href(); });
   link.addEventListener('click',e => {
-    if (!manualSession && draft().items.some(Boolean) &&
+    const content = draft();
+    const dirty = manualSession ? JSON.stringify(content) !== importedDraft :
+      content.items.some(Boolean) || content.answer || content.title || content.clueMedia.some(Boolean);
+    if (dirty &&
         !window.confirm('Leave this game to choose a bank round? Save any edits you want to keep first.')) {
       e.preventDefault();
       return;
