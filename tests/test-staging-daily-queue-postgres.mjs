@@ -1,0 +1,18 @@
+import assert from 'node:assert/strict';
+import {createStagingDailyQueuePostgres} from '../components/server/staging-daily-queue-postgres.mjs';
+import {createPublicDailyTeaser} from '../components/server/public-daily-teaser.mjs';
+import {createPublicTeaserQueue} from '../components/server/public-teaser-queue.mjs';
+const teaser=createPublicDailyTeaser({environment:'isolated-test',enabled:true,approved:true,testChatId:-123,topicId:806,date:'2026-12-20',teaserId:'test',revision:1,question:'Synthetic',answer:'clock'});
+const scope=teaser.scope,claim='00000000-0000-4000-8000-000000000001',id='public-teaser:'+scope.roundId+':1:start';
+let restricted=true,closed=false,claimed=false,ops=[];
+const factory=opts=>{assert.equal(opts.ssl.rejectUnauthorized,true);return {async begin(fn){return fn({async unsafe(sql,args){if(sql.startsWith('select current_user'))return [{effective:'pine_teaser_test_login',session:'pine_teaser_test_login',database:'postgres',member:true,restricted}];ops.push({sql,args});assert.deepEqual(args.slice(0,4),[scope.roundId,-123,806,1]);if(sql.includes('.claim(')){if(claimed)return [{value:null}];claimed=true;return [{value:{id,kind:'start',body:'Synthetic'}}]}return [{value:true}]}})},async end(){closed=true}}};
+const config={environment:'isolated-test',projectRef:'iiykbpyfgqnzuhapvubp',password:'fixture-only-password',ca:'-----BEGIN CERTIFICATE----- fixture',postgresFactory:factory,scope,excludedChatIds:[-456]};
+assert.throws(()=>createStagingDailyQueuePostgres({...config,excludedChatIds:[-123]}));
+const a=createStagingDailyQueuePostgres(config);
+const q=createPublicTeaserQueue({environment:'isolated-test',enabled:true,teaser,scope,excludedChatIds:[-456],store:a.store,makeClaim:()=>claim,send:async(p,{canDispatch})=>{assert.equal(await canDispatch(),true);assert.equal(p.chat_id,-123);assert.equal(p.message_thread_id,806);return {chat:{id:-123},message_thread_id:806,message_id:1}}});
+assert.equal(await q.tick(),'queued');assert.equal(await q.deliver(),'sent');assert.equal(await q.deliver(),'idle');
+await assert.rejects(a.store.tickDue({...scope,topicId:807}));await assert.rejects(a.store.ready({...scope,id,claim:'bad'}));
+assert.equal(await a.store.accept({...scope,eventId:'telegram:1',playerId:101,guess:' CLOCK '}),true);assert.equal(ops.at(-1).args.at(-1),'clock');
+restricted=false;const n=ops.length;await assert.rejects(q.tick());assert.equal(ops.length,n);
+await a.close();assert.equal(closed,true);await assert.rejects(q.tick());
+console.log('PASS mocked staging daily adapter: bound scope, verified identity/TLS config, DB tick and guarded send, normalized guess, closed adapter');
