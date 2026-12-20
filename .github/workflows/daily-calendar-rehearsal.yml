@@ -1,0 +1,41 @@
+name: Daily calendar SQL rehearsal
+on:
+  push:
+    branches: [components/presentation-v2]
+    paths:
+      - 'database/candidates/pine-daily-calendar.sql'
+      - 'database/candidates/pine-public-daily-queue.sql'
+      - 'tests/fixtures/daily-calendar-rehearsal.sql'
+      - 'tests/fixtures/public-daily-queue-rehearsal.sql'
+      - 'tests/fixtures/public-daily-queue-worker-role.sql'
+      - '.github/workflows/daily-calendar-rehearsal.yml'
+permissions:
+  contents: read
+jobs:
+  disposable-postgres:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: disposable-fixture-only
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run isolated SQL tests (no external credentials)
+        env:
+          PG_CONTAINER: ${{ job.services.postgres.id }}
+        run: |
+          set -euo pipefail
+          pg() { docker exec -i "$PG_CONTAINER" psql -X -v ON_ERROR_STOP=1 -U postgres -d postgres "$@"; }
+          pg -c "create role anon; create role authenticated; create role service_role; create role pine_teaser_worker;"
+          pg < database/candidates/pine-public-daily-queue.sql
+          pg < database/candidates/pine-daily-calendar.sql
+          pg < tests/fixtures/public-daily-queue-rehearsal.sql
+          pg < tests/fixtures/public-daily-queue-worker-role.sql
+          pg < tests/fixtures/daily-calendar-rehearsal.sql
