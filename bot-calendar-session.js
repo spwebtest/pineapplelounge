@@ -7,6 +7,7 @@ const calendarEndpoint = 'https://iiykbpyfgqnzuhapvubp.supabase.co/functions/v1/
 const allowedOrigins = new Set(['https://thepineapplelounge.co.uk', 'https://www.thepineapplelounge.co.uk']);
 const signin = Symbol('signin');
 const denied = Symbol('denied');
+const conflict = Symbol('conflict');
 
 function readRefresh() {
   let token;
@@ -79,11 +80,12 @@ export async function calendarRequest(payload) {
     requireCurrent(rotated);
     if (response.status === 401) throw signin;
     if (response.status === 403) throw denied;
+    if (response.status === 409) throw conflict;
     if (!response.ok) throw new Error();
     const result = await response.json();
     requireCurrent(rotated);
     return result;
   } catch (error) {
-    throw new Error(error === signin ? 'signin' : error === denied ? 'denied' : 'unavailable');
+    throw new Error(error === signin ? 'signin' : error === denied ? 'denied' : error === conflict ? 'conflict' : 'unavailable');
   }
 }

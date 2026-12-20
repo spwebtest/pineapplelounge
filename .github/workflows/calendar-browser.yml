@@ -1,0 +1,23 @@
+name: Bot Hub calendar browser checks
+on:
+  push:
+    branches: [components/presentation-v2]
+    paths:
+      - 'bot-teaser-week.*'
+      - 'bot-calendar-session.js'
+      - 'bot-posting-settings.*'
+      - 'tests/test-bot-teaser-week.py'
+      - '.github/workflows/calendar-browser.yml'
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install playwright==1.56.0
+      - run: python tests/test-bot-teaser-week.py
