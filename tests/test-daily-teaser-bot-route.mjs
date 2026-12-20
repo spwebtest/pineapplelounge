@@ -124,3 +124,7 @@ await import("./test-public-guess-content.mjs");
 await import("./test-scotty-lock-in.mjs");
 
 await import("./test-hot-cold-game.mjs");
+
+await import("./test-public-daily-hot-cold.mjs");
+await import("./test-staging-hot-cold-postgres.mjs");
+await import("./test-durable-hot-cold-topic.mjs");
