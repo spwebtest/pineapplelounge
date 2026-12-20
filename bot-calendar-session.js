@@ -70,22 +70,27 @@ async function refresh(expected) {
   }
 }
 
-export async function calendarRequest(payload) {
+const lockEndpoint = 'https://iiykbpyfgqnzuhapvubp.supabase.co/functions/v1/pineapple-lock-in-owner';
+export function calendarRequest(payload) { return ownerRequest(payload,calendarEndpoint); }
+export function lockRequest(payload) { return ownerRequest(payload,lockEndpoint); }
+async function ownerRequest(payload, endpoint) {
   try {
     if (!allowedOrigins.has(globalThis.location?.origin)) throw denied;
     const body = JSON.stringify(payload);
     const { token, rotated } = await refresh(readRefresh());
     requireCurrent(rotated);
-    const response = await post(calendarEndpoint, body, { Authorization: 'Bearer ' + token });
+    const response = await post(endpoint, body, { Authorization: 'Bearer ' + token });
     requireCurrent(rotated);
     if (response.status === 401) throw signin;
     if (response.status === 403) throw denied;
+    if (endpoint === lockEndpoint && response.status === 400) throw new Error('invalid');
     if (response.status === 409) throw conflict;
     if (!response.ok) throw new Error();
     const result = await response.json();
     requireCurrent(rotated);
     return result;
   } catch (error) {
+    if (endpoint === lockEndpoint && error?.message === 'invalid') throw error;
     throw new Error(error === signin ? 'signin' : error === denied ? 'denied' : error === conflict ? 'conflict' : 'unavailable');
   }
 }
