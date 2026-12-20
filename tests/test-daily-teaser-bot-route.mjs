@@ -122,3 +122,5 @@ await import("./test-public-topic-bot.mjs");
 await import("./test-public-guess-content.mjs");
 
 await import("./test-scotty-lock-in.mjs");
+
+await import("./test-hot-cold-game.mjs");
