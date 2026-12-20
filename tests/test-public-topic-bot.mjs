@@ -37,3 +37,20 @@ assert.equal(await invoke(u(28,303,'/pinereveal')),false);
 await invoke(u(29,hostId,'/pinereveal'));assert.equal(calls.length,3);
 assert.equal((await broadRelay({op:'accept',params:{roundId,eventId:'telegram:30',playerId:-1,guess:'pear'}})).ok,false);
 console.log('PASS all-member topic: previously unknown current members may guess, left/bot/other topic rejected, host-only reveal, one suspense');
+
+// Photo rounds reuse exactly the same host, guessing and reveal flow.
+phase='draft';notice='none';guesses=[];calls=[];events.clear();
+const photoBot=createPublicTopicBot({testChatId,topicId,roundId,allowedIds:[hostId],allMembers:true,hostId,question:'Which year?',questionPhotoId:'synthetic_file_ID_1234567890',format:'toybox',until,now:()=>now});
+let methods=[];
+const photoApi=async(method,body)=>{if(method!=='getChatMember')methods.push(method);return memberApi(method,body);};
+await photoBot(u(40,hostId,'/pinegame'),{api:photoApi,relay:broadRelay});
+assert.deepEqual(methods,['sendPhoto']);assert.equal(calls[0].photo,'synthetic_file_ID_1234567890');assert.ok(calls[0].caption.includes('Which year?'));assert.ok(!calls[0].caption.includes('pear'));
+await photoBot(u(41,303,'pear'),{api:photoApi,relay:broadRelay});
+await photoBot(u(42,hostId,'/pinereveal'),{api:photoApi,relay:broadRelay});
+assert.deepEqual(methods,['sendPhoto','sendMessage','sendMessage']);assert.equal(calls.length,3);
+phase='draft';methods=[];
+const failedPhotoApi=async(method,body)=>{if(method==='sendPhoto'){methods.push(method);throw Error('synthetic network error');}return memberApi(method,body);};
+await photoBot(u(43,hostId,'/pinegame'),{api:failedPhotoApi,relay:broadRelay});
+assert.equal(phase,'closed');assert.deepEqual(methods,['sendPhoto']);
+await photoBot(u(44,hostId,'/pinegame'),{api:failedPhotoApi,relay:broadRelay});assert.deepEqual(methods,['sendPhoto']);
+console.log('PASS photo question, ordinary member answer, notice and reveal; ambiguous photo send aborts without retry');
