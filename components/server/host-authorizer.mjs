@@ -10,7 +10,8 @@ export function createHostAuthorizer({authOrigin,publishableKey,lookupGrant,fetc
  const invalid=()=>Object.freeze({allowed:false});
  return async function authorize(authorization,capability,scope){
   // Exact capabilities. A restricted host is not a component administrator.
-  if(!['manage-component-drafts','host-quiz'].includes(capability))return invalid();
+  if(!['manage-component-drafts','host-quiz','save-disabled-daily-calendar','enable-daily-calendar'].includes(capability))return invalid();
+  if(capability.endsWith('daily-calendar')&&scope!=='pineapple-games-test-806')return invalid();
   if(capability==='host-quiz'&&(typeof scope!=='string'||!/^[a-z0-9-]{1,80}$/.test(scope)))return invalid();
   if(typeof authorization!=='string'||authorization.length>8192||!/^Bearer [A-Za-z0-9._~-]+$/.test(authorization))return invalid();
   try{
