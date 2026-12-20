@@ -1,0 +1,16 @@
+import assert from 'node:assert/strict';
+import {buildDailyQueueClockPlan} from '../components/server/daily-queue-clock-plan.mjs';
+const cfg={environment:'isolated-test',trialTag:'abcdef012345',vaultId:'12345678-1234-1234-1234-123456789012',releaseAt:1001,closeAt:60001,until:120001,now:1000};
+const p=buildDailyQueueClockPlan(cfg);
+assert.equal(p.jobName,'pineapple-daily-queue-clock-abcdef012345');
+assert.equal(p.vaultName,'pineapple_daily_queue_clock_abcdef012345');
+assert.equal(p.schedule,'* * * * *');
+assert.equal(p.endpoint,'https://gbmsovbnvokdqxvihyek.supabase.co/functions/v1/pineapple-daily-queue-clock-test');
+assert.ok(p.command.includes('to_timestamp(121)'));
+assert.ok(p.command.includes('to_timestamp(2)'));
+assert.ok(p.command.includes('cron.unschedule'));
+assert.ok(p.command.includes('delete from vault.secrets where id=\''+cfg.vaultId+'\' and name=\''+p.vaultName+'\''));
+assert.ok(p.command.includes('from vault.decrypted_secrets where id=\''+cfg.vaultId+'\' and name=\''+p.vaultName+'\''));
+assert.ok(!p.command.includes('bot_token')&&!p.command.includes('service_role'));
+for(const bad of [{environment:'production'},{trialTag:"';drop table"},{vaultId:'wrong'},{until:cfg.now},{closeAt:cfg.releaseAt},{until:cfg.closeAt+3600001},{releaseAt:-1}])assert.throws(()=>buildDailyQueueClockPlan({...cfg,...bad}));
+console.log('PASS expiring test clock plan: fixed endpoint, minute interval, strict scope, Vault reference only, bounded self-stop');
