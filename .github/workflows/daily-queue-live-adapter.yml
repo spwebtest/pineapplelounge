@@ -6,6 +6,8 @@ on:
       - 'components/server/daily-queue*.mjs'
       - 'components/server/daily-teaser-calendar.mjs'
       - 'components/server/daily-calendar-host.mjs'
+      - 'components/server/staging-calendar-discovery.mjs'
+      - 'tests/test-staging-calendar-discovery.mjs'
       - 'components/server/host-authorizer.mjs'
       - 'tests/test-daily-calendar-host.mjs'
       - 'tests/test-host-authorizer.mjs'
@@ -40,3 +42,4 @@ jobs:
 
       - run: node tests/test-host-authorizer.mjs
       - run: node tests/test-daily-calendar-host.mjs
+      - run: node tests/test-staging-calendar-discovery.mjs
