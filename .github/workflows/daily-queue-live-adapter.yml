@@ -9,6 +9,8 @@ on:
       - 'components/server/public-teaser-queue.mjs'
       - 'components/server/private-teaser-trial-proof.mjs'
       - 'tests/test-daily-queue*.mjs'
+      - 'components/server/staging-daily-queue*.mjs'
+      - 'tests/test-staging-daily-queue*.mjs'
       - '.github/workflows/daily-queue-live-adapter.yml'
 permissions:
   contents: read
@@ -26,3 +28,4 @@ jobs:
       - run: node tests/test-public-teaser-queue.mjs
       - run: node tests/test-public-daily-hot-cold.mjs
       - run: node tests/test-staging-daily-queue-postgres.mjs
+      - run: node tests/test-staging-daily-queue-edge.mjs
