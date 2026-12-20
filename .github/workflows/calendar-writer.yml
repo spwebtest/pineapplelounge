@@ -32,6 +32,7 @@ jobs:
           node tests/test-staging-calendar-discovery.mjs
           node tests/test-staging-calendar-worker-store.mjs
           node tests/test-calendar-wake-coordinator.mjs
+          node tests/test-calendar-trial.mjs
           node tests/test-calendar-owner-api.mjs
           node tests/test-bot-calendar-session.mjs
           npm install --ignore-scripts --no-save --no-audit --no-fund postgres@3.4.7
