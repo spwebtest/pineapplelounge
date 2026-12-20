@@ -28,6 +28,7 @@ jobs:
       - run: |
           node tests/test-daily-calendar-host.mjs
           node tests/test-staging-calendar-host.mjs
+          node tests/test-staging-calendar-runner.mjs
           node tests/test-staging-calendar-discovery.mjs
           npm install --ignore-scripts --no-save --no-audit --no-fund postgres@3.4.7
       - env:
