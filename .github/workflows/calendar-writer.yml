@@ -41,6 +41,9 @@ jobs:
             -f database/candidates/pine-public-daily-queue.sql \
             -f database/candidates/pine-daily-calendar.sql \
             -f database/candidates/pine-calendar-writer.sql \
-            -f database/candidates/pine-calendar-reload.sql
+            -f database/candidates/pine-calendar-reload.sql \
+            -f database/candidates/pine-calendar-timer.sql \
+            -f database/candidates/pine-calendar-drafts.sql
           node tests/rehearse-calendar-writer.mjs
+          node tests/rehearse-calendar-timer.mjs
           node tests/rehearse-calendar-week.mjs
