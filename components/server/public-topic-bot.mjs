@@ -1,8 +1,10 @@
+import {createPublicGuessQuestion} from './public-guess-content.mjs';
 import {createPublicTopicGame,createPublicTopicNoticeWorker} from './public-topic-game.mjs';
 /** Authenticated original webhook adapter. Group/topic and allowed test members
  * are fixed by the trusted operator, not embedded in a request. */
-export function createPublicTopicBot({testChatId,topicId,roundId,allowedIds,allMembers=false,hostId,question,until,now=Date.now,onDiagnostic=()=>{}}={}){
+export function createPublicTopicBot({testChatId,topicId,roundId,allowedIds,allMembers=false,hostId,question,questionPhotoId=null,format=null,until,now=Date.now,onDiagnostic=()=>{}}={}){
  if(typeof allMembers!=='boolean'||!Array.isArray(allowedIds)||!allowedIds.length||!allowedIds.includes(hostId)||typeof question!=='string'||!question.trim()||question.length>1000)throw Error('Explicit roster required');
+ const questionPost=createPublicGuessQuestion({testChatId,topicId,question,questionPhotoId,format});
  const report=p=>{try{onDiagnostic(p);}catch{}};
  return async (u,{api,relay}={})=>{
   if(typeof api!=='function'||typeof relay!=='function')return false;
@@ -17,7 +19,7 @@ export function createPublicTopicBot({testChatId,topicId,roundId,allowedIds,allM
     if(h?.user?.id!==hostId||h.user.is_bot!==false||!['administrator','creator'].includes(h.status))return true;
     if(command==='/pinegame'){
      if(!await call('startRound',{roundId}))return true;
-     try{const sent=await api('sendMessage',{chat_id:testChatId,message_thread_id:topicId,text:'🍍 PINEAPPLE GAMES — PUBLIC GUESS TEST\n\n'+question+'\n\nType your guesses right here in this topic. You can guess more than once. No private messages or commands needed!',disable_notification:true});
+     try{const sent=await api(questionPost.method,questionPost.payload);
       if(sent?.chat?.id!==testChatId||sent.message_thread_id!==topicId||!Number.isSafeInteger(sent.message_id))throw Error('Question send unconfirmed');
       report('question-sent');
      }catch{await call('abortStart',{roundId});report('question-unconfirmed');}
