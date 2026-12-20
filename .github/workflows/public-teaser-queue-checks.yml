@@ -19,6 +19,7 @@ on:
       - 'tests/test-staging-daily-queue-postgres.mjs'
       - 'database/candidates/pine-public-daily-queue.sql'
       - 'tests/fixtures/public-daily-queue-rehearsal.sql'
+      - 'tests/fixtures/public-daily-queue-worker-role.sql'
       - '.github/workflows/public-teaser-queue-checks.yml'
 permissions:
   contents: read
@@ -62,4 +63,5 @@ jobs:
           psql -v ON_ERROR_STOP=1 -c 'create role anon; create role authenticated; create role service_role; create role pine_teaser_worker;'
           psql -v ON_ERROR_STOP=1 -f database/candidates/pine-public-daily-queue.sql
           psql -v ON_ERROR_STOP=1 -f tests/fixtures/public-daily-queue-rehearsal.sql
+          psql -v ON_ERROR_STOP=1 -f tests/fixtures/public-daily-queue-worker-role.sql
           test "$(psql -Atc 'select count(*) from pine_daily_queue_test.rounds')" = 0
