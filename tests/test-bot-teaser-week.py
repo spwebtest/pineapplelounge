@@ -3,7 +3,7 @@ import mimetypes, os, shutil
 from datetime import datetime, timedelta
 from pathlib import Path
 from zoneinfo import ZoneInfo
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import expect, sync_playwright
 root=Path(__file__).resolve().parent.parent
 origin='https://thepineapplelounge.co.uk'
 def check(browser,width):
@@ -85,7 +85,7 @@ def check(browser,width):
     for text in ['version has changed','Could not confirm',None]:
         page.check('#approved');page.click('#save')
         if text:
-            page.wait_for_function("s=>document.getElementById('notice').textContent.includes(s)",arg=text)
+            expect(page.locator('#notice')).to_contain_text(text)
             assert page.is_visible('#confirm')
         else:page.wait_for_selector('#confirm',state='hidden')
     assert len(requests)==3 and requests[0]==requests[1]==requests[2]
@@ -95,7 +95,7 @@ def check(browser,width):
     assert [e['date'] for e in requests[0]['entries']]==[locked(i)['date'] for i in (0,1)]
     dates[:]=[locked(i) for i in range(7)]
     page.click('#connect')
-    page.wait_for_function("document.getElementById('progress').textContent==='7 of 7 saved · 7 locked'")
+    expect(page.locator('#progress')).to_have_text('7 of 7 saved · 7 locked')
     assert page.locator('#days small').all_inner_texts()==['Locked']*7
     assert page.is_disabled('#review') and page.is_hidden('#editor')
     page.locator('#days button').last.click()
