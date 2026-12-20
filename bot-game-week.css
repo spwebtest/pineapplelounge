@@ -1,0 +1,69 @@
+main{max-width:910px}
+.settings{display:grid;align-items:end;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) auto;gap:14px}
+.settings label,.check{margin:0;min-width:0}
+.setup{background:linear-gradient(125deg,#30203f,var(--panel))}
+.message{margin:16px 0 10px;padding:13px 16px}
+.message strong,dt{font-size:12px;letter-spacing:.05em;text-transform:uppercase}
+#voice,dd{color:var(--ink);margin:3px 0}
+dl{margin:0}
+dt{color:#f2d9ff;margin-top:10px}
+summary{cursor:pointer;color:var(--gold);font-size:14px;font-weight:650}
+.message summary{padding:6px 0}
+#days{margin:15px 0 0}
+#days article{display:grid;grid-template-columns:115px minmax(0,1fr) auto;gap:8px 12px;align-items:start;padding:13px 0;border-top:1px solid var(--line)}
+.check{min-height:44px;gap:10px}
+.check time{font-weight:650;white-space:pre-line;font-variant-numeric:tabular-nums}
+#days details{min-width:0}
+#days summary{padding:3px 0;line-height:1.35;min-height:44px}
+#days strong{color:var(--ink);font-size:16px}
+#days summary .sub{display:block;margin-left:16px}
+.private{overflow-wrap:anywhere;padding:10px 12px;border-radius:10px;background:#1d1528;margin-top:9px;font-size:14px}
+.answer{font-weight:650;color:var(--gold)}
+ol{padding-left:22px;margin:8px 0}
+li{padding:3px 0}
+li::marker{color:var(--gold)}
+.aliases:empty,.error:empty{display:none}
+.tools{display:flex;gap:10px;align-items:center;min-width:0}
+.start{width:140px;margin:0;min-height:44px;font-variant-numeric:tabular-nums}
+.skipped .tools,.skipped details{opacity:.65}
+.error{grid-column:2/-1;margin:0;color:#ffcf9b;font-size:14px}
+#draft .actions,.links{border-top:1px solid var(--line);padding:15px 0 0}
+#check{max-width:66%;margin:0}
+#check.warning{color:#ffcf9b}
+.links{font-size:14px}
+#queue{margin:14px 0}
+#rounds{margin:8px 0 12px}
+#rounds .booking,#summary .booking{display:grid;grid-template-columns:150px minmax(0,1fr) auto;gap:4px 10px;border-top:1px solid var(--line);padding:10px 0;align-items:center}
+#summary{margin:12px 0;border-bottom:1px solid var(--line)}
+#summary .booking{grid-template-columns:150px minmax(0,1fr);font-size:14px}
+.booking strong{margin:0!important}
+.booking time{font-variant-numeric:tabular-nums}
+dialog .actions{padding-top:12px}
+#heading{scroll-margin-top:18px}
+@media(max-width:650px){
+ .settings{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+ .settings label:first-child{grid-column:1/-1}
+ .settings select{padding-inline:7px}
+ #generate{padding-inline:7px}
+ #days article{grid-template-columns:80px minmax(0,1fr);gap:10px}
+ .tools{grid-column:2}
+ .start{width:135px;flex:1 1 auto;max-width:164px}
+ .error{grid-column:1/-1}
+ #check{max-width:100%}
+ #review{width:100%}
+ #rounds .booking,#summary .booking{grid-template-columns:minmax(0,1fr) auto}
+ .booking strong{grid-column:1/-1;grid-row:2}
+ .swap{padding-inline:10px}
+ #days details[open]{grid-column:1/-1;grid-row:2}
+ #days article:has(details[open]) .tools{grid-row:1}
+}
+@media(max-width:370px){
+ .settings{grid-template-columns:minmax(0,1fr)}
+ #days article{grid-template-columns:71px minmax(0,1fr)}
+ #days .tools{grid-column:1/-1}
+ #days article:has(details[open]) .tools{grid-row:auto}
+ .tools .start{max-width:none}
+ .check{gap:6px}
+}
+
+#summary .sub{display:block;margin-top:2px}

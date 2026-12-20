@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src https://gbmsovbnvokdqxvihyek.supabase.co https://iiykbpyfgqnzuhapvubp.supabase.co; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Weekly game planner · Pineapple Bot Hub</title>
+  <link rel="stylesheet" href="bot-lock-in.css?v=manual1">
+  <link rel="stylesheet" href="bot-game-week.css?v=1">
+</head>
+<body>
+<main>
+  <nav>
+    <a href="bot-posting-settings.html">‹ Bot Hub</a>
+    <span class="badge">Pineapple Games Test only</span>
+  </nav>
+  <header class="row">
+    <div>
+      <div class="eyebrow">Pineapple Games &nbsp; / &nbsp; Bot Hub</div>
+      <h1>Weekly game planner</h1>
+      <p>Pick a week, preview the games and approve the ones you want the bot to run.</p>
+    </div>
+    <a id="jump" href="#queue" hidden>View schedule ↓</a>
+  </header>
+  <div id="status" role="status" tabindex="-1"></div>
+  <section id="gate" class="panel">
+    <h2>Owner access</h2>
+    <p>Sign in through Admin Hub, then come back to plan your week.</p>
+    <div class="row">
+      <a href="admin.html#bot-hub-heading">Open Admin Hub →</a>
+      <button id="connect" class="primary" type="button">Check login</button>
+    </div>
+  </section>
+  <noscript>Enable JavaScript to use the planner.</noscript>
+  <div id="planner" hidden>
+    <fieldset id="fields">
+      <section class="panel setup" aria-label="Choose your week">
+        <div class="settings">
+          <label>Monday to Sunday <select id="monday" autocomplete="off"></select></label>
+          <label>Bot personality <select id="tone" autocomplete="off">
+            <option value="cheeky">Cheeky</option>
+            <option value="friendly">Friendly</option>
+            <option value="classic">Classic</option>
+          </select></label>
+          <button id="generate" class="primary" type="button">Generate week</button>
+        </div>
+        <div class="message">
+          <strong>Sample opening</strong>
+          <p id="voice" aria-live="polite"></p>
+          <details>
+            <summary>More examples</summary>
+            <dl id="examples"></dl>
+          </details>
+        </div>
+        <p class="sub">Games start at 20:30 UK time. You can change each start before approval. Your draft stays in this tab until you leave or reload.</p>
+      </section>
+      <section id="draft" class="panel" hidden aria-labelledby="heading">
+        <div class="row">
+          <h2 id="heading" tabindex="-1">Your draft</h2>
+          <span id="count" class="state" role="status"></span>
+        </div>
+        <p>Tap a game to see its clues or poll. Untick a day to skip it.</p>
+        <p class="sub" id="settingsNote"></p>
+        <div id="days"></div>
+        <div class="row actions">
+          <p class="sub" id="check" role="status"></p>
+          <button class="primary" type="button" id="review">Review week →</button>
+        </div>
+      </section>
+    </fieldset>
+    <section id="queue" class="panel" aria-labelledby="scheduleHeading">
+      <div class="row">
+        <h2 id="scheduleHeading">Scheduled games</h2>
+        <button id="refresh" type="button">Refresh</button>
+      </div>
+      <p class="sub">Pineapple Games Test · UK time</p>
+      <div id="rounds"></div>
+      <div class="row links">
+        <a href="bot-lock-in.html#queue">Manage or cancel games →</a>
+        <a href="bot-teaser-week.html">Daily Teasers →</a>
+      </div>
+    </section>
+  </div>
+  <dialog id="preview" aria-labelledby="previewHeading">
+    <div class="eyebrow">Pineapple Games Test only</div>
+    <h2 id="previewHeading">Review your week</h2>
+    <p id="reviewInfo"></p>
+    <div id="summary"></div>
+    <p>Approval schedules the games above in the test topic. The main group is locked.</p>
+    <p id="notice" role="status"></p>
+    <div class="row actions">
+      <button id="edit" type="button" autofocus>Keep editing</button>
+      <button id="approve" type="button" class="primary">Approve test games</button>
+    </div>
+  </dialog>
+  <template id="slot">
+    <article>
+      <label class="check">
+        <input type="checkbox" class="include" autocomplete="off">
+        <time></time>
+      </label>
+      <details>
+        <summary><strong></strong><span class="sub"></span></summary>
+        <div class="private">
+          <p class="answer"></p>
+          <ol></ol>
+          <p class="aliases sub"></p>
+        </div>
+      </details>
+      <div class="tools">
+        <input type="time" step="60" class="start" required autocomplete="off">
+        <button class="swap" type="button">Swap</button>
+      </div>
+      <p class="error" role="status"></p>
+    </article>
+  </template>
+</main>
+<script type="module" src="bot-game-week.js?v=1"></script>
+</body>
+</html>

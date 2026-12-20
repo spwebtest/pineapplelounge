@@ -1,0 +1,342 @@
+import {lockGames} from './bot-lock-in-games.mjs';
+import {lockRequest} from './bot-lock-session.js';
+import {buildClues, hasBank} from './bot-lock-bank.js?v=manual1';
+import {voiceLine} from './bot-game-voice.mjs';
+
+const $ = id => document.getElementById(id);
+const make = (tag, text, cls = '') => {
+  const el = document.createElement(tag);
+  el.textContent = text;
+  el.className = cls;
+  return el;
+};
+const games = ['lock-in-mystery-monday','lock-in-song','lock-in-scotty','lock-in-celebrity','lock-in-movie','showdown','box'];
+const weekend = {showdown:'Showdown Saturday', box:'Mystery Box'};
+const title = game => weekend[game] || lockGames[game]?.title;
+const capital = word => word[0].toUpperCase() + word.slice(1);
+const minute = 60000, day = 86400000;
+const uk = options => new Intl.DateTimeFormat('en-GB', {timeZone:'Europe/London',...options});
+const date = uk({year:'numeric',month:'2-digit',day:'2-digit'});
+const clock = uk({hour:'2-digit',minute:'2-digit',hourCycle:'h23'});
+const short = uk({month:'short',day:'numeric'});
+const stamp = uk({weekday:'short',month:'short',day:'numeric'});
+const ukDate = ms => date.format(ms).split('/').reverse().join('-');
+const label = ms => stamp.format(ms) + ' · ' + clock.format(ms);
+const opens = ({date,time}) => {
+  if (!/^([01]\d|2[0-3]):[0-5]\d$/.test(time)) return null;
+  const utc = Date.parse(date + 'T' + time + ':00Z');
+  const match = [utc, utc - 60 * minute].filter(t => ukDate(t) === date && clock.format(t) === time);
+  return match.length === 1 ? match[0] : null;
+};
+// Calendar arithmetic at noon UTC keeps each UK date stable across clock changes.
+function weeks() {
+  const today = Date.parse(ukDate(Date.now()) + 'T12:00Z');
+  const monday = today - ((new Date(today).getUTCDay()+6)%7) * day;
+  $('monday').replaceChildren();
+  for (let t = monday; t <= today + 90*day; t += 7*day) {
+    const sunday = t + 6*day;
+    const text = short.format(t) + ' – ' + short.format(sunday) + ' ' + ukDate(sunday).slice(0,4);
+    $('monday').add(new Option(text,ukDate(t)));
+  }
+  $('monday').selectedIndex = 1;
+}
+function voice() {
+  const line = stage => voiceLine($('tone').value,stage,$('monday').value);
+  $('voice').textContent = line('opening') || 'Straight to the first clue. Just the game, timings and results.';
+  $('examples').parentElement.hidden = $('tone').value === 'classic';
+  $('examples').replaceChildren();
+  for (const [stage,name] of [['locked','Private confirmation'],['last','Last clue'],['reveal','Reveal'],['winner','Winner'],['showdown','Saturday poll']]) {
+    $('examples').append(make('dt',name),make('dd',line(stage)));
+  }
+}
+let data = null, draft = [], busy = false, stale = false, review = null, generation = 0;
+const report = (text, focus = false) => {
+  $('status').textContent = text;
+  if (focus) $('status').focus();
+};
+function booking(ms, name, detail) {
+  const row = make('div','','booking');
+  row.append(make('time',label(ms)),make('strong',name));
+  if (detail) row.append(make('span',detail,'state'));
+  return row;
+}
+function schedule() {
+  $('rounds').replaceChildren();
+  const rows = data.rounds.filter(r => !['cancelled','revealed'].includes(r.phase)).sort((a,b) => a.opensAt-b.opensAt);
+  if (!rows.length) $('rounds').append(make('p','No upcoming games.'));
+  for (const r of rows) {
+    const status = {draft:'Scheduled',open:'Playing',closed:'Revealing',held:'Needs review'}[r.phase];
+    const tone = r.tone ? ' · ' + capital(r.tone) : '';
+    $('rounds').append(booking(r.opensAt,weekend[r.kind] || title(r.game),status + tone));
+  }
+}
+const reserved = date => data.rounds.some(r => r.kind && r.phase !== 'cancelled' && ukDate(r.opensAt) === date);
+const available = (game, except) => data.items.filter(c => c.game === game && !c.used && c.id !== except);
+function choose(game, except) {
+  const pool = available(game, except);
+  return pool[Math.floor(Math.random()*pool.length)];
+}
+function prepare(item, cards) {
+  if (!item) return null;
+  const card = cards.find(c => c.id === item.id);
+  if (!card || card.game !== item.game || card.answer !== item.answer || !Array.isArray(card.aliases)) throw Error();
+  const {id,game,answer,aliases} = card;
+  const prefs = data.preferences;
+  const result = hasBank(game) ? buildClues(card,prefs.byGame[game] || prefs.difficulty,prefs.indirect)
+    : {clues:game === 'showdown' ? card.options : card.clues};
+  if (!Array.isArray(result.clues) || result.clues.length !== (game === 'showdown' ? 2 : 6) ||
+      !result.clues.every(x => typeof x === 'string' && x.trim())) throw Error();
+  return {id,game,answer,aliases,...result,indirect:prefs.indirect};
+}
+function issue(slot, windows) {
+  const {date,game,card,opensAt,until} = slot;
+  if (!card) return 'No unused rounds left. This day will be skipped.';
+  if (!slot.include) return '';
+  if (reserved(date)) return 'A weekly game is already booked that day. Skip it or cancel the existing game.';
+  if (!data.items.some(c => !c.used && c.id === card.id && c.game === game && c.answer === card.answer))
+    return 'That round has been used. Swap it or skip this day.';
+  if (opensAt === null) return 'Choose a valid UK time. Avoid the hour when the clocks change.';
+  if (opensAt < Date.now()+2*minute || opensAt > Date.now()+90*day)
+    return 'Choose a start between 2 minutes and 90 days ahead, or skip this day.';
+  const overlap = r => opensAt < r.until && until > r.opensAt;
+  const clash = data.blocked.find(overlap);
+  if (clash) return 'This overlaps another booking. Reserved until ' + label(clash.until) + ' UK time.';
+  if (windows.some(other => other !== slot && other.opensAt != null && overlap(other)))
+    return 'This overlaps another day in your draft. Leave 5 minutes between games.';
+  return '';
+}
+function check() {
+  const selected = draft.filter(s => s.include);
+  for (const s of draft) {
+    s.opensAt = opens(s);
+    s.until = s.opensAt + (6*s.minutes + 5)*minute;
+  }
+  let errors = 0;
+  for (const s of draft) {
+    const problem = issue(s,selected);
+    if (s.include && problem) errors++;
+    const row = s.el;
+    row.classList.toggle('skipped',!s.include);
+    row.querySelector('.start').disabled = !s.include;
+    row.querySelector('.swap').disabled = !s.include || !available(s.game,s.card?.id).length;
+    row.querySelector('.error').textContent = problem;
+  }
+  $('count').textContent = selected.length + ' of 7 selected';
+  $('check').textContent = stale ? 'Refresh the schedule before reviewing.' :
+    !selected.length ? 'Select at least one game.' : errors ? 'Check the highlighted days or untick them.' :
+      'Allow 5 minutes between games. All times are UK time.';
+  $('check').classList.toggle('warning',stale || !!errors);
+  $('review').disabled = busy || stale || !selected.length || !!errors;
+  return !$('review').disabled;
+}
+function fill(s) {
+  const {el,card,game} = s;
+  const find = selector => el.querySelector(selector);
+  const poll = game === 'showdown';
+  find('summary strong').textContent = title(game);
+  const style = card?.level ? capital(card.level) + ' · ' : '';
+  find('summary span').textContent = !card ? 'Unavailable' : poll ? 'View poll · 6 min' : style + 'View clues · 30 min';
+  find('.private').hidden = !card;
+  find('.include').disabled = !card;
+  find('.include').checked = s.include;
+  if (!card) return;
+  find('.answer').textContent = poll ? card.answer : 'Answer · ' + card.answer;
+  find('ol').type = poll ? 'A' : '1';
+  find('ol').replaceChildren(...card.clues.map(c => make('li',c)));
+  find('.aliases').textContent = card.aliases.length ? 'Also accepted · ' + card.aliases.join(', ') : '';
+}
+function mount(s) {
+  const el = s.el = $('slot').content.firstElementChild.cloneNode(true);
+  const find = selector => el.querySelector(selector);
+  el.dataset.game = s.game;
+  const include = find('.include'), start = find('.start'), swap = find('.swap');
+  start.setAttribute('aria-label', title(s.game) + ' start time in the UK');
+  swap.setAttribute('aria-label', 'Swap ' + title(s.game));
+  start.value = s.time;
+  include.onchange = () => { s.include = include.checked; check(); };
+  start.oninput = () => { s.time = start.value; check(); };
+  swap.onclick = () => generate(s);
+  fill(s);
+  $('days').append(el);
+}
+function dates() {
+  const start = Date.parse($('monday').value+'T12:00Z');
+  draft.forEach((s,i) => {
+    const ms = start + day*i;
+    s.date = ukDate(ms);
+    const time = s.el.querySelector('time');
+    time.dateTime = s.date;
+    time.textContent = stamp.format(ms).replace(' ','\n');
+  });
+  check();
+}
+function showDraft() {
+  $('draft').hidden = !draft.length;
+  $('generate').textContent = draft.length ? 'Shuffle week' : 'Generate week';
+  $('days').replaceChildren();
+  if (!draft.length) return;
+  $('settingsNote').textContent = 'Weekdays use your saved difficulty' +
+    (data.preferences.indirect ? ' and Harder to Google clues' : ' and standard clues') +
+    '. Clues come every 5 minutes. Saturday is a two-option poll.';
+  draft.forEach(mount);
+  dates();
+  $('heading').focus({preventScroll:true});
+  $('heading').scrollIntoView({block:'start'});
+}
+
+function dismiss() {
+  review = null;
+  if ($('preview').open) $('preview').close();
+  $('summary').replaceChildren();
+  $('notice').textContent = '';
+}
+function controls() {
+  $('fields').disabled = $('refresh').disabled = $('connect').disabled = $('edit').disabled = busy;
+  $('approve').disabled = busy || !review || stale;
+  if (draft.length) check();
+}
+function scrub() {
+  generation++;
+  dismiss();
+  data = null;
+  busy = stale = false;
+  draft = [];
+  showDraft();
+  $('rounds').replaceChildren();
+  $('gate').hidden = false;
+  $('jump').hidden = $('planner').hidden = true;
+  controls();
+}
+// Share the owner's login. A missing response to an approval may still mean
+// it was scheduled, so require a fresh read and a new review before retrying.
+async function request(payload, apply) {
+  if (busy) return;
+  const current = generation;
+  const write = payload.op === 'approveWeek';
+  busy = true;
+  controls();
+  if (write) $('notice').textContent = 'Scheduling test games…';
+  else report(payload.op === 'week' ? 'Checking your schedule…' : 'Loading unused rounds…');
+  try {
+    const result = await lockRequest(payload);
+    if (current !== generation) return;
+    if (result?.ok !== true) throw Error();
+    report('');
+    apply(result);
+  } catch (error) {
+    if (current !== generation) return;
+    dismiss();
+    if (['signin','denied'].includes(error.message)) {
+      scrub();
+      return report(error.message === 'denied' ? 'Only the Pineapple owner can open this planner.' :
+        'Sign in through Admin Hub, then check your login again.');
+    }
+    if (write) {
+      stale = true;
+      report(error.message === 'conflict' ? 'A booking or round has changed. Refresh the schedule and check your draft.' :
+        'Couldn’t confirm the booking. Refresh the schedule before trying again.',true);
+    } else report('Couldn’t load the games. Check your connection and try again.',true);
+  } finally {
+    if (current === generation) { busy = false; controls(); }
+  }
+}
+function overview(result) {
+  if (!result.preferences?.byGame || !Array.isArray(result.items) || !Array.isArray(result.blocked) ||
+      !Array.isArray(result.rounds)) throw Error();
+  data = result;
+  stale = false;
+  $('gate').hidden = true;
+  $('jump').hidden = $('planner').hidden = false;
+  schedule();
+}
+function connect() {
+  request({op:'week'},overview);
+}
+function generate(slot) {
+  if (busy || !data || review) return;
+  const picks = slot ? [choose(slot.game,slot.card.id)] : games.map((game,i) =>
+    choose(game,draft[i]?.card?.id) || choose(game));
+  const ids = picks.filter(Boolean).map(c => c.id);
+  if (!ids.length) return report('No unused rounds available. Open Lock In or Pass to write your own game.',true);
+  request({op:'weekCards',ids}, result => {
+    const cards = picks.map(item => prepare(item,result.cards));
+    if (slot) {
+      slot.card = cards[0];
+      fill(slot);
+      slot.el.querySelector('details').open = true;
+      slot.el.querySelector('summary').focus();
+      return;
+    }
+    draft = games.map((game,i) => {
+      const old = draft[i];
+      const card = cards[i];
+      return {game,card,time:old?.time ?? '20:30',minutes:game === 'showdown' ? 1 : 5,
+        include:!!card && (!old?.card || old.include)};
+    });
+    showDraft();
+  });
+}
+function payload() {
+  return {op:'approveWeek',tone:$('tone').value,days:draft.filter(s => s.include).map(s => ({
+    id:s.card.id,game:s.game,date:s.date,time:s.time,minutes:s.minutes,
+    clues:hasBank(s.game) ? s.card.clues : []
+  }))};
+}
+function showReview() {
+  if (!data || busy || review || !check()) return;
+  review = payload();
+  const n = review.days.length;
+  $('reviewInfo').textContent = n + (n === 1 ? ' game' : ' games') + ' · ' + capital(review.tone) + ' · UK time';
+  $('summary').replaceChildren();
+  for (const s of review.days) {
+    const start = opens(s);
+    const end = start + 6*s.minutes*minute;
+    const action = s.game === 'showdown' ? 'Poll closes' : 'Reveal';
+    const item = booking(start,title(s.game));
+    item.lastElementChild.append(make('span',action + ' ' + (s.date === ukDate(end) ? clock.format(end) : label(end)),'sub'));
+    $('summary').append(item);
+  }
+  $('approve').textContent = 'Approve ' + n + (n === 1 ? ' test game' : ' test games');
+  $('preview').showModal();
+  $('preview').scrollTop = 0;
+  controls();
+}
+function approve() {
+  if (!review || busy || stale) return;
+  if (!check() || JSON.stringify(payload()) !== JSON.stringify(review)) {
+    dismiss();
+    return report('Check the times and review your games again.',true);
+  }
+  const approved = review;
+  request(approved,result => {
+    const confirmed = approved.days.every(s => result.rounds.some(r =>
+      r.phase === 'draft' && r.opensAt === opens(s) && r.tone === approved.tone &&
+      (hasBank(s.game) ? r.game === s.game && r.kind === 'lock' : r.kind === s.game)));
+    if (!confirmed) throw Error();
+    dismiss();
+    overview(result);
+    const n = approved.days.length;
+    draft = [];
+    showDraft();
+    report(n + (n === 1 ? ' game' : ' games') + ' scheduled in Pineapple Games Test.',true);
+  });
+}
+$('connect').onclick = $('refresh').onclick = connect;
+$('monday').onchange = () => { dates(); voice(); };
+$('tone').onchange = voice;
+$('generate').onclick = () => generate();
+$('review').onclick = showReview;
+$('approve').onclick = approve;
+$('edit').onclick = dismiss;
+$('preview').oncancel = e => { e.preventDefault(); if (!busy) dismiss(); };
+window.addEventListener('pagehide',scrub);
+window.addEventListener('pageshow',e => { if (e.persisted) location.reload(); });
+window.addEventListener('storage',e => {
+  if ((e.key === null || e.key === 'pineapple.community.auth.v1') && !e.newValue) {
+    scrub();
+    location.reload();
+  }
+});
+weeks();
+voice();
+connect();
