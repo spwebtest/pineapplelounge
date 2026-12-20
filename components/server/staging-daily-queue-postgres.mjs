@@ -27,7 +27,7 @@ export function createStagingDailyQueuePostgres({environment,projectRef,password
   }else if(op!=='tickDue'){
    if(!uuid(p.claim))throw Error('Invalid claim');
    if(op!=='claim'){
-    if(typeof p.id!=='string'||!p.id.startsWith('public-teaser:'+key.roundId+':'+key.revision+':')||!/^(start|hint-([1-9]|10)|reveal)$/.test(p.id.split(':').at(-1)))throw Error('Invalid intent');
+    if(typeof p.id!=='string'||!p.id.startsWith('public-teaser:'+key.roundId+':'+key.revision+':')||!/^(start|hint-([1-9]|10)|notice|reveal)$/.test(p.id.split(':').at(-1)))throw Error('Invalid intent');
     args.push(p.id);
    }
    args.push(p.claim);
