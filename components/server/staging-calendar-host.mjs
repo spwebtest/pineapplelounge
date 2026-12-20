@@ -25,7 +25,7 @@ export function createStagingCalendarHost({environment,projectRef,password,ca,po
   return client.begin(async tx=>{
    const identity=await tx.unsafe(checkWriter,[],{prepare:false});
    if(identity.length!==1||identity[0].ok!==true)throw Error('Writer rejected');
-   const result=await tx.unsafe('select pine_daily_queue_test.save_test_calendar($1::jsonb) as counts',
+   const result=await tx.unsafe('select pine_daily_queue_test.save_test_calendar($1::text::jsonb) as counts',
     [JSON.stringify(rows)],{prepare:false});
    const counts=result[0]?.counts;
    if(result.length!==1||!counts||Object.keys(counts).sort().join(',')!=='inserted,revised,unchanged'||
