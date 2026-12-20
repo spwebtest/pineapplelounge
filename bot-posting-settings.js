@@ -23,7 +23,7 @@
    const day=select(days.map((d,i)=>[String(i),d]));day.value=String(row.day);const dayLabel=label(fields,'Day',day);
    const t=time();t.value=row.time;const timeLabel=label(fields,'Posting time (UK)',t);
    let revealLabel;if(w.id==='teaser'){const reveal=time();reveal.value=row.reveal;revealLabel=label(fields,'Reveal time (UK)',reveal);reveal.onchange=()=>{row.reveal=reveal.value;changed()};}
-   card.append(fields);const next=el('div',undefined,'next'),links=el('div',undefined,'tool-links'),a=el('a','Open existing tool →');a.href=w.url;links.append(a);card.append(next,links);$('cards').append(card);
+   card.append(fields);const next=el('div',undefined,'next'),links=el('div',undefined,'tool-links'),a=w.url?el('a','Open existing tool →'):el('span','Host tools in development','destination');if(w.url)a.href=w.url;links.append(a);card.append(next,links);$('cards').append(card);
    nodes.set(w.id,{next,dayLabel,timeLabel,revealLabel});
    const changed=()=>{$('status').textContent='Unsaved draft changes.';renderStatus();};
    enabled.onchange=()=>{row.enabled=enabled.checked;changed()};f.onchange=()=>{row.frequency=f.value;changed()};day.onchange=()=>{row.day=Number(day.value);changed()};t.onchange=()=>{row.time=t.value;changed()};
