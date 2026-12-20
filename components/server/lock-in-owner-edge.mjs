@@ -28,6 +28,20 @@ export function lockOwnerStore({getEnv,postgresFactory}){
       and proname not in ('owner_schedule','owner_list','owner_cancel') and has_function_privilege(f.oid,'EXECUTE'))
     as ok from pg_roles r where rolname=current_user`);
    if(!role?.ok)throw Error('Wrong role');
+   if(p.op==='bank'){
+    const [row]=await tx.unsafe('select pine_lock_bank_test.catalogue() as value');
+    return row.value;
+   }
+   if(p.op==='pick'){
+    const [row]=await tx.unsafe('select pine_lock_bank_test.pick($1::text) as value',[p.id],{prepare:false});
+    return row.value;
+   }
+   if(p.op==='preferences'){
+    const {revision,difficulty,indirect,byGame}=p.preferences;
+    const [row]=await tx.unsafe('select pine_lock_bank_test.save_preferences($1::integer,$2::text,$3::boolean,$4::text::jsonb) as value',
+     [revision,difficulty,indirect,JSON.stringify(byGame)],{prepare:false});
+    return row.value;
+   }
    if(p.op==='schedule'){
     await tx.unsafe(`select pine_lock_in_test.owner_schedule($1::text,$2::bigint,$3::integer,
      array(select jsonb_array_elements_text($4::text::jsonb)),$5::text,array(select jsonb_array_elements_text($6::text::jsonb)))`,

@@ -2,6 +2,16 @@ import {lockGames} from '../../bot-lock-in-games.mjs';
 import {createHostAuthorizer} from './host-authorizer.mjs';
 const origins=new Set(['https://thepineapplelounge.co.uk','https://www.thepineapplelounge.co.uk']);
 const issuer='https://gbmsovbnvokdqxvihyek.supabase.co';
+const bankGames=new Set(['lock-in-movie','lock-in-song','lock-in-scotty','lock-in-celebrity','lock-in-mystery-monday']);
+const levels=new Set(['easy','medium','hard','expert','nightmare','random']);
+function preferences(p){
+ if(!p||Object.keys(p).sort().join(',')!=='byGame,difficulty,indirect,revision'||
+    !Number.isInteger(p.revision)||p.revision<0||p.revision>=2147483647||
+    !levels.has(p.difficulty)||typeof p.indirect!=='boolean'||
+    !p.byGame||typeof p.byGame!=='object'||Array.isArray(p.byGame)||
+    Object.entries(p.byGame).some(([game,level])=>!bankGames.has(game)||!levels.has(level)))throw Error();
+ return p;
+}
 const fmt=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/London',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'});
 const clean=(v,max)=>{
  if(typeof v!=='string'||v.includes('\0'))throw Error();
@@ -22,6 +32,9 @@ function instant(date,time){
 export function parseLockRequest(b,now){
  const keys=Object.keys(b).sort().join(',');
  if(keys==='op'&&b.op==='list')return {op:'list'};
+ if(keys==='op'&&b.op==='bank')return {op:'bank'};
+ if(keys==='id,op'&&b.op==='pick'&&typeof b.id==='string'&&/^[a-z][a-z0-9-]{1,39}$/.test(b.id))return {op:'pick',id:b.id};
+ if(keys==='op,preferences'&&b.op==='preferences')return {op:'preferences',preferences:preferences(b.preferences)};
  if(keys==='op,roundId'&&b.op==='cancel'&&typeof b.roundId==='string'&&/^lock-[\da-f-]{36}$/.test(b.roundId))return b;
  const member=b.game==='lock-in-mystery-member';
  if(b.op!=='schedule'||keys!==(member?'aliases,answer,clues,consent,date,game,minutes,op,time':'aliases,answer,clues,date,game,minutes,op,time')||
@@ -56,6 +69,16 @@ export function createLockOwner({ownerId,publishableKey,execute,fetchImpl,now=Da
   }catch{return reply(400);}
   try{
    const rows=await execute(payload);
+   if(payload.op==='bank'){
+    const items=rows.items.map(({id,game,answer,used})=>({id,game,answer,used}));
+    return reply(200,{ok:true,preferences:preferences(rows.preferences),items});
+   }
+   if(payload.op==='preferences')return reply(200,{ok:true,preferences:preferences(rows)});
+   if(payload.op==='pick'){
+    if(!rows||rows.id!==payload.id||!bankGames.has(rows.game))return reply(400);
+    const {id,game,answer,aliases,indirect,direct}=rows;
+    return reply(200,{ok:true,card:{id,game,answer,aliases,indirect,direct}});
+   }
    const rounds=rows.map(({game,roundId,opensAt,closesAt,minutes,phase,published})=>({game,roundId,opensAt,closesAt,minutes,phase,published}));
    return reply(200,{ok:true,rounds});
   }catch(e){return reply(e?.code==='23P01'?409:e?.code==='22023'?400:503);}
