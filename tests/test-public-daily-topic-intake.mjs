@@ -1,0 +1,18 @@
+import assert from 'node:assert/strict';
+import {createPublicDailyTeaser} from '../components/server/public-daily-teaser.mjs';
+import {createPublicDailyTopicIntake} from '../components/server/public-daily-topic-intake.mjs';
+const teaser=createPublicDailyTeaser({environment:'isolated-test',enabled:true,approved:true,testChatId:-123,topicId:806,date:'2026-12-20',teaserId:'test',revision:1,question:'Synthetic',answer:'clock'});
+let t=teaser.schedule.releaseAt,accepted=[],member=true;
+const opts={environment:'isolated-test',enabled:true,teaser,excludedChatIds:[-456],allMembers:true,verifyMember:async()=>member,store:{accept:async p=>{accepted.push(p);return true}},now:()=>t};
+const f=createPublicDailyTopicIntake(opts),v={verifiedWebhook:true};
+const u={update_id:1,message:{chat:{id:-123,type:'supergroup'},message_thread_id:806,from:{id:101,is_bot:false},text:'  CLOCK  '}};
+assert.throws(()=>createPublicDailyTopicIntake({...opts,excludedChatIds:[-123]}));
+assert.deepEqual(await f(u,{}),{handled:false});
+assert.deepEqual(await f({...u,message:{...u.message,message_thread_id:807}},v),{handled:false});
+member=false;assert.deepEqual(await f(u,v),{handled:false});member=true;
+assert.deepEqual(await f(u,v),{handled:true});assert.deepEqual(accepted,[{...teaser.scope,eventId:'telegram:1',playerId:101,guess:'clock'}]);
+assert.deepEqual(await f({...u,message:{...u.message,text:'/guess clock'}},v),{handled:false});
+t=teaser.schedule.closeAt;assert.deepEqual(await f(u,v),{handled:false});
+t=teaser.schedule.releaseAt-1;assert.deepEqual(await f(u,v),{handled:false});
+assert.equal(accepted.length,1);
+console.log('PASS scoped daily public topic intake: verified webhook, membership, revision, window, no per-guess response');
