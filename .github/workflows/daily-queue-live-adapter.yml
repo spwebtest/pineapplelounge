@@ -29,3 +29,4 @@ jobs:
       - run: node tests/test-public-daily-hot-cold.mjs
       - run: node tests/test-staging-daily-queue-postgres.mjs
       - run: node tests/test-staging-daily-queue-edge.mjs
+      - run: node tests/test-daily-queue-clock-plan.mjs
