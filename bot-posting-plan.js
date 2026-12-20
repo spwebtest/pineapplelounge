@@ -3,11 +3,11 @@
 'use strict';
 const workflows=Object.freeze([
  {id:'themes',title:'Daily Photo Themes',frequency:'daily',day:1,time:'07:00',destination:'Photo Themes · Test',state:'Existing tool',url:'community-planning.html?view=themes',description:'Prepare artwork, captions and review theme schedule.'},
- {id:'teaser',title:'Daily Teaser',frequency:'daily',day:1,time:'07:00',reveal:'20:00',destination:'Pineapple Games · Test',state:'In development',url:'daily-teaser-preview.html',description:'Practice morning question and evening reveal.'},
+ {id:'teaser',title:'Daily Teaser',frequency:'daily',day:1,time:'07:00',reveal:'20:00',destination:'Pineapple Games · Test',state:'In development',url:null,description:'Practice morning question and evening reveal. Live scheduling is not connected.'},
  {id:'clubs',title:'Club Event Updates',frequency:'weekly',day:1,time:'09:00',destination:'Club topics · Test',state:'Existing tool',url:'community-planning.html?view=clubs&packs=1',description:'Review month-ahead packs and delivery history.'},
  {id:'attendance',title:'Who’s Going?',frequency:'weekly',day:1,time:'09:00',destination:'Attendance topics · Test',state:'Existing tool',url:'attendance-weekly-test.html',description:'Prepare attendance polls and review posting history.'},
  {id:'game-polls',title:'Game Polls & Quizzes',frequency:'manual',day:1,time:'19:00',destination:'Pineapple Games · Test',state:'Existing tool',url:'telegram-poll-builder.html',description:'Use existing scheduling and cancellation controls.'},
- {id:'games',title:'Pineapple Games',frequency:'manual',day:1,time:'19:00',destination:'Pineapple Games · Test',state:'In development',url:'game-component-manager.html',description:'Public guessing, Hot or Cold and Lock-In components.'}
+ {id:'games',title:'Pineapple Games',frequency:'manual',day:1,time:'19:00',destination:'Pineapple Games · Test',state:'In development',url:'wheres-scotty-hot-cold.html',description:'Open the existing manual Hot or Cold game. Telegram games are in development.'}
 ].map(Object.freeze));
 const UK='Europe/London',fmt=new Intl.DateTimeFormat('en-GB',{timeZone:UK,year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'});
 const hhmm=v=>typeof v==='string'&&/^(?:[01]\d|2[0-3]):[0-5]\d$/.test(v);
