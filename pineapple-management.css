@@ -192,3 +192,6 @@ html[data-pine-management="planner"] {
 :root[data-pine-management="workspace"] body:not(.screenshotView):not(.readOnly) :is(.ecCompact header #themeLogout,.signedIn #dbLogout) { color: var(--pine-secondary-ink) !important; }
 :root[data-pine-management="planner"] :is(button:not([aria-pressed=true]):not(.primary),.switch button[aria-pressed=false]) { background: var(--pine-secondary); color: var(--pine-secondary-ink); border-color: var(--pine-line); }
 :root[data-pine-management="workspace"] body:not(.screenshotView):not(.readOnly) .collection-question .collection-actions button:last-child { color: white; background: var(--pine-danger); }
+
+/* Respect explicit hidden state even where legacy layout rules set display. */
+:root[data-pine-management] body:not(.screenshotView):not(.readOnly) [hidden]:not([hidden="until-found"]) { display: none !important; }
