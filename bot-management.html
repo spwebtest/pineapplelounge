@@ -32,9 +32,10 @@
 <div>
 <h3>Automatic rounds · Games Test only</h3>
 <p id="autoState" role="status"></p>
-<p>Each round picks a random question and gives members 60 seconds. The bot replies to the first correct guess with the answer, or reveals it if nobody wins.</p>
+<p id="playRule"></p>
+<small>Players get 60 seconds. The bot replies to the first correct guess or reveals the answer if nobody wins.</small>
 <div class="row"><button id="once">Test once in 2 minutes</button><button id="auto">Enable surprises</button><button id="stopQuick" class="stop" hidden>Stop Quickie</button></div>
-<small>Surprises run every 2–5 days between 9:05 and 9:50 pm UK time. The first is 1–4 days away. If another game is active or due shortly, the bot skips that round.</small>
+<small>Surprises run every 2–5 days between 9:05 and 9:50 pm UK time. The first is 1–4 days away. Surprises skip clashes. A one-off test can run alongside an open Daily Teaser, except near its closing time. Other clashes still block posting.</small>
 <p id="autoNote" role="status"></p><button class="secondary" id="checkQuick">Refresh status</button>
 </div></div>
 <hr>
@@ -96,5 +97,5 @@
 <a href="bot-posting-settings.html">Posting settings<small>Review the test posting plan</small></a>
 </div></section>
 </main>
-<script type="module" src="bot-management.js?v=3"></script>
+<script type="module" src="bot-management.js?v=4"></script>
 </body></html>

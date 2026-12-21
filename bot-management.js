@@ -159,10 +159,12 @@ const defaults = {quick:'First correct answer in the chat wins. You’ve got 60 
 const names = {quick:'Scott’s Quickie',teaser:'Daily Teaser',hot:'Hot & Cold',box:'Mystery Box',showdown:'Showdown Saturday'};
 for (const key of Object.keys(defaults)) $('introGame').add(new Option(names[key]||lockGames[key].title,key));
 let cards=[],sources=[],rounds=[],prefs={},rev=null,dirty=false,working=false,card=-1,timer,until=0,page=0,artVersion=0;
+let statusTimer;
 function resetPanel(){
+  clearTimeout(statusTimer);
   clearInterval(timer);
   cards=[];sources=[]; rounds=[];prefs={};rev=null;dirty=false;working=false;card=-1;until=0;page=0;artVersion++;
-  for(const id of ['autoState','autoNote','artLabel','gallery','timeline','clocks','question','answer','saveNote','quickNote','artStatus','clockNote','suggest','calendarNote']) $(id).replaceChildren();
+  for(const id of ['autoState','playRule','autoNote','artLabel','gallery','timeline','clocks','question','answer','saveNote','quickNote','artStatus','clockNote','suggest','calendarNote']) $(id).replaceChildren();
   $('poster').removeAttribute('src');
   $('artLink').removeAttribute('href');
   $('artLink').hidden=true;
@@ -186,7 +188,18 @@ function controls(){
   const state=unavailable?'Unavailable':q.phase==='held'?'Check the test topic before restarting':
     !on?'Off':q.mode==='once'?'One test':'Surprises on';
   const next=q?.due?(' · '+({open:'Reveal due',scheduled:'Next start',opening:'Opening',revealing:'Revealing'}[q.phase]||'Due')+' '+when(Date.parse(q.due))):'';
-  $('autoState').textContent=state+next+(q?.last?' · Last update: '+q.last+' · '+when(Date.parse(q.at)):'');
+  const last=q?.last==='Game clash · skipped'?'Skipped because another game was active or due soon':q?.last;
+  $('autoState').textContent=state+next+(!on&&last?' · '+last+' · '+when(Date.parse(q.at)):'');
+  $('playRule').textContent=q?.phase==='open'?
+    (q.replyOnly?'Live · Reply directly to the Quickie poster. Other guesses go to the Daily Teaser.':'Live · Guess in the Games Test topic.'):
+    'During a Daily Teaser, use Reply on the Quickie poster to enter a one-off test. At other times, guess in the topic.';
+  clearTimeout(statusTimer);
+  if(!working && on && !unavailable && q.due){
+    const delay=Date.parse(q.due)-Date.now();
+    if(Number.isFinite(delay)&&delay>=-120000){
+      statusTimer=setTimeout(()=>{if(!document.hidden)automation('read');},Math.max(10000,delay+8000));
+    }
+  }
   for(const id of ['auto','once']){
     $(id).hidden=on;
     $(id).disabled=working||unavailable||dirty;
@@ -259,7 +272,7 @@ async function loadPanel(data,id){
 async function automation(action){
   if(working)return;
   const prompt={
-    quick_once:'Schedule one automatic Quickie in Pineapple Games Test in two minutes? This sends a poster, a random question and the result.',
+    quick_once:'Schedule one Quickie in Pineapple Games Test in two minutes? If the Daily Teaser is open, players must reply directly to the Quickie poster.',
     quick_auto:'Enable recurring surprise rounds in Pineapple Games Test? The first one is 1–4 days away.',
     pause:'Stop Quickie? This cancels pending rounds and any unsent answer. A post already in progress may still arrive.'
   }[action];
@@ -283,6 +296,10 @@ $('once').onclick=()=>automation('quick_once');
 $('auto').onclick=()=>automation('quick_auto');
 $('stopQuick').onclick=()=>automation('pause');
 $('checkQuick').onclick=()=>automation('read');
+document.addEventListener('visibilitychange',()=>{
+  const q=sources[0]?.quickie;
+  if(!document.hidden && q?.due && Date.parse(q.due)<=Date.now() && !working)automation('read');
+});
 async function change(key,action){
   if(working)return;
   const all=action==='pause_all';
