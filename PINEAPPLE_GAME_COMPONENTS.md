@@ -78,3 +78,13 @@ These 39 games and 15 existing live, clue, memory and strategy titles use the sa
 - Use `node --test game-matching.test.mjs` to check routing, media folders, host dependencies and mocked storage discovery. Exercise all titles on phone and desktop with simulated accounts and storage. Include skip during loading, expired links, landscape controls, answer concealment and the sound toggle. No live Telegram posts are required.
 
 The two Wrong ’Un entries still need confirmed rules. This update leaves existing game progress, custom uploads, automation and Telegram destinations unchanged.
+
+## Reusing existing artwork · 21 December 2026
+
+The [weekly host gallery](game-media-lab.html?artwork=gallery&hosts=weekly) shows poster matches and identifies shared previews. Dedicated assignments take priority. A stored game header can cover a missing thumbnail. The host can use a matching weekly game poster or return to the built-in title card in **Media settings**. Multiple weekly themes require a choice. Missing game artwork stays visible in the missing filter even when a weekly preview is available.
+
+`PineMedia.posterMatch` and `themePosterMatch` resolve read-only matches. Look up exact folders first. The Who Am I? cover can also be read from its verified original in the game inbox. Keep all save, remove and archive operations scoped to the target game. No automatic poster matching changes Telegram defaults.
+
+[Daily Themes](daily-theme-picker.html?artwork=match) has a separate photo library. The review groups original uploads and their private resized copies, checks existing links including variations, and distinguishes names used by several collections. Reviewers tick their choices. Saving a selection links the existing private file when available and checks the current artwork before appending. Readiness is a separate step. The [private ZIP importer](daily-theme-picker.html?artwork=import) previews five existing originals and checks each against a fixed list. The repository contains no image payloads from that pack.
+
+Run `node --test game-artwork-fallback.test.mjs daily-theme-artwork.test.mjs game-matching.test.mjs`. Mock storage reads and writes in browser tests. Check direct, legacy, shared, ambiguous and missing artwork, slow media, same-name photo themes, repeated imports and changes made between preview and save.

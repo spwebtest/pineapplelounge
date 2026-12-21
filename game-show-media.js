@@ -62,8 +62,13 @@ button('Check saved media',check);button('Play opening intro',()=>{if(!ready){st
   for(const [id,label] of Object.entries(cueNames))sample.add(new Option(label,id));
   const preview=btn('Play cue',()=>{if(!enabled)setSound(true);cue(sample.value)});
   const musicButton=btn('Play music',()=>playMusic()),winner=btn('Winner screen',()=>screen('winner'));
+  const artLabel=el('label','Intro artwork · this session'),artChoice=el('select');
+  artLabel.style.gridColumn='1 / -1';
+  artLabel.hidden=true;artLabel.append(artChoice);
+  const artChoices=new Map();
+  artChoice.onchange=()=>{if(active&&!artLabel.hidden)artChoices.set(active.id,artChoice.value)};
   const controls=el('div',null,'pr-controls');
-  controls.append(gainLabel,durationLabel,sample,preview,musicButton,winner,check,manage);
+  controls.append(gainLabel,durationLabel,sample,preview,musicButton,winner,check,manage,artLabel);
   advanced.append(controls,msg);
   tools.append(summary,advanced);
   wrap.append(intro,outro,sound,stopButton);
@@ -87,6 +92,7 @@ button('Check saved media',check);button('Play opening intro',()=>{if(!ready){st
     countdown:[7,null,7,null,7,null,19],elimination:[12,9,7,2,-5],reveal:[0,3,7,14,12]
   };
   let active=null,enabled=false,context=null,session=0,pending=null,urls={},stamp=0,loadId=0;
+  let artPending=null,themeArt=new Map();
   let media=null,music=null,effect=null,screenNode=null,auto=0,cutoff=0,oscillators=[],cueId=0;
   const level=()=>Number(volume.value);
   const halt=n=>{if(!n)return;n.onended=n.onerror=null;n.pause();n.removeAttribute('src');n.load()};
@@ -208,7 +214,8 @@ button('Check saved media',check);button('Play opening intro',()=>{if(!ready){st
     if(dialog.showModal)dialog.showModal();else dialog.open=true;
     skip.focus();
     const finish=()=>{if(token===session)stop()};
-    const task=refresh();
+    const mediaTask=refresh();
+    const task=opening&&mediaTask?mediaTask.then(()=>token===session?artPending:null):mediaTask||(opening&&artPending);
     let ready=true;
     if(task){
       hint.textContent='Checking saved media…';
@@ -217,13 +224,14 @@ button('Check saved media',check);button('Play opening intro',()=>{if(!ready){st
       hint.textContent=ready?'':'Still loading. Using the title card this time.';
     }
     const files=ready?urls:{};
+    const weekly=opening&&ready&&!artLabel.hidden?themeArt.get(artChoice.value):null;
     function still(){
       if(token!==session)return;
       clearTimeout(auto);
       panel.replaceChildren(badge);
-      const src=files[poster[kind]]||(opening?(files.thumbnail||files.header):'');
+      const src=files[poster[kind]]||(opening?(files.thumbnail||files.header||weekly):'');
       if(src){
-        const img=new Image();img.alt=active.title+' artwork';img.onerror=()=>img.replaceWith(badge);
+        const img=new Image();img.alt=(weekly&&src===weekly?artChoice.value:active.title)+' artwork';img.onerror=()=>img.replaceWith(badge);
         img.src=src;panel.replaceChildren(img);
       }
       const seconds=Number(duration.value);
@@ -246,10 +254,47 @@ button('Check saved media',check);button('Play opening intro',()=>{if(!ready){st
     video.onerror=failed;
     try{video.play()?.catch(()=>{if(token===session&&media===video)hint.textContent='Tap play, or use Continue to skip.'})}catch{failed()}
   }
+  function clearArt(){
+    artPending=null;themeArt=new Map();artLabel.hidden=true;
+    artChoice.replaceChildren();
+  }
+  // Never turn a weekly theme into a saved game assignment. In particular,
+  // the photo prompt library and seasonal or alternative slots are separate.
+  async function suggestArt(show,id){
+    const media=window.PineMedia;
+    if(media.hasPosterFallback?.(show.id)&&media.posterMatch){
+      const older=await media.posterMatch(show.id,{url:true});
+      if(id!==loadId)return;
+      if(older.url){
+        urls.thumbnail=older.url;
+        msg.textContent+=' Using the game’s existing poster.';
+        return;
+      }
+    }
+    if(!media.weeklyAssignments||!media.themePosterMatch||!registry.assignments)return;
+    const rows=await media.weeklyAssignments();
+    if(id!==loadId)return;
+    const groups=registry.assignments(rows).forGame({id:show.id,name:show.title,aliases:registry.labels?.(show.id)});
+    const names=[...new Set(groups.map(group=>group[1]))];
+    const matches=await Promise.allSettled(names.map(name=>media.themePosterMatch(name,{url:true})));
+    if(id!==loadId)return;
+    matches.forEach((item,i)=>{
+      if(item.status==='fulfilled'&&item.value.url)themeArt.set(names[i],item.value.url);
+    });
+    if(matches.some(item=>item.status==='rejected'))msg.textContent+=' Some weekly artwork could not be checked.';
+    if(!themeArt.size)return;
+    artChoice.add(new Option('Built-in title card',''));
+    for(const label of themeArt.keys())artChoice.add(new Option(label,label));
+    const choice=artChoices.get(show.id)??(names.length===1?names[0]:'');
+    artChoice.value=themeArt.has(choice)?choice:'';
+    artLabel.hidden=false;
+    msg.textContent+=' Weekly game posters are optional. Your saved artwork stays unchanged.';
+  }
   async function load(force=false){
     if(!active||!window.PineMedia?.presentationSlots)return;
     if(!force&&(pending||(stamp&&Date.now()-stamp<45*60*1000)))return pending;
     const id=++loadId,game=active.id;
+    clearArt();
     check.disabled=true;
     msg.textContent='Checking media for '+active.title+'…';
     pending=(async()=>{
@@ -265,6 +310,12 @@ button('Check saved media',check);button('Play opening intro',()=>{if(!ready){st
         musicButton.hidden=!urls.background;
         const total=Object.keys(urls).length;
         msg.textContent=(total?total+' saved media items available. ':'')+'Built-in cards and cues cover empty slots.'+(total<found.length?' Some files could not load.':'');
+        if(!found.some(key=>['intro','opening-poster','thumbnail','header'].includes(key))){
+          // Optional art must not hold up sound effects or outro playback.
+          artPending=suggestArt(active,id).catch(()=>{
+            if(id===loadId)msg.textContent+=' Weekly artwork unavailable. Check saved media to try again.';
+          });
+        }
       }catch{
         if(id===loadId){
           urls={};stamp=0;musicButton.hidden=true;
@@ -280,7 +331,7 @@ button('Check saved media',check);button('Play opening intro',()=>{if(!ready){st
     const candidate=registry.presentation(title);
     const next=candidate&&registry.route(candidate.title).href?.split('?')[0]===page?candidate:null;
     if(next===active&&mount.dataset.game)return;
-    stop();loadId++;pending=null;active=next;urls={};stamp=0;
+    stop();loadId++;pending=null;active=next;urls={};stamp=0;clearArt();
     check.disabled=false;musicButton.hidden=true;
     wrap.hidden=tools.hidden=!next;
     if(!next){delete mount.dataset.game;manage.removeAttribute('href');return}
