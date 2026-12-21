@@ -1,1 +1,367 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Pineapple engine tests</title><style>body{background:#180b26;color:white;font:16px system-ui;margin:0}main{max-width:650px;margin:auto;padding:16px}section,article{background:#302047;padding:14px;margin:12px 0;border-radius:12px}input,button,select{font:inherit;padding:10px;margin:5px 0;max-width:100%;box-sizing:border-box}button{background:#ffd36b;border:0;border-radius:8px}a,h1{color:#ffd36b}label{display:block}input{width:100%}[hidden]{display:none!important}</style><main><a href="admin.html">← Admin Hub</a><h1 id="title"></h1><p>🚧 In Development · Basic engine test</p><p id="desc"></p><section id="setup"><label>Players or teams, comma separated<input id="names" value="Team A, Team B"></label><button id="start">Start test</button></section><section id="game" hidden><h2 id="round"></h2><label>Question / task / lot<input id="prompt"></label><label id="answerLabel">Correct answer or target<input id="answer"></label><div id="players"></div><button id="reveal">Lock & reveal</button><button id="next" hidden>Next round</button><button id="reset">Return to Host</button><p id="result" aria-live="polite"></p></section></main><script>const configs=[["risk","Risk It","Choose safe or risky rewards"],["auction","Pineapple Auction","Bid virtual credits for mystery lots"],["prediction","Predict the Outcome","Predict a hidden outcome"],["bluff","The Bluff","Choose the true answer among bluffs"],["mission","Secret Missions","Host awards completed secret tasks"],["creative","Caption Chaos","Collect creative answers and host vote totals"],["challenge","Group Challenge","Award points for completed challenges"],["estimation","The Closest Wins","Closest numerical guess wins"],["connections","Pineapple Connections","Identify the shared link"]],$=id=>document.getElementById(id),mode=new URLSearchParams(location.search).get('engine')||'risk',cfg=configs.find(x=>x[0]===mode)||configs[0];$('title').textContent=cfg[1];$('desc').textContent=cfg[2];let players=[],round=1,locked=false;const numeric=['auction','creative','challenge','mission','estimation'].includes(mode),manual=['creative','challenge','mission'].includes(mode),target=['estimation','prediction','bluff','connections'].includes(mode);$('answerLabel').hidden=!target;function render(){ $('round').textContent='Round '+round+' / 3';$('players').replaceChildren();for(const p of players){const a=document.createElement('article'),h=document.createElement('h3');h.textContent=p.name+' · '+p.score+' points'+(mode==='auction'?' · '+p.credits+' credits':'');a.append(h);if(!locked){const l=document.createElement('label');l.textContent=mode==='risk'?'Safe or risky':mode==='auction'?'Bid':manual?'Host awarded points':mode==='estimation'?'Guess':'Answer / prediction';const input=document.createElement(mode==='risk'?'select':'input');if(mode==='risk'){for(const v of ['safe','risky'])input.add(new Option(v,v))}else if(numeric){input.type='number';input.step='any';input.value='0'}input.value=p.choice;input.oninput=()=>p.choice=input.value;l.append(input);a.append(l)}else{const t=document.createElement('p');t.textContent=p.outcome;a.append(t)}$('players').append(a)}$('reveal').hidden=locked;$('next').hidden=!locked||round===3;$('prompt').disabled=$('answer').disabled=locked}function initial(){return mode==='risk'?'safe':numeric?'0':''}$('start').onclick=()=>{const n=$('names').value.split(',').map(x=>x.trim()).filter(Boolean);if(!n.length)return;players=n.map(name=>({name,score:0,credits:100,choice:initial()}));round=1;locked=false;$('setup').hidden=true;$('game').hidden=false;$('result').textContent='';render()};$('reveal').onclick=()=>{if(locked)return;const ans=$('answer').value.trim();if(target&&!ans){$('result').textContent='Enter the correct answer or target first';return}if(mode==='estimation'&&!Number.isFinite(Number(ans)))return;const val=p=>Number(p.choice),valid=p=>p.choice.trim()!==''&&Number.isFinite(val(p));const best=mode==='auction'?Math.max(0,...players.filter(p=>valid(p)&&val(p)<=p.credits).map(val)):mode==='estimation'?Math.min(...players.filter(valid).map(p=>Math.abs(val(p)-Number(ans)))):0;for(const p of players){let gain=0;if(mode==='risk')gain=p.choice==='safe'?2:Math.random()<.5?5:-2;else if(mode==='auction'){if(valid(p)&&best>0&&val(p)===best&&best<=p.credits){p.credits-=best;gain=5}}else if(mode==='estimation')gain=valid(p)&&Math.abs(val(p)-Number(ans))===best?3:0;else if(manual)gain=valid(p)?Math.max(0,Math.floor(val(p))):0;else gain=p.choice.trim().toLowerCase()===ans.toLowerCase()?3:0;p.score+=gain;p.outcome=p.choice+' · '+gain+' points'}locked=true;render();$('result').textContent=(target?'Answer: '+ans+' · ':'')+(round===3?'Winner: '+players.filter(p=>p.score===Math.max(...players.map(x=>x.score))).map(p=>p.name).join(' & '):'Round revealed')};$('next').onclick=()=>{if(!locked||round>=3)return;round++;locked=false;players.forEach(p=>p.choice=initial());$('prompt').value=$('answer').value=$('result').textContent='';render()};$('reset').onclick=()=>{if(confirm('Reset test?')){$('game').hidden=true;$('setup').hidden=false;$('prompt').value=$('answer').value=''}};</script></html>
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Pineapple engine tests</title><style>body{background:#180b26;color:white;font:16px system-ui;margin:0}main{max-width:650px;margin:auto;padding:16px}section,article{background:#302047;padding:14px;margin:12px 0;border-radius:12px}input,button,select{font:inherit;padding:10px;margin:5px 0;max-width:100%;box-sizing:border-box}button{background:#ffd36b;border:0;border-radius:8px}a,h1{color:#ffd36b}label{display:block}input{width:100%}[hidden]{display:none!important}</style><main><a href="admin.html">← Admin Hub</a><h1 id="title"></h1><p>🚧 In Development · Basic engine test</p><p id="desc"></p><section id="setup"><label>Players or teams, comma separated<input id="names" value="Team A, Team B"></label><button id="start">Start test</button></section><section id="game" hidden><h2 id="round"></h2><label>Question / task / lot<input id="prompt"></label><label id="answerLabel">Correct answer or target<input id="answer"></label><div id="players"></div><button id="reveal">Lock & reveal</button><button id="next" hidden>Next round</button><button id="reset">Return to Host</button><p id="result" aria-live="polite"></p></section></main><style>
+body.strategy {margin:0;background:radial-gradient(ellipse at top,#3f2062,transparent 540px),#150d20;color:#f9f4ff}
+.strategy *{box-sizing:border-box;min-width:0}
+.strategy main{max-width:760px;padding:16px 14px 40px;overflow-wrap:anywhere}
+.strategy header,.strategy .row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.strategy header{margin:4px 0 17px;font-size:.89rem}
+.strategy a{text-decoration:none}
+.strategy h1,.strategy h2,.strategy p{margin:0}
+.strategy h1{font-size:clamp(1.55rem,6vw,2.25rem);letter-spacing:-.035em;line-height:1.1;margin-bottom:8px}
+.strategy h2{font-size:1.12rem;color:#ffe39d}
+.strategy p{line-height:1.5}
+.strategy section{background:#281c3a;border:1px solid #55396f;padding:clamp(14px,4vw,22px);border-radius:18px}
+.strategy label{margin-top:14px;font-weight:650}
+.strategy input,.strategy select,.strategy textarea,.strategy button{font:inherit;border-radius:10px;min-height:44px;margin:5px 0 0}
+.strategy input,.strategy select,.strategy textarea{width:100%;padding:11px;border:1px solid #795c95;background:#1b1129;color:white;font-weight:400}
+.strategy textarea{resize:vertical;display:block}
+.strategy button{background:#ffda77;color:#250d36;border:1px solid #ffda77;padding:10px 14px;font-weight:700;cursor:pointer}
+.strategy button.alt{background:#392453;border:1px solid #8764ad;color:#fff}
+.strategy button.subtle{background:transparent;border:none;color:#e6d5f6;font-weight:500}
+.strategy :focus-visible{outline:3px solid #ffe4ac;outline-offset:3px}
+.strategy .help,.strategy small{display:block;color:#d5c4e6;font-size:.9rem;font-weight:400;margin-top:6px;line-height:1.45}
+.strategy .kicker{font-size:.76rem;letter-spacing:.105em;text-transform:uppercase;font-weight:750;color:#eed4ff}
+.strategy .actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;align-items:center}
+.strategy .actions button{flex:1 1 auto}
+.strategy #board{background:radial-gradient(ellipse at top,#65377a50,transparent 80%),linear-gradient(145deg,#4b246f,#231038);
+  border:1px solid #cda2fe;box-shadow:inset 0 0 0 5px #27123d55,0 10px 40px #0003;text-align:center;padding:24px 18px;min-height:320px;display:flex;flex-direction:column;justify-content:center;gap:16px}
+.strategy #board h2{font-size:clamp(1.4rem,5.7vw,2.15rem);letter-spacing:-.03em;line-height:1.12}
+.strategy #question{font-size:clamp(1.15rem,4.5vw,1.55rem);line-height:1.35;font-weight:650;white-space:pre-wrap}
+.strategy #items{display:grid;gap:8px}
+.strategy #items:empty{display:none}
+.strategy #items div,.strategy .resultLine{display:flex;align-items:center;gap:12px;border-radius:10px;text-align:left;padding:11px;background:#f5e7ff12;border:1px solid #eed9ff30}
+.strategy #items b{color:#ffdd83;font-size:1.1rem;flex-shrink:0;min-width:1.5em}
+.strategy #items .correct,.strategy #solution{background:#ffda77;color:#250d36;font-weight:750}
+.strategy #items .correct b{color:#250d36}
+.strategy #solution{border-radius:12px;padding:14px;font-size:1.1rem}
+.strategy .resultLine{justify-content:space-between;margin-top:7px}
+.strategy .resultLine b{color:#ffda77;flex-shrink:0}
+.strategy #boardHint,.strategy #status{font-weight:600;color:#ffe5a8}
+.strategy #status{margin:10px 0}
+.strategy #status:empty{display:none}
+.strategy .player{display:grid;grid-template-columns:minmax(90px,1fr) minmax(0,2fr);align-items:center;gap:10px;margin-top:7px}
+.strategy .player input,.strategy .player select{margin:0}
+.strategy .player select{white-space:nowrap;text-overflow:ellipsis}
+.strategy #hostTools{margin-bottom:16px}
+.strategy #exit{display:none}
+.strategy.present .private{display:none!important}
+.strategy.present main{padding:8px}
+.strategy.present #exit{display:block;margin:18px auto}
+@media (max-width:420px){.strategy .player{display:block;margin-top:14px}.strategy .player input,.strategy .player select{margin-top:5px}}
+</style>
+<template id="strategyHost">
+<header class="private"><a href="admin.html?workspace=Games&amp;games=Themes">← Weekly game themes</a><span class="kicker">Pineapple Games</span></header>
+<div id="setup" class="private">
+  <h1 id="title"></h1>
+  <p id="desc"></p>
+  <section id="roster">
+    <h2>Who’s playing?</h2>
+    <label for="names">PinePals or team names <span class="help">Use a comma between names. Leave blank to play without scores.</span></label>
+    <input id="names" placeholder="Team A, Team B" autocomplete="off" maxlength="800">
+    <p class="help" id="scoring"></p>
+  </section>
+  <section>
+    <div class="row"><h2 id="round"></h2><span class="kicker">Host only</span></div>
+    <p class="help">Use this example or edit it before opening the round.</p>
+    <label><span id="promptLabel">Question</span><textarea id="prompt" rows="3" maxlength="400"></textarea></label>
+    <label id="extraLabel"><span id="extraTitle"></span><textarea id="extra" rows="4" maxlength="1200"></textarea></label>
+    <label id="answerLabel"><span id="answerTitle">Correct answer</span><input id="answer" autocomplete="off" maxlength="240"></label>
+    <label id="pickLabel">Correct ending<select id="pick"></select></label>
+    <div class="actions"><button id="start">Open round</button><button id="restore" class="alt">Restore example</button></div>
+  </section>
+</div>
+<div id="game" hidden>
+  <section id="board" aria-label="Member board" tabindex="-1">
+    <div class="kicker" id="meta"></div>
+    <h2 id="gameTitle"></h2>
+    <p id="question"></p>
+    <div id="items"></div>
+    <div id="solution" hidden></div>
+    <p id="boardHint"></p>
+  </section>
+  <button id="exit" class="alt">Return to host</button>
+  <div class="private" id="hostTools">
+    <div class="actions"><button id="present" class="alt">Board only</button><button id="copy" class="alt">Copy board</button></div>
+    <section>
+      <div class="row"><h2 id="stage"></h2><span class="kicker">Host only</span></div>
+      <p class="help" id="guide"></p>
+      <div id="players"></div>
+      <div id="result"></div>
+      <div class="actions">
+        <button id="addClue" class="alt">Next clue</button>
+        <button id="vote">Open voting</button>
+        <button id="lock">Lock answers</button>
+        <button id="reveal">Reveal answer</button>
+        <button id="next">Next round</button>
+      </div>
+    </section>
+  </div>
+</div>
+<p class="private" id="status" role="status" tabindex="-1"></p>
+<footer class="private">
+  <button class="subtle" id="reset" hidden>Reset game</button>
+  <p class="help">Host manually in chat. Nothing is sent automatically. This game stays in this tab until you reset or reload.</p>
+</footer>
+</template>
+<script>
+function strategyRounds(mode) {
+  document.body.classList.add('strategy');
+  document.querySelector('main').replaceChildren(document.getElementById('strategyHost').content.cloneNode(true));
+  const $ = id => document.getElementById(id);
+  const bluff = mode === 'bluff', predict = mode === 'prediction', connect = mode === 'connections';
+  const settings = {
+    bluff: {
+      title:'The Bluff',
+      intro:'Invite players to invent a convincing answer. Mix their bluffs with the truth, then let everyone vote.',
+      scoring:'Three points for finding the truth and one for each vote your bluff wins. Players can pass.',
+      examples:[
+        ['Which festive decoration can you make by rearranging LISTEN?',['Lights','Wreath'],'Tinsel'],
+        ['Which word becomes shorter when you add two letters?',['Tiny','Small'],'Short'],
+        ['Which colour can you spell by rearranging the letters in ANGEL plus OR, then dropping L?',['Green','Gold'],'Orange']
+      ]
+    },
+    prediction: {
+      title:'What Happens Next',
+      intro:'Share the start of a story and the possible endings. Collect one prediction per player, then lock the choices and reveal the ending.',
+      scoring:'Three points for predicting the ending. Players can pass.',
+      examples:[
+        ['Scott opens his suitcase at the hotel. Everything inside is bright pink. What happens next?',['He spots the wrong name on the tag','He finds a burst bottle of hair dye','He remembers the fancy dress party'],1],
+        ['A stage magician asks for a volunteer. Nobody moves. Then the curtains twitch.',['A dog walks out wearing a top hat','The magician vanishes','A second magician asks the same question'],0],
+        ['The first clue at the treasure hunt is taped beneath a bench. It says “Too late!”',['The team gives up','A rival swaps the clue','The bench starts talking'],2]
+      ]
+    },
+    connections: {
+      title:'Pineapple Connections',
+      intro:'Share one clue at a time. Ask players to spot the link and collect their final guesses before the reveal.',
+      scoring:'Three points for a correct link. Include alternative answers below. Players can pass.',
+      examples:[
+        ['What word comes after all four clues?',['Pine','Crab','Toffee','Custard'],'Apple'],
+        ['Which place links all four clues?',['Royal Mile','Arthur’s Seat','Hogmanay street party','The Fringe'],'Edinburgh'],
+        ['What word comes before all four clues?',['Blossom','Picker','Stone','Pie'],'Cherry']
+      ]
+    }
+  }[mode];
+  const clean = s => s.trim().replace(/\s+/g,' ');
+  const key = s => clean(s).normalize('NFKC').toLowerCase().replace(/[’‘]/g,"'");
+  const lines = () => $('extra').value.split('\n').map(clean).filter(Boolean);
+  const unique = choices => new Set(choices.map(key)).size === choices.length;
+  const letter = i => String.fromCharCode(65 + i);
+  const make = (tag,text) => { const el=document.createElement(tag);el.textContent=text;return el };
+  const status = message => { $('status').textContent=message; if(message) $('status').focus() };
+  let number=0, phase='prepare', players=[], scored=false, prompt='', choices=[], aliases=[], shown=1;
+  document.title=settings.title+' · Pineapple Games';
+  $('title').textContent=$('gameTitle').textContent=settings.title;
+  $('desc').textContent=settings.intro;
+  $('scoring').textContent=settings.scoring;
+  $('extraTitle').textContent=connect?'Clues, one per line':predict?'Possible endings, one per line':'Extra bluffs, one per line (optional)';
+  if(predict) $('promptLabel').textContent='Story so far';
+  if(connect) $('answerTitle').textContent='Answer and alternatives, separated by |';
+  $('pickLabel').hidden=!predict;
+  $('answerLabel').hidden=predict;
+
+  function updatePick(index) {
+    const previous=$('pick').selectedOptions[0]?.text;
+    $('pick').replaceChildren(new Option('Choose the ending',''));
+    lines().forEach((text,i)=>{
+      $('pick').add(new Option(text,String(i)));
+      if(index===i || (index===undefined && text===previous)) $('pick').value=String(i);
+    });
+  }
+  if(predict) $('extra').oninput=()=>updatePick();
+  function example() {
+    const [question, options, answer]=settings.examples[number];
+    $('prompt').value=question;
+    $('extra').value=options.join('\n');
+    if(predict) updatePick(answer);
+    else $('answer').value=answer;
+  }
+  function prepare() {
+    phase='prepare';
+    $('setup').hidden=false;
+    $('game').hidden=true;
+    $('roster').hidden=number!==0;
+    $('reset').hidden=number===0;
+    $('round').textContent='Round '+(number+1)+' of '+settings.examples.length;
+    $('players').replaceChildren();
+    $('result').replaceChildren();
+    $('solution').textContent='';
+    status('');
+    example();
+    window.scrollTo(0,0);
+  }
+  $('restore').onclick=()=>{ if(confirm('Replace your edits with the example for this round?')) example() };
+  $('start').onclick=()=>{
+    if(phase!=='prepare') return;
+    const names=$('names').value.split(',').map(clean).filter(Boolean);
+    const extra=lines(), answer=clean($('answer').value);
+    prompt=$('prompt').value.trim();
+    if(!number && (!unique(names)||names.some(n=>n.length>40))) return status('Use distinct names of up to 40 characters.');
+    if(!prompt) return status('Enter the question first.');
+    if(!unique(extra)) return status('Remove duplicate lines first.');
+    if(!bluff && (extra.length<2 || extra.length>8)) return status('Enter between 2 and 8 lines.');
+    if(predict && !$('pick').value) return status('Choose the correct ending.');
+    if(!predict && !answer) return status('Enter the correct answer.');
+    if(bluff && (!unique([answer,...extra])||extra.length>11)) return status('Use up to 11 different bluffs and leave out the truth.');
+    if(bluff && !names.length && !extra.length) return status('Add at least one bluff for the group vote.');
+    aliases=connect?answer.split('|').map(key).filter(Boolean):[];
+    if(connect && !aliases.length) return status('Enter the link first.');
+    if(!number) {
+      scored=names.length>0;
+      players=(scored?names:['Group']).map(name=>({name,score:0}));
+    }
+    players.forEach(p=>{p.choice='';p.bluff='';p.gain=0});
+    choices=extra.map((text,i)=>({text,right:predict&&i===Number($('pick').value)}));
+    if(bluff) choices.push({text:answer,right:true});
+    shown=1;
+    phase=bluff?'submit':'collect';
+    $('setup').hidden=true;
+    $('game').hidden=false;
+    $('reset').hidden=false;
+    draw();
+    $('board').focus();
+    window.scrollTo(0,0);
+  };
+
+  function board() {
+    const revealed=phase==='reveal';
+    $('meta').textContent='🍍 Pineapple Games · Round '+(number+1)+' / '+settings.examples.length;
+    $('question').textContent=prompt;
+    $('items').replaceChildren();
+    const visible=phase==='submit'?[]:connect?choices.slice(0,revealed?choices.length:shown):choices;
+    visible.forEach((entry,i)=>{
+      const item=make('div','');
+      item.append(make('b',connect?String(i+1):letter(i)),make('span',entry.text));
+      if(revealed&&entry.right) item.className='correct';
+      $('items').append(item);
+    });
+    $('solution').hidden=!revealed;
+    $('solution').textContent='';
+    if(revealed) {
+      const i=choices.findIndex(c=>c.right);
+      $('solution').textContent=connect?'The link · '+$('answer').value.split('|').map(clean).find(Boolean):
+        (bluff?'The truth':'The ending')+' · '+letter(i)+' · '+choices[i].text;
+    }
+    $('boardHint').textContent=revealed?(number===settings.examples.length-1?'That’s the final round!':'Round complete'):
+      phase==='locked'?'Answers locked 🔒':phase==='submit'?'Send the host one believable bluff privately.':
+      connect?'Clue '+shown+' of '+choices.length+' · Can you spot the link?':
+      bluff?'Vote for the truth. You can’t vote for your own bluff.':'Pick one ending. Which letter gets your vote?';
+  }
+  function playerInput(p,i) {
+    const label=make('label',p.name);
+    label.className='player';
+    let input;
+    if(phase==='submit'||connect) {
+      input=make('input','');
+      input.maxLength=160;
+      input.placeholder=phase==='submit'?'Bluff or leave blank':'Guess or leave blank';
+      input.oninput=()=>{if(phase==='submit')p.bluff=input.value;else p.choice=input.value};
+    } else {
+      input=make('select','');
+      input.add(new Option('Pass',''));
+      choices.forEach((option,j)=>{
+        if(option.owner!==i) input.add(new Option(letter(j)+' · '+option.text,String(j)));
+      });
+      input.onchange=()=>p.choice=input.value;
+    }
+    label.append(input);
+    $('players').append(label);
+  }
+  function results() {
+    if(!scored) return;
+    const ranked=[...players].sort((a,b)=>b.score-a.score);
+    for(const p of ranked) {
+      const row=make('div','');
+      row.className='resultLine';
+      row.append(make('span',p.name),make('b','+'+p.gain+' · '+p.score+' pts'));
+      $('result').append(row);
+    }
+    if(number===settings.examples.length-1) {
+      const winners=ranked.filter(p=>p.score===ranked[0].score);
+      $('guide').textContent=(winners.length===1?'Winner · ':'Joint winners · ')+winners.map(p=>p.name).join(' & ');
+    }
+  }
+  function draw() {
+    status('');
+    board();
+    $('players').replaceChildren();
+    $('result').replaceChildren();
+    const voting=bluff || predict;
+    const final=number===settings.examples.length-1;
+    $('addClue').hidden=!connect || phase!=='collect' || shown===choices.length;
+    $('vote').hidden=phase!=='submit';
+    $('lock').hidden=phase!=='collect';
+    $('lock').textContent=bluff?'Lock votes':predict?'Lock predictions':'Lock answers';
+    $('reveal').hidden=phase!=='locked';
+    $('next').hidden=phase!=='reveal'||final;
+    $('stage').textContent=phase==='submit'?'Collect bluffs':phase==='locked'?'Ready to reveal':
+      phase==='reveal'?(scored?(final?'Final scores':'Scores'):'Answer revealed'):
+      bluff?'Collect votes':predict?'Collect predictions':'Collect guesses';
+    $('guide').textContent=phase==='submit'?(scored?'Add a private bluff for each volunteer. Leave passes blank. The vote will show up to 12 shuffled choices.':'Your extra bluffs are ready. Open voting to shuffle them with the truth.'):
+      phase==='locked'?'Entries are locked. Reveal when everyone is ready.':
+      phase==='reveal'?(scored?'Round points and running totals.':'This round was played without scores.'):
+      scored?'Record one response per name. Blank entries count as passes.':
+      voting?'Record the group’s choice before revealing.':'Ask for guesses in chat, then lock the round.';
+    if((phase==='submit'&&scored)||(phase==='collect'&&(scored||voting))) players.forEach(playerInput);
+    if(phase==='reveal') results();
+  }
+  $('vote').onclick=()=>{
+    if(phase!=='submit') return;
+    const all=[...choices];
+    players.forEach((p,i)=>{if(clean(p.bluff)) all.push({text:clean(p.bluff),owner:i})});
+    if(all.length<2 || all.length>12) return status('Include at least one bluff and no more than 11. Keep blank entries for passes.');
+    if(!unique(all.map(c=>c.text))) return status('An entry matches another option or the truth. Ask for a different bluff.');
+    for(let i=all.length-1;i>0;i--) {
+      const j=Math.floor(Math.random()*(i+1));
+      [all[i],all[j]]=[all[j],all[i]];
+    }
+    choices=all;
+    phase='collect';
+    draw();
+  };
+  $('addClue').onclick=()=>{
+    if(!connect||phase!=='collect'||shown>=choices.length) return;
+    shown++;
+    $('addClue').hidden=shown===choices.length;
+    board();
+  };
+  $('lock').onclick=()=>{
+    if(phase!=='collect') return;
+    if(!connect && players.every(p=>p.choice==='')) return status(bluff?'Record at least one vote.':'Record at least one prediction.');
+    phase='locked';
+    draw();
+  };
+  $('reveal').onclick=()=>{
+    if(phase!=='locked') return;
+    if(scored) {
+      players.forEach(p=>{
+        if(connect) p.gain=aliases.includes(key(p.choice))?3:0;
+        else if(p.choice!=='') {
+          const selected=choices[Number(p.choice)];
+          if(selected.right) p.gain+=3;
+          else if(bluff && selected.owner!==undefined) players[selected.owner].gain++;
+        }
+      });
+      players.forEach(p=>p.score+=p.gain);
+    }
+    phase='reveal';
+    draw();
+  };
+  $('next').onclick=()=>{if(phase==='reveal'&&number<settings.examples.length-1){number++;prepare()}};
+  $('reset').onclick=()=>{if(confirm('Clear this game and all its scores?')){number=0;players=[];prepare()}};
+  $('present').onclick=()=>{document.body.classList.add('present');$('board').focus();window.scrollTo(0,0)};
+  $('exit').onclick=()=>{document.body.classList.remove('present');$('present').focus()};
+  $('copy').onclick=async()=>{
+    const boardText=[...$('board').children].filter(el=>!el.hidden).map(el=>el.id==='items'?
+      [...el.children].map(div=>[...div.children].map(c=>c.textContent).join(' · ')).join('\n'):el.textContent).filter(Boolean).join('\n\n');
+    try{await navigator.clipboard.writeText(boardText);status('Board copied.')}
+    catch{status('Copy unavailable. Use Board only for a screenshot.')}
+  };
+  prepare();
+}
+const params = new URLSearchParams(location.search);
+const requested = params.get('engine');
+if(requested==='bluff'||requested==='connections'||(requested==='prediction'&&params.get('variant')==='What Happens Next')) {
+  strategyRounds(requested);
+} else {
+const configs=[["risk","Risk It","Choose safe or risky rewards"],["auction","Pineapple Auction","Bid virtual credits for mystery lots"],["prediction","Predict the Outcome","Predict a hidden outcome"],["bluff","The Bluff","Choose the true answer among bluffs"],["mission","Secret Missions","Host awards completed secret tasks"],["creative","Caption Chaos","Collect creative answers and host vote totals"],["challenge","Group Challenge","Award points for completed challenges"],["estimation","The Closest Wins","Closest numerical guess wins"],["connections","Pineapple Connections","Identify the shared link"]],$=id=>document.getElementById(id),mode=new URLSearchParams(location.search).get('engine')||'risk',cfg=configs.find(x=>x[0]===mode)||configs[0];$('title').textContent=cfg[1];$('desc').textContent=cfg[2];let players=[],round=1,locked=false;const numeric=['auction','creative','challenge','mission','estimation'].includes(mode),manual=['creative','challenge','mission'].includes(mode),target=['estimation','prediction','bluff','connections'].includes(mode);$('answerLabel').hidden=!target;function render(){ $('round').textContent='Round '+round+' / 3';$('players').replaceChildren();for(const p of players){const a=document.createElement('article'),h=document.createElement('h3');h.textContent=p.name+' · '+p.score+' points'+(mode==='auction'?' · '+p.credits+' credits':'');a.append(h);if(!locked){const l=document.createElement('label');l.textContent=mode==='risk'?'Safe or risky':mode==='auction'?'Bid':manual?'Host awarded points':mode==='estimation'?'Guess':'Answer / prediction';const input=document.createElement(mode==='risk'?'select':'input');if(mode==='risk'){for(const v of ['safe','risky'])input.add(new Option(v,v))}else if(numeric){input.type='number';input.step='any';input.value='0'}input.value=p.choice;input.oninput=()=>p.choice=input.value;l.append(input);a.append(l)}else{const t=document.createElement('p');t.textContent=p.outcome;a.append(t)}$('players').append(a)}$('reveal').hidden=locked;$('next').hidden=!locked||round===3;$('prompt').disabled=$('answer').disabled=locked}function initial(){return mode==='risk'?'safe':numeric?'0':''}$('start').onclick=()=>{const n=$('names').value.split(',').map(x=>x.trim()).filter(Boolean);if(!n.length)return;players=n.map(name=>({name,score:0,credits:100,choice:initial()}));round=1;locked=false;$('setup').hidden=true;$('game').hidden=false;$('result').textContent='';render()};$('reveal').onclick=()=>{if(locked)return;const ans=$('answer').value.trim();if(target&&!ans){$('result').textContent='Enter the correct answer or target first';return}if(mode==='estimation'&&!Number.isFinite(Number(ans)))return;const val=p=>Number(p.choice),valid=p=>p.choice.trim()!==''&&Number.isFinite(val(p));const best=mode==='auction'?Math.max(0,...players.filter(p=>valid(p)&&val(p)<=p.credits).map(val)):mode==='estimation'?Math.min(...players.filter(valid).map(p=>Math.abs(val(p)-Number(ans)))):0;for(const p of players){let gain=0;if(mode==='risk')gain=p.choice==='safe'?2:Math.random()<.5?5:-2;else if(mode==='auction'){if(valid(p)&&best>0&&val(p)===best&&best<=p.credits){p.credits-=best;gain=5}}else if(mode==='estimation')gain=valid(p)&&Math.abs(val(p)-Number(ans))===best?3:0;else if(manual)gain=valid(p)?Math.max(0,Math.floor(val(p))):0;else gain=p.choice.trim().toLowerCase()===ans.toLowerCase()?3:0;p.score+=gain;p.outcome=p.choice+' · '+gain+' points'}locked=true;render();$('result').textContent=(target?'Answer: '+ans+' · ':'')+(round===3?'Winner: '+players.filter(p=>p.score===Math.max(...players.map(x=>x.score))).map(p=>p.name).join(' & '):'Round revealed')};$('next').onclick=()=>{if(!locked||round>=3)return;round++;locked=false;players.forEach(p=>p.choice=initial());$('prompt').value=$('answer').value=$('result').textContent='';render()};$('reset').onclick=()=>{if(confirm('Reset test?')){$('game').hidden=true;$('setup').hidden=false;$('prompt').value=$('answer').value=''}};
+}
+</script></html>

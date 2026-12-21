@@ -68,7 +68,8 @@ test('host selection preserves the exact category, format and variant', () => {
   assert.equal(match.route('Classic Showdown').demo, true)
   assert.equal(match.route('Word Bridge').sample, true)
   assert.equal(match.route('Your Perfect Match').demo, true)
-  assert.equal(match.route('Guess the Songs').href, undefined)
+  assert.equal(match.route('Guess the Song').kind, 'lockin')
+  assert.equal(match.route('Guess the Songs').href, 'clue-round-host.html?variant=Guess%20the%20Songs')
 })
 
 test('prepared rounds cannot cross host families or game variants', () => {
@@ -78,4 +79,46 @@ test('prepared rounds cannot cross host families or game variants', () => {
   assert.ok(!match.prepared('guess-the-movie-by-squares','square',movie))
   assert.ok(match.prepared('whats-missing','memory',{game:'memory',variant:'What’s Missing?'}))
   assert.ok(!match.prepared('whats-missing','memory',{game:'memory',variant:'Memory Mayhem'}))
+})
+
+test('weekly titles and media folder IDs open the same game-specific host', () => {
+  const hosts = {
+    'clue-round-host.html': ['Who Am I?', 'Zoom In!', 'Guess the Songs', 'Rewind Friday'],
+    'live-round-host.html': ['Mr & Mrs', 'Blind Ranking', 'Saturday Survival'],
+    'telegram-poll-builder.html': ['Flirt or Divert', 'Real or Ridiculous?', 'Filth or Innocent?'],
+    'strategy-engine-host.html': ['The Bluff', 'Pineapple Connections', 'What Happens Next'],
+    'memory-game-host.html': ['Memory Chain', 'Double Trouble'],
+    'screenshot-game-host.html': ['Say What You See', 'Pineapple Puzzles', 'Odd One Out', 'Pineapple Countdown'],
+    'telegram-creative-builder.html': ['Describe It', 'One Word', 'The Forbidden Word', 'Truth or Dare',
+      'Member Takeover', 'Saturday Scavenger Hunt', 'Wrong ’Un Sunday', 'Wrong ’Un / What a Wrong ’Un / Wrong ’Un Monday']
+  }
+  const engines = {'The Bluff':'bluff', 'Pineapple Connections':'connections', 'What Happens Next':'prediction'}
+  const seen = new Set()
+  for (const [host, names] of Object.entries(hosts)) {
+    for (const name of names) {
+      const dest = match.route(name)
+      const id = name.toLowerCase().replace(/[’']/g, '').replace(/[^a-z0-9]+/g, '-').replace(/-$/, '')
+      assert.equal(match.route(id).href, dest.href, name)
+      assert.ok(labels(match.assignments(),name,id).length, name)
+      const url = new URL(dest.href, 'https://example.test/')
+      assert.equal(url.pathname, '/' + host)
+      assert.equal(Boolean(dest.draft), name.startsWith('Wrong ’Un'))
+      assert.equal(Boolean(dest.poll), host === 'telegram-poll-builder.html')
+      if (engines[name]) assert.equal(url.searchParams.get('engine'), engines[name])
+      if (!engines[name] || engines[name] === 'prediction') assert.equal(url.searchParams.get('variant'), name)
+      seen.add(url.href)
+    }
+  }
+  assert.equal(seen.size, 27)
+})
+
+test('new puzzle and memory presets keep prepared rounds separate', () => {
+  for (const [id, kind, variant] of [
+    ['double-trouble','memory','Double Trouble'], ['memory-chain','memory','Memory Chain'],
+    ['odd-one-out','screenshot','Odd One Out'], ['pineapple-countdown','screenshot','Pineapple Countdown']
+  ]) {
+    assert.equal(match.route(id).kind,kind)
+    assert.ok(match.prepared(id,kind,{game:kind,variant}))
+    assert.ok(!match.prepared(id,kind,{game:kind,variant:'Memory Mayhem'}))
+  }
 })

@@ -36,3 +36,22 @@ Private bot submissions initiated by members; accepted answer variants, attempt 
 
 ## Acceptance and migration
 Document component ID, version, settings, dependencies, compatible games, fallback and tests. Keep existing games working throughout incremental migration. Verify actual implementation and browser behaviour before marking ready. This document alone changes no runtime functionality.
+
+## Weekly game hosts · 21 December 2026
+
+The Games hub and Creative Studio both use `PineGameMatch.route` in `game-matching.js` v2. A route opens a host, preparation tool, demo or draft. Readiness and publication still come from the catalogue. Saved weekly assignments, including an empty choice, override suggested matches. Daily photo prompts have their own schedule.
+
+| Component | Supported formats | Host controls and limits |
+|---|---|---|
+| Creative Games | One Word, Describe It, Truth or Dare, The Forbidden Word, Saturday Scavenger Hunt, Member Takeover | Edit one of three prompts per format. Save challenge text locally and optionally score entries. Describe It keeps its solution off the caption. |
+| Creative drafts | Both Wrong ’Un entries | The host supplies the rules and prompt. No default caption is shared. |
+| Poll Builder | Flirt or Divert, Filth or Innocent?, Real or Ridiculous? | Five stars or two choices. The host reveals the answer to a claim separately. Opening a preset does not schedule or post it. |
+| Memory | Double Trouble, Memory Chain | Match 2–10 pairs or repeat and extend a list up to 24 items. Both accept prepared rounds. |
+| Screenshot Games | Say What You See, Pineapple Puzzles, Odd One Out, Pineapple Countdown | Edit or import rounds. Odd One Out uses four options and an explanation. Countdown accepts 5–300 seconds. The host chooses when to show the answer. |
+| Strategy | Pineapple Connections, The Bluff, What Happens Next | The host collects answers and controls locking, voting and reveal. Optional scoring lasts for the session. The original prediction engine still opens without a variant. |
+| Live rounds v1 | Mr & Mrs, Blind Ranking, Saturday Survival | Compare answers, lock five ranks or eliminate players with undo. Use the board view for members. Reloading clears the session. |
+| Clue rounds v1 | Who Am I?, Guess the Songs, Rewind Friday, Zoom In! | Advance clues, ask for a count, reverse entered words or crop a local photo. Copy the visible text or download the current canvas as a PNG. Reloading clears edits and photos. |
+
+The six new memory and screenshot formats share the existing prepared library. They accept single and batch imports. Use the family and exact variant when loading a saved game. Memory pairs use one string per pair with a vertical bar between items. A chain uses one string per item. Puzzle items use question and answer strings, plus a four-element choices array and explanation for Odd One Out, or optional integer seconds for Countdown.
+
+Run `node --test game-matching.test.mjs` for titles, media IDs, saved theme choices and prepared format isolation. Check the Games and Artwork views at 375 and 1280 pixels. Try an edited round, inspect the member board before and after reveal, and test returning to the host. Mock account, storage and Telegram calls during these checks.

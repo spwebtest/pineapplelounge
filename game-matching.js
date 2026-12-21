@@ -25,7 +25,9 @@ window.PineGameMatch=(()=>{
  const puzzles={
   'rebus-riddles':'Rebus Riddles','emoji-decoder':'Emoji Decoder','numbers-letters':'Numbers & Letters',
   'word-bridge':'Word Bridge','whats-next':"What's Next?",'drop-a-letter':'Drop a Letter',
-  'vowel-vanish':'Vowel Vanish','maths-mayhem':'Maths Mayhem'
+  'vowel-vanish':'Vowel Vanish','maths-mayhem':'Maths Mayhem',
+  'say-what-you-see':'Say What You See','pineapple-puzzles':'Pineapple Puzzles',
+  'odd-one-out':'Odd One Out','pineapple-countdown':'Pineapple Countdown'
  };
  const setups={
   'wheel-of-misfortune':['wheel','wheel-of-misfortune.html'],
@@ -67,7 +69,7 @@ window.PineGameMatch=(()=>{
   ["Friday","Finish Line Friday",["finishlinefriday","horseracingsweepstake","pineapplehorseracing","horserace","horseracing","pineappleparkhorseracing","saturdaysweepstake","sweepstakesaturday"]],
   ["Friday","Find the Lie Friday",["findtheliefriday","realorridiculous","fibbingfriday","spottheporkysaturday","spottheliesunday","thebluff","porkypineapple","wouldilietoyou","twotruthsalie"]],
   ["Friday","Friday Frenzy",["fridayfrenzy","theforbiddenword","memorymayhem","whatsmissing","crackthecode","pineapplecountdown","fridayfillintheblank","codecracker","emojidecoder","mathsmayhem","numbersletters","whatsnext","rebusriddles","focusfriday","figureitoutfriday","fridayfive"]],
-  ["Friday","Film Friday",["filmfriday","guessthemovielockinorpass","filmquiz","guessthemovie","guessthemoviebysquares","lockinmovie"]],
+  ["Friday","Film Friday",["filmfriday","rewindfriday","guessthemovielockinorpass","filmquiz","guessthemovie","guessthemoviebysquares","lockinmovie"]],
   ["Saturday","Showdown Saturday",["showdownsaturday","saturdaysurvival","battleofthebest","blindranking","pineappletournament","showdownpoll","showdownquiz","showdownfight","showdowntournament","versusbattle","versusgame","classicshowdown","pineapplefightnight","quizbattle","kingofthehill","battleroyale","championofchampions","thecomeback","blindbattle","rankingshowdown","majoritymatch","pinepalshowdown","couplesclash","teamshowdown","wordbattle","puzzleshowdown"]],
   ["Saturday","Snap It Saturday",["snapitsaturday","saturdayscavengerhunt"]],
   ["Saturday","Soundtrack Saturday",["soundtracksaturday","musicquiz","filmquiz","themissingnotes","missingnotes","guessthesong","lockinsong"]],
@@ -105,9 +107,23 @@ window.PineGameMatch=(()=>{
   ["University Challenge","University Challenge"],
   ["The Big Fat Quiz","The Big Fat Quiz"]
  ];
- const memory={'memory-mayhem':'Memory Mayhem','whats-missing':"What's Missing?",'spot-the-difference':'Spot the Difference'};
+ const memory={'memory-mayhem':'Memory Mayhem','whats-missing':"What's Missing?",'spot-the-difference':'Spot the Difference',
+   'double-trouble':'Double Trouble','memory-chain':'Memory Chain'};
  const creative=["Thank GIF It's Friday","Sunday Caption Club","Caption Chaos","Sunday Excuses",
-    "Sell It Saturday","Snap It Saturday","Friday Fill in the Blank","Sunday Storytime","Sunday Swap","Friday Flirt-Off"];
+    "Sell It Saturday","Snap It Saturday","Friday Fill in the Blank","Sunday Storytime","Sunday Swap","Friday Flirt-Off",
+    "One Word","Describe It","Truth or Dare","The Forbidden Word","Saturday Scavenger Hunt","Member Takeover",
+    "Wrong ’Un Sunday","Wrong ’Un / What a Wrong ’Un / Wrong ’Un Monday"];
+ // Only use a site variant when the host can open that exact format.
+ const manual=new Map();
+ function register(page,titles,options={}){
+   for(const variant of titles)manual.set(norm(variant),{variant,href:link(page,variant),...options});
+ }
+ register('telegram-poll-builder.html',['Flirt or Divert','Filth or Innocent?','Real or Ridiculous?'],{poll:true});
+ register('live-round-host.html',['Mr & Mrs','Saturday Survival','Blind Ranking']);
+ register('clue-round-host.html',['Who Am I?','Guess the Songs','Rewind Friday','Zoom In!']);
+ register('strategy-engine-host.html?engine=prediction',['What Happens Next']);
+ manual.set('pineappleconnections',{href:'strategy-engine-host.html?engine=connections'});
+ manual.set('thebluff',{href:'strategy-engine-host.html?engine=bluff'});
  const simple={
    'word-ladder':['word-ladder-host.html','ladder'],'wordle':['wordle-host.html','wordle'],
    'the-missing-notes':['the-missing-notes.html?v=18','notes'],
@@ -176,10 +192,11 @@ window.PineGameMatch=(()=>{
  function route(raw){
   const id=canonical(raw);
   const key=norm(raw);
+  if(manual.has(key))return {...manual.get(key)};
   if(quiz.has(key))return {href:'quiz-host.html?category='+encodeURIComponent(quiz.get(key)),category:quiz.get(key)};
   if(activities.has(key)||activities.has(norm(id))){
     const variant=activities.get(key)||activities.get(norm(id));
-    return {variant,href:link('telegram-creative-builder.html',variant)};
+    return {variant,href:link('telegram-creative-builder.html',variant),draft:variant.startsWith('Wrong ’Un')};
   }
   if(Object.hasOwn(memory,id))return {kind:'memory',variant:memory[id],href:link('memory-game-host.html',memory[id])};
   if(Object.hasOwn(simple,id))return {href:simple[id][0],kind:simple[id][1],demo:id.startsWith('showdown-'),trial:id==='the-missing-notes'};

@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Clue rounds · Pineapple Games</title>
+  <link rel="stylesheet" href="clue-round-host.css?v=1">
+  <script defer src="clue-round-host.js?v=1"></script>
+</head>
+<body>
+<main>
+  <header>
+    <a id="back" href="admin.html?workspace=Games&amp;games=Themes">‹ Weekly game themes</a>
+    <span>HOST ONLY</span>
+  </header>
+  <div class="intro">
+    <h1 id="name">Clue rounds</h1>
+    <p id="summary">Choose a game in Weekly game themes to open its controls.</p>
+  </div>
+  <section id="app" hidden>
+    <div class="play">
+      <div class="screen">
+        <canvas width="1000" height="1100" id="board" role="img" aria-label="Round preview"></canvas>
+      </div>
+      <div class="controls">
+        <button id="advance" class="primary">Next clue</button>
+        <button id="reveal">Reveal answer</button>
+        <button id="reset" hidden>Cover again</button>
+        <button id="restart" hidden>Restart clues</button>
+      </div>
+      <div class="controls">
+        <button id="copy">Copy post</button>
+        <button id="image">Save board PNG</button>
+      </div>
+      <p class="hint" id="status" role="status"></p>
+      <textarea id="fallback" readonly hidden aria-label="Current post for manual copying"></textarea>
+    </div>
+    <div class="panel">
+      <section id="examples">
+        <h2>Round setup</h2>
+        <label for="sample">Try an example</label>
+        <select id="sample"></select>
+      </section>
+      <section id="crop" hidden>
+        <label for="photo">Choose your own picture</label>
+        <input id="photo" type="file" accept="image/jpeg,image/png,image/webp">
+        <p class="hint">Use a picture you have permission to share. The full picture appears at the reveal. It stays on this device.</p>
+        <label for="x">Across</label>
+        <input type="range" id="x" min="0" max="100" value="50">
+        <label for="y">Down</label>
+        <input type="range" id="y" min="0" max="100" value="50">
+      </section>
+      <details id="editor">
+        <summary>Edit clues &amp; answer</summary>
+        <form id="edit">
+          <p class="hint">Private host notes. Applying changes covers the answer again.</p>
+          <div id="rewind" hidden>
+            <label for="rewindMode">Clue style</label>
+            <select id="rewindMode">
+              <option value="story">Backwards film plot</option>
+              <option value="reverse">Reverse the words I enter</option>
+            </select>
+          </div>
+          <div id="clues">
+            <label for="question" id="promptLabel">Clues</label>
+            <textarea id="question" rows="5" maxlength="1400" autocomplete="off"></textarea>
+          </div>
+          <label for="answer" id="answerLabel">Answer</label>
+          <textarea id="answer" rows="2" maxlength="900" autocomplete="off"></textarea>
+          <button class="primary" id="apply" type="submit">Apply to board</button>
+          <p id="problem" role="alert"></p>
+        </form>
+      </details>
+      <div class="notes">
+        <h2>Sharing the round</h2>
+        <p id="instructions"></p>
+        <p>Only the current board goes into the PNG. Copy or save each stage, then share it yourself in the group.</p>
+      </div>
+    </div>
+  </section>
+</main>
+</body>
+</html>

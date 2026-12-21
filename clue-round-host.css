@@ -1,0 +1,45 @@
+:root{color-scheme:dark;--ink:#fcf6ff;--muted:#c6b7da;--gold:#ffdb6d;--line:#594370;--panel:#281d3c}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at top,#332048 0,transparent 65%),#150f20;color:var(--ink);font:16px/1.4 system-ui,-apple-system,sans-serif}
+main{max-width:1020px;padding:16px clamp(12px,3vw,32px) 36px;margin:auto}
+header{display:flex;align-items:center;justify-content:space-between;gap:10px}
+header a{font-weight:650;color:var(--gold);text-decoration:none}
+header span{font-weight:750;letter-spacing:.1em;font-size:.7rem;color:#d4bfed}
+h1,h2,p{margin:0}
+h1{font-size:clamp(1.55rem,4vw,2.15rem);letter-spacing:-.035em}
+h2{font-size:1rem;color:#f8db8a}
+.intro{margin:16px 0}
+.intro p,.notes p,.hint{font-size:.92rem;color:var(--muted)}
+#app{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);align-items:start;gap:22px}
+.play,.panel{min-width:0}
+.panel{border:1px solid var(--line);border-radius:18px;background:var(--panel);padding:18px}
+.screen{border:1px solid #73558c;background:#281442;border-radius:18px;overflow:hidden}
+canvas{width:100%;display:block}
+.controls{display:flex;gap:8px;margin-top:10px}
+button,input,textarea,select{font:inherit;min-width:0;max-width:100%;color:inherit;background:#1d142e;border-radius:10px;border:1px solid #775b90;padding:10px;width:100%}
+button,select,summary{cursor:pointer}
+button{font-weight:700;min-height:45px;flex:1;background:#3b2954;line-height:1.15}
+button.primary,#reset{background:var(--gold);color:#29183c;border-color:var(--gold)}
+button:hover{filter:brightness(1.12)}
+button:disabled{cursor:default;opacity:.6}
+:focus-visible{outline:3px solid #f7aeff;outline-offset:3px}
+label{display:block;font-size:.93rem;font-weight:650;margin:12px 0 6px}
+input[type=range]{accent-color:var(--gold);margin:0;padding:5px 0}
+textarea{resize:vertical;line-height:1.45}
+details,.notes{margin-top:16px;padding-top:16px;border-top:1px solid var(--line)}
+details summary{font-weight:700;color:var(--gold);padding:4px 0}
+.hint,.notes p,#problem{margin-top:8px}
+#problem{color:#ffb0bc;font-weight:600}
+#status{min-height:1.45em;text-align:center}
+#fallback{margin-top:8px;min-height:150px}
+#apply{margin-top:10px}
+@media(max-width:740px){
+ main{max-width:540px;padding-top:12px}
+ #app{grid-template-columns:1fr;gap:10px}
+ .panel{padding:14px}
+ .intro{margin:10px 0 12px}
+ .controls{margin-top:8px}
+ header a,.intro p,.hint{font-size:.875rem}
+ button{font-size:.94rem;padding:10px 7px}
+}
