@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src https://gbmsovbnvokdqxvihyek.supabase.co; object-src 'none'; base-uri 'none'; form-action 'self'">
+<title>Live game lobby · Pineapple Lounge</title>
+<link rel="stylesheet" href="bot-management.css?v=5">
+<link rel="stylesheet" href="bot-lobby.css">
+</head>
+<body>
+<header>
+<div><a href="bot-host-console.html">← Live host dashboard</a><span>Main group locked</span></div>
+<h1>🍍 Live game lobby</h1>
+<nav><a href="bot-management.html">Bot Management Hub</a><a href="bot-game-week.html">Plan a week</a></nav>
+</header>
+<main>
+<div id="bar">
+<div class="row"><div><strong id="state">Checking owner access…</strong><small id="updated"></small></div><button id="refresh" class="secondary" disabled>Refresh</button></div>
+<div id="notice" role="status"></div>
+</div>
+<section id="gate" hidden>
+<h2>Owner access</h2>
+<p><a href="admin.html#bot-hub-heading">Sign in through Admin Hub</a> as the owner, then return here and tap Refresh.</p>
+</section>
+<noscript>Enable JavaScript to manage the live lobby.</noscript>
+<div id="desk" hidden>
+<div id="layout" class="columns">
+<section id="createPanel" hidden>
+<div class="kicker">Pineapple Games Test</div>
+<h2>Set up your game</h2>
+<p>Use this lobby for any live game, including one you’re hosting yourself.</p>
+<form id="setup">
+<label for="title">Game name</label>
+<input id="title" type="text" placeholder="e.g. Friday quiz" maxlength="80" required autocomplete="off">
+<label for="capacity">Player limit</label>
+<input id="capacity" type="number" min="1" max="100" step="1" value="12" inputmode="numeric" required aria-describedby="limitNote">
+<small id="limitNote">1–100 players. Extra volunteers join a waiting list. Spectators never use a player place.</small>
+<button id="create" disabled>Create draft</button>
+<small>This saves a private draft. You’ll confirm separately before sending an invitation.</small>
+</form>
+</section>
+<section id="session" hidden>
+<div class="kicker">Pineapple Games Test</div>
+<h2 id="game"></h2>
+<small id="expiry"></small>
+<a id="jump" href="#attendance" hidden>See attendance ↓</a>
+<div id="invite">
+<p id="delivery"></p>
+<button id="publish">Send test invitation</button>
+</div>
+<div id="controls" hidden>
+<div class="row"><strong id="registration"></strong><button id="lock" class="secondary">Lock entry</button></div>
+<small id="lockNote"></small>
+<div class="draw">
+<h3>Ready check</h3>
+<p id="readyNote"></p>
+<div class="actions"><button id="pick">Draw a contestant</button><button id="reset" class="secondary">Reset ready</button></div>
+<div id="winner" aria-live="polite" hidden>Last drawn <strong id="picked"></strong></div>
+</div>
+<small>Ask players to tap <b>Ready</b> on the invitation. Draws are private and skip previous picks. Resetting clears ready marks and keeps the draw history.</small>
+</div>
+<div class="foot"><button id="close" class="stop">End lobby</button><small id="endNote">Clears the names. The last attendance totals stay here.</small></div>
+</section>
+<section id="preview">
+<div class="kicker">Invitation preview</div>
+<h2>What members see</h2>
+<article>
+<div class="mast">Pineapple Games Test</div>
+<p id="copy"></p>
+<div id="buttons" aria-label="Example buttons"></div>
+</article>
+<small>Only members who tap a button can appear here. The host sees their Telegram first names. The bot can’t identify silent readers.</small>
+</section>
+<section id="attendance" hidden>
+<h2>Attendance</h2>
+<p>Tap a total to see who’s checked in. Only you see the names here.</p>
+<div id="filters" role="group" aria-label="Filter attendance">
+<button data-view="player" aria-pressed="true"><strong></strong>Players</button>
+<button data-view="watch" aria-pressed="false"><strong></strong>Watching</button>
+<button data-view="wait" aria-pressed="false"><strong></strong>Waiting list</button>
+<button data-view="ready" aria-pressed="false"><strong></strong>Ready</button>
+</div>
+<h3 id="listTitle"></h3>
+<ol id="people"></ol>
+<small id="empty"></small>
+<small class="note">Watching is voluntary. Members can change their choice or leave using the buttons in Telegram.</small>
+<details><summary>View invitation</summary><div id="sentPreview"></div></details>
+</section>
+</div>
+<section id="last" hidden>
+<div class="kicker">Last lobby</div>
+<h2 id="lastTitle"></h2>
+<small id="lastTime"></small>
+<div class="stats" id="totals"></div>
+</section>
+</div>
+</main>
+<script type="module" src="bot-lobby.js"></script>
+</body>
+</html>

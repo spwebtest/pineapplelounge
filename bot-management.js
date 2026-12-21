@@ -98,6 +98,7 @@ window.addEventListener('pagehide',clear);
 window.addEventListener('pageshow',e=>{if(e.persisted) refresh();});
 
 const original='bot-openers/scotts-quickie/original.webp';
+const jobKeys=['daily','quickie','themes','polls','teasers','games'];
 const labels = {welcome:'Welcome & FAQ',daily:'Daily Pineapple',quickie:'Scott’s Quickie',themes:'Photo themes',polls:'Polls',teasers:'Teaser test week',games:'Scheduled games'};
 const defaults = {quick:'First correct answer in the chat wins. You’ve got 60 seconds!',
   ...Object.fromEntries(Object.entries(lockGames).map(([key,g])=>[key,'Guess the '+g.answerLabel+' from up to six clues. Lock in your answer or pass.'])),
@@ -159,7 +160,8 @@ function controls(){
   $('checkQuick').disabled=working;
   $('artLabel').textContent=(prefs.art?'Artwork inbox':'Original poster')+(dirty?' · Save defaults before enabling a round.':' · Tap the image to open it.');
 
-  for(const [key,label] of Object.entries(labels)){
+  for(const key of jobKeys){
+    const label=labels[key];
     const active=states[key],row=node('div','','item');
     if(key==='daily'){
       const link=node('a','Manage →');
@@ -277,7 +279,7 @@ async function change(key,action){
   if(target!=='main')sources[1]=result[1];
   if(all && result[0]?.paper)editor.load(result[0].paper,rounds,Date.now());
   const states={...sources[0]?.jobs,...sources[1]?.jobs};
-  const keys=all?Object.keys(labels):[key];
+  const keys=all?jobKeys:[key];
   const missed=keys.filter(k=>states[k] !== (action==='resume'));
   if(all && (sources[0]?.community?.enabled!==false || sources[0]?.community?.faqEnabled!==false))missed.push('welcome');
   $('clockNote').textContent=missed.length?'Unconfirmed: '+missed.map(k=>labels[k]).join(', ')+'. Refresh to check.':

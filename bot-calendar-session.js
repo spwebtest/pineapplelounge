@@ -180,3 +180,29 @@ export async function welcomeMedia(path){
   if(!r.signedURL?.startsWith('/object/sign/welcome-media-test/'+path+'?'))throw Error();
   return new URL(authEndpoint).origin+'/storage/v1'+r.signedURL;
 }
+
+// The lobby uses the same owner session as the rest of the Hub.
+// Only a deliberate publish request reaches the Telegram delivery function.
+export async function lobbyRequest(payload){
+  if(!allowedOrigins.has(location.origin))throw Error('denied');
+  try{
+    const {token,rotated}=await refresh(readRefresh());
+    requireCurrent(rotated);
+    const send=payload.action==='publish';
+    const path=send?'/functions/v1/pineapple-lobby-test':'/rest/v1/rpc/pine_lobby_owner_v1';
+    const r=await post(new URL(authEndpoint).origin+path,JSON.stringify(send?payload:{p:payload}),
+      {Authorization:'Bearer '+token,apikey:publishableKey});
+    requireCurrent(rotated);
+    if(r.status===401)throw signin;
+    if(r.status===403)throw denied;
+    if(r.status===409)throw conflict;
+    if(!r.ok)throw Error();
+    const result=await r.json();
+    requireCurrent(rotated);
+    if(result?.conflict)throw conflict;
+    if(!result||!Object.hasOwn(result,'lobby'))throw Error();
+    return result;
+  }catch(e){
+    throw Error(e===signin?'signin':e===denied?'denied':e===conflict?'conflict':'unavailable');
+  }
+}
