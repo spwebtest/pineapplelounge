@@ -1,1 +1,342 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Showdown demo</title><style>*{box-sizing:border-box}body{background:#180b26;color:white;font:16px system-ui;margin:0}main{max-width:620px;margin:auto;padding:12px}section{background:#24143c;border:1px solid #79579d;border-radius:16px;padding:16px;margin:12px 0}#stage{text-align:center;background:radial-gradient(ellipse at top,#522187,#211033 70%);border:2px solid #e9a928}h1,h2,a{color:#ffe17b}button,input{font:inherit;padding:12px;border-radius:9px;border:1px solid #b88a38;margin:4px 0}button{background:#f3c84b;color:#211020;font-weight:800;cursor:pointer}input{width:100%;background:#fff3d6;color:#211020}.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px}.fighter{padding:12px;background:#17365d;border:2px solid #67b8ff;border-radius:12px;overflow-wrap:anywhere}.fighter+ .fighter{background:#54223d;border-color:#f67d91}.big{font-size:36px;font-weight:900}.hit{animation:hit .35s}@keyframes hit{50%{transform:translateX(7px);background:#b43b48}}[hidden]{display:none!important}.tools{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}progress{width:100%}</style><main><a href="admin.html">← Admin Hub</a><p><small>🚧 In Development · Basic test version</small></p><p id="gate" hidden>Demo access</p><div id="app" hidden><section id="setup"><h1>Classic Showdown</h1><p>Collect Telegram votes and enter totals manually. Highest total wins.</p><label>Poll question<input id="prompt" placeholder="Which option wins?"></label><label>Blue contestant<input id="a" value="Blue Pineapple"></label><label>Red contestant<input id="b" value="Red Pineapple"></label><button id="launch">Host Game</button><button id="resume" hidden>Resume Last Game</button><button id="reset" type="button">Clear saved game</button></section><section id="stage" hidden><small>🍍 PINEAPPLE GAMES</small><h2>Classic Showdown</h2><p id="round"></p><div class="pair"><div class="fighter" id="blue"><div id="an"></div><div class="big" id="as"></div></div><div class="fighter" id="red"><div id="bn"></div><div class="big" id="bs"></div></div></div><p id="question"></p><h2 id="result"></h2></section><div id="controls" hidden><div class="tools"><label>Blue votes<input id="vx" type="number" min="0" value="0"></label><label>Red votes<input id="vy" type="number" min="0" value="0"></label><button id="win">Reveal votes & winner</button><button id="back">Return to Host</button></div></div></div></main><script>const $=id=>document.getElementById(id),key='pineapple.showdown.showdown-poll-host.html';let s;const save=()=>{try{localStorage.setItem(key,JSON.stringify(s));$('resume').hidden=false}catch{}};function show(){ $('setup').hidden=true;$('stage').hidden=$('controls').hidden=false;draw()}function draw(){$('question').textContent=s.prompt||'';$('vx').value=s.x;$('vy').value=s.y;$('an').textContent=s.a;$('bn').textContent=s.b;$('as').textContent=s.x;$('bs').textContent=s.y;$('round').textContent=s.round||'';$('result').textContent=s.result||''; save()}function win(){s.result=s.x===s.y?'Draw — replay or adjust scores':'🏆 '+(s.x>s.y?s.a:s.b)+' wins';draw()}$('back').onclick=()=>{$('setup').hidden=false;$('stage').hidden=$('controls').hidden=true};$('launch').onclick=()=>{s={a:$('a').value.trim(),b:$('b').value.trim(),x:0,y:0,prompt:$('prompt').value.trim()};if(!s.a||!s.b)return; show()};$('resume').onclick=()=>{try{s=JSON.parse(localStorage.getItem(key));if(s)show()}catch{}};$('reset').onclick=()=>{if(confirm('Clear the saved test game?')){try{localStorage.removeItem(key)}catch{}s=null;$('resume').hidden=true}};if(true){$('gate').hidden=true;$('app').hidden=false;$('resume').hidden=!localStorage.getItem(key)}$('win').onclick=()=>{s.x=Math.max(0,Math.floor(Number($('vx').value)||0));s.y=Math.max(0,Math.floor(Number($('vy').value)||0));win()};</script><script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script><script src="presentation-share.js?v=2" data-target="#stage"></script></html>
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Showdown Poll · Pineapple Games</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--gold:#ffda72;--muted:#cfbfdf;--line:#634779;--ink:#fdf9ff}
+body{margin:0;background:radial-gradient(ellipse at top,#422260,transparent 70%),#160e23;color:var(--ink);font:16px/1.45 system-ui,sans-serif;min-height:100vh}
+main{width:min(100% - 28px,700px);margin:auto;padding:14px 0 max(28px,env(safe-area-inset-bottom))}
+[hidden],#stage[hidden]+.pine-share-bar,body.present .host-only,body.present .pine-share-bar{display:none!important}
+a{color:var(--gold);text-underline-offset:4px}
+nav,.actions,.split{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+nav{margin:5px 0 14px}
+section{padding:clamp(15px,3.5vw,24px);border:1px solid var(--line);border-radius:20px;background:#281a3a;margin:12px 0}
+h1,h2,h3,p,small,label,strong,div{overflow-wrap:anywhere;min-width:0}
+h1,h2,h3,p{margin:0}
+h1,h2{font-size:clamp(1.55rem,5vw,2.15rem);letter-spacing:-.025em;line-height:1.18}
+p,small{color:var(--muted)}
+small{display:block;font-size:.87rem}
+.tag{font-size:.74rem;font-weight:800;letter-spacing:.105em;text-transform:uppercase;color:var(--gold)}
+label{display:block;font-weight:650}
+input,textarea,select,button{font:inherit;min-width:0;max-width:100%;border:1px solid #806192;border-radius:11px;padding:10px 12px;min-height:45px}
+input,textarea,select{display:block;color:var(--ink);font-weight:450;width:100%;background:#180f27;margin-top:5px}
+textarea{resize:vertical}
+button{color:var(--ink);background:#412759;cursor:pointer;font-weight:700}
+.primary{background:var(--gold);color:#271326;border-color:var(--gold)}
+button:hover{filter:brightness(1.15)}
+:focus-visible{outline:3px solid #f5adff;outline-offset:3px}
+.stack{display:grid;gap:14px}
+.actions>*{flex:1 1 122px}
+#error:not(:empty){padding:10px;background:#4d203a;color:#ffe9f4;border-radius:8px}
+#stage{border:2px solid #edba57;background:radial-gradient(ellipse at top,#5d3185,#231338 82%);text-align:center;box-shadow:0 15px 45px #08040f55}
+#stage h2{font-weight:900;color:#ffdf85;margin:7px 0 14px}
+#question{font-size:clamp(1.04rem,3.4vw,1.35rem);font-weight:700;color:#fff;white-space:pre-wrap}
+#round{margin-top:8px;font-size:.9rem;color:#e1cfef}
+#board{display:grid;gap:10px;margin:18px 0 10px}
+#board.duel{grid-template-columns:repeat(2,minmax(0,1fr))}
+.entry{display:flex;align-items:center;gap:10px;padding:12px;border-radius:15px;border:1px solid #8e6eaf;background:#35244d;text-align:left}
+.duel .entry{flex-direction:column;text-align:center;padding:15px 8px;gap:8px;background:#1d3564;border-color:#7ecfff}
+.duel .entry+.entry{background:#562041;border-color:#f888b9}
+.entry.leading{border:2px solid var(--gold);box-shadow:inset 0 0 18px #fcc85c22}
+.badge{display:inline-grid;min-width:30px;min-height:30px;align-items:center;text-align:center;background:#ffffff1f;border-radius:9px;font-weight:800;flex:none}
+.leading .badge{background:var(--gold);color:#251638}
+.name{font-size:1.03rem;line-height:1.3;flex:1}
+.total{font-variant-numeric:tabular-nums;color:#fff;font-weight:750}
+.duel .total{font-size:clamp(1rem,4vw,1.55rem)}
+#result{font-size:1.16rem;color:var(--gold);font-weight:800;margin-top:15px}
+#summary{margin-top:6px}
+#controls{background:#21162f}
+#totals{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:end}
+#totals input{font-size:1.13rem}
+#predict label,#blindFields label{font-size:.95rem}
+#privateResult{white-space:pre-line;font-size:.95rem}
+#exit{width:100%}
+#notice{margin:8px 0}
+#notice:empty,#error:empty,#feedback:empty,#privateResult:empty{display:none}
+#resume{border-color:var(--gold);color:var(--gold)}
+@media(max-width:420px){.entry{gap:7px;padding:10px}.name{font-size:.98rem}.total{font-size:.88rem}.actions button{padding-inline:8px}}
+</style>
+<link rel="stylesheet" href="game-round-media.css?v=1"><script defer src="game-media-storage.js?v=round3"></script><script defer src="game-matching.js?v=3"></script><script defer src="game-show-media.js?v=round3"></script></head>
+<body>
+<main>
+<nav class="host-only"><a href="admin.html?workspace=Games&amp;games=Themes">‹ Weekly game themes</a><span class="tag">Host only</span></nav>
+<div id="roundMedia" data-default="Classic Showdown"></div>
+<div id="app">
+<section id="setup" class="stack host-only">
+  <div class="tag">Pineapple Games · Polls</div>
+  <h1 id="title"></h1>
+  <label>Game
+    <select id="variant">
+      <option>Classic Showdown</option><option>Blind Battle</option>
+      <option>Ranking Showdown</option><option>Majority Match</option><option>Showdown Poll</option>
+    </select>
+  </label>
+  <p id="guide"></p>
+  <button type="button" id="resume" hidden>Resume saved round</button>
+  <label>Poll question<input id="prompt" maxlength="240" autocomplete="off"></label>
+  <div id="pair" class="stack">
+    <label><span id="labelA">Choice A</span><input id="a" maxlength="90" autocomplete="off"></label>
+    <label><span id="labelB">Choice B</span><input id="b" maxlength="90" autocomplete="off"></label>
+    <div id="blindFields" class="stack" hidden>
+      <label>Public clue A<input id="hintA" maxlength="90" autocomplete="off"></label>
+      <label>Public clue B<input id="hintB" maxlength="90" autocomplete="off"></label>
+      <small>Use clues that give nothing away. The poll uses the clues until you reveal both identities.</small>
+    </div>
+  </div>
+  <label id="ranking" hidden>Choices · one per line, 3–12
+    <textarea id="choices" rows="6"></textarea>
+  </label>
+  <button class="primary" id="launch">Start round</button>
+  <small>Create the poll in Telegram yourself. Enter the final totals here. This page saves one round per format on this device.</small>
+  <button id="reset" hidden>Clear saved round</button>
+</section>
+<section id="stage" hidden aria-label="Member board">
+  <div class="tag">🍍 Pineapple Games</div>
+  <h2 id="gameName"></h2>
+  <p id="question"></p>
+  <p id="round"></p>
+  <div id="board"></div>
+  <p id="result"></p>
+  <p id="summary"></p>
+</section>
+<button id="exit" hidden>Return to host</button>
+<div id="controls" class="host-only stack" hidden>
+  <div class="actions"><button id="present">Board only</button><button id="copy">Copy board text</button></div>
+  <small id="feedback" role="status"></small>
+  <section class="stack">
+    <div class="tag">Host controls · private</div>
+    <div id="predict" hidden class="stack">
+      <h3>Collect predictions</h3>
+      <p>Before the vote, enter the PinePal names backing each choice. Use one nickname per line. Only the number of correct predictions will be shared.</p>
+      <label><span id="forA"></span><textarea id="pickA" rows="3" maxlength="6000"></textarea></label>
+      <label><span id="forB"></span><textarea id="pickB" rows="3" maxlength="6000"></textarea></label>
+      <button class="primary" id="lock">Lock predictions</button>
+    </div>
+    <div id="vote" class="stack">
+      <p id="instruction"></p>
+      <div id="totals"></div>
+      <button class="primary" id="win">Reveal votes and winner</button>
+    </div>
+    <p id="privateResult"></p>
+    <button id="correct" hidden>Correct vote totals</button>
+    <button id="back">Return to setup</button>
+  </section>
+</div>
+<p id="error" class="host-only" role="alert"></p>
+<small id="notice" class="host-only" role="status"></small>
+</div>
+</main>
+<script>
+(()=>{
+'use strict';
+const $=id=>document.getElementById(id);
+const requested=new URLSearchParams(location.search).get('variant');
+const variant=Array.from($('variant').options).some(o=>o.value===requested)?requested:'Classic Showdown';
+const blind=variant==='Blind Battle', ranking=variant==='Ranking Showdown', majority=variant==='Majority Match';
+const key='pineapple.showdown.showdown-poll-host.html'+(blind?'.blind':ranking?'.ranking':majority?'.majority':'');
+const defaultQuestion=blind?'Which mystery act gets your vote?':ranking?'Which snack wins movie night?':majority?'Which would most PinePals pick?':'Which would you choose?';
+const word=s=>s.trim().toLowerCase().replace(/\s+/g,' ');
+const unique=rows=>new Set(rows.map(word)).size===rows.length;
+const lines=s=>s.split(/\r?\n/).map(v=>v.trim()).filter(Boolean);
+const validCount=n=>/^\d{1,7}$/.test(n);
+const votes=n=>n+' vote'+(n===1?'':'s');
+const letter=i=>String.fromCharCode(65+i);
+const message=t=>{$('error').textContent=t;if(t)$('error').scrollIntoView({block:'nearest'})};
+let state=null,stored=null;
+$('variant').value=variant;
+$('variant').onchange=()=>{
+  const url=new URL(location.href);url.searchParams.set('variant',$('variant').value);location.href=url.href;
+};
+document.title=variant+' · Pineapple Games';
+$('gameName').textContent=$('title').textContent=variant;
+$('guide').textContent=blind?'Share two clues and let everyone vote before you reveal the names. Equal votes mean a draw.':
+ ranking?'Give everyone one vote. Choices with the same total share a rank, including first place.':
+ majority?'Collect predictions before the poll opens. Predict the winning choice to score a point. A draw gives no points.':
+ 'Give everyone one vote. The choice with the most votes wins. Equal totals mean a draw.';
+$('blindFields').hidden=!blind;
+$('pair').hidden=ranking;
+$('ranking').hidden=!ranking;
+if(blind){$('labelA').textContent='Secret identity A';$('labelB').textContent='Secret identity B'}
+function defaults(){
+  $('prompt').value=defaultQuestion;
+  $('a').value=blind?'The Midnight DJs':majority?'Beach holiday':'Free takeaways for a year';
+  $('b').value=blind?'The Disco Ducks':majority?'City break':'Free gig tickets for a year';
+  $('hintA').value='A dance floor anthem';
+  $('hintB').value='An acoustic surprise';
+  $('choices').value=['Popcorn','Nachos','Chocolate buttons','Ice cream'].join('\n');
+}
+function validateChoices(q,names,hints){
+  if(typeof q!=='string'||!q.trim()||q.length>240)return 'Enter a poll question.';
+  if(!Array.isArray(names)||(ranking?names.length<3||names.length>12:names.length!==2))return 'Enter 3 to 12 different choices, one per line.';
+  if(names.some(n=>typeof n!=='string'||!n.trim()||n.length>90)||!unique(names))return 'Give each choice a different name of up to 90 characters.';
+  if(blind){
+    if(!Array.isArray(hints)||hints.length!==2||hints.some(n=>typeof n!=='string'||!n.trim()||n.length>90)||!unique(hints))return 'Enter two different clues of up to 90 characters.';
+    if(names.some(n=>[q,...hints].some(h=>word(h)===word(n)||(word(n).length>=3&&word(h).includes(word(n))))))return 'Keep secret identities out of the question and clues.';
+  }
+  return '';
+}
+function validPredictions(picks){
+  if(!Array.isArray(picks)||picks.length!==2||picks.some(a=>!Array.isArray(a)))return false;
+  const people=picks.flat();
+  return people.length>0&&people.every(n=>typeof n==='string'&&n.trim()&&n.length<=60)&&unique(people);
+}
+function readSaved(){
+  let raw;
+  try{raw=localStorage.getItem(key)}catch{$('notice').textContent='Storage is unavailable. Keep this page open while you play.';return}
+  if(!raw)return;
+  $('reset').hidden=false;
+  try{
+    let s=JSON.parse(raw);
+    if(!s.version&&!blind&&!ranking&&!majority){
+      if(![s.x,s.y].every(n=>Number.isSafeInteger(n)&&n>=0))throw Error();
+      s={version:2,prompt:s.prompt||defaultQuestion,names:[s.a,s.b],hints:[],counts:[String(s.x),String(s.y)],
+        revealed:Boolean(s.result),locked:false,picks:[[],[]]};
+    }
+    if(s.version!==2||validateChoices(s.prompt,s.names,s.hints)||!Array.isArray(s.counts)||s.counts.length!==s.names.length||
+       s.counts.some(n=>typeof n!=='string'||(n!==''&&!validCount(n)))||typeof s.revealed!=='boolean'||
+       (s.revealed&&(!s.counts.every(validCount)||!s.counts.some(Number)))||
+       (majority&&(!Array.isArray(s.picks)||s.picks.length!==2||s.picks.some(a=>!Array.isArray(a)||a.some(n=>typeof n!=='string'))||
+       typeof s.locked!=='boolean'||((s.locked||s.revealed)&&!validPredictions(s.picks))||(s.revealed&&!s.locked))))throw Error();
+    stored=s;$('resume').hidden=false;
+  }catch{$('notice').textContent='This saved round could not be read. Clear it or start a new round.'}
+}
+function save(){
+  stored=state;
+  $('resume').hidden=$('reset').hidden=false;
+  try{localStorage.setItem(key,JSON.stringify(state));$('notice').textContent='Round saved on this device.'}
+  catch{$('notice').textContent='This round is only in the open tab. Local storage is unavailable.'}
+}
+function start(){
+  const prompt=$('prompt').value.trim(),names=ranking?lines($('choices').value):[$('a').value.trim(),$('b').value.trim()];
+  const hints=blind?[$('hintA').value.trim(),$('hintB').value.trim()]:[];
+  const issue=validateChoices(prompt,names,hints);
+  if(issue)return message(issue);
+  if(!$('reset').hidden&&!confirm('Start a new round and replace the current saved round for this format?'))return;
+  state={version:2,prompt,names,hints,counts:names.map(()=>''),revealed:false,locked:false,picks:[[],[]]};
+  show();
+}
+function show(){
+  $('setup').hidden=true;
+  $('stage').hidden=$('controls').hidden=false;
+  if(majority){
+    $('pickA').value=state.picks[0].join('\n');$('pickB').value=state.picks[1].join('\n');
+    $('forA').textContent='A · '+state.names[0];$('forB').textContent='B · '+state.names[1];
+  }
+  draw();$('stage').scrollIntoView({block:'start'});
+}
+function boardData(){
+  const {names,counts,hints,revealed}=state;
+  const entries=names.map((name,i)=>({label:blind&&!revealed?hints[i]:name,i,n:Number(counts[i])}));
+  if(ranking&&revealed)entries.sort((a,b)=>b.n-a.n);
+  const high=Math.max(...entries.map(e=>e.n)),top=entries.filter(e=>e.n===high),sum=entries.reduce((s,e)=>s+e.n,0);
+  return {entries,high,top,sum};
+}
+// Only append member-facing information. Hidden identities, draft totals and player picks never enter the board.
+function draw(){
+  message('');$('feedback').textContent='';
+  const {entries,high,top,sum}=boardData(),open=!state.revealed,predicting=majority&&!state.locked;
+  $('question').textContent=state.prompt;
+  $('round').textContent=open?(predicting?'Predict the winning choice before voting opens.':blind?'Vote for A or B before the identities are revealed.':ranking?'One vote each · Equal totals share a rank':majority?'Predictions locked · Cast your vote':'One vote each · A or B'):'Final results · '+votes(sum);
+  $('board').classList.toggle('duel',!ranking);
+  $('board').replaceChildren();
+  const copy=[variant,state.prompt,$('round').textContent];
+  let place=1;
+  entries.forEach(({label,i,n},j)=>{
+    if(j&&entries[j-1].n!==n)place=j+1;
+    const card=document.createElement('div'),badge=document.createElement('span'),name=document.createElement('strong');
+    card.className='entry'+(!open&&n===high?' leading':'');
+    badge.className='badge';badge.textContent=ranking&&!open?'#'+place:letter(i);
+    name.className='name';name.textContent=label;
+    if(!ranking){card.id=i?'red':'blue';name.id=i?'bn':'an'}
+    card.append(badge,name);
+    if(blind&&!open){const clue=document.createElement('small');clue.textContent=state.hints[i];card.append(clue)}
+    if(!open){
+      const total=document.createElement('span');total.className='total';total.textContent=votes(n);
+      if(!ranking)total.id=i?'bs':'as';
+      card.append(total);
+    }
+    $('board').append(card);
+    copy.push(badge.textContent+' · '+label+(open?'':' · '+votes(n)));
+  });
+  $('privateResult').textContent=$('result').textContent=$('summary').textContent='';
+  if(!open){
+    $('result').textContent=top.length>1?(ranking?'Joint first place':'Draw'):'🏆 '+top[0].label+' wins';
+    if(majority){
+      const right=top.length===1?state.picks[top[0].i]:[];
+      $('summary').textContent=top.length>1?'No majority · no points':right.length+' of '+state.picks.flat().length+' predicted the winner';
+      $('privateResult').textContent=right.length?'One point each · '+right.join(', '):'No points awarded.';
+    }
+    copy.push($('result').textContent,$('summary').textContent);
+  }
+  $('copy').onclick=async()=>{
+    try{await navigator.clipboard.writeText(copy.filter(Boolean).join('\n'));$('feedback').textContent='Board copied.'}
+    catch{$('feedback').textContent='Copy is unavailable. Use the game image or take a screenshot of the board.'}
+  };
+  $('vote').hidden=predicting||!open;$('predict').hidden=!predicting;
+  $('correct').hidden=open;
+  $('totals').replaceChildren();
+  if(open&&!predicting){
+    $('instruction').textContent='Create a single-choice poll in Telegram using the board above. When voting closes, enter every total, including zeros.';
+    entries.forEach(({label,i})=>{
+      const field=document.createElement('label'),input=document.createElement('input');
+      field.textContent=letter(i)+' · '+label;
+      input.type='number';input.min='0';input.max='9999999';input.step='1';input.inputMode='numeric';input.required=true;
+      input.id=i===0?'vx':i===1?'vy':'vote'+i;input.value=state.counts[i];
+      input.oninput=()=>{message('');state.counts[i]=validCount(input.value)?input.value:'';save()};
+      field.append(input);$('totals').append(field);
+    });
+    $('win').textContent=ranking?'Reveal rankings':blind?'Reveal identities and votes':'Reveal votes and winner';
+  }
+  save();
+}
+$('launch').onclick=start;
+$('resume').onclick=()=>{if(stored){state=stored;show()}};
+$('back').onclick=()=>{
+  message('');$('stage').hidden=$('controls').hidden=true;$('setup').hidden=false;
+  $('setup').scrollIntoView({block:'start'});
+};
+$('reset').onclick=()=>{
+  if(!confirm('Clear this format’s saved round on this device?'))return;
+  try{localStorage.removeItem(key);$('notice').textContent='Round cleared.'}
+  catch{$('notice').textContent='Unable to clear local storage. Try again when it is available.';if(!stored)return}
+  state=stored=null;$('reset').hidden=$('resume').hidden=true;message('');defaults();
+  $('board').replaceChildren();$('question').textContent=$('result').textContent=$('summary').textContent='';
+  $('pickA').value=$('pickB').value=$('privateResult').textContent='';$('totals').replaceChildren();
+};
+function storePicks(){
+  state.picks=[lines($('pickA').value),lines($('pickB').value)];message('');save();
+}
+$('pickA').oninput=$('pickB').oninput=storePicks;
+$('lock').onclick=()=>{
+  storePicks();
+  if(!validPredictions(state.picks))return message('Add at least one prediction. Use each nickname once, with up to 60 characters.');
+  if(!confirm('Lock these predictions before the vote? You cannot edit them after locking.'))return;
+  state.locked=true;draw();
+};
+$('win').onclick=()=>{
+  const values=Array.from($('totals').querySelectorAll('input'),input=>input.value);
+  if(values.length!==state.names.length||!values.every(validCount))return message('Enter 0 to 9,999,999 whole votes for every choice.');
+  if(!values.some(Number))return message('Enter at least one vote before revealing results.');
+  state.counts=values;state.revealed=true;draw();
+  if(boardData().top.length===1)window.PineRound?.cue('win');
+  else window.PineRound?.cue('reveal');
+  $('stage').scrollIntoView({block:'start'});
+};
+$('correct').onclick=()=>{state.revealed=false;draw()};
+function present(on){
+  document.body.classList.toggle('present',on);$('exit').hidden=!on;
+  $('stage').scrollIntoView({block:'start'});
+}
+$('present').onclick=()=>present(true);$('exit').onclick=()=>present(false);
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('present'))present(false)});
+defaults();readSaved();
+})();
+</script>
+<script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+<script src="presentation-share.js?v=2" data-target="#stage"></script>
+</body>
+</html>

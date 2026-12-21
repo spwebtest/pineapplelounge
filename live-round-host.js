@@ -174,6 +174,7 @@
         const entries = boxes.map(el => el.value.trim());
         if (!entries.every(Boolean)) return notify('Enter both answers before revealing.');
         game.answers = entries;
+        window.PineRound?.cue('reveal');
         game.match = key(entries[0]) === key(entries[1]);
         draw();
       }, true));
@@ -225,6 +226,7 @@
       if (chosen == null || slots[chosen] || game.locked) return;
       game.slots[chosen] = rounds[step];
       game.locked = true;
+      window.PineRound?.cue(game.slots.every(Boolean) ? 'win' : 'reveal');
       draw();
     },true);
     lock.disabled = true;
@@ -273,6 +275,7 @@
         if (!left.includes(out.value)) return;
         if (input.value.trim() !== prompt) return notify('Update the board before eliminating a player.');
         game.eliminated.push(out.value);
+        window.PineRound?.cue(left.length===2 ? 'win' : 'elimination');
         draw();
       },true);
       drop.disabled = true;

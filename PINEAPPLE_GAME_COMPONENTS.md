@@ -55,3 +55,26 @@ The Games hub and Creative Studio both use `PineGameMatch.route` in `game-matchi
 The six new memory and screenshot formats share the existing prepared library. They accept single and batch imports. Use the family and exact variant when loading a saved game. Memory pairs use one string per pair with a vertical bar between items. A chain uses one string per item. Puzzle items use question and answer strings, plus a four-element choices array and explanation for Odd One Out, or optional integer seconds for Countdown.
 
 Run `node --test game-matching.test.mjs` for titles, media IDs, saved theme choices and prepared format isolation. Check the Games and Artwork views at 375 and 1280 pixels. Try an edited round, inspect the member board before and after reveal, and test returning to the host. Mock account, storage and Telegram calls during these checks.
+
+## Host rounds and presentation media · 21 December 2026
+
+The weekly catalogue has 39 more host-led games. Open **Games → Themes**, choose a title, and use the host controls to run the round. Existing readiness flags and scheduled posts are separate.
+
+| Family | Titles | Host controls |
+|---|---:|---|
+| Showdown | 21 | Five voting formats, five fight formats, four quiz formats and seven tournaments. Use the exact variant link. Blind Battle hides the competitors until reveal. The Comeback gives eliminated players a second chance. Hosts enter the votes and results. |
+| Match Lab | 5 | Collect answers from consenting PinePals and compare scores. Keep the entry screen private. Use the results board for sharing. Answers stay in the tab and clear on leaving. Fictional profiles are available for practice. The separate Mystery Member practice option remains available. |
+| Screenshot Games | 12 | Three starter puzzles per title. Edit sets of up to eight rounds. Save explicitly on this device or use the prepared library. Check the member board before revealing. |
+| The Missing Notes | 1 | Start with an existing arrangement or enter notes and durations. Play the clues and reveal the answer separately. |
+
+### Media controls on 11 host pages
+
+These 39 games and 15 existing live, clue, memory and strategy titles use the same controls. The 54 entries in `PineGameMatch.presentations()` map a title to its host, theme and media folder. `PineGameMatch.presentation(title)` resolves a recognised title or ID. The host only accepts a matching page. Keep game-specific IDs stable when revising the catalogue.
+
+- Load `game-matching.js`, `game-media-storage.js`, `game-show-media.js` and `game-round-media.css`. Place `#roundMedia` in host controls outside the shared board. Call `PineRound.select(title)` when the selected format changes and `PineRound.stop()` when switching to another player.
+- **Intro** and **Outro** open manually. Saved videos take priority. A themed title card covers missing or unavailable media. Set the card to 3–6 seconds or keep it open until skipped. A voice clip cannot change this duration. Videos can play to completion or be skipped.
+- Sound starts off. Enable it for the original synthesised cues or saved audio. Use **Media settings** to preview correct, wrong, reveal, countdown, elimination and winner cues. The host calls `PineRound.cue(key)` for relevant game events. Background music is optional. Stop, hide the tab or change games to end playback.
+- **Edit in Media Lab** opens the selected game. After saving a replacement, return to the host and use **Check saved media**. The authenticated folder lookup signs only available presentation slots. A slow lookup falls back after three seconds and a late response cannot take over a running card or a different game.
+- Use `node --test game-matching.test.mjs` to check routing, media folders, host dependencies and mocked storage discovery. Exercise all titles on phone and desktop with simulated accounts and storage. Include skip during loading, expired links, landscape controls, answer concealment and the sound toggle. No live Telegram posts are required.
+
+The two Wrong ’Un entries still need confirmed rules. This update leaves existing game progress, custom uploads, automation and Telegram destinations unchanged.

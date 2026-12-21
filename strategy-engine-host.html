@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Pineapple engine tests</title><style>body{background:#180b26;color:white;font:16px system-ui;margin:0}main{max-width:650px;margin:auto;padding:16px}section,article{background:#302047;padding:14px;margin:12px 0;border-radius:12px}input,button,select{font:inherit;padding:10px;margin:5px 0;max-width:100%;box-sizing:border-box}button{background:#ffd36b;border:0;border-radius:8px}a,h1{color:#ffd36b}label{display:block}input{width:100%}[hidden]{display:none!important}</style><main><a href="admin.html">← Admin Hub</a><h1 id="title"></h1><p>🚧 In Development · Basic engine test</p><p id="desc"></p><section id="setup"><label>Players or teams, comma separated<input id="names" value="Team A, Team B"></label><button id="start">Start test</button></section><section id="game" hidden><h2 id="round"></h2><label>Question / task / lot<input id="prompt"></label><label id="answerLabel">Correct answer or target<input id="answer"></label><div id="players"></div><button id="reveal">Lock & reveal</button><button id="next" hidden>Next round</button><button id="reset">Return to Host</button><p id="result" aria-live="polite"></p></section></main><style>
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Pineapple engine tests</title><link rel="stylesheet" href="game-round-media.css?v=1"><script defer src="game-media-storage.js?v=round3"></script><script defer src="game-matching.js?v=3"></script><script defer src="game-show-media.js?v=round3"></script><style>body{background:#180b26;color:white;font:16px system-ui;margin:0}main{max-width:650px;margin:auto;padding:16px}section,article{background:#302047;padding:14px;margin:12px 0;border-radius:12px}input,button,select{font:inherit;padding:10px;margin:5px 0;max-width:100%;box-sizing:border-box}button{background:#ffd36b;border:0;border-radius:8px}a,h1{color:#ffd36b}label{display:block}input{width:100%}[hidden]{display:none!important}</style><main><a href="admin.html">← Admin Hub</a><h1 id="title"></h1><p>🚧 In Development · Basic engine test</p><p id="desc"></p><section id="setup"><label>Players or teams, comma separated<input id="names" value="Team A, Team B"></label><button id="start">Start test</button></section><section id="game" hidden><h2 id="round"></h2><label>Question / task / lot<input id="prompt"></label><label id="answerLabel">Correct answer or target<input id="answer"></label><div id="players"></div><button id="reveal">Lock & reveal</button><button id="next" hidden>Next round</button><button id="reset">Return to Host</button><p id="result" aria-live="polite"></p></section></main><style>
 body.strategy {margin:0;background:radial-gradient(ellipse at top,#3f2062,transparent 540px),#150d20;color:#f9f4ff}
 .strategy *{box-sizing:border-box;min-width:0}
 .strategy main{max-width:760px;padding:16px 14px 40px;overflow-wrap:anywhere}
@@ -50,6 +50,7 @@ body.strategy {margin:0;background:radial-gradient(ellipse at top,#3f2062,transp
 </style>
 <template id="strategyHost">
 <header class="private"><a href="admin.html?workspace=Games&amp;games=Themes">← Weekly game themes</a><span class="kicker">Pineapple Games</span></header>
+<div id="roundMedia" class="private"></div>
 <div id="setup" class="private">
   <h1 id="title"></h1>
   <p id="desc"></p>
@@ -342,7 +343,7 @@ function strategyRounds(mode) {
       });
       players.forEach(p=>p.score+=p.gain);
     }
-    phase='reveal';
+    phase='reveal';window.PineRound?.cue('reveal');
     draw();
   };
   $('next').onclick=()=>{if(phase==='reveal'&&number<settings.examples.length-1){number++;prepare()}};

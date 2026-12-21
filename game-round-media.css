@@ -1,0 +1,46 @@
+#roundMedia{width:100%;max-width:100%;margin:10px auto 14px;color:#fff;font:500 14px/1.4 system-ui,sans-serif;text-align:left}
+#roundMedia:empty,#roundMedia[hidden],#roundMedia [hidden],body.present #roundMedia,body.show #roundMedia,body.board-only #roundMedia,body.presenting #roundMedia{display:none!important}
+#roundMedia *,.pr-cover *{box-sizing:border-box}
+#roundMedia .pr-bar{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+#roundMedia :is(button,select,a),dialog.pr-cover button{font:650 14px/1.2 system-ui,sans-serif;min-height:40px;padding:9px 10px;margin:0;max-width:100%;width:auto;text-align:center;white-space:normal;background:#3a2753;color:white;border:1px solid #775794;border-radius:10px;cursor:pointer;text-decoration:none}
+#roundMedia .pr-bar button{flex:1 0 auto}
+#roundMedia .pr-bar button:first-child,dialog.pr-cover button{background:#ffda73;color:#25132e;border-color:transparent}
+#roundMedia [aria-pressed=true]{color:#ffe18e;border-color:#ffda73}
+#roundMedia details{border:0;margin:0;background:transparent;padding:0;color:white}
+#roundMedia summary{display:list-item;background:none;padding:9px 1px 0;text-align:left;font-size:14px;font-weight:650;cursor:pointer;color:#e6cef9}
+#roundMedia .pr-extra{padding:12px;background:#29193d;border-radius:10px;margin:8px 0}
+#roundMedia .pr-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;align-items:stretch}
+#roundMedia .pr-controls :is(button,select,a){display:flex;align-items:center;justify-content:center;min-width:0;width:100%;font-size:14px}
+#roundMedia .pr-controls label{display:flex;flex-direction:column;justify-content:space-between;gap:4px;color:#fff;margin:0;font:500 14px system-ui}
+#roundMedia .pr-controls input{width:100%;margin:0;padding:0;min-height:40px;accent-color:#ffda73}
+#roundMedia small{display:block;color:#decaef;font-size:13px;line-height:1.45;margin:10px 0 0}
+#roundMedia :focus-visible,dialog.pr-cover button:focus-visible{outline:3px solid #f3ceff;outline-offset:2px}
+dialog.pr-cover[open]{display:grid;place-items:center;position:fixed;inset:0;width:100%;min-width:0;max-width:none;height:100%;height:100dvh;max-height:none;margin:0;overflow:auto;padding:clamp(14px,3vw,42px);border:0;box-sizing:border-box;color:#fff;background:radial-gradient(ellipse at 50% 12%,var(--pr-colour) 0,transparent 72%),#100a20;text-align:center}
+dialog.pr-cover::backdrop{background:#150f25}
+.pr-frame{display:flex;align-items:center;flex-direction:column;gap:clamp(10px,2.8vh,25px);max-width:min(840px,100%);min-width:0;padding-block:14px}
+.pr-brand{letter-spacing:.2em;line-height:1.5;font:800 clamp(12px,2.6vw,18px) system-ui;color:#ffde82}
+.pr-cover h1{color:#fff;font:900 clamp(30px,7.6vw,72px)/1.05 system-ui;margin:0;letter-spacing:-.035em;text-shadow:0 4px 0 #130827;max-width:100%;overflow-wrap:anywhere;text-wrap:balance}
+.pr-cover .pr-subtitle{color:var(--pr-light);font:750 clamp(20px,4vw,32px)/1.15 system-ui;margin:0}
+.pr-cover .pr-hint{font:500 14px system-ui;margin:0;color:#e9dcff}
+.pr-cover .pr-hint:empty{display:none}
+.pr-cover .pr-poster{width:100%;display:grid;place-items:center}
+.pr-cover .pr-poster :is(img,video){border-radius:15px;max-height:46dvh;max-width:100%;width:auto;object-fit:contain}
+.pr-badge{position:relative;min-width:clamp(100px,23vw,196px);border:2px solid var(--pr-light);border-radius:1em;font:900 clamp(23px,5vw,46px) system-ui;color:#fff;padding:.65em 1em;box-shadow:0 0 34px var(--pr-colour),inset 0 0 16px var(--pr-colour);background:#20143888;transform:rotate(-4deg)}
+dialog.pr-cover button{min-height:44px;margin-top:6px;padding:12px 24px}
+@media(prefers-reduced-motion:no-preference){
+ .pr-cover .pr-badge{animation:pr-drop .48s cubic-bezier(.2,1.4,.38,1) both}
+ .pr-cover h1,.pr-cover .pr-subtitle{animation:pr-show .52s ease-out .12s both}
+ .pr-cover .pr-subtitle{animation-delay:.26s}
+}
+@keyframes pr-drop{from{opacity:0;transform:translateY(-50px) rotate(4deg) scale(.85)}}
+@keyframes pr-show{from{opacity:0;transform:translateY(16px)}}
+@media(max-height:500px) and (orientation:landscape){
+ dialog.pr-cover[open]{padding:6px 12px}
+ .pr-frame{padding-block:0;gap:5px}
+ .pr-brand{font-size:11px}
+ .pr-cover .pr-poster :is(img,video){max-height:37dvh}
+ .pr-cover h1{font-size:clamp(21px,7dvh,32px)}
+ .pr-cover .pr-subtitle{font-size:16px}
+ .pr-cover .pr-badge{font-size:21px;padding:.45em 1em}
+ dialog.pr-cover button{margin:0}
+}

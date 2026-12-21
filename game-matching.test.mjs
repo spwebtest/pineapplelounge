@@ -65,11 +65,80 @@ test('host selection preserves the exact category, format and variant', () => {
     assert.equal(host.pathname, '/' + page)
     assert.equal(host.searchParams.get('variant'), variant)
   }
-  assert.equal(match.route('Classic Showdown').demo, true)
-  assert.equal(match.route('Word Bridge').sample, true)
-  assert.equal(match.route('Your Perfect Match').demo, true)
+  for (const [name, path] of [
+    ['Classic Showdown','showdown-poll-host.html'],
+    ['Word Bridge','screenshot-game-host.html'],
+    ['Your Perfect Match','pineapple-match-lab.html']
+  ]) {
+    const dest = match.route(name)
+    assert.equal(dest.href, path+'?variant='+encodeURIComponent(name))
+    assert.ok(!dest.demo && !dest.sample && !dest.trial)
+  }
   assert.equal(match.route('Guess the Song').kind, 'lockin')
   assert.equal(match.route('Guess the Songs').href, 'clue-round-host.html?variant=Guess%20the%20Songs')
+})
+
+test('each presentation belongs to one playable host and one saved media folder', () => {
+  const shows = match.presentations()
+  const groups = {}
+  const files = new Map()
+  const lookup = match.assignments()
+  assert.equal(new Set(shows.map(s => s.id)).size, 54)
+  assert.equal(new Set(shows.map(s => match.route(s.id).href)).size, 54)
+  for (const show of shows) {
+    const {id, title, theme} = show
+    assert.match(id, /^[a-z0-9-]+$/)
+    assert.equal(match.presentation(id), show)
+    assert.equal(match.presentation(title), show)
+    assert.ok(Object.isFrozen(show))
+    assert.ok(labels(lookup, title, id).length, title)
+    const route = match.route(title)
+    assert.equal(match.route(id).href, route.href)
+    assert.ok(!route.demo && !route.sample && !route.trial, title)
+    const url = new URL(route.href, 'https://example.test/')
+    if (['poll','quiz','fight','tournament','match','puzzle'].includes(theme)) {
+      assert.equal(url.searchParams.get('variant'), title)
+    }
+    const file = '.' + url.pathname
+    if (!files.has(file)) files.set(file, readFileSync(new URL(file, import.meta.url), 'utf8'))
+    const html = files.get(file)
+    for (const part of ['roundMedia', 'game-matching.js', 'game-media-storage.js', 'game-show-media.js', 'game-round-media.css']) {
+      assert.ok(html.includes(part), title+' needs '+part)
+    }
+    groups[theme] = (groups[theme] || 0) + 1
+  }
+  assert.equal(files.size, 11)
+  assert.deepEqual(groups, {poll:5,quiz:4,fight:5,tournament:7,match:5,puzzle:12,music:1,memory:5,live:3,clue:4,strategy:3})
+  assert.equal(match.presentation('Not a registered game'), undefined)
+  assert.equal(match.presentation('Mystery Member'), undefined)
+  assert.equal(match.presentation('missing-notes'), match.presentation('The Missing Notes'))
+})
+
+test('presentation discovery lists the exact game and signs only supported files on request', async () => {
+  const requests = []
+  const store = {getItem:()=>JSON.stringify({refreshToken:'test'}), setItem:()=>{}}
+  const mock = async (url, opts) => {
+    const data = JSON.parse(opts.body)
+    const response = (body) => ({ok:true, json:async()=>body})
+    if (url.includes('/auth/v1/')) return response({access_token:'test', expires_at:Date.now()/1000+3600})
+    requests.push([url, data])
+    assert.equal(opts.headers.Authorization, 'Bearer test')
+    if (url.endsWith('/object/list/game-media')) {
+      if (data.prefix==='classic-showdown') return response(['intro','outro','answer-reveal','unknown'].map(name=>({name})))
+      assert.equal(data.prefix,'classic-showdown/answer-reveal')
+      return response([{name:'test.mp3'}])
+    }
+    assert.ok(url.endsWith('/object/sign/game-media/classic-showdown/answer-reveal/test.mp3'))
+    return response({signedURL:'/signed/test.mp3'})
+  }
+  const box = {window:{}, fetch:mock, localStorage:store}
+  runInNewContext(readFileSync(new URL('./game-media-storage.js',import.meta.url),'utf8'),box)
+  const media = box.window.PineMedia
+  await assert.rejects(media.presentationSlots('../other'))
+  assert.deepEqual(Array.from(await media.presentationSlots('classic-showdown')),['intro','outro','answer-reveal'])
+  assert.equal(requests.length,1)
+  assert.match(await media.url('classic-showdown','answer-reveal'), /\/signed\/test\.mp3$/)
+  assert.equal(requests.length,3)
 })
 
 test('prepared rounds cannot cross host families or game variants', () => {

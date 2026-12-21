@@ -35,7 +35,7 @@ window.PineGameMatch=(()=>{
   'noel-or-no-noel':['noel','noel-or-no-noel-host.html'],
   'polo-game':['polo','polo-game-host.html']
  };
- const demos={
+ const matches={
   'your-perfect-match':'Your Perfect Match','sisters-from-another-mister':'Sisters from Another Mister',
   'brothers-from-another-mother':'Brothers from Another Mother',
   'opposites-attract':'Opposites Attract','my-nemesis':'My Nemesis'
@@ -47,7 +47,7 @@ window.PineGameMatch=(()=>{
  };
  const norm=s=>String(s??'').normalize('NFKC').toLowerCase().replace(/[^a-z0-9]/g,'');
  const link=(page,variant)=>page+(variant?(page.includes('?')?'&':'?')+'variant='+encodeURIComponent(variant):'');
- const demo=variant=>link('pineapple-match-lab.html',variant);
+ const matchLink=variant=>link('pineapple-match-lab.html',variant);
  const square=variant=>link('square-reveal-host.html',variant);
  // Storage IDs and aliases stay separate from launch destinations. Sharing a host
  // does not give a second game permission to replace the original poster.
@@ -126,20 +126,20 @@ window.PineGameMatch=(()=>{
  manual.set('thebluff',{href:'strategy-engine-host.html?engine=bluff'});
  const simple={
    'word-ladder':['word-ladder-host.html','ladder'],'wordle':['wordle-host.html','wordle'],
-   'the-missing-notes':['the-missing-notes.html?v=18','notes'],
+   'the-missing-notes':['the-missing-notes.html?v=19','notes'],
    'roll-the-dice':['roll-the-dice.html'],'size-matters':['size-matters-host.html'],
    'transformation-thursday':['transformation-thursday.html'],'insult-generator':['insult-generator.html'],
    'deal-or-no-deal-battle':['deal-or-no-deal-battle.html'],'versus-game':['versus-game-host.html'],
-   'showdown-poll':['showdown-poll-host.html'],'showdown-quiz':['showdown-quiz-host.html'],
-   'showdown-fight':['showdown-fight-host.html'],'showdown-tournament':['showdown-tournament-host.html']
  };
+ const showdowns={
+   poll:['Classic Showdown','Blind Battle','Ranking Showdown','Majority Match','Showdown Poll'],
+   fight:['Pineapple Fight Night','PinePal Showdown','Couples Clash','Team Showdown','Showdown Fight'],
+   quiz:['Quiz Battle','Word Battle','Puzzle Showdown','Showdown Quiz'],
+   tournament:['Battle of the Best','Pineapple Tournament','King of the Hill','Battle Royale',
+    'Champion of Champions','The Comeback','Showdown Tournament']
+ };
+ for(const [family,variants] of Object.entries(showdowns))register('showdown-'+family+'-host.html',variants);
  const synonyms={
-   // The catalogue associates these Showdown formats with four shared demo screens.
-   classicshowdown:'showdown-poll',blindbattle:'showdown-poll',rankingshowdown:'showdown-poll',majoritymatch:'showdown-poll',
-   pineapplefightnight:'showdown-fight',pinepalshowdown:'showdown-fight',couplesclash:'showdown-fight',teamshowdown:'showdown-fight',
-   quizbattle:'showdown-quiz',wordbattle:'showdown-quiz',puzzleshowdown:'showdown-quiz',
-   kingofthehill:'showdown-tournament',battleroyale:'showdown-tournament',championofchampions:'showdown-tournament',
-   thecomeback:'showdown-tournament',battleofthebest:'showdown-tournament',pineappletournament:'showdown-tournament',
    ...aliases,guessthemovie:'lock-in-movie',guessthesong:'lock-in-song',guessthecelebrity:'lock-in-celebrity',
    wheresscotty:'lock-in-scotty',customlockin:'lock-in-custom',thepologame:'polo-game',
    wordplayladder:'word-ladder',wordleguesstheword:'wordle',dealornodealgames:'deal-or-no-deal',
@@ -150,7 +150,7 @@ window.PineGameMatch=(()=>{
    celebrityguessbysquares:'celebrity-guess-by-squares',sundayroast:'insult-generator',
    wordscrambleunscrambleletterstoidentifyawordorphraseexistingimportformatrulesinfo:'word-scramble'
  };
- const byKey=new Map([...Object.keys(locks),...Object.keys(squares),...Object.keys(demos),...Object.keys(setups),
+ const byKey=new Map([...Object.keys(locks),...Object.keys(squares),...Object.keys(matches),...Object.keys(setups),
    ...Object.keys(puzzles),...Object.keys(simple),...Object.keys(memory),'word-scramble','missing-letters','catchphrase',
    'pineapple-catchphrase','family-fortunes-friday','pineapple-fortunes','code-cracker','wheres-scotty-hot-cold','horse-race'
  ].map(s=>[norm(s),s]));
@@ -199,16 +199,16 @@ window.PineGameMatch=(()=>{
     return {variant,href:link('telegram-creative-builder.html',variant),draft:variant.startsWith('Wrong ’Un')};
   }
   if(Object.hasOwn(memory,id))return {kind:'memory',variant:memory[id],href:link('memory-game-host.html',memory[id])};
-  if(Object.hasOwn(simple,id))return {href:simple[id][0],kind:simple[id][1],demo:id.startsWith('showdown-'),trial:id==='the-missing-notes'};
+  if(Object.hasOwn(simple,id))return {href:simple[id][0],kind:simple[id][1],trial:false};
   if(Object.hasOwn(locks,id)){
    const variant=locks[id];
    const bank=!['lock-in-custom','lock-in-mystery-member'].includes(id);
    return {kind:'lockin',variant,href:link('game-format-builder.html',variant),
     bank:bank?'bot-lock-in.html?host=manual&game='+id:'',
-    alternative:id==='lock-in-mystery-member'?demo('Mystery Member'):''};
+    alternative:id==='lock-in-mystery-member'?matchLink('Mystery Member'):''};
   }
   if(Object.hasOwn(squares,id))return {kind:'square',variant:squares[id],href:square(squares[id])};
-  if(Object.hasOwn(demos,id))return {demo:true,href:demo(demos[id])};
+  if(Object.hasOwn(matches,id))return {variant:matches[id],href:matchLink(matches[id])};
   if(id==='word-scramble'||id==='missing-letters'){
    const variant=id==='word-scramble'?'Word Scramble':'Missing Letters';
    return {kind:'wordplay',variant,href:link('game-format-builder.html?mode=word',variant)};
@@ -216,12 +216,32 @@ window.PineGameMatch=(()=>{
   if(id==='family-fortunes-friday'||id==='pineapple-fortunes')return {kind:'fortunes',href:'pineapple-fortunes.html'};
   if(id==='catchphrase'||id==='pineapple-catchphrase')return {kind:'catchphrase',href:'pineapple-catchphrase.html'};
   if(id==='horse-race')return {href:'horse-race.html'};
-  if(Object.hasOwn(puzzles,id))return {kind:'screenshot',variant:puzzles[id],sample:true,href:link('screenshot-game-host.html',puzzles[id])};
+  if(Object.hasOwn(puzzles,id))return {kind:'screenshot',variant:puzzles[id],href:link('screenshot-game-host.html',puzzles[id])};
   if(Object.hasOwn(setups,id))return {kind:setups[id][0],href:setups[id][1],setup:true,trial:id==='polo-game'};
   if(id==='code-cracker')return {kind:'code',href:'code-cracker-host.html'};
   if(id==='wheres-scotty-hot-cold')return {href:'wheres-scotty-hot-cold.html'};
   return {};
  }
+ // Restrict presentation storage to known host titles. An arbitrary URL parameter
+ // must never become a folder name or borrow another game's media.
+ const shows=new Map();
+ function addShow(title,theme,id=title.toLowerCase().replace(/[’']/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')){
+   const value=Object.freeze({id,title,theme});
+   shows.set(norm(title),value);
+   shows.set(norm(id),value);
+ }
+ for(const [id,title] of Object.entries(matches))addShow(title,'match',id);
+ for(const [id,title] of Object.entries(puzzles))addShow(title,'puzzle',id);
+ for(const [id,title] of Object.entries(memory))addShow(title,'memory',id);
+ for(const [type,titles] of Object.entries(showdowns))for(const title of titles)addShow(title,type);
+ for(const {variant,href} of manual.values()){
+   if(variant&&href.startsWith('live-round-host'))addShow(variant,'live');
+   if(variant&&href.startsWith('clue-round-host'))addShow(variant,'clue');
+ }
+ for(const title of ['Pineapple Connections','What Happens Next','The Bluff'])addShow(title,'strategy');
+ addShow('The Missing Notes','music','the-missing-notes');
+ const presentations=()=>[...new Set(shows.values())];
+ const presentation=title=>shows.get(norm(title)==='missingnotes'?'themissingnotes':norm(title));
  function prepared(raw,kind,format){
   if(!format||format.game!==kind)return false;
   const variant=route(raw).variant;
@@ -229,5 +249,5 @@ window.PineGameMatch=(()=>{
   if(kind==='memory')return norm(format.variant)===norm(raw);
   return true;
  }
- return Object.freeze({aliases,route,prepared,weekly,assignments,tip:n=>tips[n]||'',quizzes:()=>new Map(quizzes),labels:id=>Object.hasOwn(labels,id)?labels[id]:[]});
+ return Object.freeze({aliases,route,prepared,weekly,assignments,presentation,presentations,tip:n=>tips[n]||'',quizzes:()=>new Map(quizzes),labels:id=>Object.hasOwn(labels,id)?labels[id]:[]});
 })();

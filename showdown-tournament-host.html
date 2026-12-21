@@ -1,1 +1,448 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Showdown demo</title><style>*{box-sizing:border-box}body{background:#180b26;color:white;font:16px system-ui;margin:0}main{max-width:620px;margin:auto;padding:12px}section{background:#24143c;border:1px solid #79579d;border-radius:16px;padding:16px;margin:12px 0}#stage{text-align:center;background:radial-gradient(ellipse at top,#522187,#211033 70%);border:2px solid #e9a928}h1,h2,a{color:#ffe17b}button,input{font:inherit;padding:12px;border-radius:9px;border:1px solid #b88a38;margin:4px 0}button{background:#f3c84b;color:#211020;font-weight:800;cursor:pointer}input{width:100%;background:#fff3d6;color:#211020}.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px}.fighter{padding:12px;background:#17365d;border:2px solid #67b8ff;border-radius:12px;overflow-wrap:anywhere}.fighter+ .fighter{background:#54223d;border-color:#f67d91}.big{font-size:36px;font-weight:900}.hit{animation:hit .35s}@keyframes hit{50%{transform:translateX(7px);background:#b43b48}}[hidden]{display:none!important}.tools{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}progress{width:100%}</style><main><a href="admin.html">← Admin Hub</a><p><small>🚧 In Development · Basic test version</small></p><p id="gate" hidden>Demo access</p><div id="app" hidden><section id="setup"><h1>Battle of the Best</h1><p>Four contestants, two semi-finals and a final. Select each winner.</p><label>Contestant 1<input id="a" value="Apple"></label><label>Contestant 2<input id="b" value="Banana"></label><label>Contestant 3<input id="c" value="Cherry"></label><label>Contestant 4<input id="d" value="Mango"></label><button id="launch">Host Game</button><button id="resume" hidden>Resume Last Game</button><button id="reset" type="button">Clear saved game</button></section><section id="stage" hidden><small>🍍 PINEAPPLE GAMES</small><h2>Battle of the Best</h2><p id="round"></p><div class="pair"><div class="fighter" id="blue"><div id="an"></div><div class="big" id="as"></div></div><div class="fighter" id="red"><div id="bn"></div><div class="big" id="bs"></div></div></div><p id="question"></p><h2 id="result"></h2></section><div id="controls" hidden><div class="tools"><button id="pa">Blue advances</button><button id="pb">Red advances</button><button id="back">Return to Host</button></div></div></div></main><script>const $=id=>document.getElementById(id),key='pineapple.showdown.showdown-tournament-host.html';let s;const save=()=>{try{localStorage.setItem(key,JSON.stringify(s));$('resume').hidden=false}catch{}};function show(){ $('setup').hidden=true;$('stage').hidden=$('controls').hidden=false;draw()}function draw(){$('an').textContent=s.a;$('bn').textContent=s.b;$('as').textContent=s.x;$('bs').textContent=s.y;$('round').textContent=s.round||'';$('result').textContent=s.result||''; save()}function win(){s.result=s.x===s.y?'Draw — replay or adjust scores':'🏆 '+(s.x>s.y?s.a:s.b)+' wins';draw()}$('back').onclick=()=>{$('setup').hidden=false;$('stage').hidden=$('controls').hidden=true};$('launch').onclick=()=>{const p=['a','b','c','d'].map(k=>$(k).value.trim());if(p.some(x=>!x)||new Set(p).size!==4)return;s={a:p[0],b:p[1],x:'',y:'',p,w:[],round:'Semi-final 1'}; show()};$('resume').onclick=()=>{try{s=JSON.parse(localStorage.getItem(key));if(s)show()}catch{}};$('reset').onclick=()=>{if(confirm('Clear the saved test game?')){try{localStorage.removeItem(key)}catch{}s=null;$('resume').hidden=true}};if(true){$('gate').hidden=true;$('app').hidden=false;$('resume').hidden=!localStorage.getItem(key)}function advance(k){if(s.w.length===3)return;s.w.push(s[k]);if(s.w.length===1){s.a=s.p[2];s.b=s.p[3];s.round='Semi-final 2'}else if(s.w.length===2){s.a=s.w[0];s.b=s.w[1];s.round='Final'}else{s.result='🏆 '+s.w[2]+' — Champion'}draw()}$('pa').onclick=()=>advance('a');$('pb').onclick=()=>advance('b');</script><script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script><script src="presentation-share.js?v=2" data-target="#stage"></script></html>
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Pineapple Showdown</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--gold:#ffde7d;--dim:#dfd0ee;--panel:#29193f;--edge:#664882}
+body{margin:0;min-height:100vh;background:#160e23 radial-gradient(ellipse at top,#392158,transparent 75%);color:#fffbff;font:16px/1.45 system-ui,sans-serif}
+main{width:min(100% - 24px,700px);margin:auto;padding:14px 0 max(28px,env(safe-area-inset-bottom))}
+[hidden],#stage[hidden]+.pine-share-bar{display:none!important}
+h1,h2,h3,p,ol{margin:0;overflow-wrap:anywhere}
+h1,h2{font-size:clamp(1.65rem,5vw,2.15rem);line-height:1.15;letter-spacing:-.025em;color:#fff2c7}
+h3{font-size:1.02rem}
+a{color:var(--gold);text-underline-offset:4px}
+p,small{color:var(--dim)}
+nav,.tools{display:flex;gap:9px;align-items:center;flex-wrap:wrap;justify-content:space-between}
+nav{min-height:40px;margin-bottom:10px}
+.tools>*{flex:1 1 120px}
+button,label,input,select{min-width:0;max-width:100%;overflow-wrap:anywhere}
+button,input,select{font:inherit;color:inherit;padding:10px 12px;border:1px solid #82639d;border-radius:11px;min-height:45px}
+button{background:#422c5e;font-weight:750;cursor:pointer;line-height:1.3}
+button.primary{background:var(--gold);color:#26153a;border-color:var(--gold)}
+button.quiet{border:0;background:none;color:var(--dim);font-size:.9rem;padding:6px}
+button:disabled{opacity:.42;cursor:default}
+button:hover:not(:disabled){filter:brightness(1.1)}
+:focus-visible{outline:3px solid #ffd884;outline-offset:3px}
+label{display:block;color:#f3e8ff;font-size:.94rem;font-weight:650}
+input,select{display:block;width:100%;margin-top:5px;background:#1a102a;font-weight:450;font-size:1rem}
+section,#controls{background:var(--panel);border:1px solid var(--edge);border-radius:20px;padding:clamp(14px,3vw,22px);margin:12px 0}
+.stack{display:grid;gap:13px;grid-template-columns:minmax(0,1fr)}
+.eyebrow{text-transform:uppercase;font-size:.74rem;font-weight:850;color:var(--gold);letter-spacing:.14em}
+.pair,#players{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.entry{display:grid;gap:6px;min-width:0}
+#players.titles .entry{padding:9px;background:#221333;border-radius:12px}
+#stage{text-align:center;overflow-wrap:anywhere;padding:clamp(16px,3vw,24px);background:radial-gradient(ellipse at top left,#692e80,transparent 65%),radial-gradient(ellipse at bottom right,#462682,transparent 65%),#241237;border:1px solid #e7ba59;box-shadow:0 12px 34px #0f071d66}
+#stage .eyebrow{font-size:.8rem}
+#round{color:var(--gold);font-size:.88rem;font-weight:750}
+#question{font-size:1.16rem;line-height:1.3;color:white;font-weight:750}
+#match{position:relative;gap:14px}
+.fighter{text-align:center;border-radius:16px;padding:15px 13px;border:1px solid;display:grid;gap:5px;align-content:center;min-height:115px;min-width:0}
+#blue,#pa{background:#1b3762;border-color:#74bcff}
+#red,#pb{background:#64264e;border-color:#ff95bf}
+.fighter b{font-size:clamp(1.13rem,4vw,1.55rem);line-height:1.25}
+.fighter small{color:white}
+.fighter .side{opacity:.85;font-size:.75rem;letter-spacing:.09em;font-weight:750;text-transform:uppercase}
+#vs{position:absolute;align-self:center;justify-self:center;left:50%;top:50%;transform:translate(-50%,-50%);font-size:.78rem;border-radius:50%;width:32px;height:32px;line-height:32px;background:#251538;color:#fff3b2;font-weight:850}
+#playersLeft{display:flex;gap:7px;justify-content:center;flex-wrap:wrap}
+#playersLeft span,#last{padding:8px 11px;border:1px solid #ffffff31;border-radius:11px;background:#190d3099}
+#playersLeft span{font-weight:750}
+#result{font-size:clamp(1.55rem,5vw,2rem);color:var(--gold);font-weight:850;line-height:1.25}
+#last{font-weight:650;font-size:.93rem;color:#ffeecf}
+#instructions{font-size:.88rem;color:#eee0f7}
+#pa,#pb{min-height:55px;padding:10px 7px}
+#status,#storageWarning{font-weight:650;color:var(--gold)}
+#status:not(:empty){padding:10px 0}
+#controls .rule{border-top:1px solid #58406d;padding-top:12px}
+details summary{cursor:pointer;color:var(--gold);font-weight:700}
+#history{padding-left:22px;margin-top:8px;color:var(--dim)}
+#history li{padding:5px 0}
+@media(max-width:490px){#players.titles{grid-template-columns:minmax(0,1fr)}#players.titles .entry{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<link rel="stylesheet" href="game-round-media.css?v=1"><script defer src="game-media-storage.js?v=round3"></script><script defer src="game-matching.js?v=3"></script><script defer src="game-show-media.js?v=round3"></script></head>
+<body>
+<main>
+  <nav>
+    <a href="admin.html?workspace=Games&amp;games=Individual&amp;theme=Showdown+Saturday">← Showdown Saturday</a>
+    <span class="eyebrow">Host</span>
+  </nav>
+  <div id="roundMedia" data-default="Battle of the Best"></div>
+  <div id="app">
+    <section id="setup" class="stack">
+      <div class="eyebrow">Pineapple Games · Tournament</div>
+      <h1 id="title">Battle of the Best</h1>
+      <p id="intro"></p>
+      <div class="tools" id="saved" hidden>
+        <button type="button" id="resume">Resume Last Game</button>
+        <button type="button" id="reset" class="quiet">Clear saved game</button>
+      </div>
+      <label>Number of contestants<select id="count"></select></label>
+      <div id="players"></div>
+      <label id="eventSetup" hidden>Opening game<input id="event" autocomplete="off" maxlength="64" value="Word Ladder"></label>
+      <label>How to win and settle ties<input autocomplete="off" maxlength="130" id="rules"></label>
+      <small>Use PinePal names, teams or entries. This device keeps one game per format. Share the board and collect results manually.</small>
+      <button type="button" class="primary" id="launch">Host Game</button>
+    </section>
+    <section id="stage" class="stack" hidden aria-label="Tournament board" aria-live="polite">
+      <div class="eyebrow">🍍 Pineapple Games</div>
+      <h2 id="gameTitle"></h2>
+      <div id="round"></div>
+      <p id="question"></p>
+      <div id="match" class="pair">
+        <div class="fighter" id="blue"><span class="side" id="leftRole">Blue</span><b id="an"></b><small id="as"></small></div>
+        <div class="fighter" id="red"><span class="side" id="rightRole">Red</span><b id="bn"></b><small id="bs"></small></div>
+        <div id="vs">VS</div>
+      </div>
+      <div id="playersLeft"></div>
+      <div id="result"></div>
+      <p id="last"></p>
+      <p id="instructions"></p>
+    </section>
+    <div id="controls" class="stack" hidden>
+      <h3 id="actionTitle"></h3>
+      <div class="tools" id="nextEvent" hidden>
+        <label>Game for this match<input id="gameName" maxlength="64" autocomplete="off"></label>
+        <button id="update">Update board</button>
+      </div>
+      <div id="scores" class="pair" hidden>
+        <label id="leftLabel">Blue votes<input type="number" min="0" step="1" inputmode="numeric" id="votesA" placeholder="Optional"></label>
+        <label id="rightLabel">Red votes<input type="number" min="0" step="1" inputmode="numeric" id="votesB" placeholder="Optional"></label>
+      </div>
+      <div id="duel" class="pair">
+        <button id="pa">Blue advances</button><button id="pb">Red advances</button>
+      </div>
+      <div id="eliminate" class="stack" hidden>
+        <label>Who leaves this round?<select id="out"></select></label>
+        <button id="remove" class="primary" disabled>Confirm elimination</button>
+      </div>
+      <div class="tools rule">
+        <button id="undo">Undo</button>
+        <button id="restart">Restart</button>
+        <button id="back" class="quiet">Return to Host</button>
+      </div>
+      <details id="results"><summary>Results so far</summary><ol id="history"></ol></details>
+    </div>
+    <p id="status" role="status"></p>
+    <p id="storageWarning" role="status"></p>
+  </div>
+</main>
+<script>
+(() => {
+'use strict';
+const $ = id => document.getElementById(id);
+const formats = new Map([
+  ['Battle of the Best', ['poll','Run a poll for each pairing. The winner advances through the knockout bracket. Enter vote totals or choose the winner directly.','Most votes wins. Run a fresh poll if tied.']],
+  ['Pineapple Tournament', ['games','Choose a Pineapple game for each match. Record each winner and track the knockout results through to the final.','Winners advance. Replay a tie in the same game.']],
+  ['King of the Hill', ['hill','The first contestant holds the hill. The winner of every duel stays to face the next challenger in order.','Winner stays on. Replay a draw before the next challenge.']],
+  ['Battle Royale', ['royale','All contestants start together. Choose one to eliminate each round until only the winner remains.','Eliminate the lowest scorer. Play a tie-break between tied entries.']],
+  ['Champion of Champions', ['champions','Enter previous winners and the titles they won. They meet in a knockout to decide the overall champion.','Winners advance. A draw goes to sudden death.']],
+  ['The Comeback', ['comeback','A knockout winner waits while eliminated players duel in order of exit. The survivor gets a second chance in the grand final.','Winners advance. Replay ties. One grand final decides the title.']],
+  ['Showdown Tournament', ['bracket','Pair up the contestants and pick a winner in each match. Each round halves the field until a champion is crowned.','Winners advance. Replay a tie.']]
+]);
+const requested = new URLSearchParams(location.search).get('variant');
+const variant = formats.has(requested) ? requested : 'Battle of the Best';
+const [mode, intro, initialRules] = formats.get(variant);
+const poll = mode === 'poll', hill = mode === 'hill', royale = mode === 'royale';
+const champions = mode === 'champions', games = mode === 'games', comeback = mode === 'comeback';
+const counts = hill || royale ? Array.from({length:15}, (_,i)=>i+2) : comeback ? [4,8,16] : [2,4,8,16];
+const original = 'pineapple.showdown.showdown-tournament-host.html';
+const key = poll ? original : original + '.' + mode;
+const seeds = ['Apple','Banana','Cherry','Mango'];
+const prizes = ['Word Ladder','Memory Mayhem','Quiz Night','Pineapple Park'];
+const norm = s => s.trim().normalize('NFKC').toLowerCase().replace(/\s+/g,' ');
+const node = (tag, text) => {
+  const el = document.createElement(tag);
+  el.textContent = text;
+  return el;
+};
+const note = msg => { $('status').textContent = msg; };
+let state, view, saved, source;
+$('intro').textContent = intro;
+$('title').textContent = $('gameTitle').textContent = variant;
+document.title = variant + ' · Pineapple Games';
+$('rules').value = initialRules;
+$('eventSetup').hidden = !games;
+$('players').classList.toggle('titles', champions);
+for (const count of counts) $('count').add(new Option(count, count));
+$('count').value = '4';
+function buildFields() {
+  const fields = $('players');
+  for (let i = 0; i < 16; i++) {
+    const box = node('div','');
+    box.className = 'entry';
+    const caption = champions ? 'Winner ' + (i+1) : hill ? i ? 'Challenger ' + i : 'Holder' : 'Contestant ' + (i+1);
+    const make = (name, id, value) => {
+      const label = node('label',name);
+      const input = document.createElement('input');
+      input.id = id;
+      input.value = value;
+      input.maxLength = 48;
+      input.autocomplete = 'off';
+      label.append(input);
+      box.append(label);
+    };
+    make(caption, String.fromCharCode(97+i), seeds[i] || '');
+    if (champions) make('Title won', 'prize'+i, prizes[i] || '');
+    fields.append(box);
+  }
+}
+function resize() {
+  [...$('players').children].forEach((el,i) => {el.hidden = i >= Number($('count').value);});
+}
+buildFields();
+resize();
+$('count').onchange = resize;
+
+// Replaying the decisions provides the same bracket for resume, undo and restart.
+function replay(s) {
+  const ids = s.players.map((_,i)=>i);
+  const total = ids.length;
+  const log = [];
+  const dropped = [];
+  const record = (phase, pair) => {
+    const step = s.matches[log.length];
+    if (!step) return null;
+    if (!pair.includes(step.pick)) throw Error('Invalid result');
+    const [a,b] = pair;
+    const against = s.players[a] + ' v ' + s.players[b];
+    const scores = step.totals ? ' (' + step.totals.join('–') + ')' : '';
+    const game = games ? ' · ' + step.game : '';
+    log.push(phase + game + ' · ' + against + scores + ' · ' + s.players[step.pick] + ' won');
+    dropped.push(step.pick === a ? b : a);
+    return step.pick;
+  };
+  if (royale) {
+    const left = ids.slice();
+    for (const step of s.matches) {
+      if (!left.includes(step.pick) || left.length < 2) throw Error('Invalid elimination');
+      left.splice(left.indexOf(step.pick),1);
+      log.push('Round ' + (log.length+1) + ' · ' + s.players[step.pick] + ' eliminated');
+    }
+    return {log,left,phase:'Round ' + (log.length+1),winner:left.length===1 ? left[0] : null};
+  }
+  if (hill) {
+    let holder = 0, streak = 0;
+    for (const challenger of ids.slice(1)) {
+      const phase = 'Duel ' + challenger + ' of ' + (total-1);
+      const pair = [holder,challenger];
+      const winner = record(phase,pair);
+      if (winner === null) return {log,phase,pair,streak};
+      streak = winner === holder ? streak+1 : 1;
+      holder = winner;
+    }
+    return {log,winner:holder,streak};
+  }
+  let bracket = ids;
+  while (bracket.length > 1) {
+    const next = [];
+    for (let i=0; i<bracket.length; i+=2) {
+      const phase = bracket.length === 2 ? (comeback ? 'First final' : 'Final')
+        : (bracket.length===4 ? 'Semi-final ' : bracket.length===8 ? 'Quarter-final ' : 'Round of 16 · Match ') + (i/2+1);
+      const pair = bracket.slice(i,i+2);
+      const winner = record(phase,pair);
+      if (winner === null) return {log,phase,pair};
+      next.push(winner);
+    }
+    bracket = next;
+  }
+  if (!comeback) return {log,winner:bracket[0]};
+  // Freeze the original order so a loss in the comeback ladder is final.
+  const waiting = dropped.slice();
+  let contender = waiting.shift();
+  for (const next of waiting) {
+    const pair = [contender,next];
+    const phase = 'Second chance ' + (log.length-total+2) + ' of ' + waiting.length;
+    const winner = record(phase,pair);
+    if (winner === null) return {log,phase,pair,waiting:bracket[0]};
+    contender = winner;
+  }
+  const pair = [bracket[0],contender], phase = 'Grand final';
+  const winner = record(phase,pair);
+  return winner === null ? {log,phase,pair} : {log,winner};
+}
+
+function recover(raw) {
+  let s = JSON.parse(raw);
+  if (s && Array.isArray(s.p) && s.p.length === 4 && Array.isArray(s.w) && (poll || mode==='bracket')) {
+    s = {version:2,variant,players:s.p,prizes:[],rules:initialRules,event:'',matches:s.w.map(w=>({pick:s.p.indexOf(w)}))};
+  }
+  if (!s || s.version!==2 || s.variant!==variant || !Array.isArray(s.players) || !counts.includes(s.players.length)
+      || s.players.some(x=>typeof x!=='string' || !x.trim()) || new Set(s.players).size!==s.players.length
+      || !Array.isArray(s.matches) || typeof s.rules!=='string' || typeof s.event!=='string'
+      || (champions && (!Array.isArray(s.prizes) || s.prizes.length!==s.players.length))) throw Error('Invalid save');
+  if (replay(s).log.length !== s.matches.length) throw Error('Unexpected results');
+  return s;
+}
+function load() {
+  try {
+    source = key;
+    let raw = localStorage.getItem(key);
+    if (!raw && mode==='bracket') {
+      const old = localStorage.getItem(original);
+      if (old && Array.isArray(JSON.parse(old)?.p)) {raw = old; source = original;}
+    }
+    if (raw) {
+      try { saved = recover(raw); }
+      catch {note('The saved tournament could not be read. Clear it or start a new game.');}
+      $('saved').hidden = false;
+      $('resume').disabled = !saved;
+    }
+  } catch { $('storageWarning').textContent='Storage unavailable. Keep this tab open to finish the game.'; }
+}
+function save() {
+  saved = state;
+  source = key;
+  $('saved').hidden = $('resume').disabled = false;
+  try {
+    localStorage.setItem(key,JSON.stringify(state));
+    $('storageWarning').textContent = '';
+  } catch { $('storageWarning').textContent='This game is only available in the current tab. Storage unavailable.'; }
+}
+function resume() {
+  if (!saved) return;
+  state = saved;
+  $('count').value = String(state.players.length);
+  resize();
+  state.players.forEach((name,i) => {
+    $(String.fromCharCode(97+i)).value = name;
+    if (champions) $('prize'+i).value = state.prizes[i];
+  });
+  $('rules').value = state.rules;
+  if (games) $('event').value = state.event;
+  draw();
+}
+$('resume').onclick = resume;
+$('reset').onclick = () => {
+  if (!confirm('Clear this saved tournament on this device?')) return;
+  try {localStorage.removeItem(source);} catch { $('storageWarning').textContent = 'Unable to clear device storage.'; }
+  saved = state = null;
+  $('saved').hidden = true;
+  note('Game cleared.');
+};
+$('launch').onclick = () => {
+  const players = [], prizes = [];
+  for (let i=0; i<Number($('count').value); i++) {
+    players.push($(String.fromCharCode(97+i)).value.trim());
+    if (champions) prizes.push($('prize'+i).value.trim());
+  }
+  if (!players.every(Boolean) || new Set(players.map(norm)).size!==players.length)
+    return note('Give each contestant a different name.');
+  if (!prizes.every(Boolean)) return note('Enter the title won by each champion.');
+  const event = games ? $('event').value.trim() : '';
+  if (games && !event) return note('Enter the first game.');
+  const rules = $('rules').value.trim();
+  if (!rules) return note('Agree the rules and tie-break before starting.');
+  if (!$('saved').hidden && !confirm('Start a new game and replace the saved tournament for this format?')) return;
+  state = {version:2,variant,players,prizes,rules,event,matches:[]};
+  draw();
+};
+function text(id,value) {
+  $(id).hidden = !value;
+  $(id).textContent = value || '';
+}
+function draw() {
+  note('');
+  view = replay(state);
+  const {pair,phase,log,winner} = view;
+  const done = winner != null;
+  const names = state.players;
+  const n = names.length;
+  const max = comeback ? 2*n-2 : n-1;
+  $('setup').hidden = true;
+  $('stage').hidden = $('controls').hidden = false;
+  $('undo').disabled = !log.length;
+  $('history').replaceChildren(...log.map(row=>node('li',row)));
+  $('results').hidden = !log.length;
+  $('match').hidden = $('duel').hidden = done || royale;
+  $('eliminate').hidden = !royale || done;
+  $('playersLeft').hidden = !royale || done;
+  $('nextEvent').hidden = !games || done;
+  $('scores').hidden = !poll || done;
+  $('votesA').value = $('votesB').value = '';
+  text('round', done ? 'Tournament complete' : phase + (hill ? '' : '  ·  ' + (royale ? view.left.length + ' still in' : 'Match ' + (log.length+1) + ' of ' + max)));
+  text('instructions',done ? '' : state.rules);
+  text('last',log.length ? log[log.length-1] : '');
+  text('result',done ? '🏆 ' + names[winner] : '');
+  text('actionTitle',done ? 'Champion crowned' : royale ? 'Eliminate one contestant' : 'Choose the winner');
+  text('question', done ? champions ? 'Champion of Champions · ' + state.prizes[winner]
+    : hill ? 'Hill held for ' + view.streak + (view.streak===1 ? ' win' : ' wins') : 'Champion'
+    : games ? state.event : view.waiting!=null ? names[view.waiting] + ' waits in the grand final'
+    : poll ? 'Who gets your vote?' : royale ? 'Last one standing wins' : '');
+  if (!done && royale) {
+    $('playersLeft').replaceChildren(...view.left.map(id=>node('span',names[id])));
+    $('out').replaceChildren(new Option('Choose a contestant',''),...view.left.map(id=>new Option(names[id],id)));
+    $('remove').disabled = true;
+  } else if (!done) {
+    const [a,b] = pair;
+    text('an', names[a]);
+    text('bn', names[b]);
+    text('as', champions ? state.prizes[a] : hill && view.streak ? (view.streak===1 ? '1 win' : view.streak + ' wins in a row') : '');
+    text('bs', champions ? state.prizes[b] : '');
+    text('leftRole',hill ? 'Holder' : 'Blue');
+    text('rightRole',hill ? 'Challenger' : 'Red');
+    $('pa').textContent = 'Advance ' + names[a];
+    $('pb').textContent = 'Advance ' + names[b];
+    $('gameName').value = state.event;
+  }
+  save();
+  $('stage').scrollIntoView({block:'start'});
+}
+function advance(pick) {
+  if (view.winner!=null || !(royale ? view.left : view.pair).includes(pick)) return;
+  const step = {pick};
+  if (poll) {
+    const fields = [$('votesA'),$('votesB')];
+    if (fields.some(el=>el.value || el.validity.badInput)) {
+      if (!fields.every(el=>el.value && el.validity.valid && Number.isSafeInteger(el.valueAsNumber)))
+        return note('Enter both vote totals as whole numbers, or leave both blank.');
+      const totals = fields.map(el=>el.valueAsNumber);
+      if (totals[0]===totals[1]) return note('This poll is tied. Run a tie-break before advancing.');
+      if (view.pair[totals[0]>totals[1] ? 0 : 1]!==pick) return note('Choose the contestant with more votes.');
+      step.totals = totals;
+    }
+  }
+  if (games) {
+    if ($('gameName').value.trim()!==state.event) return note('Update the board before confirming this result.');
+    step.game = state.event;
+  }
+  state.matches.push(step);
+  draw();
+  window.PineRound?.cue(view.winner!=null ? 'win' : 'reveal');
+}
+$('pa').onclick = () => advance(view.pair[0]);
+$('pb').onclick = () => advance(view.pair[1]);
+$('out').onchange = () => { $('remove').disabled = !$('out').value; };
+$('remove').onclick = () => { if ($('out').value) advance(Number($('out').value)); };
+$('update').onclick = () => {
+  const name = $('gameName').value.trim();
+  if (!name) return note('Enter the game for this match.');
+  state.event = name;
+  draw();
+};
+$('undo').onclick = () => {
+  const step = state.matches.pop();
+  if (step?.game) state.event = step.game;
+  draw();
+};
+$('restart').onclick = () => {
+  if (!confirm('Restart with the same contestants and clear all results?')) return;
+  state.matches = [];
+  if (games) state.event = $('event').value.trim();
+  draw();
+};
+$('back').onclick = () => {
+  $('setup').hidden = false;
+  $('stage').hidden = $('controls').hidden = true;
+  note('');
+  window.scrollTo(0,0);
+};
+load();
+})();
+</script>
+<script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+<script src="presentation-share.js?v=2" data-target="#stage"></script>
+</body>
+</html>

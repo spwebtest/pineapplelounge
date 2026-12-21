@@ -1,1 +1,131 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Showdown demo</title><style>*{box-sizing:border-box}body{background:#180b26;color:white;font:16px system-ui;margin:0}main{max-width:620px;margin:auto;padding:12px}section{background:#24143c;border:1px solid #79579d;border-radius:16px;padding:16px;margin:12px 0}#stage{text-align:center;background:radial-gradient(ellipse at top,#522187,#211033 70%);border:2px solid #e9a928}h1,h2,a{color:#ffe17b}button,input{font:inherit;padding:12px;border-radius:9px;border:1px solid #b88a38;margin:4px 0}button{background:#f3c84b;color:#211020;font-weight:800;cursor:pointer}input{width:100%;background:#fff3d6;color:#211020}.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px}.fighter{padding:12px;background:#17365d;border:2px solid #67b8ff;border-radius:12px;overflow-wrap:anywhere}.fighter+ .fighter{background:#54223d;border-color:#f67d91}.big{font-size:36px;font-weight:900}.hit{animation:hit .35s}@keyframes hit{50%{transform:translateX(7px);background:#b43b48}}[hidden]{display:none!important}.tools{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}progress{width:100%}</style><main><a href="admin.html">← Admin Hub</a><p><small>🚧 In Development · Basic test version</small></p><p id="gate" hidden>Demo access</p><div id="app" hidden><section id="setup"><h1>Pineapple Fight Night</h1><p>Each attack removes 10 health from the opponent. First to zero loses.</p><label>Blue contestant<input id="a" value="Blue Pineapple"></label><label>Red contestant<input id="b" value="Red Pineapple"></label><button id="launch">Host Game</button><button id="resume" hidden>Resume Last Game</button><button id="reset" type="button">Clear saved game</button></section><section id="stage" hidden><small>🍍 PINEAPPLE GAMES</small><h2>Pineapple Fight Night</h2><p id="round"></p><div class="pair"><div class="fighter" id="blue"><div id="an"></div><div class="big" id="as"></div></div><div class="fighter" id="red"><div id="bn"></div><div class="big" id="bs"></div></div></div><p id="question"></p><h2 id="result"></h2></section><div id="controls" hidden><div class="tools"><button id="pa">Blue punches 🥊</button><button id="pb">Red punches 🥊</button><button id="back">Return to Host</button></div></div></div></main><script>const $=id=>document.getElementById(id),key='pineapple.showdown.showdown-fight-host.html';let s;const save=()=>{try{localStorage.setItem(key,JSON.stringify(s));$('resume').hidden=false}catch{}};function show(){ $('setup').hidden=true;$('stage').hidden=$('controls').hidden=false;draw()}function draw(){$('an').textContent=s.a;$('bn').textContent=s.b;$('as').textContent=s.x;$('bs').textContent=s.y;$('round').textContent=s.round||'';$('result').textContent=s.result||''; save()}function win(){s.result=s.x===s.y?'Draw — replay or adjust scores':'🏆 '+(s.x>s.y?s.a:s.b)+' wins';draw()}$('back').onclick=()=>{$('setup').hidden=false;$('stage').hidden=$('controls').hidden=true};$('launch').onclick=()=>{s={a:$('a').value.trim(),b:$('b').value.trim(),x:0,y:0};if(!s.a||!s.b)return;s.x=s.y=100;s.round='Health remaining'; show()};$('resume').onclick=()=>{try{s=JSON.parse(localStorage.getItem(key));if(s)show()}catch{}};$('reset').onclick=()=>{if(confirm('Clear the saved test game?')){try{localStorage.removeItem(key)}catch{}s=null;$('resume').hidden=true}};if(true){$('gate').hidden=true;$('app').hidden=false;$('resume').hidden=!localStorage.getItem(key)}function hit(k){if(s.result)return;s[k]=Math.max(0,s[k]-10);if(!s[k])s.result='🏆 '+(k==='x'?s.b:s.a)+' wins by KO';draw();const el=$(k==='x'?'blue':'red');el.classList.remove('hit');void el.offsetWidth;el.classList.add('hit')}$('pa').onclick=()=>hit('y');$('pb').onclick=()=>hit('x');</script><script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script><script src="presentation-share.js?v=2" data-target="#stage"></script></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>Pineapple Fight Night · Pineapple Games</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--gold:#ffda75;--blue:#87dcff;--red:#ff98b3}
+body{margin:0;background:radial-gradient(ellipse at top,#452065,transparent 620px),#150d23;color:#fff;font:16px/1.4 system-ui}
+main{max-width:750px;margin:auto;padding:14px 13px 36px;overflow-wrap:anywhere}
+header,.row{display:flex;align-items:center;gap:10px;justify-content:space-between;flex-wrap:wrap}
+header{font-size:.9rem;margin:4px 0 16px}a,h1,h2,h3,summary{color:var(--gold)}a{text-decoration:none}
+section,details{background:#28193e;border:1px solid #60467d;border-radius:18px;padding:clamp(14px,3.8vw,22px);margin:14px 0}
+h1,h2,h3,p{margin:0}h1,h2{font-size:clamp(1.5rem,5.8vw,2.15rem);letter-spacing:-.04em;line-height:1.1;margin:8px 0 12px}
+h3{font-size:1rem}summary{cursor:pointer;font-weight:700}
+small,.note{display:block;color:#d6c8eb;font-size:.89rem;font-weight:400;line-height:1.45}
+.kicker{font-weight:800;font-size:.74rem;color:#e5cafc;letter-spacing:.13em;text-transform:uppercase}
+button,input,textarea,select{border:1px solid #79559b;font:inherit;min-width:0;max-width:100%;min-height:44px;padding:9px 12px;border-radius:10px}
+button{border-color:var(--gold);background:var(--gold);color:#2a1039;cursor:pointer;font-weight:730}
+button:hover:not(:disabled){filter:brightness(1.08)}button:disabled{opacity:.45;cursor:auto}
+button.secondary{color:#fff;background:#3c235a;border-color:#9d76c7}
+button.subtle{font-weight:500;background:transparent;color:#dcc6ee;border-color:transparent}
+input,textarea,select{width:100%;color:white;background:#1c112f;font-weight:400;display:block;margin-top:6px}
+textarea{resize:vertical}label{display:block;font-weight:650;margin:12px 0}
+:focus-visible{outline:3px solid #fdeb9d;outline-offset:3px}
+[hidden],#stage[hidden]+.pine-share-bar{display:none!important}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;margin:12px 0}
+.tools button{flex:1 1 auto}
+#status{color:#ffe59e;line-height:1.4;margin:8px 0}#status:empty{display:none}
+#stage{text-align:center;background:radial-gradient(ellipse at top,#582975,#251038 82%);border:2px solid var(--gold);position:relative;isolation:isolate;overflow:hidden;padding:22px 14px;box-shadow:inset 0 0 0 5px #2f164633}
+#round{font-weight:700;color:#eccef9;letter-spacing:.04em;font-size:.94rem;margin-bottom:14px}
+.fighter{display:flex;flex-direction:column;gap:6px;padding:12px 9px;border:1px solid var(--accent);border-radius:14px;background:#163b62;align-items:center;justify-content:center;position:relative}
+#blue{--accent:var(--blue);--dir:1}
+#red{--accent:var(--red);--dir:-1;background:#5e2145}
+#an,#bn{font-size:clamp(1rem,4vw,1.37rem);font-weight:750;line-height:1.2}
+.big{font-size:clamp(1.9rem,7.5vw,3rem);line-height:1.1;font-weight:850;font-variant-numeric:tabular-nums;color:var(--accent)}
+#pa{background:var(--blue);border-color:var(--blue);color:#082543}
+#pb{background:var(--red);border-color:var(--red);color:#46052a}
+#question{font-size:clamp(1.16rem,4.5vw,1.62rem);font-weight:650;margin-top:18px;line-height:1.35;white-space:pre-wrap}
+#result,#solution{background:var(--gold);color:#2b163b;border-radius:12px;padding:12px;font-weight:800;font-size:1.23rem;margin:16px 0 0}
+#result:empty,#solution:empty{display:none}
+body.present .private{display:none!important}body.present main{padding:8px}#exit{display:none}body.present #exit{display:block;margin:15px auto}
+@media(max-width:480px){#setup .pair{grid-template-columns:1fr;gap:0}.pair{gap:8px}}
+
+#avatars img{width:58px;height:58px;object-fit:contain;margin:6px 0}#avatars input[type=file]{font-size:.85rem}
+#avatars label{margin:0 0 12px}
+.portrait{height:clamp(86px,23vw,150px);width:100%;object-fit:contain;display:block}
+.health{width:100%;height:10px;background:#110c25;border-radius:12px;overflow:hidden}
+.health span{height:100%;display:block;background:var(--accent);border-radius:inherit;transition:width .35s ease}
+.member{font-weight:650;color:#f7eaff}.member:empty{display:none}
+#stage .fighter .big{font-size:1.42rem}
+#question{font-size:1.05rem;color:#fff1c7}
+.fx{display:none}
+@media(prefers-reduced-motion:no-preference){
+  .hit .portrait{animation:recoil .57s ease-out}
+  .strike .portrait{animation:charge .58s cubic-bezier(.2,.8,.3,1)}
+  .hit .fx{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none}
+  .hit .fx b{position:absolute;z-index:2;transform:rotate(-9deg);font-size:1.7rem;color:#2c1141;padding:5px 9px;border:3px solid #2c1141;border-radius:16px;background:#ffda75;animation:pop .76s both}
+  .hit .fx i{position:absolute;width:7px;height:14px;border-radius:50%;background:#ffe7a3;animation:spark .66s both}
+  @keyframes charge{0%,100%{transform:none}20%{transform:translateX(calc(-7% * var(--dir))) rotate(calc(-9deg * var(--dir)))}40%{transform:translateX(calc(19% * var(--dir))) rotate(calc(12deg * var(--dir))) scale(1.13)}}
+  @keyframes recoil{0%,37%,100%{transform:none}54%{transform:translate(calc(-12% * var(--dir)),-8%) rotate(calc(-18deg * var(--dir)))}76%{transform:translateX(calc(4% * var(--dir))) rotate(calc(6deg * var(--dir)))}}
+  @keyframes pop{0%,22%{transform:scale(.1);opacity:0}35%{transform:rotate(-8deg) scale(1.18);opacity:1}72%{opacity:1}100%{transform:rotate(8deg) translateY(-32px);opacity:0}}
+  @keyframes spark{0%,25%{opacity:0;transform:rotate(var(--angle)) translateY(0)}35%{opacity:1}100%{opacity:0;transform:rotate(var(--angle)) translateY(-80px) scale(.3)}}
+}
+
+</style>
+<link rel="stylesheet" href="game-round-media.css?v=1"><script defer src="game-media-storage.js?v=round3"></script><script defer src="game-matching.js?v=3"></script><script defer src="game-show-media.js?v=round3"></script></head>
+<body data-showdown="fight">
+<main>
+<header class="private"><a href="admin.html?workspace=Games&amp;games=Individual&amp;theme=Showdown+Saturday">← Showdown Saturday</a><span class="kicker">Pineapple Games</span></header>
+<div id="roundMedia" data-default="Pineapple Fight Night"></div>
+<div id="app">
+<section id="setup" class="private">
+  <div class="kicker">Animated battle</div>
+  <h1 id="title">Pineapple Fight Night</h1>
+  <p id="intro"></p>
+  <div class="pair">
+    <label><span id="labelA">Blue side</span><input id="a" maxlength="40" value="Blue Pineapple" autocomplete="off"></label>
+    <label><span id="labelB">Red side</span><input id="b" maxlength="40" value="Red Pineapple" autocomplete="off"></label>
+  </div>
+  <div class="pair" id="lineup" hidden>
+    <label>Blue PinePals<input id="teamA" maxlength="180" value="Mango, Blueberry"></label>
+    <label>Red PinePals<input id="teamB" maxlength="180" value="Cherry, Peach"></label>
+  </div>
+  <p class="note" id="lineupNote" hidden></p>
+  <details><summary>Choose PinePal avatars</summary>
+    <p class="note">Use approved fictional avatars with permission. Selected art stays on this device.</p>
+    <div class="pair" id="avatars"></div>
+  </details>
+  <div class="tools"><button id="launch">Host game</button><button id="resume" class="secondary" hidden>Resume last game</button></div>
+  <p class="note" id="savedInfo"></p>
+  <button id="reset" class="subtle" hidden>Clear saved game</button>
+</section>
+<section id="stage" hidden aria-label="Game board">
+  <div class="kicker">🍍 Pineapple Games</div>
+  <h2 id="gameTitle"></h2>
+  <p id="round"></p>
+  <div class="pair">
+    <div class="fighter" id="blue">
+      <div id="an"></div><img id="apic" alt="" class="portrait"><div id="amember" class="member"></div>
+      <div class="health"><span id="ahp"></span></div>
+      <div class="fx" aria-hidden="true"></div><div class="big" id="as"></div>
+    </div>
+<div class="fighter" id="red">
+      <div id="bn"></div><img id="bpic" alt="" class="portrait"><div id="bmember" class="member"></div>
+      <div class="health"><span id="bhp"></span></div>
+      <div class="fx" aria-hidden="true"></div><div class="big" id="bs"></div>
+    </div>
+
+  </div>
+  <p id="question"></p>
+  <div id="solution"></div>
+  <h2 id="result"></h2>
+</section>
+<button id="exit" class="secondary">Return to controls</button>
+<div id="controls" class="private" hidden>
+  <div class="pair"><button id="pa">Blue</button><button id="pb">Red</button></div>
+  <div class="tools" id="guards" hidden><button id="ga" class="secondary">Blue shield</button><button id="gb" class="secondary">Red shield</button></div>
+  <div class="tools"><button id="undo" class="secondary">Undo last move</button><button id="again" hidden>Rematch</button></div>
+  <div class="tools">
+    <button id="present" class="secondary">Board only</button>
+    <button id="back" class="secondary">Return to host</button>
+  </div>
+</div>
+</div>
+<p id="status" class="private" role="status"></p>
+<p class="note private">Host manually in chat. Progress is saved on this device when storage is available.</p>
+</main>
+<script src="showdown-duel.js?v=1"></script>
+<script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script><script src="presentation-share.js?v=2" data-target="#stage"></script></html>

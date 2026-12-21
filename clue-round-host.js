@@ -274,6 +274,7 @@
       return;
     }
     revealed=true;
+    window.PineRound?.cue('reveal');
     $('editor').open=false;
     draw();
   };

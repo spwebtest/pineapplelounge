@@ -64,14 +64,15 @@
     body.present main{padding-top:max(12px,env(safe-area-inset-top));max-width:650px}
     @media(max-width:380px){.pair.inputs{grid-template-columns:minmax(0,1fr)}.panel{padding:13px}nav{font-size:.92rem}}
   </style>
-  <script defer src="live-round-host.js?v=1"></script>
-</head>
+  <script defer src="live-round-host.js?v=2"></script>
+<link rel="stylesheet" href="game-round-media.css?v=1"><script defer src="game-media-storage.js?v=round3"></script><script defer src="game-matching.js?v=3"></script><script defer src="game-show-media.js?v=round3"></script></head>
 <body>
   <main>
     <nav class="host">
       <a id="home" href="admin.html?workspace=Games&amp;games=Themes">← Weekly game themes</a>
       <button class="subtle" type="button" id="restart" hidden>Restart</button>
     </nav>
+    <div id="roundMedia" class="host"></div>
     <section id="setup" class="panel">
       <header>
         <div class="eyebrow">Pineapple Games · Host setup</div>
