@@ -70,7 +70,28 @@ const server = http.createServer((req,res)=>{
             const b=hub.locator('[data-workspace="'+name+'"]');
             await b.click();
             assert.equal(await b.getAttribute('aria-pressed'),'true');
+            if(name==='Schedule'){
+              assert.equal(await b.textContent(),'Schedule & Bot');
+              const scope=page.locator('#bot-hub-heading').locator('..');
+              for(const id of ['schedule-planning','schedule-posts','schedule-live','schedule-settings']){
+                assert.ok(await scope.locator('#'+id).isVisible(),id+' missing or hidden');
+              }
+              for(const href of ['community-planning.html?view=themes','attendance-weekly-test.html','bot-management.html','bot-posting-settings.html','bot-teaser-week.html','community-planning.html?view=prepare']){
+                const link=scope.locator('a[href="'+href+'"]');
+                assert.equal(await link.count(),1,href+' must have one canonical shortcut');
+                assert.ok(await link.isVisible(),href+' missing in Schedule & Bot');
+              }
+              assert.ok(!(await page.locator('a[href="community-planning.html?view=clubs"]').first().isVisible()));
+              assert.ok(await scope.getByText('Main group posting on hold.',{exact:true}).isVisible());
+              assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2));
+            }
+            if(name==='To-Do'){
+              assert.ok(await page.locator('#hubTodoWorkspace a[href="community-planning.html?view=approvals"]').isVisible());
+            }
             if(name==='Community'){
+              for(const href of ['community-planning.html?view=clubs','community-planning.html?view=socials','community-planning.html?view=organisers','community-planning.html?abroad=1']){
+                assert.ok(await page.locator('a.tile[href="'+href+'"]').first().isVisible(),href+' missing in Community');
+              }
               for(const href of ['community-toolkit.html','photo-toolkit.html']){
                 assert.ok(await page.locator('#community-toolkit a[href="'+href+'"]').isVisible());
               }
@@ -90,7 +111,30 @@ const server = http.createServer((req,res)=>{
           await page.getByRole('button',{name:'Single clip',exact:true}).click();
         }
       }
+      await page.goto(base+'/admin.html#bot-hub-heading',{waitUntil:'load'});
+      await page.locator('#schedule-planning').waitFor({state:'visible'});
+      assert.equal(await page.locator('#hubWorkspaceNav [data-workspace="Schedule"]').getAttribute('aria-pressed'),'true','legacy Bot Hub backlink should select Schedule');
       await context.close();
     }
+    // Restricted guest retains their existing limited navigation; owner-only reorganisation never runs.
+    const coralId=admin.match(/coral=auth\.user\.id==='([^']+)'/)[1];
+    const guest=await browser.newContext({viewport:{width:390,height:900}});
+    await guest.route('**/*',async route=>{
+      const url=route.request().url();
+      if(url.startsWith(base+'/'))return route.continue();
+      const headers={'access-control-allow-origin':'*','access-control-allow-headers':'*','access-control-allow-methods':'GET,POST,OPTIONS','content-range':'*/0'};
+      if(route.request().method()==='OPTIONS')return route.fulfill({status:204,headers});
+      if(url.includes('/auth/v1/token'))return route.fulfill({json:{user:{id:coralId},refresh_token:'local-guest',access_token:'local-guest'},headers});
+      if(url.includes('/rest/v1/')||url.includes('/storage/v1/'))return route.fulfill({json:[],headers});
+      return route.abort();
+    });
+    await guest.addInitScript(()=>localStorage.setItem('pineapple.community.auth.v1',JSON.stringify({refreshToken:'local-guest'})));
+    const gp=await guest.newPage();
+    await gp.goto(base+'/admin.html#bot-hub-heading',{waitUntil:'load'});
+    await gp.locator('#dashboard').waitFor({state:'visible'});
+    assert.equal(await gp.locator('#schedule-planning').count(),0);
+    assert.ok(!(await gp.locator('#bot-hub-heading').isVisible()));
+    assert.ok(await gp.getByText('Ecclesia Artwork Gallery',{exact:true}).isVisible());
+    await guest.close();
   } finally {await browser.close();server.close();}
 })().catch(e=>{console.error(e);server.close();process.exitCode=1;});
