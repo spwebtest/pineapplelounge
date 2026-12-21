@@ -1,6 +1,6 @@
-import {lockRequest,hubRequest} from './bot-calendar-session.js?v=hub2';
+import {lockRequest,hubRequest} from './bot-calendar-session.js?v=hub3';
 import {lockGames} from './bot-lock-in-games.mjs';
-import {cards,pick,suggestion} from './quickie.mjs';
+import {pick,suggestion} from './quickie.mjs?v=3';
 import {digest,edition,issueDate,when} from './daily-pineapple.mjs';
 const $ = id => document.getElementById(id);
 const pref = 'pineapple.daily.hidden.v1';
@@ -108,6 +108,9 @@ async function refresh() {
     render(result.rounds);
     await loadPanel(result.rounds,id);
     if(id!==version)return;
+    if(location.hash==='#quickie' && !window.quickieShown){
+      $('quickie').scrollIntoView();window.quickieShown=true;
+    }
     $('status').textContent = 'Owner · Updated '+when(now)+(fields.some(f=>f.dirty)?' · Your edited sections were kept.':'');
   } catch(e) {
     if (id!==version) return;
@@ -147,18 +150,19 @@ window.addEventListener('storage',e=>{
 window.addEventListener('pagehide',clear);
 window.addEventListener('pageshow',e=>{if(e.persisted) refresh();});
 
-const labels = {themes:'Photo themes',polls:'Polls',teasers:'Teaser test week',games:'Scheduled games'};
+const original='bot-openers/scotts-quickie/original.webp';
+const labels = {quickie:'Scott’s Quickie',themes:'Photo themes',polls:'Polls',teasers:'Teaser test week',games:'Scheduled games'};
 const defaults = {quick:'First correct answer in the chat wins. You’ve got 60 seconds!',
   ...Object.fromEntries(Object.entries(lockGames).map(([key,g])=>[key,'Guess the '+g.answerLabel+' from up to six clues. Lock in your answer or pass.'])),
   teaser:'Post your guess in the test topic. Watch for hints!',hot:'Guess the location and follow the hot and cold clues.',
   showdown:'Choose your favourite in the poll.',box:'Use the clues to guess what’s in the mystery box.'};
 const names = {quick:'Scott’s Quickie',teaser:'Daily Teaser',hot:'Hot & Cold',box:'Mystery Box',showdown:'Showdown Saturday'};
 for (const key of Object.keys(defaults)) $('introGame').add(new Option(names[key]||lockGames[key].title,key));
-let sources=[],rounds=[],prefs={},rev=null,dirty=false,working=false,card=-1,timer,until=0,page=0,artVersion=0;
+let cards=[],sources=[],rounds=[],prefs={},rev=null,dirty=false,working=false,card=-1,timer,until=0,page=0,artVersion=0;
 function resetPanel(){
   clearInterval(timer);
-  sources=[]; rounds=[];prefs={};rev=null;dirty=false;working=false;card=-1;until=0;page=0;artVersion++;
-  for(const id of ['gallery','timeline','clocks','question','answer','saveNote','quickNote','artStatus','clockNote','suggest','calendarNote']) $(id).replaceChildren();
+  cards=[];sources=[]; rounds=[];prefs={};rev=null;dirty=false;working=false;card=-1;until=0;page=0;artVersion++;
+  for(const id of ['autoState','autoNote','artLabel','gallery','timeline','clocks','question','answer','saveNote','quickNote','artStatus','clockNote','suggest','calendarNote']) $(id).replaceChildren();
   $('poster').removeAttribute('src');
   $('artLink').removeAttribute('href');
   $('artLink').hidden=true;
@@ -167,6 +171,8 @@ function resetPanel(){
   $('occasion').checked=false;
 }
 function controls(){
+  $('cardCount').textContent=cards.length?' · '+cards.length+' questions':'';
+  for(const id of ['shuffle','clock','reveal','copyQuestion','copyAnswer'])$(id).disabled=!cards.length;
   $('refresh').disabled=working;
   $('emergency').disabled=working;
   $('saveHub').disabled=working || rev===null || !dirty;
@@ -174,8 +180,31 @@ function controls(){
   $('clocks').replaceChildren();
   const [main,games]=sources;
   const states={...main?.jobs,...games?.jobs};
+  const q=main?.quickie;
+  const on=q?.mode==='auto'||q?.mode==='once';
+  const unavailable=!q || states.quickie!==on;
+  const state=unavailable?'Unavailable':q.phase==='held'?'Check the test topic before restarting':
+    !on?'Off':q.mode==='once'?'One test':'Surprises on';
+  const next=q?.due?(' · '+({open:'Reveal due',scheduled:'Next start',opening:'Opening',revealing:'Revealing'}[q.phase]||'Due')+' '+when(Date.parse(q.due))):'';
+  $('autoState').textContent=state+next+(q?.last?' · Last update: '+q.last+' · '+when(Date.parse(q.at)):'');
+  for(const id of ['auto','once']){
+    $(id).hidden=on;
+    $(id).disabled=working||unavailable||dirty;
+  }
+  $('stopQuick').hidden=!on;
+  $('stopQuick').disabled=working;
+  $('checkQuick').disabled=working;
+  $('artLabel').textContent=(prefs.art?'Artwork inbox':'Original poster')+(dirty?' · Save defaults before enabling a round.':' · Tap the image to open it.');
+
   for(const [key,label] of Object.entries(labels)){
     const active=states[key],row=node('div','','item');
+    if(key==='quickie'){
+      const link=node('a','Manage →');
+      link.href='#quickie';
+      row.append(node('strong',label),node('span',state),link);
+      $('clocks').append(row);
+      continue;
+    }
     const available=typeof active==='boolean';
     const btn=node('button',active?'Pause':'Resume');
     const off=key==='themes'&&!main?.themeTime || key==='polls'&&!main?.pollsEnabled;
@@ -188,8 +217,9 @@ function controls(){
   $('calendarNote').textContent=(main?.jobs.themes && main.themeTime?'Daily photo check at '+main.themeTime+' UK. ':'')+
     'Game starts, test polls, theme history and schedule changes · UK time. Failed, uncertain or held items need review.';
   const lines=[];
+  if(q?.due)lines.push([Date.parse(q.due),labels.quickie,q.phase==='open'?'Reveal due':q.phase]);
   for(const x of main?.posts||[])lines.push([Date.parse(x.at),x.kind,x.status]);
-  for(const src of sources)for(const x of src?.events||[])lines.push([Date.parse(x.at),labels[x.feature],x.operation==='resume'?'Resumed':'Paused']);
+  for(const src of sources)for(const x of src?.events||[])lines.push([Date.parse(x.at),labels[x.feature],x.feature==='quickie'?x.operation:x.operation==='resume'?'Resumed':'Paused']);
   for(const r of rounds)if(r.opensAt<Date.now()+7*86400000)lines.push([r.opensAt,names[r.kind]||lockGames[r.game]?.title||'Lock In',r.phase]);
   for(const [at,title,status] of lines.sort((a,b)=>b[0]-a[0])){
     const row=node('div','','item');
@@ -216,22 +246,52 @@ async function loadPanel(data,id){
   }
   $('occasion').checked=!!prefs.occasion;
   $('intro').value=intro();
-  if(card<0)draw(); else question();
+  if(Array.isArray(main?.manualCards)&&main.manualCards.length>1&&main.manualCards.every(a=>Array.isArray(a)&&a.length===3&&a.every(v=>typeof v==='string')))cards=main.manualCards;
+  if(!cards.length)$('question').textContent='Refresh to load the question bank.';
+  else if(card<0||card>=cards.length)draw(); else question();
   suggest();
   $('artLink').hidden=true;
-  if(main && prefs.art)poster(prefs.art);
+  if(main)poster(prefs.art||original);
   working=false;
   controls();
   $('clockNote').textContent=results.every(Boolean)?'': 'Some schedules are unavailable. Refresh to recheck. No changes confirmed for missing schedules.';
 }
+async function automation(action){
+  if(working)return;
+  const prompt={
+    quick_once:'Schedule one automatic Quickie in Pineapple Games Test in two minutes? This sends a poster, a random question and the result.',
+    quick_auto:'Enable recurring surprise rounds in Pineapple Games Test? The first one is 1–4 days away.',
+    pause:'Stop Quickie? This cancels pending rounds and any unsent answer. A post already in progress may still arrive.'
+  }[action];
+  if(prompt&&!confirm(prompt))return;
+  const id=version;
+  working=true;
+  controls();
+  $('autoNote').textContent='Checking Quickie…';
+  let result;
+  try{[result]=await hubRequest('main',{action,feature:'quickie'});}catch{}
+  if(id!==version)return;
+  sources[0]=result;
+  working=false;
+  controls();
+  const q=result?.quickie;
+  const expected={quick_once:'once',quick_auto:'auto',pause:'off'}[action];
+  $('autoNote').textContent=(!q || (expected && expected!==q.mode) || result.jobs.quickie!==(q.mode!=='off'))?
+    'Couldn’t confirm the schedule. Refresh status before trying again.':action==='read'?'Status refreshed.':'Schedule updated.';
+}
+$('once').onclick=()=>automation('quick_once');
+$('auto').onclick=()=>automation('quick_auto');
+$('stopQuick').onclick=()=>automation('pause');
+$('checkQuick').onclick=()=>automation('read');
 async function change(key,action){
   if(working)return;
   const all=action==='pause_all';
-  if(!confirm(all?'Pause all four test schedules? Already running posts may finish.':
+  if(!confirm(all?'Pause all five test schedules? Already running posts may finish.':
     (action==='resume'?'Resume '+labels[key]+'? Overdue items may post immediately.':'Pause '+labels[key]+'? In-progress games may miss updates.')))return;
   const id=version;
   working=true;
   controls();
+  $('autoNote').textContent='';
   $('clockNote').textContent='Checking changes…';
   const target=all?'both':key==='games'?'games':'main';
   let result;
@@ -243,7 +303,7 @@ async function change(key,action){
   const keys=all?Object.keys(labels):[key];
   const missed=keys.filter(k=>states[k] !== (action==='resume'));
   $('clockNote').textContent=missed.length?'Unconfirmed: '+missed.map(k=>labels[k]).join(', ')+'. Refresh to check.':
-    all?'All four test schedules paused.':labels[key]+(action==='resume'?' resumed.':' paused.');
+    all?'All five test schedules paused.':labels[key]+(action==='resume'?' resumed.':' paused.');
   working=false;
   controls();
 }
@@ -257,7 +317,7 @@ function suggest(){
 function edit(){
   dirty=true;
   $('saveNote').textContent='Unsaved changes';
-  $('saveHub').disabled=working||rev===null;
+  controls();
 }
 $('introGame').onchange=()=>{$('intro').value=intro();};
 $('intro').oninput=()=>{
@@ -295,7 +355,7 @@ function draw(){
   $('clock').textContent='Start 60s';
   $('answer').hidden=$('copyAnswer').hidden=true;
   $('answer').textContent=$('quickNote').textContent='';
-  card=pick(card);
+  card=pick(card,cards.length);
   question();
 }
 $('shuffle').onclick=()=>{if(until<=Date.now()||confirm('End this timer and draw another round?'))draw();};
@@ -322,7 +382,7 @@ for(const [btn,source] of [['copyQuestion','question'],['copyAnswer','answer'],[
   };
 }
 function showPoster(url){
-  $('poster').onerror=()=>{ $('quickNote').textContent='Artwork unavailable. Refresh or choose another image.'; };
+  $('poster').onerror=()=>{ $('artLabel').textContent='Artwork unavailable. Refresh or choose another image.'; };
   $('poster').src=url;
   $('artLink').href=url;
   $('artLink').hidden=false;
@@ -332,8 +392,8 @@ async function poster(path){
   try{
     const [url]=await hubRequest('art',{paths:[path]});
     if(!url)throw Error();
-    if(v===version && path===prefs.art)showPoster(url);
-  }catch{if(v===version)$('quickNote').textContent='Artwork unavailable. Refresh to retry.';}
+    if(v===version && path===(prefs.art||original))showPoster(url);
+  }catch{if(v===version)$('artLabel').textContent='Artwork unavailable. Refresh to retry.';}
 }
 async function gallery(){
   const id=++artVersion, paths=sources[0]?.art||[], start=page*8;
@@ -359,5 +419,5 @@ async function gallery(){
 $('artPicker').ontoggle=()=>{if($('artPicker').open)gallery();};
 $('backArt').onclick=()=>{page--;gallery();};
 $('moreArt').onclick=()=>{page++;gallery();};
-$('clearArt').onclick=()=>{delete prefs.art;$('artLink').hidden=true;edit();};
+$('clearArt').onclick=()=>{delete prefs.art;$('artLink').hidden=true;edit();poster(original);$('artPicker').open=false;};
 refresh();

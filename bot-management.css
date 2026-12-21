@@ -50,3 +50,14 @@ summary{cursor:pointer;font-weight:700;padding:10px 0}
 #clockNote,#saveNote,#quickNote{font-weight:650;color:#65254c}
 #quickie .columns>div{min-width:0}
 [hidden]{display:none!important}
+
+.feature{margin-top:18px;gap:20px}
+.feature p{margin:10px 0}
+#poster{max-height:none;aspect-ratio:16/9;background:#f3f2f8}
+#artLabel{margin:8px 0}
+#autoState{font-weight:700;color:#50248d}
+#autoNote{font-weight:600}
+#quickie hr{border:0;border-top:1px solid #ddd6ed;margin:22px 0}
+.secondary,#auto{background:#efe8fc;color:#4d2287}
+.feature .row{justify-content:flex-start}
+.feature .row button{font-size:.95rem}

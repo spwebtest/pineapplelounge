@@ -113,11 +113,12 @@ export async function hubRequest(target, payload) {
   if (target==='art') {
     const paths = payload.paths;
     if(!Array.isArray(paths) || !paths.length || paths.length>12 ||
-       paths.some(p=>!/^artwork-inbox\/[^/]+\.(png|jpe?g|webp)$/i.test(p))) throw Error();
+       paths.some(p=>p!=='bot-openers/scotts-quickie/original.webp'&&!/^artwork-inbox\/[^/]+\.(png|jpe?g|webp)$/i.test(p))) throw Error();
     const r = await post(base+'/storage/v1/object/sign/game-media',JSON.stringify({paths,expiresIn:600}),{...headers,apikey:publishableKey});
     if(!r.ok)throw Error();
     const urls = (await r.json()).map(item=>{
-      if (!item.signedURL?.startsWith('/object/sign/game-media/artwork-inbox/')) return null;
+      if (!item.signedURL?.startsWith('/object/sign/game-media/artwork-inbox/') &&
+          item.signedURL?.split('?')[0]!=='/object/sign/game-media/bot-openers/scotts-quickie/original.webp') return null;
       return base+'/storage/v1'+item.signedURL;
     });
     requireCurrent(rotated);

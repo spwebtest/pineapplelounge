@@ -1,10 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {cards,pick,suggestion} from './quickie.mjs';
+import {pick,suggestion} from './quickie.mjs';
 test('random draw excludes previous card',()=>{
-  for(const i of cards.keys())for(let j=0;j<100;j++){
-    const next=pick(i,()=>j/100);
-    assert.ok(cards[next]);
+  for(let i=0;i<32;i++)for(let j=0;j<100;j++){
+    const next=pick(i,32,()=>j/100);
+    assert.ok(next>=0 && next<32);
     assert.notEqual(next,i);
   }
 });
