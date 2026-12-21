@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Bot Management Hub · Pineapple Lounge</title>
+<link rel="stylesheet" href="bot-management.css">
+</head>
+<body>
+<header><div><a href="admin.html#bot-hub-heading">← Admin Hub</a><span>Games Test · No automatic posts</span></div>
+<h1>🍍 Bot Management Hub</h1>
+<nav><a href="#edition">Daily Pineapple</a><a href="#activity">Game activity</a><a href="#tools">Bot tools</a></nav></header>
+<main>
+<div class="row"><p role="status" id="status">Checking owner access…</p><button id="refresh">Refresh</button></div>
+<div id="desk" hidden>
+<div class="stats" id="stats"></div>
+<section id="edition">
+<div class="row"><h2>The Daily Pineapple</h2><small>Manual edition · UK time</small></div>
+<p id="window"></p>
+<div class="columns">
+<div>
+<h3>Choose what goes in</h3>
+<div id="sections"></div>
+<small>Edits stay in memory until you leave this page. Refresh updates untouched sections. Use Reset to restore the latest game details.</small>
+</div>
+<div class="proof">
+<article><div class="mast">PINEAPPLE LOUNGE &nbsp; / &nbsp; DAILY EDITION</div><div id="preview"></div></article>
+<p id="length"></p>
+<label><input id="approve" type="checkbox"> I’ve checked this edition for Games Test</label>
+<button id="copy" disabled>Copy for Telegram</button>
+<p role="status" id="notice"></p>
+<small>Copying doesn't send anything. Use only the test topic. Leave out personal details and private conversations.</small>
+</div></div></section>
+<section id="activity"><div class="row"><h2>Game activity</h2><a href="bot-host-console.html">Live controls →</a></div>
+<p>Live, paused and held games, the next seven days and recent results. Times are UK local.</p>
+<div id="list"></div></section>
+</div>
+<section id="tools"><h2>Bot tools</h2>
+<div class="grid">
+<a href="bot-host-console.html">Live host &amp; personality<small>Pause or stop supported rounds and edit banter</small></a>
+<a href="bot-game-week.html">Weekly games<small>Prepare and approve a test week</small></a>
+<a href="bot-teaser-week.html">Daily teasers<small>Check dates, hints and reveals</small></a>
+<a href="bot-lock-in.html">Lock In or Pass<small>Choose a game and prepare clues</small></a>
+<a href="community-planning.html?view=themes">Photo themes<small>Artwork and captions</small></a>
+<a href="attendance-weekly-test.html">Who’s Going?<small>Attendance polls and history</small></a>
+<a href="telegram-poll-builder.html">Polls &amp; quizzes<small>Build questions and options</small></a>
+<a href="community-planning.html?view=clubs&amp;packs=1">Club calendars<small>Event posts and delivery history</small></a>
+<a href="bot-posting-settings.html">Posting settings<small>Review the test posting plan</small></a>
+</div></section>
+</main>
+<script type="module" src="bot-management.js"></script>
+</body></html>

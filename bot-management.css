@@ -1,0 +1,39 @@
+*{box-sizing:border-box}
+body{margin:0;background:#f3f2f8;color:#221e39;font:16px/1.45 system-ui,sans-serif}
+header{background:#291e48;color:white;padding:22px max(4%,(100% - 1080px)/2)}
+header div,.row,nav,.item{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+header span,.mast{color:#ffdc85;font-size:.8rem;font-weight:750}
+a{color:#56319c;font-weight:700;text-underline-offset:4px}
+header a{color:white}
+nav{justify-content:flex-start;gap:20px;font-size:.92rem}
+main{width:min(92%,1080px);margin:auto;padding-bottom:40px}
+h1,h2,h3{line-height:1.15;letter-spacing:-.03em}
+h1{font-size:clamp(1.55rem,5vw,2.5rem);margin:20px 0}
+h2,h3{margin:0}
+.row{margin:16px 0}
+.row p{margin:0;flex:1}
+section{margin:18px 0;background:white;border-radius:18px;padding:clamp(14px,3vw,26px);box-shadow:0 3px 16px #291e4809}
+section>.row{margin:0}
+.stats,.grid,.columns{display:grid;gap:12px;grid-template-columns:repeat(4,1fr)}
+.stats div,.grid a{padding:14px;border-radius:12px;background:white}
+.stats strong{display:block;font-size:1.6rem}
+.grid{grid-template-columns:repeat(3,1fr);margin-top:18px}
+.grid a{background:#f5f3fc;text-decoration:none}
+.grid a:hover{background:#eee7ff}
+.columns{grid-template-columns:1fr 1fr;gap:26px;align-items:start}
+small,#window,#length,#status{display:block;color:#645e74;font-size:.88rem;font-weight:450}
+button{background:#5c33a8;color:white;font:inherit;font-weight:650;border:none;border-radius:10px;padding:10px 16px;cursor:pointer}
+button:disabled{opacity:.5;cursor:default}
+#sections button{padding:6px 10px;font-size:.86rem;background:#efebfa;color:#4b248d}
+#sections .row{margin:10px 0 4px}
+label{font-weight:650;font-size:.94rem}
+input{accent-color:#5c33a8;width:18px;height:18px;vertical-align:middle}
+textarea{font:inherit;width:100%;padding:10px;border:1px solid #cbc5da;border-radius:10px;resize:vertical;min-height:74px}
+article{background:#fff9e9;border:1px solid #eeddb3;border-radius:12px;padding:20px;overflow-wrap:anywhere}
+.mast{color:#825012;font-size:.75rem;letter-spacing:.12em;border-bottom:3px double;padding-bottom:10px;margin-bottom:12px}
+#preview{white-space:pre-wrap}
+#preview::first-line{font:bold 1.25rem Georgia,serif}
+.proof{position:sticky;top:10px;min-width:0}
+#copy{display:block;margin-top:14px}
+.item{border-top:1px solid #eee9f6;padding:12px 0}
+@media(max-width:740px){.columns,.grid{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.proof{position:static}nav{gap:12px}.stats div{padding:10px}}
