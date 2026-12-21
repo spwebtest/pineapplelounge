@@ -14,6 +14,10 @@ on:
       - 'tests/game-week-browser.py'
       - 'bot-host-console.*'
       - 'tests/host-console-browser.py'
+      - 'tests/test-media-matching.*'
+      - 'square-reveal-host.html'
+      - 'screenshot-game-host.html'
+      - 'pineapple-match-lab.html'
       - 'tests/test-bot-lock-in.py'
       - 'tests/test-bot-lock-manual.py'
       - 'game-format-builder.html'
@@ -39,3 +43,5 @@ jobs:
       - run: python tests/test-bot-lock-manual.py
       - run: python tests/game-week-browser.py
       - run: python tests/host-console-browser.py
+      - run: node tests/test-media-matching.cjs
+      - run: python tests/test-media-matching.py
