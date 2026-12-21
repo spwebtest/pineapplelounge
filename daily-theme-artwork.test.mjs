@@ -47,3 +47,29 @@ test('unrelated uploads stay separate, even with similar filenames',()=>{
  assert.ok(results.every(x=>x.local&&x.path.startsWith('one/unassigned/loose/')))
  assert.ok(results.some(x=>x.copies===2))
 })
+
+const {stage,regularPhoto,ruleChoices}=window.PineThemeArt
+const complete=(changes={})=>({...row(1,'Mono Monday'),day:'Monday',description:'Black and white',telegram_caption:'Black and white',is_ready:true,artwork:['media:one/artwork/test.jpg'],...changes})
+test('review stages separate missing, incomplete, pending and approved themes',()=>{
+ assert.equal(stage(complete({artwork:[]})),'missing')
+ assert.equal(stage(complete({artwork:['media:two/artwork/other.jpg']})),'missing')
+ assert.equal(stage(complete({telegram_caption:'  '})),'details')
+ assert.equal(stage(complete({is_ready:false})),'review')
+ assert.equal(stage(complete({artwork:[],variations:[{art:['media:one/variants/photo.png']}]})),'ready')
+ assert.equal(stage(complete({register:'Seasonal',season_start:'02-30',season_end:'03-20'})),'details')
+ assert.equal(stage(complete({register:'Seasonal',season_start:'12-01',season_end:'02-28'})),'ready')
+})
+test('automatic weekday choices keep draft, social and fixed-date entries out of rotation',()=>{
+ const rows=[complete(),complete({id:2,is_ready:false}),complete({id:3,type:'Social / mixed format'}),complete({id:4,day:'Sunday'}),complete({id:5,register:'Adults-only'}),complete({id:6,register:'Seasonal',season_start:'12-25',season_end:'12-25'}),complete({id:7,register:'Seasonal',season_start:'12-01',season_end:'12-25'})]
+ assert.deepEqual(rows.filter(r=>regularPhoto(r,'Monday')).map(r=>r.id),[1])
+ assert.deepEqual(Array.from(ruleChoices(rows,'one','Monday',false),r=>r.id),[1,7])
+ assert.deepEqual(Array.from(ruleChoices(rows,'one','Monday',true),r=>r.id),[1,5,7])
+ assert.equal(ruleChoices(rows,'two','Monday',true).length,0)
+})
+test('a titled poster cannot silently cross days or substitute a similar title',()=>{
+ const [x]=queue('one',[row(1,'Throwback Thursday')],[],[file('2f07ec2943f3dcf06d80'.padEnd(64,'a')+'-image.jpg')])
+ assert.equal(x.label,'Throwback Sunday')
+ assert.equal(x.identified,true)
+ assert.equal(x.candidates.length,0)
+ assert.equal(x.linked.size,0)
+})
