@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <title>Bot Management Hub · Pineapple Lounge</title>
-<link rel="stylesheet" href="bot-management.css?v=3">
+<link rel="stylesheet" href="bot-management.css?v=5">
 </head>
 <body>
 <header><div><a href="admin.html#bot-hub-heading">← Admin Hub</a><span>Games Test · Main group locked</span></div>
@@ -17,7 +17,7 @@
 <div class="stats" id="stats"></div>
 <section id="automation">
 <div class="row"><h2>Test schedules</h2><button id="emergency" class="stop">Pause all test schedules</button></div>
-<p>Controls five test schedules. Posts already in progress, manual sends and instant bot replies can still go through. Main group controls are locked.</p>
+<p>Controls six test schedules. Posts already in progress, manual sends and instant bot replies can still go through. Main group controls are locked.</p>
 <div id="clocks"></div><p id="clockNote" role="status"></p>
 <details><summary>Posting calendar &amp; recent activity</summary>
 <p id="calendarNote"></p><div id="timeline"></div></details>
@@ -64,22 +64,38 @@
 <button id="copyAnswer" hidden>Copy reveal</button><p id="quickNote" role="status"></p>
 </div></div></section>
 <section id="edition">
-<div class="row"><h2>The Daily Pineapple</h2><small>Manual edition · UK time</small></div>
+<div class="row"><h2>The Daily Pineapple</h2><small>Games Test only · UK time</small></div>
+<div class="paper-bar">
+<div class="row"><strong id="paperMode">Checking delivery…</strong><button class="stop" id="paperStop" hidden>Pause delivery</button></div>
+<details id="dailySettings">
+<summary>Automatic morning delivery</summary>
+<p>Build a fresh edition each day using the sections ticked below. Saved drafts stay private and block automatic posting for their date. An approved edition goes out exactly as reviewed.</p>
+<div class="row"><label>Daily at <input type="time" id="dailyClock" value="08:00"></label><button id="dailyStart">Enable daily posts</button></div>
+<small>Automatic posts use fresh data. To include your own text, approve that date’s edition below. The bot skips a blank or joke-only issue.</small>
+</details>
+</div>
+<div class="row paper-date"><label>Edition <select id="paperDate"><option value="0">Today</option><option value="1">Tomorrow</option></select></label><strong id="paperPhase"></strong><a class="paperJump" href="#proof">View post ↓</a></div>
 <p id="window"></p>
 <div class="columns">
 <div>
-<h3>Choose what goes in</h3>
-<div id="sections"></div>
-<small>Edits stay in memory until you leave this page. Refresh updates untouched sections. Use Reset to restore the latest game details.</small>
+<div class="row"><h3>Choose what goes in</h3><button class="secondary" id="reloadPaper">Reload</button></div>
+<fieldset id="sections"></fieldset>
+<small id="editHelp">Saved edits follow you across devices. Untouched sections refresh with the latest information. Reset restores a section.</small>
+<div class="row"><button id="paperSave">Save draft</button><button class="secondary" id="discardPaper" hidden>Discard draft</button></div>
+<small id="savePaperStatus"></small>
 </div>
-<div class="proof">
+<div class="proof" id="proof">
+<a class="paperJump" href="#edition">↑ Back to editor</a>
 <article><div class="mast">PINEAPPLE LOUNGE &nbsp; / &nbsp; DAILY EDITION</div><div id="preview"></div></article>
 <p id="length"></p>
 <label><input id="approve" type="checkbox"> I’ve checked this edition for Games Test</label>
-<button id="copy" disabled>Copy for Telegram</button>
+<div class="row"><button id="copy" class="secondary" disabled>Copy for Telegram</button><button id="cancelPaper" class="stop" hidden>Cancel approval</button></div>
+<div id="oneDelivery" class="row"><label>Send at <input type="time" id="sendClock" value="08:00"></label><button id="schedulePaper" disabled>Approve &amp; schedule</button></div>
+<small>Copying only puts the text on your clipboard. Approval schedules this exact preview once. Leave out personal details and private conversations.</small>
+</div></div>
 <p role="status" id="notice"></p>
-<small>Copying doesn't send anything. Use only the test topic. Leave out personal details and private conversations.</small>
-</div></div></section>
+<details id="archive"><summary>Edition history</summary><div id="paperHistory"></div></details>
+</section>
 <section id="activity"><div class="row"><h2>Game activity</h2><a href="bot-host-console.html">Live controls →</a></div>
 <p>Live, paused and held games, the next seven days and recent results. Times are UK local.</p>
 <div id="list"></div></section>
@@ -97,5 +113,5 @@
 <a href="bot-posting-settings.html">Posting settings<small>Review the test posting plan</small></a>
 </div></section>
 </main>
-<script type="module" src="bot-management.js?v=4"></script>
+<script type="module" src="bot-management.js?v=5"></script>
 </body></html>

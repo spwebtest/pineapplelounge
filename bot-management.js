@@ -1,54 +1,16 @@
 import {lockRequest,hubRequest} from './bot-calendar-session.js?v=hub3';
 import {lockGames} from './bot-lock-in-games.mjs';
 import {pick,suggestion} from './quickie.mjs?v=3';
-import {digest,edition,issueDate,when} from './daily-pineapple.mjs';
+import {createPaperEditor} from './daily-editor.js';
+import {digest,when} from './daily-pineapple.mjs';
 const $ = id => document.getElementById(id);
-const pref = 'pineapple.daily.hidden.v1';
-let fields = [], now = 0, version = 0, ready = false, body = '';
+let now=0, version=0;
+const editor=createPaperEditor(paperAction);
 function node(tag,text,cls) {
   const el = document.createElement(tag);
   if (text) el.textContent = text;
   if (cls) el.className = cls;
   return el;
-}
-function update() {
-  body = edition(now,fields.map(f=>({heading:f.heading,text:f.input.value,enabled:f.toggle.checked})));
-  $('preview').textContent = body || 'Add a section to start your edition.';
-  $('length').textContent = body.length+' / 4096 characters'+(body.length>4096?' · Shorten before copying':'');
-  $('approve').checked = false;
-  $('approve').disabled = !ready || !body || body.length>4096;
-  $('copy').disabled = true;
-  $('notice').textContent = '';
-}
-function section([heading,value,hint],i) {
-  const toggle = node('input'), input = node('textarea'), reset = node('button','Reset');
-  const label = node('label'), row = node('div','','row');
-  toggle.type = 'checkbox';
-  toggle.checked = true;
-  try { toggle.checked = !JSON.parse(localStorage.getItem(pref)||'[]').includes(heading); } catch {}
-  label.append(toggle,' '+heading);
-  row.append(label,reset);
-  input.setAttribute('aria-label',heading);
-  input.placeholder = hint;
-  input.rows = [2,3,5].includes(i)?4:2;
-  reset.setAttribute('aria-label','Reset '+heading);
-  $('sections').append(row,input);
-  const field = {heading,toggle,input,dirty:false,value};
-  function show() {input.hidden = !toggle.checked; reset.hidden = !toggle.checked;}
-  show();
-  toggle.onchange = () => {
-    show();
-    try { localStorage.setItem(pref,JSON.stringify(fields.filter(f=>!f.toggle.checked).map(f=>f.heading))); } catch {}
-    update();
-  };
-  input.oninput = () => { field.dirty = true; update(); };
-  reset.onclick = () => {
-    if (field.dirty && !confirm('Replace your edits to '+heading+'?')) return;
-    input.value = field.value;
-    field.dirty = false;
-    update();
-  };
-  return field;
 }
 function render(rounds) {
   for(const key of ['edition','activity','stats']) $(key).hidden=false;
@@ -64,24 +26,14 @@ function render(rounds) {
     return row;
   }));
   if (!data.activity.length) $('list').textContent = 'No games in this window.';
-  $('window').textContent = 'Games Test · '+when(now-86400000)+' to '+when(now)+'. Results use scheduled closing times and count players per game. Coming up shows the next five games after today within a week.'+(rounds.length>=150?' Dashboard limit reached. Some rounds may be missing.':'');
-  if (!fields.length) fields = data.fields.map(section);
-  fields.forEach((f,i)=>{
-    f.value = data.fields[i][1];
-    if (!f.dirty) f.input.value = f.value;
-  });
   $('desk').hidden = false;
-  ready = true;
-  update();
 }
 function clear() {
   resetPanel();
   version++;
-  ready = false;
   $('desk').hidden = true;
   for (const id of ['sections','list','stats','preview','window','notice']) $(id).replaceChildren();
-  fields = [];
-  body = '';
+  editor.clear();
   now = 0;
   $('refresh').disabled = false;
   $('status').textContent = 'Sign in through Admin Hub as the owner, then refresh.';
@@ -90,28 +42,23 @@ async function refresh() {
   const id = ++version;
   working=true;
   controls();
-  ready = false;
-  update();
   $('status').textContent = 'Checking games…';
   try {
     const result = await lockRequest({op:'dashboard'});
     if (id!==version) return;
     if (result?.ok!==true || !Array.isArray(result.rounds)) throw Error();
-    const next = Date.now();
-    if (now && issueDate(now)!==issueDate(next) && fields.some(f=>f.dirty) &&
-        !confirm('A new UK day has started. Discard yesterday’s edits and load today?')) {
-      $('status').textContent = 'Previous edition retained for reference. Refresh to start today.';
-      return;
-    }
-    if (now && issueDate(now)!==issueDate(next)) fields.forEach(f=>f.dirty=false);
-    now = next;
+    now=Date.now();
     render(result.rounds);
     await loadPanel(result.rounds,id);
     if(id!==version)return;
+    editor.load(sources[0]?.paper,rounds,now);
+    if(location.hash==='#edition' && !window.editionShown){
+      $('edition').scrollIntoView();window.editionShown=true;
+    }
     if(location.hash==='#quickie' && !window.quickieShown){
       $('quickie').scrollIntoView();window.quickieShown=true;
     }
-    $('status').textContent = 'Owner · Updated '+when(now)+(fields.some(f=>f.dirty)?' · Your edited sections were kept.':'');
+    $('status').textContent = 'Owner · Updated '+when(now);
   } catch(e) {
     if (id!==version) return;
     if (['signin','denied'].includes(e.message)) return clear();
@@ -127,22 +74,18 @@ async function refresh() {
     }
   } finally { if (id===version){ working=false; controls(); } }
 }
-$('approve').onchange = () => { $('copy').disabled = !ready || !$('approve').checked; };
-$('copy').onclick = async () => {
-  if (!ready || !$('approve').checked || !body || body.length>4096) return;
-  if (issueDate(Date.now())!==issueDate(now)) {
-    update();
-    $('notice').textContent = 'Refresh for today’s edition first.';
-    return;
-  }
-  const current = version, text = body;
-  try {
-    await navigator.clipboard.writeText(text);
-    if(current===version && body===text) $('notice').textContent = 'Copied. Nothing has been posted.';
-  } catch {
-    if(current===version) $('notice').textContent = 'Select the preview text and copy manually.';
-  }
-};
+async function paperAction(action,settings,revision){
+  if(working)return null;
+  const id=version;
+  working=true;controls();
+  try{
+    const [response]=await hubRequest('main',{action,feature:'daily',settings,revision});
+    if(id!==version || !response?.paper)return null;
+    sources[0]=response;
+    return response.paper;
+  }catch{return null;}
+  finally{if(id===version){working=false;controls();}}
+}
 $('refresh').onclick = refresh;
 window.addEventListener('storage',e=>{
   if ((!e.key || e.key==='pineapple.community.auth.v1') && !e.newValue) clear();
@@ -151,7 +94,7 @@ window.addEventListener('pagehide',clear);
 window.addEventListener('pageshow',e=>{if(e.persisted) refresh();});
 
 const original='bot-openers/scotts-quickie/original.webp';
-const labels = {quickie:'Scott’s Quickie',themes:'Photo themes',polls:'Polls',teasers:'Teaser test week',games:'Scheduled games'};
+const labels = {daily:'Daily Pineapple',quickie:'Scott’s Quickie',themes:'Photo themes',polls:'Polls',teasers:'Teaser test week',games:'Scheduled games'};
 const defaults = {quick:'First correct answer in the chat wins. You’ve got 60 seconds!',
   ...Object.fromEntries(Object.entries(lockGames).map(([key,g])=>[key,'Guess the '+g.answerLabel+' from up to six clues. Lock in your answer or pass.'])),
   teaser:'Post your guess in the test topic. Watch for hints!',hot:'Guess the location and follow the hot and cold clues.',
@@ -175,6 +118,7 @@ function resetPanel(){
 function controls(){
   $('cardCount').textContent=cards.length?' · '+cards.length+' questions':'';
   for(const id of ['shuffle','clock','reveal','copyQuestion','copyAnswer'])$(id).disabled=!cards.length;
+  editor.busy(working);
   $('refresh').disabled=working;
   $('emergency').disabled=working;
   $('saveHub').disabled=working || rev===null || !dirty;
@@ -211,6 +155,13 @@ function controls(){
 
   for(const [key,label] of Object.entries(labels)){
     const active=states[key],row=node('div','','item');
+    if(key==='daily'){
+      const link=node('a','Manage →');
+      link.href='#edition';
+      row.append(node('strong',label),node('span',!main?.paper?'Unavailable':main.paper.next?'Daily':active?'Approved issue':'Off'),link);
+      $('clocks').append(row);
+      continue;
+    }
     if(key==='quickie'){
       const link=node('a','Manage →');
       link.href='#quickie';
@@ -230,9 +181,11 @@ function controls(){
   $('calendarNote').textContent=(main?.jobs.themes && main.themeTime?'Daily photo check at '+main.themeTime+' UK. ':'')+
     'Game starts, test polls, theme history and schedule changes · UK time. Failed, uncertain or held items need review.';
   const lines=[];
+  if(main?.paper?.next)lines.push([Date.parse(main.paper.next),labels.daily,'Daily check']);
+  for(const issue of main?.paper?.issues||[])if(issue.due)lines.push([Date.parse(issue.due),labels.daily,issue.phase]);
   if(q?.due)lines.push([Date.parse(q.due),labels.quickie,q.phase==='open'?'Reveal due':q.phase]);
   for(const x of main?.posts||[])lines.push([Date.parse(x.at),x.kind,x.status]);
-  for(const src of sources)for(const x of src?.events||[])lines.push([Date.parse(x.at),labels[x.feature],x.feature==='quickie'?x.operation:x.operation==='resume'?'Resumed':'Paused']);
+  for(const src of sources)for(const x of src?.events||[])lines.push([Date.parse(x.at),labels[x.feature],['daily','quickie'].includes(x.feature)?x.operation:x.operation==='resume'?'Resumed':'Paused']);
   for(const r of rounds)if(r.opensAt<Date.now()+7*86400000)lines.push([r.opensAt,names[r.kind]||lockGames[r.game]?.title||'Lock In',r.phase]);
   for(const [at,title,status] of lines.sort((a,b)=>b[0]-a[0])){
     const row=node('div','','item');
@@ -303,7 +256,7 @@ document.addEventListener('visibilitychange',()=>{
 async function change(key,action){
   if(working)return;
   const all=action==='pause_all';
-  if(!confirm(all?'Pause all five test schedules? Already running posts may finish.':
+  if(!confirm(all?'Pause all six test schedules? Already running posts may finish.':
     (action==='resume'?'Resume '+labels[key]+'? Overdue items may post immediately.':'Pause '+labels[key]+'? In-progress games may miss updates.')))return;
   const id=version;
   working=true;
@@ -316,11 +269,12 @@ async function change(key,action){
   if(id!==version)return;
   if(target!=='games')sources[0]=result[0];
   if(target!=='main')sources[1]=result[1];
+  if(all && result[0]?.paper)editor.load(result[0].paper,rounds,Date.now());
   const states={...sources[0]?.jobs,...sources[1]?.jobs};
   const keys=all?Object.keys(labels):[key];
   const missed=keys.filter(k=>states[k] !== (action==='resume'));
   $('clockNote').textContent=missed.length?'Unconfirmed: '+missed.map(k=>labels[k]).join(', ')+'. Refresh to check.':
-    all?'All five test schedules paused.':labels[key]+(action==='resume'?' resumed.':' paused.');
+    all?'All six test schedules paused.':labels[key]+(action==='resume'?' resumed.':' paused.');
   working=false;
   controls();
 }
