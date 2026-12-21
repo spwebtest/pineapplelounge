@@ -128,3 +128,55 @@ export async function hubRequest(target, payload) {
   requireCurrent(rotated);
   return results.map(r=>r.status==='fulfilled'?r.value:null);
 }
+
+// Reuse the Admin Hub sign-in. Keep parallel media previews from rotating
+// the session during a settings write or an upload.
+let welcomeQueue=Promise.resolve();
+function welcomeCall(task){
+  const request=welcomeQueue.then(async()=>{
+    if(!allowedOrigins.has(location.origin))throw Error('denied');
+    try{
+      const {token,rotated}=await refresh(readRefresh());
+      requireCurrent(rotated);
+      const base=new URL(authEndpoint).origin;
+      const result=await task(base,{Authorization:'Bearer '+token,apikey:publishableKey});
+      requireCurrent(rotated);
+      if(result.status===401)throw signin;
+      if(result.status===403)throw denied;
+      if(!result.ok)throw Error('unavailable');
+      const body=await result.json();
+      requireCurrent(rotated);
+      return body;
+    }catch(e){throw Error(e===signin?'signin':e===denied?'denied':'unavailable');}
+  });
+  welcomeQueue=request.catch(()=>{});
+  return request;
+}
+export function welcomeRequest(payload){
+  const test=payload.action==='test';
+  const path=test?'/functions/v1/pineapple-welcome-test':'/rest/v1/rpc/pine_welcome_owner_v1';
+  return welcomeCall((base,headers)=>fetch(base+path,{method:'POST',
+    headers:{...headers,'Content-Type':'application/json'},body:JSON.stringify(payload),
+    credentials:'omit',cache:'no-store',redirect:'error',referrerPolicy:'no-referrer',
+    signal:AbortSignal.timeout(test?115000:20000)}));
+}
+export async function welcomeUpload(file,slot){
+  const video=/\.mp4$/i.test(file.name);
+  if(!['intro','song'].includes(slot)||!file.size||file.size>20000000||(!video&&(slot!=='song'||!/\.mp3$/i.test(file.name))))throw Error();
+  const path=slot+'/'+crypto.randomUUID()+(video?'.mp4':'.mp3');
+  const bytes=new Uint8Array(await file.slice(0,12).arrayBuffer());
+  const type=video?'video/mp4':'audio/mpeg';
+  if(video?String.fromCharCode(...bytes.slice(4,8))!=='ftyp':
+    !(String.fromCharCode(...bytes.slice(0,3))==='ID3'||(bytes[0]===255&&(bytes[1]&224)===224)))throw Error('format');
+  await welcomeCall((base,headers)=>fetch(base+'/storage/v1/object/welcome-media-test/'+path,
+    {method:'POST',headers:{...headers,'Content-Type':type,'x-upsert':'false'},body:file,credentials:'omit',
+      redirect:'error',cache:'no-store',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(120000)}));
+  return path;
+}
+export async function welcomeMedia(path){
+  if(!/^(?:intro\/[a-f0-9-]{36}\.mp4|song\/[a-f0-9-]{36}\.(?:mp3|mp4))$/.test(path))throw Error();
+  const r=await welcomeCall((base,headers)=>post(base+'/storage/v1/object/sign/welcome-media-test/'+path,
+    JSON.stringify({expiresIn:900}),headers));
+  if(!r.signedURL?.startsWith('/object/sign/welcome-media-test/'+path+'?'))throw Error();
+  return new URL(authEndpoint).origin+'/storage/v1'+r.signedURL;
+}

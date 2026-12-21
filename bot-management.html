@@ -10,17 +10,22 @@
 <body>
 <header><div><a href="admin.html#bot-hub-heading">← Admin Hub</a><span>Games Test · Main group locked</span></div>
 <h1>🍍 Bot Management Hub</h1>
-<nav><a href="#automation">Schedules</a><a href="#quickie">Quickie</a><a href="#edition">Daily Pineapple</a><a href="#activity">Game activity</a><a href="#tools">Bot tools</a></nav></header>
+<nav><a href="bot-welcome.html">Welcome &amp; FAQ</a><a href="#automation">Schedules</a><a href="#quickie">Quickie</a><a href="#edition">Daily Pineapple</a><a href="#activity">Game activity</a><a href="#tools">Bot tools</a></nav></header>
 <main>
 <div class="row"><p role="status" id="status">Checking owner access…</p><button id="refresh">Refresh</button></div>
 <div id="desk" hidden>
 <div class="stats" id="stats"></div>
 <section id="automation">
 <div class="row"><h2>Test schedules</h2><button id="emergency" class="stop">Pause all test schedules</button></div>
-<p>Controls six test schedules. Posts already in progress, manual sends and instant bot replies can still go through. Main group controls are locked.</p>
+<p>Pauses six test schedules, automatic welcomes and the FAQ. Posts already in progress, manual sends and instant bot replies can still go through. Main group controls are locked.</p>
 <div id="clocks"></div><p id="clockNote" role="status"></p>
 <details><summary>Posting calendar &amp; recent activity</summary>
 <p id="calendarNote"></p><div id="timeline"></div></details>
+</section>
+<section id="community">
+<div class="row"><h2>👋 Welcome &amp; FAQ</h2><a href="bot-welcome.html">Manage welcomes →</a></div>
+<p id="communityState">Checking welcome settings…</p>
+<small>Edit the messages, attach your animation and song, arrange the buttons and preview the member experience.</small>
 </section>
 <section id="quickie">
 <h2>⚡ Scott’s Quickie</h2>
@@ -113,5 +118,5 @@
 <a href="bot-posting-settings.html">Posting settings<small>Review the test posting plan</small></a>
 </div></section>
 </main>
-<script type="module" src="bot-management.js?v=5"></script>
+<script type="module" src="bot-management.js?v=6"></script>
 </body></html>

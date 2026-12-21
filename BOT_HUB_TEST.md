@@ -14,7 +14,19 @@ Stop Quickie cancels the pending round and any unsent reveal. An uncertain deliv
 
 The site database owns the theme, poll, Quickie and dated test-week clocks. The games database owns the scheduled Lock In clock. Its pineapple-hub-clock-owner Edge Function checks the site Auth user before calling the service-only games RPC. Each database has a pine_hub_v1 RPC with a fixed list of jobs. Never add a main-group job to the list. Retired test jobs appear unavailable. If a new test week replaces the dated job, review its destination and update the site allowlist before enabling controls.
 
-Pause all requests two independent changes. If a connection fails, check each row and refresh. Manual posts, immediate replies, external workers and in-flight requests are outside these controls. Check pending items before resuming individual clocks. A running clock does not guarantee delivery. The timeline combines test game starts, recent switch changes, up to 60 test polls and 14 recent theme records. It excludes raw chat content and error bodies.
+Pause all requests two independent changes. It stops the six test schedules and switches off automatic welcomes and the interactive FAQ. If a connection fails, check each row and refresh. Manual posts, other immediate replies, external workers and in-flight requests are outside these controls. Check pending items before resuming individual clocks. A running clock does not guarantee delivery. The timeline combines test game starts, recent switch changes, up to 60 test polls and 14 recent theme records. It excludes raw chat content and error bodies.
+
+## Welcome and FAQ
+
+Open Welcome & FAQ from Bot Management Hub or go to bot-welcome.html as the owner. Automatic welcomes and the interactive FAQ start off and have separate switches. Saving only affects Pineapple Games Test. New member notices for the test group trigger a welcome in its games test topic when enabled. The bot skips other bots and duplicate updates.
+
+Choose from three editable greetings or add up to two more. Keep {name} once per message. The welcome links to the group rules, the Getting Started tab at game-rules.html#start and the weekly activities poster. Move the buttons into your preferred order. The FAQ editor has eight questions. When enabled, /faq shows them in the test topic, and /help and the main menu include a Group FAQ button. Tapping a question opens a private pop-up for that member.
+
+The greeting works without uploads. Add an optional MP4 intro and an MP3 or MP4 song, up to 20 MB each. The intro carries the greeting as its caption. The song follows as a reply. Save after uploading. Detaching an upload leaves its file in private storage.
+
+Preview buttons work locally. Save changes, choose a version and use Send test welcome to confirm a one-off sample for New PinePal. The sample includes the FAQ even with both switches off. It does not turn on automatic messages. Sample taps on the optional rules acknowledgement never count. For actual joins, only new members on that welcome can confirm, once each within seven days. Activity shows totals. Temporary receipts use salted identifiers for acknowledgements and are cleared daily after seven days.
+
+The site project hosts pine_welcome_owner_v1, pine_welcome_worker_v1, the private welcome-media-test bucket and the pineapple-welcome-test function. The existing pineapple-telegram-bot webhook handles group join notices and FAQ callbacks after verifying updates. Keep welcome-kit.mjs and welcome-content.mjs in sync on both functions and the website. The emergency pause invalidates old test controls. Follow up any unconfirmed delivery in the test topic before sending another sample.
 
 ## Maintenance
 

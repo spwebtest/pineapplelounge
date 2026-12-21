@@ -30,6 +30,7 @@ function render(rounds) {
 }
 function clear() {
   resetPanel();
+  $('communityState').textContent='';
   version++;
   $('desk').hidden = true;
   for (const id of ['sections','list','stats','preview','window','notice']) $(id).replaceChildren();
@@ -52,6 +53,9 @@ async function refresh() {
     await loadPanel(result.rounds,id);
     if(id!==version)return;
     editor.load(sources[0]?.paper,rounds,now);
+    if(location.hash==='#community' && !window.communityShown){
+      $('community').scrollIntoView();window.communityShown=true;
+    }
     if(location.hash==='#edition' && !window.editionShown){
       $('edition').scrollIntoView();window.editionShown=true;
     }
@@ -94,7 +98,7 @@ window.addEventListener('pagehide',clear);
 window.addEventListener('pageshow',e=>{if(e.persisted) refresh();});
 
 const original='bot-openers/scotts-quickie/original.webp';
-const labels = {daily:'Daily Pineapple',quickie:'Scott’s Quickie',themes:'Photo themes',polls:'Polls',teasers:'Teaser test week',games:'Scheduled games'};
+const labels = {welcome:'Welcome & FAQ',daily:'Daily Pineapple',quickie:'Scott’s Quickie',themes:'Photo themes',polls:'Polls',teasers:'Teaser test week',games:'Scheduled games'};
 const defaults = {quick:'First correct answer in the chat wins. You’ve got 60 seconds!',
   ...Object.fromEntries(Object.entries(lockGames).map(([key,g])=>[key,'Guess the '+g.answerLabel+' from up to six clues. Lock in your answer or pass.'])),
   teaser:'Post your guess in the test topic. Watch for hints!',hot:'Guess the location and follow the hot and cold clues.',
@@ -126,6 +130,8 @@ function controls(){
   $('clocks').replaceChildren();
   const [main,games]=sources;
   const states={...main?.jobs,...games?.jobs};
+  const community=main?.community;
+  $('communityState').textContent=community?'Test group · Welcomes '+(community.enabled?'on':'off')+' · FAQ '+(community.faqEnabled?'on':'off'):'Welcome status unavailable. Open the editor to check.';
   const q=main?.quickie;
   const on=q?.mode==='auto'||q?.mode==='once';
   const unavailable=!q || states.quickie!==on;
@@ -185,7 +191,7 @@ function controls(){
   for(const issue of main?.paper?.issues||[])if(issue.due)lines.push([Date.parse(issue.due),labels.daily,issue.phase]);
   if(q?.due)lines.push([Date.parse(q.due),labels.quickie,q.phase==='open'?'Reveal due':q.phase]);
   for(const x of main?.posts||[])lines.push([Date.parse(x.at),x.kind,x.status]);
-  for(const src of sources)for(const x of src?.events||[])lines.push([Date.parse(x.at),labels[x.feature],['daily','quickie'].includes(x.feature)?x.operation:x.operation==='resume'?'Resumed':'Paused']);
+  for(const src of sources)for(const x of src?.events||[])lines.push([Date.parse(x.at),labels[x.feature],['daily','quickie','welcome'].includes(x.feature)?x.operation:x.operation==='resume'?'Resumed':'Paused']);
   for(const r of rounds)if(r.opensAt<Date.now()+7*86400000)lines.push([r.opensAt,names[r.kind]||lockGames[r.game]?.title||'Lock In',r.phase]);
   for(const [at,title,status] of lines.sort((a,b)=>b[0]-a[0])){
     const row=node('div','','item');
@@ -256,7 +262,7 @@ document.addEventListener('visibilitychange',()=>{
 async function change(key,action){
   if(working)return;
   const all=action==='pause_all';
-  if(!confirm(all?'Pause all six test schedules? Already running posts may finish.':
+  if(!confirm(all?'Pause all six schedules, automatic welcomes and the group FAQ in test? Already running posts may finish.':
     (action==='resume'?'Resume '+labels[key]+'? Overdue items may post immediately.':'Pause '+labels[key]+'? In-progress games may miss updates.')))return;
   const id=version;
   working=true;
@@ -273,8 +279,9 @@ async function change(key,action){
   const states={...sources[0]?.jobs,...sources[1]?.jobs};
   const keys=all?Object.keys(labels):[key];
   const missed=keys.filter(k=>states[k] !== (action==='resume'));
+  if(all && (sources[0]?.community?.enabled!==false || sources[0]?.community?.faqEnabled!==false))missed.push('welcome');
   $('clockNote').textContent=missed.length?'Unconfirmed: '+missed.map(k=>labels[k]).join(', ')+'. Refresh to check.':
-    all?'All six test schedules paused.':labels[key]+(action==='resume'?' resumed.':' paused.');
+    all?'All six test schedules, automatic welcomes and the FAQ are off.':labels[key]+(action==='resume'?' resumed.':' paused.');
   working=false;
   controls();
 }

@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Welcome &amp; FAQ · Pineapple Lounge</title>
+<link rel="stylesheet" href="bot-management.css?v=5">
+<link rel="stylesheet" href="bot-welcome.css">
+</head>
+<body>
+<header>
+<div><a href="bot-management.html#community">← Bot Management Hub</a><span>Main group locked</span></div>
+<h1>🍍 Welcome &amp; FAQ</h1>
+<nav><a href="#editor">Edit welcome</a><a href="#previewPanel">Preview</a><a href="#faq">FAQ</a><a href="#activity">Activity</a></nav>
+</header>
+<main>
+<div id="bar">
+<div class="row">
+<strong id="state">Checking owner access…</strong>
+<div class="actions"><button class="secondary" id="reload">Reload</button><button id="save" disabled>Save changes</button></div>
+</div>
+<p id="message" role="status"></p>
+</div>
+<p id="gate" hidden><a href="admin.html#bot-hub-heading">Sign in through Admin Hub</a> as the owner, then reload this page.</p>
+<div id="desk" hidden>
+<div class="columns">
+<section id="editor">
+<div class="row"><h2>Pineapple Games Test</h2><button id="stop" class="stop">Switch both off</button></div>
+<fieldset id="options">
+<label class="switch"><span>Automatic welcomes<small>Greet new members who join the test group.</small></span><input id="enabled" type="checkbox" role="switch"></label>
+<label class="switch"><span>Interactive FAQ<small>Add the questions to /faq, /help and welcomes.</small></span><input id="faqEnabled" type="checkbox" role="switch"></label>
+<label class="check"><input id="ack" type="checkbox"> Include “I’ve read the rules”</label>
+<small class="ackNote">New members have seven days to confirm. Sample taps don’t count.</small>
+<details open>
+<summary>Welcome messages</summary>
+<small>Use <b>{name}</b> once where the member’s first name belongs. Add up to five versions for variety.</small>
+<div class="row"><label for="variant">Message</label><select id="variant"></select></div>
+<textarea id="greeting" aria-label="Welcome message" maxlength="650" rows="5" placeholder="Welcome to Pineapple, {name}!"></textarea>
+<div class="row"><small id="greetCount"></small><div class="actions"><button id="remove" class="secondary">Remove</button><button id="add" class="secondary">+ Add version</button></div></div>
+</details>
+<details id="media">
+<summary>Welcome video &amp; song</summary>
+<small>Private uploads, up to 20 MB each. Save to attach your selection. Detaching a file keeps it in private storage.</small>
+<div id="files"></div>
+</details>
+<details id="order">
+<summary>Welcome buttons</summary>
+<small>Move the links into the order you want. FAQ appears on automatic welcomes when enabled.</small>
+<div id="links"></div>
+</details>
+<details id="faq">
+<summary>Questions &amp; answers</summary>
+<small>Choose a question to edit its button or the private answer members see when they tap it.</small>
+<div class="row"><label for="faqChoice">Question</label><select id="faqChoice"></select></div>
+<label for="faqLabel">Button text</label><input type="text" id="faqLabel" maxlength="32">
+<label for="faqAnswer">Answer</label><textarea id="faqAnswer" rows="5" maxlength="200"></textarea>
+<div class="row"><small id="faqCount"></small><div id="faqMove" class="actions"></div></div>
+</details>
+<div class="row foot"><button id="restore" class="secondary">Restore defaults</button><a href="#previewPanel">See preview ↓</a></div>
+</fieldset>
+</section>
+<section id="previewPanel">
+<div class="row"><h2>Local preview</h2><small id="number"></small></div>
+<div class="tabs"><button id="showWelcome" aria-pressed="true">Welcome</button><button id="showTest" aria-pressed="false">Test</button><button id="showFaq" aria-pressed="false">FAQ</button></div>
+<label for="sample">Preview name</label><input type="text" id="sample" value="New PinePal" maxlength="48" autocomplete="off">
+<article>
+<div class="mast">PINEAPPLE LOUNGE &nbsp; / &nbsp; PREVIEW</div>
+<div id="introPreview"></div>
+<p id="bubble"></p>
+<div id="keys"></div>
+<div id="response" role="status" hidden></div>
+<div id="songPreview"></div>
+</article>
+<small>Try the buttons here. Links open the website. The preview never sends a message or records an acknowledgement.</small>
+<div class="row"><button id="test">Send test welcome</button><a href="#editor">Back to editor ↑</a></div>
+<small id="testInfo">The test uses “New PinePal”, the selected saved version and the FAQ button, even if FAQ is off. It won’t turn on automatic welcomes.</small>
+</section>
+</div>
+<section id="activity">
+<div class="row"><h2>Activity</h2><small>Test group only</small></div>
+<div id="stats" class="stats"></div>
+<small id="last"></small>
+</section>
+</div>
+</main>
+<script type="module" src="bot-welcome.js"></script>
+</body></html>
