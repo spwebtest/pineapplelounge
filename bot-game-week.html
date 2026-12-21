@@ -8,12 +8,13 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src https://gbmsovbnvokdqxvihyek.supabase.co https://iiykbpyfgqnzuhapvubp.supabase.co; object-src 'none'; base-uri 'none'; form-action 'none'">
   <title>Weekly game planner · Pineapple Bot Hub</title>
   <link rel="stylesheet" href="bot-lock-in.css?v=manual1">
-  <link rel="stylesheet" href="bot-game-week.css?v=1">
+  <link rel="stylesheet" href="bot-game-week.css?v=host1">
 </head>
 <body>
 <main>
   <nav>
     <a href="bot-posting-settings.html">‹ Bot Hub</a>
+    <a href="bot-host-console.html">Live host &amp; banter →</a>
     <span class="badge">Pineapple Games Test only</span>
   </nav>
   <header class="row">
@@ -46,6 +47,8 @@
           </select></label>
           <button id="generate" class="primary" type="button">Generate week</button>
         </div>
+        <label class="check" for="allDay"><input id="allDay" type="checkbox" autocomplete="off">All-day games · 08:00–20:00</label>
+        <p class="sub" id="paceNote">Evening games start at 20:30 and run for 30 minutes. You can adjust each day separately.</p>
         <div class="message">
           <strong>Sample opening</strong>
           <p id="voice" aria-live="polite"></p>
@@ -54,7 +57,7 @@
             <dl id="examples"></dl>
           </details>
         </div>
-        <p class="sub">Games start at 20:30 UK time. You can change each start before approval. Your draft stays in this tab until you leave or reload.</p>
+        <p class="sub">UK time throughout. Saturday stays a six-minute poll. Your draft stays in this tab until you leave or reload.</p>
       </section>
       <section id="draft" class="panel" hidden aria-labelledby="heading">
         <div class="row">
@@ -117,6 +120,6 @@
     </article>
   </template>
 </main>
-<script type="module" src="bot-game-week.js?v=1"></script>
+<script type="module" src="bot-game-week.js?v=host1"></script>
 </body>
 </html>

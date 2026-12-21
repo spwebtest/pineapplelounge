@@ -67,3 +67,8 @@ dialog .actions{padding-top:12px}
 }
 
 #summary .sub{display:block;margin-top:2px}
+.setup>.check{margin-top:12px}
+.setup>.sub{margin-top:0}
+#days .pace{grid-column:3;justify-self:end;min-height:32px;color:var(--muted)}
+@media(max-width:650px){#days .pace{grid-column:2;justify-self:start}}
+@media(max-width:370px){#days .pace{grid-column:1/-1}}

@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src https://gbmsovbnvokdqxvihyek.supabase.co https://iiykbpyfgqnzuhapvubp.supabase.co; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Live host dashboard · Pineapple Bot Hub</title>
+  <link rel="stylesheet" href="bot-lock-in.css?v=manual1">
+  <link rel="stylesheet" href="bot-host-console.css?v=1">
+</head>
+<body>
+<main>
+  <nav>
+    <a href="bot-posting-settings.html">‹ Bot Hub</a>
+    <span class="badge">Pineapple Games Test only</span>
+  </nav>
+  <header>
+    <div class="eyebrow">Pineapple Games &nbsp; / &nbsp; Host tools</div>
+    <h1>Live host dashboard</h1>
+    <div class="row links">
+      <a href="bot-game-week.html">Plan a week →</a>
+      <a href="bot-lock-in.html">Schedule a game →</a>
+    </div>
+  </header>
+  <div id="status" role="status" tabindex="-1"></div>
+  <section id="gate" class="panel">
+    <h2>Owner access</h2>
+    <p>Sign in through Admin Hub, then return to check your games and edit the bot’s lines.</p>
+    <div class="row">
+      <a href="admin.html#bot-hub-heading">Open Admin Hub →</a>
+      <button id="connect" type="button" class="primary">Check login</button>
+    </div>
+  </section>
+  <noscript>Enable JavaScript to open the live dashboard.</noscript>
+  <div id="console" hidden>
+    <div class="switch" aria-label="Host tools" role="group">
+      <button id="toggleDashboard" aria-pressed="true" aria-controls="dashboard">Games</button>
+      <button id="toggleBanter" aria-pressed="false" aria-controls="banter">Banter library</button>
+    </div>
+    <div class="row update">
+      <div>
+        <strong id="updated"></strong>
+        <p class="sub">UK time · Updates every 30 seconds</p>
+      </div>
+      <button id="refresh">Refresh</button>
+    </div>
+    <div id="dashboard">
+      <section class="panel highlight" aria-labelledby="liveHeading">
+        <h2 id="liveHeading">Live &amp; paused</h2>
+        <div id="live"></div>
+      </section>
+      <section class="panel" aria-labelledby="upcomingHeading">
+        <h2 id="upcomingHeading">Coming up</h2>
+        <div id="upcoming"></div>
+      </section>
+      <section class="panel" aria-labelledby="recentHeading">
+        <h2 id="recentHeading">Recent games</h2>
+        <div id="recent"></div>
+      </section>
+      <p class="sub">Player totals stay anonymous. Daily Teasers and Hot &amp; Cold are view only. Check Telegram for poll votes.</p>
+    </div>
+    <section class="panel highlight" id="banter" hidden aria-labelledby="banterHeading">
+      <div class="row">
+        <h2 id="banterHeading">Banter library</h2>
+        <button id="reloadBanter">Reload lines</button>
+      </div>
+      <p>Customise future Lock In, Mystery Box and Showdown messages. Saving adds no extra posts. Classic stays straight to the point.</p>
+      <p id="banterStatus" role="status"></p>
+      <fieldset id="editor" hidden>
+        <div class="selectors">
+          <label>Personality
+            <select id="tone" autocomplete="off">
+              <option value="cheeky">Cheeky</option>
+              <option value="friendly">Friendly</option>
+            </select>
+          </label>
+          <label>When to use it
+            <select id="stage" autocomplete="off"></select>
+          </label>
+        </div>
+        <div>
+          <div class="row">
+            <label for="lines">Replies</label>
+            <span class="state" id="source"></span>
+          </div>
+          <p id="lineHelp" class="sub">One reply per line, up to 5 lines of 100 characters each. Delete a line to remove it. Leave out names, answers and spoilers.</p>
+          <textarea id="lines" rows="6" autocomplete="off" aria-describedby="lineHelp lineError"></textarea>
+          <p id="lineError" role="status"></p>
+        </div>
+        <div class="message">
+          <div class="row">
+            <strong>Sample line</strong>
+            <button id="another">Try another</button>
+          </div>
+          <p id="sample"></p>
+        </div>
+        <div class="row">
+          <button id="reset">Restore defaults</button>
+          <button class="primary" id="save">Save changes</button>
+        </div>
+        <p id="changes" class="sub"></p>
+      </fieldset>
+    </section>
+  </div>
+  <dialog id="confirm" aria-labelledby="confirmTitle" aria-describedby="confirmText">
+    <div class="eyebrow">Pineapple Games Test only</div>
+    <h2 id="confirmTitle"></h2>
+    <p id="confirmText"></p>
+    <div class="row actions">
+      <button id="back" autofocus>Go back</button>
+      <button id="apply" class="primary">Confirm</button>
+    </div>
+  </dialog>
+</main>
+<script type="module" src="bot-host-console.js?v=1"></script>
+</body>
+</html>
