@@ -1,0 +1,194 @@
+/* Pineapple management design system — based on Bot Management Hub.
+   Opt in on the document root only. Public game boards and screenshot views
+   retain their own presentation CSS. Keep this stylesheet after legacy CSS. */
+:root[data-pine-management] {
+  --pine-bg: #f3f2f8;
+  --pine-panel: #fff;
+  --pine-card: #f5f3fc;
+  --pine-header: #291e48;
+  --pine-ink: #221e39;
+  --pine-muted: #645e74;
+  --pine-primary: #5c33a8;
+  --pine-link: #56319c;
+  --pine-secondary: #efe8fc;
+  --pine-secondary-ink: #4d2287;
+  --pine-line: #cbc5da;
+  --pine-divider: #e5dfee;
+  --pine-danger: #a02347;
+  --pine-warning-bg: #fff9e9;
+  --pine-warning-ink: #825012;
+  --pine-ready: #17665b;
+  --pine-panel-radius: 18px;
+  --pine-card-radius: 12px;
+  --pine-control-radius: 10px;
+  --pine-gap: 12px;
+  --pine-section-padding: clamp(14px, 3vw, 26px);
+  --pine-shadow: 0 3px 16px #291e4809;
+}
+/* The original Bot Hub uses the same tokens in its existing CSS. The
+   closely related welcome and lobby screens already inherit that CSS. */
+html[data-pine-management="workspace"]:has(body:not(.screenshotView):not(.readOnly)),
+html[data-pine-management="admin"],
+html[data-pine-management="planner"] {
+  color-scheme: light;
+  background: var(--pine-bg);
+}
+:root:is([data-pine-management="workspace"],[data-pine-management="admin"],[data-pine-management="planner"]) body:not(.screenshotView):not(.readOnly) {
+  background: var(--pine-bg) !important;
+  color: var(--pine-ink) !important;
+  font-family: system-ui, sans-serif;
+  line-height: 1.45;
+}
+/* Only the surrounding editor chrome is themed, never the artwork canvas,
+   game stage, Telegram-style preview or dedicated screenshot output. */
+:root:is([data-pine-management="workspace"],[data-pine-management="admin"],[data-pine-management="planner"]) body:not(.screenshotView):not(.readOnly) :is(section,.panel,#gate,dialog):not(:is(.stage,.stage *,#stage,#stage *,.preview,.preview *,#preview,#preview *)) {
+  background: var(--pine-panel) !important;
+  color: var(--pine-ink) !important;
+  border-color: var(--pine-divider) !important;
+  border-radius: var(--pine-panel-radius);
+  box-shadow: var(--pine-shadow);
+}
+:root:is([data-pine-management="workspace"],[data-pine-management="admin"],[data-pine-management="planner"]) body:not(.screenshotView):not(.readOnly) :is(header,.heading):not(:is(.stage *,#stage *,.preview *,#preview *)) {
+  background: var(--pine-header) !important;
+  color: white !important;
+  border-color: var(--pine-header) !important;
+  border-radius: var(--pine-panel-radius);
+  padding: var(--pine-section-padding);
+}
+:root:is([data-pine-management="workspace"],[data-pine-management="admin"],[data-pine-management="planner"]) body:not(.screenshotView):not(.readOnly) :is(h1,h2,h3) {
+  letter-spacing: -.025em;
+}
+:root:is([data-pine-management="workspace"],[data-pine-management="admin"],[data-pine-management="planner"]) body:not(.screenshotView):not(.readOnly) :is(h1,h2,h3,strong,summary,label,legend):not(:is(.stage *,#stage *,.preview *,#preview *,header *, .heading *,button *, .section-heading,.section-heading *)) {
+  color: var(--pine-ink);
+}
+:root:is([data-pine-management="workspace"],[data-pine-management="admin"],[data-pine-management="planner"]) body:not(.screenshotView):not(.readOnly) :is(p,small,.muted,.sub,.accountHint):not(:is(.stage *,#stage *,.preview *,#preview *,header *, .heading *,button *)) {
+  color: var(--pine-muted);
+}
+:root:is([data-pine-management="workspace"],[data-pine-management="admin"],[data-pine-management="planner"]) body:not(.screenshotView):not(.readOnly) a:not(:is(.stage *,#stage *,.preview *,#preview *,header *, .heading *)) {
+  color: var(--pine-link);
+  text-underline-offset: 3px;
+}
+:root:is([data-pine-management="workspace"],[data-pine-management="admin"],[data-pine-management="planner"]) body:not(.screenshotView):not(.readOnly) :is(header,.heading) :is(h1,h2,h3,p,small,span,strong,a,label,.eyebrow,.sub) {
+  color: #fff !important;
+}
+:root:is([data-pine-management="workspace"],[data-pine-management="admin"],[data-pine-management="planner"]) body:not(.screenshotView):not(.readOnly) :is(input:not([type=checkbox],[type=radio],[type=range],[type=color]),select,textarea):not(:is(.stage *,#stage *,.preview *,#preview *)) {
+  background: var(--pine-panel) !important;
+  color: var(--pine-ink) !important;
+  border: 1px solid var(--pine-line);
+  border-radius: var(--pine-control-radius);
+  min-width: 0;
+}
+:root[data-pine-management] body:not(.screenshotView):not(.readOnly) :is(input[type=checkbox],input[type=radio],input[type=range],progress) { accent-color: var(--pine-primary); }
+:root:is([data-pine-management="workspace"],[data-pine-management="admin"],[data-pine-management="planner"]) body:not(.screenshotView):not(.readOnly) :is(button,.tool,.pick,a.save):not(:is(.stage *,#stage *,.preview *,#preview *,[data-visual-state],.emoji,.artwork-touch-button)) {
+  background: var(--pine-primary);
+  color: white;
+  border-color: var(--pine-primary);
+  border-radius: var(--pine-control-radius);
+  font-weight: 650;
+}
+:root:is([data-pine-management="workspace"],[data-pine-management="admin"],[data-pine-management="planner"]) body:not(.screenshotView):not(.readOnly) :is(button.secondary,button.quiet,button[aria-pressed=false],button[aria-expanded=false],.tool:not(.ready)):not(:is(.stage *,#stage *,.preview *,#preview *)) {
+  background: var(--pine-secondary);
+  color: var(--pine-secondary-ink);
+  border-color: var(--pine-line);
+}
+:root:is([data-pine-management="workspace"],[data-pine-management="admin"],[data-pine-management="planner"]) body:not(.screenshotView):not(.readOnly) :is(button[aria-pressed=true],button.primary):not(:is(.stage *,#stage *,.preview *,#preview *)) {
+  background: var(--pine-primary) !important;
+  color: white !important;
+  border-color: var(--pine-primary) !important;
+}
+:root:is([data-pine-management="workspace"],[data-pine-management="admin"],[data-pine-management="planner"]) body:not(.screenshotView):not(.readOnly) :is(button.stop,button.danger,button.delete,button[data-action=delete]) {
+  background: var(--pine-danger) !important;
+  color: white !important;
+  border-color: var(--pine-danger) !important;
+}
+:root[data-pine-management] body:not(.screenshotView):not(.readOnly) :is(button,a,input,select,textarea,summary):not(:is(.stage *,#stage *,.preview *,#preview *)):focus-visible { outline: 3px solid var(--pine-primary); outline-offset: 3px; }
+:root[data-pine-management] body:not(.screenshotView):not(.readOnly) header :is(button,a,input,select,textarea,summary):focus-visible { outline-color: #ffdc85; }
+/* Shared cards and local navigation. No sizing changes to media or grids. */
+:root:is([data-pine-management="workspace"],[data-pine-management="admin"],[data-pine-management="planner"]) body:not(.screenshotView):not(.readOnly) :is(article,.card,.item,.devprogress,.gameLibraryCard,.art-game-card,.media-category,.inventory-row,.posting-options,.library-question,.collection-question,.eventCard,.selected-game-overview,.tool):not(:is(.stage,.stage *,#stage,#stage *,.preview,.preview *,#preview,#preview *)) {
+  background: var(--pine-card);
+  color: var(--pine-ink);
+  border-color: var(--pine-divider);
+  border-radius: var(--pine-card-radius);
+}
+:root[data-pine-management="workspace"] body:not(.screenshotView):not(.readOnly) :is(.stage,.preview,#stage) { color: #fff; }
+:root[data-pine-management="workspace"] body:not(.screenshotView):not(.readOnly) :is(.preview,.stage,#stage) :is(p,small,h1,h2,h3,strong,label) { color: inherit; }
+:root[data-pine-management="workspace"] body:not(.screenshotView):not(.readOnly) :is(.devprogress summary,.devprogress a,.media-category summary,.art-game-card>a,.artTabs a,.artActions a,.gameOpenControl,.themeEmpty,.gameMeta,.gameDesc,.eventMeta,.tool small) {
+  background: var(--pine-secondary);
+  color: var(--pine-secondary-ink);
+  border-color: var(--pine-line);
+}
+:root[data-pine-management="workspace"] body:not(.screenshotView):not(.readOnly) :is(#results article,.gameLibraryCard,.gamesManager .gameLibraryCard,#gameReadiness,.ecHubPanel,.eventCard) {
+  background: var(--pine-card) !important;
+  color: var(--pine-ink) !important;
+  border-color: var(--pine-divider);
+}
+:root[data-pine-management="workspace"] body:not(.screenshotView):not(.readOnly) :is(#results small,#accountStatus,#dbStatus,.art-weekly-themes,#themeOverview small,#results .themeState,.themeState) { color: var(--pine-muted) !important; }
+:root[data-pine-management="workspace"] body:not(.screenshotView):not(.readOnly) :is(#results .themeState[data-stage=ready],#thumbCards .game-rule-editor>summary[data-readiness=Ready]) { color: var(--pine-ready) !important; }
+:root[data-pine-management="workspace"] body:not(.screenshotView):not(.readOnly) :is(#themeLogout,#dbLogout,.captionReset,.captionCopy,.ecAboutGuide summary,.gameLibraryCard details button) { color: var(--pine-secondary-ink) !important; background: var(--pine-secondary) !important; border-color: var(--pine-line) !important; }
+:root[data-pine-management="workspace"] body:not(.screenshotView):not(.readOnly) :is(#loginStatus,#statusline,.notice,.locked,.warning) { color: var(--pine-warning-ink); background: var(--pine-warning-bg); }
+:root[data-pine-management="workspace"] body:not(.screenshotView):not(.readOnly) :is(.clubName) { color: var(--pine-secondary-ink); }
+/* Dark-planner pages share the same token names via adapters. */
+:root[data-pine-management="planner"] {
+  --ink: var(--pine-ink);
+  --muted: var(--pine-muted);
+  --dim: var(--pine-muted);
+  --gold: var(--pine-link);
+  --line: var(--pine-line);
+  --panel: var(--pine-panel);
+  --accent: var(--pine-secondary);
+  --purple: var(--pine-secondary);
+  --bg: var(--pine-bg);
+  --edge: var(--pine-line);
+  --text: var(--pine-ink);
+  --input: var(--pine-panel);
+  --warning: var(--pine-warning-ink);
+}
+:root[data-pine-management="planner"] :is(.badge,.state,.tag,.active,#timing,#status:not(:empty),#previous,.notice,.locked) { background: var(--pine-warning-bg); color: var(--pine-warning-ink); border-color: var(--pine-line); }
+:root[data-pine-management="planner"] :is(#bank,.setup,.highlight,.switch,.message,#summary article,#days button:not([aria-pressed=true])) { background: var(--pine-card); color: var(--pine-ink); border-color: var(--pine-line); }
+:root[data-pine-management="planner"] :is(.message strong,dt,#days button.changed:not([aria-pressed=true])) { color: var(--pine-link); }
+:root[data-pine-management="planner"] :is(.switch button[aria-pressed=true],#days button[aria-pressed=true]) :is(b,small) { color: white; }
+/* Admin/Creative Hub: the older stylesheet has deliberate high-specificity
+   !important rules. Override only surface and ink, not layout/visibility. */
+:root[data-pine-management="admin"] #dashboard :is(.hub-section,.hub-body,#creative-studio,#creative-studio>.hub-body) { background: var(--pine-panel) !important; color: var(--pine-ink) !important; border-color: var(--pine-divider) !important; border-radius: var(--pine-panel-radius); box-shadow: var(--pine-shadow); }
+:root[data-pine-management="admin"] #dashboard .hub-section>.section-heading { background: var(--pine-header) !important; color: white !important; border-color: var(--pine-header) !important; text-shadow: none; box-shadow: none; }
+:root[data-pine-management="admin"] #dashboard :is(.tile,.game-theme-wrap,.devprogress,.empty-games,.pine-workflow,.pine-workflow-grid a,.entry-explanation,.selected-game-overview,#developmentPanel,#gameColourLegend,#pineTodo) {
+  background: var(--pine-card) !important; color: var(--pine-ink) !important;
+  border-radius: var(--pine-card-radius); box-shadow: none !important;
+}
+:root[data-pine-management="admin"] #dashboard :is(.tile,.game-theme-wrap):not([data-visual-state]) { border-color: var(--pine-divider) !important; }
+:root[data-pine-management="admin"] #dashboard :is(.tile strong,.tile summary,.hub-subheading,.admin-explicit-title,.devprogress summary,.selected-game-overview h3,.weekday-theme-heading) { color: var(--pine-ink) !important; }
+:root[data-pine-management="admin"] #dashboard :is(.tile small,.tile p,.hub-body p,.admin-card-desc,.game-theme-label,.game-family-label,.pine-workflow-grid small,.game-view-trail,#pineTodoContent small) { color: var(--pine-muted) !important; }
+:root[data-pine-management="admin"] #dashboard :is(.tile b,.game-tool-links a,.selected-game-tools a,.compact-actions>a,.compact-actions>.game-demo-trigger) { background: var(--pine-secondary) !important; color: var(--pine-secondary-ink) !important; border-color: var(--pine-line) !important; border-radius: var(--pine-control-radius); }
+:root[data-pine-management="admin"] #dashboard :is(#hubWorkspaceNav,.manager-tabs,.simple-game-nav) { background: var(--pine-bg) !important; border-color: var(--pine-divider) !important; }
+:root[data-pine-management="admin"] #dashboard :is(button[aria-pressed=false],.game-filters button:not([aria-pressed=true]),#gameViewSwitch button:not([aria-pressed=true]),.status-colour-choices button:not([aria-pressed=true])) { background: var(--pine-secondary) !important; color: var(--pine-secondary-ink) !important; border-color: var(--pine-line) !important; }
+:root[data-pine-management="admin"] #dashboard :is(button[aria-pressed=true],#hubWorkspaceNav button[aria-pressed=true]) { background: var(--pine-primary) !important; color: white !important; border-color: var(--pine-primary) !important; }
+:root[data-pine-management="admin"] #dashboard :is(#gameSearch,#gameTheme,#gameStatusColourFilter,#gameStatusColourFilter>summary,select) { color: var(--pine-ink) !important; background: var(--pine-panel) !important; border-color: var(--pine-line) !important; }
+:root[data-pine-management="admin"] #dashboard #gameSearch::placeholder { color: var(--pine-muted); }
+/* Existing semantic status borders and markers survive the neutral cards. */
+:root[data-pine-management="admin"] #dashboard [data-visual-state=ready] { border-color: #278779 !important; }
+:root[data-pine-management="admin"] #dashboard [data-visual-state=approved] { border-color: #7853b1 !important; }
+:root[data-pine-management="admin"] #dashboard [data-visual-state=testing] { border-color: #b17820 !important; }
+:root[data-pine-management="admin"] #dashboard [data-visual-state=development] { border-color: #3874b1 !important; }
+:root[data-pine-management="admin"] #dashboard [data-visual-state=fix] { border-color: var(--pine-danger) !important; }
+/* Mobile controls retain their existing widths, wrapping and touch targets. */
+@media(max-width:740px) {
+  :root:is([data-pine-management="workspace"],[data-pine-management="planner"]) body:not(.screenshotView):not(.readOnly) :is(section,.panel,dialog) { padding: 14px; }
+  :root:is([data-pine-management="workspace"],[data-pine-management="planner"]) body:not(.screenshotView):not(.readOnly) button:not(:is(.stage *,#stage *,.preview *,#preview *,.emoji)) { min-height: 44px; }
+}
+
+/* Legacy high-specificity and inline card chrome. */
+:root[data-pine-management="admin"] #dashboard>a {
+  background: var(--pine-card) !important; color: var(--pine-link) !important;
+  border-color: var(--pine-divider) !important; border-radius: var(--pine-card-radius) !important;
+}
+:root[data-pine-management="admin"] #dashboard>a small { color: var(--pine-muted) !important; }
+:root[data-pine-management="admin"] #dashboard .game-state-label { color: var(--pine-ink) !important; }
+:root[data-pine-management="workspace"] body:not(.screenshotView):not(.readOnly) :is(.modeButtons button[aria-pressed=false],.media-nav button[aria-pressed=false],.ecNav button[aria-pressed=false],.poll-tabs button[aria-pressed=false],#themeOverview .themeDayCounts button:not([aria-pressed=true])) {
+  background: var(--pine-secondary) !important; color: var(--pine-secondary-ink) !important; border-color: var(--pine-line) !important;
+}
+:root[data-pine-management="workspace"] body:not(.screenshotView):not(.readOnly) :is(.ecCreate>summary,.ecQuickTools button,.artActions button) { background: var(--pine-primary); color: white; }
+:root[data-pine-management="workspace"] body:not(.screenshotView):not(.readOnly) :is(#results article p,.gameLibraryCard details p,.accountHint) { color: var(--pine-muted) !important; }
+:root[data-pine-management="workspace"] body:not(.screenshotView):not(.readOnly) :is(.artTabs a,.artActions a,.media-category summary,.art-game-card>a,.gameLibraryCard details button) { background: var(--pine-secondary) !important; color: var(--pine-secondary-ink) !important; }
+:root[data-pine-management="workspace"] body:not(.screenshotView):not(.readOnly) :is(.ecCompact header #themeLogout,.signedIn #dbLogout) { color: var(--pine-secondary-ink) !important; }
+:root[data-pine-management="planner"] :is(button:not([aria-pressed=true]):not(.primary),.switch button[aria-pressed=false]) { background: var(--pine-secondary); color: var(--pine-secondary-ink); border-color: var(--pine-line); }
+:root[data-pine-management="workspace"] body:not(.screenshotView):not(.readOnly) .collection-question .collection-actions button:last-child { color: white; background: var(--pine-danger); }
