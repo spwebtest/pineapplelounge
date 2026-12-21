@@ -1,7 +1,7 @@
 import {lockRequest,hubRequest} from './bot-calendar-session.js?v=hub3';
 import {lockGames} from './bot-lock-in-games.mjs';
 import {pick,suggestion} from './quickie.mjs?v=3';
-import {createPaperEditor} from './daily-editor.js';
+import {createPaperEditor} from './daily-editor.js?v=mainchat1';
 import {digest,when} from './daily-pineapple.mjs';
 const $ = id => document.getElementById(id);
 let now=0, version=0;

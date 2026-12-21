@@ -16,11 +16,15 @@ The site database owns the theme, poll, Quickie and dated test-week clocks. The 
 
 Pause all requests two independent changes. It stops the six test schedules and switches off automatic welcomes and the interactive FAQ. If a connection fails, check each row and refresh. Manual posts, other immediate replies, external workers and in-flight requests are outside these controls. Check pending items before resuming individual clocks. A running clock does not guarantee delivery. The timeline combines test game starts, recent switch changes, up to 60 test polls and 14 recent theme records. It excludes raw chat content and error bodies.
 
+## 😈Main Chat😈
+
+Use the server-side main-chat.mjs module for both welcome senders and the Daily Pineapple worker. Test and main have separate destinations. The main group is locked. Games and the standalone FAQ remain in the games topic. Each welcome button works in its own message. A failed delivery must never fall back to a different topic.
+
 ## Welcome and FAQ
 
-Open Welcome & FAQ from Bot Management Hub or go to bot-welcome.html as the owner. Automatic welcomes and the interactive FAQ start off and have separate switches. Saving only affects Pineapple Games Test. New member notices for the test group trigger a welcome in its games test topic when enabled. The bot skips other bots and duplicate updates.
+Open Welcome & FAQ from Bot Management Hub or go to bot-welcome.html as the owner. Automatic welcomes and the interactive FAQ start off and have separate switches. Only the test group is active for testing. Welcome samples, greetings for new members and any attached animation and song go exclusively to 😈Main Chat😈. Joining is a group event, so the greeting uses the configured destination regardless of the join notice. The bot skips other bots and duplicate updates.
 
-Choose from three editable greetings or add up to two more. Keep {name} once per message. The welcome links to the group rules, the Getting Started tab at game-rules.html#start and the weekly activities poster. Move the buttons into your preferred order. The FAQ editor has eight questions. When enabled, /faq shows them in the test topic, and /help and the main menu include a Group FAQ button. Tapping a question opens a private pop-up for that member.
+Choose from three editable greetings or add up to two more. Keep {name} once per message. The welcome links to the group rules, the Getting Started tab at game-rules.html#start and the weekly activities poster. Move the buttons into your preferred order. The FAQ editor has eight questions. When enabled, /faq shows them in the Pineapple Games test topic, and /help and the main menu include a Group FAQ button. Tapping a question opens a private pop-up for that member.
 
 The greeting works without uploads. Add an optional MP4 intro and an MP3 or MP4 song, up to 20 MB each. The intro carries the greeting as its caption. The song follows as a reply. Save after uploading. Detaching an upload leaves its file in private storage.
 
@@ -42,7 +46,7 @@ Automatic delivery starts off. The time picker defaults to 08:00 Europe/London. 
 
 The source summaries include revealed rounds by closing time, game plans, the latest completed Quickie, confirmed test photo themes, recent and scheduled poll counts, public event dates and a rotating joke. A theme that hasn't posted yet is omitted. Tomorrow's preview is an estimate from the latest known schedule. Approval freezes the wording even if data changes later. The preview and server use the same daily-briefing.mjs. No chat or member list is read.
 
-The server logic is managed in Supabase. The site project owns the pine-daily-paper-test clock, edition records, owner actions, dispatch claims and pineapple-daily-paper-test Edge Function. The games project supplies aggregate rows via pine_paper_games_v1. Never put server keys into the website. When changing the shared formatter, deploy the same modules in the worker and on the website. A missing source, empty or joke-only automatic issue, excessive length or uncertain Telegram response holds the issue for review without an automatic resend. The worker is restricted to Pineapple Games Test.
+The server logic is managed in Supabase. The site project owns the pine-daily-paper-test clock, edition records, owner actions, dispatch claims and pineapple-daily-paper-test Edge Function. The games project supplies aggregate rows via pine_paper_games_v1. Never put server keys into the website. When changing the shared formatter, deploy the same modules in the worker and on the website. A missing source, empty or joke-only automatic issue, excessive length or uncertain Telegram response holds the issue for review without an automatic resend. The Daily Pineapple goes exclusively to 😈Main Chat😈 in the test group, both for approved editions and for automatic morning posts.
 
 ## Live game lobby
 

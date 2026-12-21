@@ -123,7 +123,7 @@ export function createPaperEditor(write){
     const later=Math.max(Date.now(),data.now)+5*60000;
     $('sendClock').value=day?data.time:clock.format(later);
     $('window').textContent=(day?'Tomorrow’s preview uses the schedule known now. Check it before approving.':
-      'Games Test · '+when(instant-86400000)+' to '+when(instant)+'. Results use scheduled closing times and count players per round.')+
+      'Past 24 hours · '+when(instant-86400000)+' to '+when(instant)+'. Results use scheduled closing times and count players per round.')+
       (!data.sources?' Theme, poll and event data unavailable.':'')+
       (rounds.length>=150?' Some rounds may be missing.':'');
     preview();
@@ -167,10 +167,10 @@ export function createPaperEditor(write){
     data=response;status();
     display((plan||action==='paper_stop')&&dirty);
     notify(({paper_save:'Draft saved privately. This blocks automatic delivery for this date.',
-      paper_approve:'Approved for Games Test at '+time+' UK. The saved text is locked.',
-      paper_stop:'Delivery paused. Check the topic for any post already in progress.',
+      paper_approve:'Approved for 😈Main Chat😈 in the test group at '+time+' UK. The saved text is locked.',
+      paper_stop:'Delivery paused. Check 😈Main Chat😈 in the test group for any post already in progress.',
       paper_cancel:'Approval cancelled. Your draft is private.',paper_discard:'Draft discarded.',
-      paper_plan:'Automatic delivery enabled for Games Test.'})[action]);
+      paper_plan:'Automatic delivery enabled for 😈Main Chat😈 in the test group.'})[action]);
   }
   $('paperDate').onchange=()=>{
     if(dirty&&!confirm('Discard unsaved edits and change date?')){$('paperDate').value=String(day);return;}
@@ -182,8 +182,8 @@ export function createPaperEditor(write){
   };
   $('paperSave').onclick=()=>submit('paper_save');
   $('discardPaper').onclick=()=>submit('paper_discard','Discard the saved draft and any edits? If daily delivery is on, the bot can build a fresh issue on this date.');
-  $('schedulePaper').onclick=()=>submit('paper_approve','Send this exact edition to Pineapple Games Test on '+issueDate(instant)+' at '+$('sendClock').value+' UK?');
-  $('dailyStart').onclick=()=>submit('paper_plan','Automatically publish to Pineapple Games Test every day at '+$('dailyClock').value+' UK using the selected sections? Saved drafts stay private.');
+  $('schedulePaper').onclick=()=>submit('paper_approve','Send this exact edition to 😈Main Chat😈 in the test group on '+issueDate(instant)+' at '+$('sendClock').value+' UK?');
+  $('dailyStart').onclick=()=>submit('paper_plan','Automatically publish to 😈Main Chat😈 in the test group every day at '+$('dailyClock').value+' UK using the selected sections? Saved drafts stay private.');
   $('paperStop').onclick=()=>submit('paper_stop','Pause daily publication and return pending approvals to drafts?');
   $('cancelPaper').onclick=()=>submit('paper_cancel','Cancel this delivery and keep it as a private draft?');
   $('approve').onchange=controls;

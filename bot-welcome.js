@@ -213,19 +213,19 @@ async function request(action){
   if(action==='save'){
     if(!dirty()||uncertain||!check())return;
     const enabled=[];
-    if(config.enabled&&!saved.enabled)enabled.push('automatic welcomes');
-    if(config.faqEnabled&&!saved.faqEnabled)enabled.push('the interactive FAQ');
-    if(enabled.length&&!confirm('Enable '+enabled.join(' and ')+' in Pineapple Games Test? The main group remains locked.'))return;
+    if(config.enabled&&!saved.enabled)enabled.push('automatic welcomes in 😈Main Chat😈');
+    if(config.faqEnabled&&!saved.faqEnabled)enabled.push('the FAQ on welcome buttons and in Pineapple Games');
+    if(enabled.length&&!confirm('Enable '+enabled.join(' and ')+' in the test group? The main group remains locked.'))return;
     payload.config=config;payload.revision=revision;
   }
-  if(action==='stop'&&!confirm('Switch off automatic welcomes and the FAQ in Pineapple Games Test? Unsaved edits will be discarded.'))return;
+  if(action==='stop'&&!confirm('Switch off automatic welcomes and the FAQ in the test group? Unsaved edits will be discarded.'))return;
   if(action==='test'){
-    if(dirty()||uncertain||!confirm('Send saved message '+(index+1)+' for “New PinePal” and any attached media to Pineapple Games Test now?'))return;
+    if(dirty()||uncertain||!confirm('Send saved message '+(index+1)+' for “New PinePal” and any attached media to 😈Main Chat😈 in the test group now?'))return;
     payload.revision=revision;payload.index=index;
   }
   const id=++generation;
   working=true;controls();
-  say(action==='test'?'Sending one sample to Pineapple Games Test…':'');
+  say(action==='test'?'Sending one sample to 😈Main Chat😈 in the test group…':'');
   try{
     const result=await welcomeRequest(payload);
     if(id!==generation)return;
@@ -234,14 +234,14 @@ async function request(action){
     $('gate').hidden=true;$('desk').hidden=false;
     if(!$('sample').value)$('sample').value='New PinePal';
     draw();stats(result);
-    const tests={sent:'Test welcome sent to Pineapple Games Test.',partial:'Only part of the sample arrived. Check the test topic before retrying.',failed:'The sample failed. Check the test topic before retrying.'};
-    say(action==='test'?(tests[result.test]||'Delivery unconfirmed. Check the test topic before retrying.'):
-      action==='save'?'Saved for Pineapple Games Test.':action==='stop'?'Welcomes and FAQ switched off.':'');
+    const tests={sent:'Test welcome sent to 😈Main Chat😈 in the test group.',partial:'Only part of the sample arrived. Check 😈Main Chat😈 in the test group before retrying.',failed:'The sample failed. Check 😈Main Chat😈 in the test group before retrying.'};
+    say(action==='test'?(tests[result.test]||'Delivery unconfirmed. Check 😈Main Chat😈 in the test group before retrying.'):
+      action==='save'?'Saved for the test group. Welcomes go to 😈Main Chat😈.':action==='stop'?'Welcomes and FAQ switched off.':'');
   }catch(e){
     if(id!==generation||authError(e))return;
     if(!config)$('gate').hidden=false;
     uncertain=!!config;
-    say(action==='test'?'Delivery unconfirmed. Check the test topic before reloading.':
+    say(action==='test'?'Delivery unconfirmed. Check 😈Main Chat😈 in the test group before reloading.':
       action==='read'?'Couldn’t load settings. Check your sign-in and connection, then reload.':
       'Update unconfirmed. Copy your edits before reloading the latest settings.');
   }finally{if(id===generation){working=false;controls();}}
