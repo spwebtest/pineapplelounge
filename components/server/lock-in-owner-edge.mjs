@@ -22,18 +22,40 @@ export function lockOwnerStore({getEnv,postgresFactory}){
    const [role]=await tx.unsafe(`select current_user=session_user and current_user='pine_lock_owner_login'
     and not (rolsuper or rolcreatedb or rolcreaterole or rolreplication or rolbypassrls or rolinherit)
     and not exists(select from pg_auth_members where member=r.oid)
-    and not exists(select from pg_class c where c.relnamespace in ('pine_lock_in_test'::regnamespace,'pine_week_test'::regnamespace)
+    and not exists(select from pg_class c where c.relnamespace in
+       ('pine_lock_in_test'::regnamespace,'pine_week_test'::regnamespace,'pine_host_test'::regnamespace)
       and relkind in ('r','p','m','v') and has_table_privilege(c.oid,'SELECT,INSERT,UPDATE,DELETE,TRUNCATE'))
     and not exists(select from pg_proc f where f.pronamespace='pine_lock_in_test'::regnamespace
       and proname not in ('owner_schedule','owner_list','owner_cancel') and has_function_privilege(f.oid,'EXECUTE'))
     and not exists(select from pg_proc f where f.pronamespace='pine_week_test'::regnamespace
       and proname not in ('overview','cards','approve','schedule') and has_function_privilege(f.oid,'EXECUTE'))
+    and not exists(select from pg_proc f where f.pronamespace='pine_host_test'::regnamespace
+      and proname not in ('dashboard','control','banter','save_banter') and has_function_privilege(f.oid,'EXECUTE'))
     as ok from pg_roles r where rolname=current_user`);
    if(!role?.ok)throw Error('Wrong role');
+   if(p.op==='dashboard'){
+    const [row]=await tx.unsafe('select pine_host_test.dashboard() as value');
+    return row.value;
+   }
+   if(p.op==='control'){
+    const [row]=await tx.unsafe('select pine_host_test.control($1::text,$2::text,$3::integer,$4::integer) as value',
+     [p.roundId,p.action,p.published,p.version],{prepare:false});
+    return row.value;
+   }
+   if(p.op==='banter'){
+    const [row]=await tx.unsafe('select pine_host_test.banter() as value');
+    return row.value;
+   }
+   if(p.op==='saveBanter'){
+    const [row]=await tx.unsafe('select pine_host_test.save_banter($1::integer,$2::text::jsonb) as value',
+     [p.revision,JSON.stringify(p.lines)],{prepare:false});
+    return row.value;
+   }
    // Generation is read-only. Only explicit approval may reserve any dates,
    // in one transaction with answer and weekend data resolved by the server.
    if(p.op==='week'){
-    const [row]=await tx.unsafe('select pine_week_test.overview() as value');
+    const [row]=await tx.unsafe(`select pine_week_test.overview()
+     || jsonb_build_object('customLines',pine_host_test.banter()->'lines') as value`);
     return row.value;
    }
    if(p.op==='weekCards'){

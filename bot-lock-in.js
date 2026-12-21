@@ -1,5 +1,5 @@
 import {lockGames} from './bot-lock-in-games.mjs';
-import {voiceLine} from './bot-game-voice.mjs';
+import {voiceLine} from './bot-game-voice.mjs?v=host1';
 import {lockRequest} from './bot-lock-session.js';
 import {createBank,hasBank} from './bot-lock-bank.js?v=manual1';
 
@@ -83,6 +83,7 @@ function instant(d, t) {
 }
 
 function setDefaultTime() {
+  $('time').disabled = false;
   const now = Date.now();
   const start = Math.ceil((now + 10 * minute) / (5 * minute)) * 5 * minute;
   $('date').min = ukDate(now);
@@ -101,6 +102,7 @@ function timing() {
 function updateTiming() {
   const {starts, ends} = timing();
   $('timing').textContent = starts == null ? 'Choose an unambiguous UK date and time.' :
+    $('minutes').value === '120' ? 'Clues at 08:00, 10:00, 12:00, 14:00, 16:00 and 18:00 · Reveal at 20:00. Choose a day without a Daily Teaser.' :
     'First clue ' + clock.format(starts) + ' · Reveal ' +
       (ukDate(starts) === ukDate(ends) ? clock.format(ends) : timeLabel(ends));
 }
@@ -154,7 +156,8 @@ function renderQueue() {
     const heading = make('div', '');
     heading.className = 'row';
     const poll = round.kind === 'showdown';
-    const state = make('span', poll && round.phase === 'revealed' ? 'Poll posted' : statusNames[round.phase] || 'Check status');
+    const state = make('span', round.control === 'stopped' ? 'Stopped' : round.control === 'paused' ? 'Paused' :
+      poll && round.phase === 'revealed' ? 'Poll posted' : statusNames[round.phase] || 'Check status');
     state.className = 'state' + (history(round) ? '' : ' active');
     heading.append(make('time',timeLabel(round.opensAt)), state);
     const reveal = ukDate(round.opensAt) === ukDate(round.closesAt) ? clock.format(round.closesAt) : timeLabel(round.closesAt);
@@ -163,7 +166,8 @@ function renderQueue() {
     const voice = round.tone ? ' · ' + round.tone[0].toUpperCase() + round.tone.slice(1) : '';
     item.append(heading, make('strong',title), make('p', details + voice));
     if (!poll && round.phase === 'open') item.append(make('p', round.published + ' of 6 clues posted'));
-    if (round.phase === 'held') item.append(make('p','Delivery is on hold. Check the test topic before scheduling another round.'));
+    if (round.control === 'paused') item.append(make('p','Resume from Live host.'));
+    else if (round.phase === 'held' && !round.control) item.append(make('p','Delivery is on hold. Check the test topic before scheduling another round.'));
     if (round.phase === 'draft' && round.opensAt > Date.now()) item.append(cancelControls(round));
     list.append(item);
   }
@@ -171,7 +175,7 @@ function renderQueue() {
 
 function sampleTone() {
   const sample = voiceLine($('tone').value, 'opening', $('game').value);
-  $('toneHint').textContent = sample ? 'Sample opening · ' + sample : 'Straight to the clues and results.';
+  $('toneHint').textContent = sample ? 'Built-in example · ' + sample + ' Your saved banter takes priority.' : 'Straight to the clues and results.';
 }
 
 function payload() {
@@ -190,6 +194,7 @@ function issue(data) {
   if (!Object.hasOwn(lockGames, data.game)) return 'Choose a game.';
   if (bank.draftIssue()) return bank.draftIssue();
   if (starts == null) return 'Choose a valid UK start time. Avoid missing or repeated hours when the clocks change.';
+  if (data.minutes === 120 && data.time !== '08:00') return 'All-day games start at 08:00 UK time.';
   if (starts < Date.now() + 2 * minute || starts > Date.now() + 90 * day)
     return 'Choose a start time at least 2 minutes and up to 90 days from now.';
   if (queue.some(r => r.phase !== 'cancelled' && starts < r.closesAt + 5 * minute && ends + 5 * minute > r.opensAt))
@@ -374,7 +379,17 @@ $('editor').onsubmit = e => e.preventDefault();
 $('game').onchange = () => { if (bank.changeGame()) { gameFields(); sampleTone(); } };
 $('tone').onchange = sampleTone;
 sampleTone();
-for (const id of ['date','time','minutes']) $(id).oninput = updateTiming;
+for (const id of ['date','time']) $(id).oninput = updateTiming;
+let shortTime;
+$('minutes').onchange = () => {
+  const allDay = $('minutes').value === '120';
+  if (allDay) {
+    shortTime = $('time').value;
+    $('time').value = '08:00';
+  } else if ($('time').disabled) $('time').value = shortTime || '20:30';
+  $('time').disabled = allDay;
+  updateTiming();
+};
 $('review').onclick = showReview;
 $('edit').onclick = dismiss;
 $('preview').oncancel = e => { e.preventDefault(); if (!busy) dismiss(); };

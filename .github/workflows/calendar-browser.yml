@@ -12,6 +12,8 @@ on:
       - 'bot-game-week.*'
       - 'bot-game-voice.mjs'
       - 'tests/game-week-browser.py'
+      - 'bot-host-console.*'
+      - 'tests/host-console-browser.py'
       - 'tests/test-bot-lock-in.py'
       - 'tests/test-bot-lock-manual.py'
       - 'game-format-builder.html'
@@ -36,3 +38,4 @@ jobs:
       - run: python tests/test-bot-lock-in.py
       - run: python tests/test-bot-lock-manual.py
       - run: python tests/game-week-browser.py
+      - run: python tests/host-console-browser.py

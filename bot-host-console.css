@@ -1,0 +1,52 @@
+main{max-width:800px}
+.links{justify-content:flex-start;gap:10px 22px;font-size:14px;margin-top:12px}
+.switch,.selectors{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:8px}
+.switch{grid-template-columns:repeat(2,minmax(0,1fr));background:#1b1325;padding:4px;border:1px solid var(--line);border-radius:13px}
+.switch button{border-color:transparent;background:transparent;color:var(--muted);padding-inline:5px}
+.switch [aria-pressed=true]{color:var(--gold);background:var(--accent)}
+.update{margin:16px 0;font-size:14px}
+.update p{margin:0}
+.panel{margin-bottom:14px}
+.highlight{background:linear-gradient(125deg,#30203f,var(--panel))}
+article{padding:16px 0;border-bottom:1px solid var(--line)}
+article:last-child{border-bottom:0;padding-bottom:0}
+h3{font-size:16px;margin:0}
+article .row{gap:6px 12px}
+article time{font-variant-numeric:tabular-nums}
+article .progress{font-weight:600;color:var(--ink);font-size:14px}
+.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:#1c1426;border-radius:10px;margin:12px 0 4px;padding:10px 3px;gap:6px 0}
+.metrics.public{grid-template-columns:repeat(3,minmax(0,1fr))}
+.metrics div{display:flex;flex-direction:column-reverse;text-align:center}
+.metrics div+div{border-left:1px solid var(--line)}
+dt{color:var(--muted);font-size:13px}
+dd{font-weight:700;font-variant-numeric:tabular-nums;font-size:20px;margin:0}
+.controls{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.controls button{padding-inline:12px}
+.danger{background:#47232f;border-color:#974754;color:#ffd9dc}
+#banter p{margin:6px 0 10px}
+#banterStatus,#lineError{color:var(--gold);font-size:14px}
+#banterStatus:empty,#lineError:empty{display:none}
+#editor{gap:16px;margin-top:16px}
+#editor label,#editor .message,#editor #changes{margin:0}
+#editor .message{background:#1c1426}
+#editor #sample{color:var(--ink);margin:8px 0 0}
+#editor select{max-width:100%;text-overflow:ellipsis}
+#editor .row,#confirm .row{gap:8px}
+#editor button{padding-inline:12px}
+#lines[aria-invalid=true]{border-color:var(--gold)}
+#confirm .actions{margin-top:15px}
+#status{overflow-wrap:anywhere}
+@media(max-width:530px){
+ .update>div{min-width:0;flex:1}
+ .update .sub{font-size:12px}
+ .controls button{flex:auto}
+ .selectors{grid-template-columns:minmax(0,1fr)}
+ .metrics dt{font-size:12px}
+ .metrics dd{font-size:17px}
+ #editor button,#banter>div button{padding-inline:8px}
+}
+@media(max-width:360px){
+ #editor button:not(#another){width:100%}
+ .metrics dt{font-size:11px}
+ .update>div{flex-basis:50%}
+}

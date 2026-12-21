@@ -1,7 +1,7 @@
 import {lockGames} from './bot-lock-in-games.mjs';
 import {lockRequest} from './bot-lock-session.js';
 import {buildClues, hasBank} from './bot-lock-bank.js?v=manual1';
-import {voiceLine} from './bot-game-voice.mjs';
+import {voiceLine} from './bot-game-voice.mjs?v=host1';
 
 const $ = id => document.getElementById(id);
 const make = (tag, text, cls = '') => {
@@ -41,7 +41,7 @@ function weeks() {
   $('monday').selectedIndex = 1;
 }
 function voice() {
-  const line = stage => voiceLine($('tone').value,stage,$('monday').value);
+  const line = stage => voiceLine($('tone').value,stage,$('monday').value,data?.customLines?.[$('tone').value]);
   $('voice').textContent = line('opening') || 'Straight to the first clue. Just the game, timings and results.';
   $('examples').parentElement.hidden = $('tone').value === 'classic';
   $('examples').replaceChildren();
@@ -65,7 +65,7 @@ function schedule() {
   const rows = data.rounds.filter(r => !['cancelled','revealed'].includes(r.phase)).sort((a,b) => a.opensAt-b.opensAt);
   if (!rows.length) $('rounds').append(make('p','No upcoming games.'));
   for (const r of rows) {
-    const status = {draft:'Scheduled',open:'Playing',closed:'Revealing',held:'Needs review'}[r.phase];
+    const status = r.control ? capital(r.control) : {draft:'Scheduled',open:'Playing',closed:'Revealing',held:'Needs review'}[r.phase];
     const tone = r.tone ? ' · ' + capital(r.tone) : '';
     $('rounds').append(booking(r.opensAt,weekend[r.kind] || title(r.game),status + tone));
   }
@@ -117,7 +117,8 @@ function check() {
     if (s.include && problem) errors++;
     const row = s.el;
     row.classList.toggle('skipped',!s.include);
-    row.querySelector('.start').disabled = !s.include;
+    row.querySelector('.start').disabled = !s.include || s.minutes === 120;
+    if (s.dayToggle) s.dayToggle.disabled = !s.include;
     row.querySelector('.swap').disabled = !s.include || !available(s.game,s.card?.id).length;
     row.querySelector('.error').textContent = problem;
   }
@@ -135,7 +136,8 @@ function fill(s) {
   const poll = game === 'showdown';
   find('summary strong').textContent = title(game);
   const style = card?.level ? capital(card.level) + ' · ' : '';
-  find('summary span').textContent = !card ? 'Unavailable' : poll ? 'View poll · 6 min' : style + 'View clues · 30 min';
+  find('summary span').textContent = !card ? 'Unavailable' : poll ? 'View poll · 6 min' :
+    style + (s.minutes === 120 ? '08:00–20:00 · View clues' : 'View clues · 30 min');
   find('.private').hidden = !card;
   find('.include').disabled = !card;
   find('.include').checked = s.include;
@@ -145,6 +147,26 @@ function fill(s) {
   find('ol').replaceChildren(...card.clues.map(c => make('li',c)));
   find('.aliases').textContent = card.aliases.length ? 'Also accepted · ' + card.aliases.join(', ') : '';
 }
+function pace(s, allDay) {
+  if (s.game === 'showdown') return;
+  if (s.minutes !== 120) s.shortTime = s.time;
+  s.minutes = allDay ? 120 : 5;
+  s.time = allDay ? '08:00' : s.shortTime;
+  s.el.querySelector('.start').value = s.time;
+  s.dayToggle.checked = allDay;
+  fill(s);
+}
+function paceLabel() {
+  const all = draft.filter(s=>s.game !== 'showdown');
+  const count = all.filter(s=>s.minutes === 120).length;
+  if (all.length) {
+    $('allDay').checked = count === all.length;
+    $('allDay').indeterminate = count > 0 && count < all.length;
+  }
+  $('paceNote').textContent = $('allDay').checked || count ?
+    'All-day clues at 08:00, 10:00, 12:00, 14:00, 16:00 and 18:00. Reveal at 20:00. Choose a shorter game on Daily Teaser dates.' :
+    'Short games start at 20:30 and run for 30 minutes. You can adjust each day separately.';
+}
 function mount(s) {
   const el = s.el = $('slot').content.firstElementChild.cloneNode(true);
   const find = selector => el.querySelector(selector);
@@ -153,6 +175,18 @@ function mount(s) {
   start.setAttribute('aria-label', title(s.game) + ' start time in the UK');
   swap.setAttribute('aria-label', 'Swap ' + title(s.game));
   start.value = s.time;
+  if (s.game !== 'showdown') {
+    const toggle = s.dayToggle = document.createElement('input');
+    toggle.type = 'checkbox';
+    toggle.className = 'dayToggle';
+    toggle.autocomplete = 'off';
+    toggle.checked = s.minutes === 120;
+    toggle.setAttribute('aria-label','All day · ' + title(s.game));
+    const label = make('label',' All day','check pace');
+    label.prepend(toggle);
+    find('.tools').after(label);
+    toggle.onchange = () => { pace(s,toggle.checked); paceLabel(); check(); };
+  }
   include.onchange = () => { s.include = include.checked; check(); };
   start.oninput = () => { s.time = start.value; check(); };
   swap.onclick = () => generate(s);
@@ -177,8 +211,9 @@ function showDraft() {
   if (!draft.length) return;
   $('settingsNote').textContent = 'Weekdays use your saved difficulty' +
     (data.preferences.indirect ? ' and Harder to Google clues' : ' and standard clues') +
-    '. Clues come every 5 minutes. Saturday is a two-option poll.';
+    '. Short games have clues every 5 minutes. All-day games have clues every 2 hours.';
   draft.forEach(mount);
+  paceLabel();
   dates();
   $('heading').focus({preventScroll:true});
   $('heading').scrollIntoView({block:'start'});
@@ -199,6 +234,7 @@ function scrub() {
   generation++;
   dismiss();
   data = null;
+  voice();
   busy = stale = false;
   draft = [];
   showDraft();
@@ -244,6 +280,7 @@ function overview(result) {
   if (!result.preferences?.byGame || !Array.isArray(result.items) || !Array.isArray(result.blocked) ||
       !Array.isArray(result.rounds)) throw Error();
   data = result;
+  voice();
   stale = false;
   $('gate').hidden = true;
   $('jump').hidden = $('planner').hidden = false;
@@ -270,7 +307,9 @@ function generate(slot) {
     draft = games.map((game,i) => {
       const old = draft[i];
       const card = cards[i];
-      return {game,card,time:old?.time ?? '20:30',minutes:game === 'showdown' ? 1 : 5,
+      const allDay = game !== 'showdown' && (old ? old.minutes === 120 : $('allDay').checked);
+      return {game,card,time:allDay ? '08:00' : old?.time ?? '20:30',shortTime:old?.shortTime ?? '20:30',
+        minutes:game === 'showdown' ? 1 : allDay ? 120 : 5,
         include:!!card && (!old?.card || old.include)};
     });
     showDraft();
@@ -291,7 +330,7 @@ function showReview() {
   for (const s of review.days) {
     const start = opens(s);
     const end = start + 6*s.minutes*minute;
-    const action = s.game === 'showdown' ? 'Poll closes' : 'Reveal';
+    const action = s.game === 'showdown' ? 'Poll closes' : s.minutes === 120 ? 'All day · Reveal' : 'Reveal';
     const item = booking(start,title(s.game));
     item.lastElementChild.append(make('span',action + ' ' + (s.date === ukDate(end) ? clock.format(end) : label(end)),'sub'));
     $('summary').append(item);
@@ -314,7 +353,7 @@ function approve() {
       (hasBank(s.game) ? r.game === s.game && r.kind === 'lock' : r.kind === s.game)));
     if (!confirmed) throw Error();
     dismiss();
-    overview(result);
+    overview({...result,customLines:data.customLines});
     const n = approved.days.length;
     draft = [];
     showDraft();
@@ -324,6 +363,11 @@ function approve() {
 $('connect').onclick = $('refresh').onclick = connect;
 $('monday').onchange = () => { dates(); voice(); };
 $('tone').onchange = voice;
+$('allDay').onchange = () => {
+  for (const slot of draft) pace(slot,$('allDay').checked);
+  paceLabel();
+  check();
+};
 $('generate').onclick = () => generate();
 $('review').onclick = showReview;
 $('approve').onclick = approve;

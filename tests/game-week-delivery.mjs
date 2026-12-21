@@ -40,11 +40,16 @@ try {
  await sql`insert into pine_week_test.extra values
   ('ci-day-5','showdown','Choose a side?','{}','{}',array['Alpha','Beta']),
   ('ci-day-6','box','Secret Object',array['Example Object'],array['One','Two','Three','Four','Five','Six'],'{}')`;
+ const {revision}=await call({op:'banter'});
+ const lines={cheeky:{opening:['Custom welcome'],locked:['Custom receipt'],winner:['Custom cheers']}};
+ await call({op:'saveBanter',revision,lines});
+ await call({op:'saveBanter',revision,lines:{}},409);
  const before=await call({op:'week'});
+ assert.deepEqual(before.customLines,lines);
  assert.equal(before.items.filter(x=>ids.includes(x.id)&&!x.used).length,7);
  const {cards}=await call({op:'weekCards',ids});
  const days=cards.map((c,i)=>({id:c.id,game:c.game,date:new Date(monday+i*day).toISOString().slice(0,10),
-  time:'20:30',minutes:i===5?1:5,clues:i<5?c.indirect.slice(2,8):[]}));
+  time:i===5?'20:30':'08:00',minutes:i===5?1:120,clues:i<5?c.indirect.slice(2,8):[]}));
  const plan={op:'approveWeek',days,tone:'cheeky'};
  const [a,b]=await Promise.all([ownerRequest(plan),ownerRequest(plan)]);
  assert.deepEqual([a.status,b.status].sort(),[200,409]);
@@ -88,6 +93,7 @@ try {
  await advance('box',1);
  await tick('sent');
  assert.match(sent[1].text,/Mystery Box/);
+ assert.match(sent[1].text,/Custom welcome/);
  assert.doesNotMatch(sent[1].text,/Secret Object/);
  const locked=await bot.route({update_id:806110,message:{date:Math.floor(Date.now()/1000),from:{id:99,is_bot:false},
   chat:{id:99,type:'private'},text:'/lock eXamPle ObJect'}},{verifiedWebhook:true,api:async (method,payload)=>{
@@ -96,13 +102,32 @@ try {
   }});
  assert.ok(locked);
  assert.match(replies[0],/locked on clue 1/);
+ assert.match(replies[0],/Custom receipt/);
+ const dashboard=await call({op:'dashboard'});
+ const live=dashboard.rounds.find(x=>x.roundId===getId('box'));
+ assert.deepEqual([live.minutes,live.players,live.locks,live.correct],[120,1,1,1]);
+ assert.doesNotMatch(JSON.stringify(dashboard),/Secret Object|Example Object|telegram:/);
  assert.doesNotMatch(replies[0],/correct|Secret Object/);
  for(let clue=2;clue<=6;clue++){
-  await advance('box',(clue-1)*5+1);await tick('sent');
+  await advance('box',(clue-1)*120+1);await tick('sent');
  }
- await advance('box',31);await tick('sent');await tick('idle');
+ await advance('box',721);await tick('sent');await tick('idle');
  assert.equal(sent.length,8);
  assert.match(sent.at(-1).text,/Secret Object/);
  assert.match(sent.at(-1).text,/1 winner on clue 1!/);
+ assert.match(sent.at(-1).text,/Custom cheers/);
+ await advance('showdown',12);
+ await advance('box',726);
+ await advance('lock',2);
+ await tick('sent');
+ const cmd=(action,version,result=200)=>call({op:'control',action,roundId:getId('lock'),published:1,version},result);
+ const paused=await cmd('pause',0);
+ assert.equal(paused.rounds.find(x=>x.roundId===getId('lock')).phase,'paused');
+ await tick('idle');await cmd('resume',0,409);
+ await cmd('resume',1);await cmd('advance',2);
+ const stopped=await cmd('stop',3);
+ assert.equal(stopped.rounds.find(x=>x.roundId===getId('lock')).phase,'stopped');
+ await tick('idle');
+ console.log('PASS day edition, editable banter and scoped host controls through the owner gateway');
  console.log('PASS seven bookings, concurrent approval, real restricted SQL relay, one anonymous poll, private mixed-case alias and scored reveal');
 } finally { await sql.end(); }

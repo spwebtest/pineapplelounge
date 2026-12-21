@@ -170,6 +170,23 @@ def check(browser, width):
     assert not writes()
 
     review = page.locator('#review')
+    page.check('#allDay')
+    expect(row(0).locator('.error')).to_contain_text('overlaps')
+    expect(review).to_be_disabled()
+    for i in range(7):
+        expect(row(i).locator('.start')).to_have_value('20:30' if i == 5 else '08:00')
+    expect(row(5).locator('.dayToggle')).to_have_count(0)
+    expect(row(6).locator('.start')).to_be_disabled()
+    row(0).locator('.dayToggle').uncheck()
+    expect(row(0).locator('.start')).to_have_value('20:30')
+    expect(review).to_be_enabled()
+    review.click()
+    expect(page.locator('#summary')).to_contain_text('All day · Reveal 20:00')
+    page.click('#edit')
+    page.check('#allDay')
+    page.uncheck('#allDay')
+    expect(row(6).locator('.start')).to_be_enabled()
+    assert not writes()
     row(0).locator('.start').fill('20:04')
     expect(row(0).locator('.error')).to_contain_text('overlaps')
     expect(review).to_be_disabled()
@@ -179,6 +196,8 @@ def check(browser, width):
     expect(row(6).locator('.error')).to_contain_text('UK time')
     expect(review).to_be_disabled()
     row(6).locator('.start').fill('21:15')
+    row(1).locator('.dayToggle').check()
+    fits()
     row(2).locator('.include').uncheck()
     if width == 1280:
         row(2).locator('.include').check()
@@ -188,8 +207,8 @@ def check(browser, width):
             continue
         card = chosen[game]
         offset = 1 if game == 'lock-in-song' else 2
-        expected.append(dict(id=card['id'], game=game, date=day(i), minutes=1 if game == 'showdown' else 5,
-                             time={0: '20:05', 6: '21:15'}.get(i, '20:30'),
+        expected.append(dict(id=card['id'], game=game, date=day(i), minutes=1 if game == 'showdown' else 120 if i == 1 else 5,
+                             time={0: '20:05', 1:'08:00', 6: '21:15'}.get(i, '20:30'),
                              clues=card['indirect'][offset:offset + 6] if i < 5 else []))
     expected_write = dict(op='approveWeek', tone='friendly', days=expected)
     preview = page.locator('#preview')

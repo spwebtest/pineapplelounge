@@ -11,7 +11,7 @@ export function createLockInTestBot({config,token,projectUrl,mediaKey,now=Date.n
  const game=lockInVariant(config);
  const scheduled=config.game!==undefined;
  if(projectUrl!=='https://gbmsovbnvokdqxvihyek.supabase.co'||config.enabled!==true||
-    closesAt!==opensAt+stepMs*6||until!==closesAt+300000||stepMs>3600000||
+    closesAt!==opensAt+stepMs*6||until!==closesAt+300000||(stepMs>3600000&&stepMs!==7200000)||
     !/^[a-f0-9]{64}$/.test(ingressNonce)||typeof token!=='string'||token.length<25)throw Error('Invalid game settings');
  const remote=async(op,params={})=>{
   const nonce=op==='submit'?ingressNonce:workerNonce;
@@ -27,7 +27,7 @@ export function createLockInTestBot({config,token,projectUrl,mediaKey,now=Date.n
  const route=(u,{verifiedWebhook,api})=>privateRoute(u,{verifiedWebhook,api,submit:p=>remote('submit',p)});
  const poll=config.kind==='showdown';
  const title='🍍 '+game.title+(poll||/lock[ -]in/i.test(game.title)?'':' · Lock In or Pass');
- const line=stage=>voiceLine(config.tone,stage,roundId);
+ const line=stage=>voiceLine(config.tone,stage,roundId,config.banter);
  const ukClock=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/London',hour:'2-digit',minute:'2-digit',hourCycle:'h23'});
  function caption(row){
   const n=row.clue;
@@ -46,7 +46,7 @@ export function createLockInTestBot({config,token,projectUrl,mediaKey,now=Date.n
   const stage=result==='No answers were locked in.'?'none':result==='No correct locks this time.'?'missed':
    /^🏆 1 winner on clue [1-6]!$/.test(result)?'winner':/^🏆 \d+ joint winners on clue [1-6]!$/.test(result)?'joint':null;
   const header=[title,line('reveal')].filter(Boolean).join('\n');
-  const text=body.replace(/^🍍 LOCK IN OR PASS\n/,header+'\n');
+  const text=body.replace(/^🍍 LOCK IN OR PASS\n/,()=>header+'\n');
   return [text,stage&&line(stage)].filter(Boolean).join('\n');
  }
  async function showdown(row,canDispatch){
@@ -54,7 +54,10 @@ export function createLockInTestBot({config,token,projectUrl,mediaKey,now=Date.n
   const data=JSON.parse(row.body);
   if(Object.keys(data).sort().join(',')!=='options,question'||typeof data.question!=='string'||
      !data.question.trim()||data.question.length>120||/[\r\n\0]/.test(data.question))throw Error('Invalid poll');
-  const question=[title,data.question,line('showdown')].filter(Boolean).join('\n');
+  const base=title+'\n'+data.question;
+  const withLine=[base,line('showdown')].filter(Boolean).join('\n');
+  // A long emoji-heavy aside must never truncate or prevent the vote.
+  const question=withLine.length<=300?withLine:base;
   return deliverShowdownPoll({token,question,choices:data.options,closesAt,now,canDispatch,telegramFetch});
  }
  async function clock(req){

@@ -1,19 +1,33 @@
 // Private Telegram messages only. The caller authenticates Telegram.
 // The database checks the published clue, both timestamps and duplicate events.
 import { lockGames } from '../../bot-lock-in-games.mjs';
-import { voiceLine } from '../../bot-game-voice.mjs';
+import { validBanter, voiceLine } from '../../bot-game-voice.mjs';
 
 const testChat = -1003721235759;
 const natural = n => Number.isSafeInteger(n) && n >= 0;
+const ukClock = new Intl.DateTimeFormat('en-GB', {
+ timeZone: 'Europe/London', hour: '2-digit', minute: '2-digit', hourCycle: 'h23'
+});
 
 // Only the original one-off movie tests used buttons without a round tag.
-export function lockInVariant({game, opensAt, kind, tone, stepMs}) {
+export function lockInVariant({game, opensAt, kind, tone, stepMs, tagStart, published, publishedAt, banter}) {
  const id = game === undefined ? 'lock-in-movie' : game;
  if (typeof id !== 'string' || !Object.hasOwn(lockGames, id)) throw Error('Unsupported Lock In game');
- const roundTag = game === undefined ? '' : opensAt.toString(36);
+ if (banter !== undefined && !validBanter(tone, banter)) throw Error('Invalid banter');
+ if (tagStart !== undefined || published !== undefined || publishedAt !== undefined) {
+  if (!game || kind === 'showdown' || !natural(tagStart) || tagStart % 60000 ||
+      !natural(published) || published > 6 || (published ? !natural(publishedAt) : publishedAt !== null))
+   throw Error('Invalid host timing');
+ }
+ // Clue delivery can move, but links already posted to the group retain their
+ // original start. Only the initial all-day schedule must begin at 08:00 UK.
+ const start = tagStart ?? opensAt;
+ if (stepMs === 7200000 && (!game || start % 60000 || ukClock.format(start) !== '08:00'))
+  throw Error('Invalid all-day start');
+ const roundTag = game === undefined ? '' : start.toString(36);
  if (kind !== undefined || tone !== undefined) {
-  const validMode = kind === 'lock' ? game && [1,2,5,10,15,30,60].includes(stepMs/60000) :
-   id === 'lock-in-custom' && ((kind === 'box' && stepMs === 300000) || (kind === 'showdown' && stepMs === 60000));
+  const validMode = kind === 'lock' ? game && [1,2,5,10,15,30,60,120].includes(stepMs/60000) :
+   id === 'lock-in-custom' && ((kind === 'box' && [300000,7200000].includes(stepMs)) || (kind === 'showdown' && stepMs === 60000));
   if (!validMode || !['classic','friendly','cheeky'].includes(tone)) {
    throw Error('Unsupported game or tone');
   }
@@ -30,21 +44,22 @@ function prompt(game, clue, incomplete = false) {
 
 // An ordinary message to the shared bot must never spend a player's only guess.
 // Only a direct reply to our own in-round game prompt can be a plain answer.
-function promptClue(m, active, clueAt, game) {
+function promptClue(m, promptAt, game) {
  const p = m.reply_to_message;
  if (p?.from?.is_bot !== true || p.from.username?.toLowerCase() !== 'pineappleloungebot' ||
      p.chat?.type !== 'private' || p.chat.id !== m.chat.id || p.forward_origin || p.forward_date ||
-     p.via_bot || p.sender_chat || !natural(p.date) || p.date > m.date || !active(p.date * 1000)) return null;
- const n = clueAt(p.date * 1000);
+     p.via_bot || p.sender_chat || !natural(p.date) || p.date > m.date) return null;
+ const n = promptAt(p.date * 1000);
+ if (!n) return null;
  return p.text === prompt(game, n) || p.text === prompt(game, n, true) ? n : null;
 }
 
-function parse(m, active, clueAt, game) {
+function parse(m, promptAt, clueAt, game) {
  if (typeof m.text !== 'string' || m.text.length > 4096) return null;
  const command = m.text.trim();
  const start = /^\/start\s+pine_lock_([1-6])(?:_([a-z0-9]{1,12}))?$/i.exec(command);
  if (start) return { clue: Number(start[1]), help: true, stale: (start[2] ?? '') !== game.roundTag };
- const reply = promptClue(m, active, clueAt, game);
+ const reply = promptClue(m, promptAt, game);
  // Even an explicit /lock or /pass must not consume a new round if the
  // player was still typing in the previous round's reply box.
  if (reply === null && /^\/(lock|pass)(?:\s|$)/i.test(command) &&
@@ -88,6 +103,12 @@ export function createLockInPrivate({ config, now = Date.now } = {}) {
  }
  const active = t => natural(t) && t >= opensAt && t < closesAt;
  const clueAt = t => Math.min(6, Math.floor((t - opensAt) / stepMs) + 1);
+ // On resume, an existing private prompt can predate the shifted start.
+ // Check it against the current clue's real send time, allowing Telegram's
+ // one-second timestamp precision. Never infer a different clue from a shift.
+ const promptAt = config.tagStart === undefined
+  ? t => active(t) ? clueAt(t) : null
+  : t => config.published && t >= config.publishedAt - 1000 && t < closesAt ? config.published : null;
  const game = lockInVariant(config);
  // A Showdown is a single group poll. It never takes private entries.
  if (config.kind === 'showdown') return async () => false;
@@ -99,7 +120,7 @@ export function createLockInPrivate({ config, now = Date.now } = {}) {
       m.sender_chat || m.via_bot || m.forward_origin || m.forward_date || m.forward_from ||
       m.forward_from_chat || m.forward_sender_name || m.is_automatic_forward ||
       !natural(m.date) || !active(m.date * 1000) || m.date * 1000 > at) return false;
-  const action = parse(m, active, clueAt, game);
+  const action = parse(m, promptAt, clueAt, game);
   if (!action) return false;
   const { clue, guess, help, incomplete } = action;
   const sentAt = m.date * 1000;
@@ -111,7 +132,8 @@ export function createLockInPrivate({ config, now = Date.now } = {}) {
           (member.status === 'restricted' && member.is_member === true))) return true;
    const checked = now();
    let text, reply_markup;
-   if (action.stale || !active(checked) || clue !== clueAt(checked) || clue !== clueAt(sentAt)) {
+   if (action.stale || !active(checked) || clue !== clueAt(checked) || clue !== clueAt(sentAt) ||
+       (config.tagStart !== undefined && promptAt(sentAt) !== clue)) {
     text = receipt('stale', clue);
    } else if (help) {
     text = prompt(game, clue, incomplete);
@@ -126,7 +148,7 @@ export function createLockInPrivate({ config, now = Date.now } = {}) {
     text = receipt(result, clue);
     if (result === 'locked' || result === 'passed') {
      const stage = result === 'passed' && clue === 6 ? 'finalPass' : result;
-     const line = voiceLine(config.tone, stage, roundId + '/' + clue);
+     const line = voiceLine(config.tone, stage, roundId + '/' + clue, config.banter);
      if (line) text += ' ' + line;
     }
    }

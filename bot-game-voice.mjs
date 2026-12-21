@@ -16,8 +16,8 @@ const lines = {
   showdown: ['Which gets your vote?', 'Pick your favourite!', 'Have your say, PinePals!']
  },
  cheeky: {
-  opening: ['Right, PinePals. Thinking caps on, excuses ready.', 'Kettle on? Good. Let’s get nosy.', 'Time to put that head full of trivia to work.'],
-  halfway: ['Halfway there. Has the penny dropped yet?', 'Three clues down. A wee lightbulb moment, anyone?'],
+  opening: ['Right, PinePals. Thinking caps on, excuses ready.', 'Kettle on? Good. Let’s get nosy.', 'Time to put that head full of trivia to work.', 'I asked the kettle for a hint. It said it wasnae spilling the tea.'],
+  halfway: ['Halfway there. Has the penny dropped yet?', 'Three clues down. A wee lightbulb moment, anyone?', 'I asked the lift for a clue. It gave me a wee hint on every level.'],
   last: ['Last orders for bright ideas!', 'This is it. Time for a wee educated guess.', 'Still on the fence? It’s getting shoogly.'],
   locked: ['My lips are sealed. 🤐', 'No take-backs, even for a biscuit.', 'Now for the hard bit. Looking innocent.'],
   passed: ['Playing the long game, I see.', 'Keeping your powder dry. I like it.'],
@@ -31,10 +31,29 @@ const lines = {
  }
 };
 
+// Give the editor its own copy so a draft never mutates the built-in lines.
+export function defaultLines(tone, stage) {
+ if (!Object.hasOwn(lines, tone) || !Object.hasOwn(lines[tone], stage)) return [];
+ return [...lines[tone][stage]];
+}
+
+// Only plain short replies are editable. The server supplies just the active
+// tone's overrides, never a destination, Telegram options or a script.
+export function validBanter(tone, overrides) {
+ return Object.hasOwn(lines, tone) && !!overrides && typeof overrides === 'object' &&
+  !Array.isArray(overrides) && Object.entries(overrides).every(([stage, choices]) =>
+   Object.hasOwn(lines[tone], stage) && Array.isArray(choices) &&
+   choices.length >= 1 && choices.length <= 5 &&
+   Array.from(choices).every(s => typeof s === 'string' && s.trim() &&
+    Array.from(s).length <= 100 && !/[\p{Cc}\p{Cs}\p{Zl}\p{Zp}]/u.test(s)) &&
+   new Set(choices.map(s => s.trim())).size === choices.length);
+}
+
 // Classic adds no banter. A stable seed keeps a repeated preview consistent.
-export function voiceLine(tone, stage, seed = '') {
+export function voiceLine(tone, stage, seed = '', overrides) {
  if (!Object.hasOwn(lines, tone) || !Object.hasOwn(lines[tone], stage)) return '';
- const choices = lines[tone][stage];
+ const choices = overrides && Object.hasOwn(overrides, stage) && validBanter(tone, overrides)
+  ? overrides[stage] : lines[tone][stage];
  let index = 0;
  for (const c of stage + '/' + seed) index = (31 * index + c.charCodeAt(0)) >>> 0;
  return choices[index % choices.length];
