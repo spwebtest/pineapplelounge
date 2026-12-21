@@ -6,13 +6,15 @@
     ['tight-fit-thursday.png','Tight Fit Thursday',2109900,'f48fd641c441c35cb628bbff9acb5c2a82b398e757d8e7f1e584b459cf2ce3d3'],
     ['work-wear-wednesday.png','Work Wear Wednesday',2792333,'a43622d0b7b0e566174e05b6b940beb4011a47dd73afaeeec4557557769ee3c6'],
     ['wicked-wednesday.png','Wicked Wednesday',2685323,'c0049d5b105cba1a1910c4a0a8b9e3b443bdddc3e5dbcb64c29f53e879f82926'],
+    ['mirror-monday.png','Mirror Monday',3183108,'5645882d7835c418f60a552f3ac6d3aa5fb6189c7645e6f437cbb7d574ae0cf9'],
+    ['classic-showdown.png','Classic Showdown',2341539,'ed7ed911818d02b6686d71983c1c5ef49ea0302d597c8360632bc636790cd3fd','classic-showdown'],
     ['saturday-survival.png','Saturday Survival',3087720,'3ddba205825c88886c33fffff5ded9e394f131897bbe0ab948b8cc52bb7428c0','saturday-survival']
   ].map(([name,title,size,hash,game])=>({name,title,size,hash,game}));
   const invalid='Choose the original Pineapple-Matched-Posters.zip file.';
   const digest=async bytes=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),x=>x.toString(16).padStart(2,'0')).join('');
   async function readZip(zip){
     if(!window.JSZip||!window.crypto?.subtle)throw Error('ZIP support unavailable. Refresh this page and try again.');
-    if(!/\.zip$/i.test(zip.name)||zip.size<22||zip.size>16*1024*1024)throw Error(invalid);
+    if(!/\.zip$/i.test(zip.name)||zip.size<22||zip.size>22*1024*1024)throw Error(invalid);
     const raw=await zip.arrayBuffer(),end=new DataView(raw,raw.byteLength-22);
     const count=end.getUint16(10,true);
     if(end.getUint32(0,true)!==0x06054b50||!count||count>originals.length)throw Error(invalid);
