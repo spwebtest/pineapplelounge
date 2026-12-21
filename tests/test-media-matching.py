@@ -8,7 +8,7 @@ from playwright.sync_api import sync_playwright, expect
 ROOT = Path(__file__).resolve().parent.parent
 SITE = 'https://fixture.invalid'
 GALLERY = SITE + '/game-media-lab.html?artwork=gallery'
-PAGES = ['game-media-lab.html', 'game-format-builder.html', 'square-reveal-host.html', 'pineapple-match-lab.html']
+PAGES = ['game-media-lab.html', 'game-format-builder.html', 'square-reveal-host.html', 'pineapple-match-lab.html', 'screenshot-game-host.html']
 MOCK = """
 const rounds=[
  ['location','lockin',"Where's Scotty"],['movie','lockin','Guess the Movie'],
@@ -18,6 +18,16 @@ const rounds=[
  game,variant,theme:'pineapple',title:'Fixture',answer:'Fixture answer',items:['one','two','three','four','five','six'],
  grid:12,shape:'Landscape',pictureNote:'Synthetic'
 }}]}));
+// Synthetic metadata covers every active saved format and variant without using private answers.
+for(const [id,game,variant,n] of [
+ ['ladder','ladder','Classic',1],['mayhem','memory','Memory Mayhem',1],
+ ['missing','memory',"What's Missing?",1],['wordle','wordle','5 letters',1],
+ ['scramble','wordplay','Word Scramble',13],['letter','wordplay','Missing Letters',1],
+ ['emoji','screenshot','Emoji Decoder',10],['drop','screenshot','Drop a Letter',10]
+]){
+ for(let i=0;i<n;i++)rounds.push({game_id:id+i,rounds:[{status:'Draft',title:'Synthetic '+id+i,format:{game,variant,
+   theme:'pineapple',items:[{question:'Synthetic '+id+i,answer:'Hidden reply'}]}}]});
+}
 window.PineMedia={
  standardSlots:[],catalogue:async()=>[],prepared:async()=>rounds,
  status:async()=>({state:'missing'}),url:async()=>{throw Error('No saved header')},
@@ -86,6 +96,10 @@ def check(browser, width):
         expect(card(key).locator('a[href*="host=manual"]')).to_have_count(
             0 if key in ('lock-in-mystery-member', 'lock-in-custom') else 1)
     check_rounds('lock-in-movie', ['movie'])
+    for game, key, n in [('word-ladder','ladder',1),('memory-mayhem','mayhem',1),('whats-missing','missing',1),
+                         ('wordle','wordle',1),('word-scramble','scramble',13),('missing-letters','letter',1),
+                         ('emoji-decoder','emoji',10),('drop-a-letter','drop',10)]:
+        check_rounds(game, [key+str(i) for i in range(n)])
     check_rounds('lock-in-scotty', ['location'])
     check_rounds('guess-the-movie-by-squares', ['movie-grid'])
     check_rounds('celebrity-guess-by-squares', ['star'])
@@ -117,6 +131,16 @@ def check(browser, width):
     page.wait_for_url('**/square-reveal-host.html?variant=*')
     expect(page.locator('#version')).to_have_value('Guess the Movie')
     page.goto(GALLERY)
+    for game, variant, key in [('emoji-decoder','Emoji Decoder','emoji7'),('drop-a-letter','Drop a Letter','drop3')]:
+        item = manage(game)
+        item.locator('select[aria-label^="Prepared rounds"]').select_option(key)
+        item.get_by_role('button', name='Load prepared game', exact=True).click()
+        page.wait_for_url('**/screenshot-game-host.html?variant=*')
+        expect(page.locator('#sample')).to_have_value(variant)
+        expect(page.locator('#question')).to_have_text('Synthetic '+key)
+        expect(page.locator('#answer')).to_be_hidden()
+        assert page.evaluate("sessionStorage.getItem('pineapple.format.import')") is None
+        page.goto(GALLERY)
     manage('opposites-attract').get_by_role('link', name='Open Match Lab demo', exact=True).click()
     page.wait_for_url('**/pineapple-match-lab.html?variant=*')
     expect(page.locator('#game')).to_have_value('4')
