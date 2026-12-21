@@ -139,6 +139,12 @@ def check(browser, width):
         expect(page.locator('#sample')).to_have_value(variant)
         expect(page.locator('#question')).to_have_text('Synthetic '+key)
         expect(page.locator('#answer')).to_be_hidden()
+        expect(page.locator('.puzzleContent')).to_be_visible()
+        page.locator('#present').click()
+        expect(page.locator('#question')).to_be_visible()
+        expect(page.locator('#answer')).to_be_hidden()
+        page.locator('#exit').click()
+        expect(page.locator('#present')).to_be_visible()
         assert page.evaluate("sessionStorage.getItem('pineapple.format.import')") is None
         page.goto(GALLERY)
     manage('opposites-attract').get_by_role('link', name='Open Match Lab demo', exact=True).click()
