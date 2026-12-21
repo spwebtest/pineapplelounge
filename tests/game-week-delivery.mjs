@@ -90,6 +90,11 @@ try {
  assert.equal(sent.length,1);
  assert.equal(sent[0].options.length,2);
  assert.match(sent[0].question,/Showdown Saturday/);
+ // Preserve a valid original day start as the fixture advances through slots in seconds.
+ await sql`insert into pine_host_test.controls(round_id,tag_start,version,mode)
+   select round_id,extract(epoch from (((current_timestamp at time zone 'Europe/London')::date-1+
+    time '08:00') at time zone 'Europe/London'))::bigint*1000,1,'running'
+   from pine_lock_in_test.rounds where round_id in (${getId('lock')},${getId('box')})`;
  await advance('box',1);
  await tick('sent');
  assert.match(sent[1].text,/Mystery Box/);
@@ -121,11 +126,11 @@ try {
  await advance('lock',2);
  await tick('sent');
  const cmd=(action,version,result=200)=>call({op:'control',action,roundId:getId('lock'),published:1,version},result);
- const paused=await cmd('pause',0);
+ const paused=await cmd('pause',1);
  assert.equal(paused.rounds.find(x=>x.roundId===getId('lock')).phase,'paused');
- await tick('idle');await cmd('resume',0,409);
- await cmd('resume',1);await cmd('advance',2);
- const stopped=await cmd('stop',3);
+ await tick('idle');await cmd('resume',1,409);
+ await cmd('resume',2);await cmd('advance',3);
+ const stopped=await cmd('stop',4);
  assert.equal(stopped.rounds.find(x=>x.roundId===getId('lock')).phase,'stopped');
  await tick('idle');
  console.log('PASS day edition, editable banter and scoped host controls through the owner gateway');
