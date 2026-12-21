@@ -1,4 +1,6 @@
-import {lockRequest} from './bot-lock-session.js';
+import {lockRequest,hubRequest} from './bot-calendar-session.js?v=hub2';
+import {lockGames} from './bot-lock-in-games.mjs';
+import {cards,pick,suggestion} from './quickie.mjs';
 import {digest,edition,issueDate,when} from './daily-pineapple.mjs';
 const $ = id => document.getElementById(id);
 const pref = 'pineapple.daily.hidden.v1';
@@ -49,6 +51,7 @@ function section([heading,value,hint],i) {
   return field;
 }
 function render(rounds) {
+  for(const key of ['edition','activity','stats']) $(key).hidden=false;
   const data = digest(rounds,now);
   $('stats').replaceChildren(...data.stats.map(([label,n])=>{
     const card = node('div');
@@ -72,6 +75,7 @@ function render(rounds) {
   update();
 }
 function clear() {
+  resetPanel();
   version++;
   ready = false;
   $('desk').hidden = true;
@@ -84,7 +88,8 @@ function clear() {
 }
 async function refresh() {
   const id = ++version;
-  $('refresh').disabled = true;
+  working=true;
+  controls();
   ready = false;
   update();
   $('status').textContent = 'Checking games…';
@@ -101,12 +106,23 @@ async function refresh() {
     if (now && issueDate(now)!==issueDate(next)) fields.forEach(f=>f.dirty=false);
     now = next;
     render(result.rounds);
+    await loadPanel(result.rounds,id);
+    if(id!==version)return;
     $('status').textContent = 'Owner · Updated '+when(now)+(fields.some(f=>f.dirty)?' · Your edited sections were kept.':'');
   } catch(e) {
     if (id!==version) return;
     if (['signin','denied'].includes(e.message)) return clear();
-    $('status').textContent = 'Couldn’t load games. Refresh to retry.'+(now?' Previous preview is out of date.':'');
-  } finally { if (id===version) $('refresh').disabled = false; }
+    await loadPanel([],id);
+    if(id!==version)return;
+    if(sources.some(Boolean)){
+      $('desk').hidden=false;
+      for(const key of ['edition','activity','stats']) $(key).hidden=true;
+      $('suggest').textContent='Check for live games manually before playing.';
+      $('status').textContent='Game dashboard offline. Schedule controls are still available. Refresh to retry.';
+    }else{
+      $('status').textContent='Couldn’t load games or schedules. Refresh to retry.';
+    }
+  } finally { if (id===version){ working=false; controls(); } }
 }
 $('approve').onchange = () => { $('copy').disabled = !ready || !$('approve').checked; };
 $('copy').onclick = async () => {
@@ -130,4 +146,218 @@ window.addEventListener('storage',e=>{
 });
 window.addEventListener('pagehide',clear);
 window.addEventListener('pageshow',e=>{if(e.persisted) refresh();});
+
+const labels = {themes:'Photo themes',polls:'Polls',teasers:'Teaser test week',games:'Scheduled games'};
+const defaults = {quick:'First correct answer in the chat wins. You’ve got 60 seconds!',
+  ...Object.fromEntries(Object.entries(lockGames).map(([key,g])=>[key,'Guess the '+g.answerLabel+' from up to six clues. Lock in your answer or pass.'])),
+  teaser:'Post your guess in the test topic. Watch for hints!',hot:'Guess the location and follow the hot and cold clues.',
+  showdown:'Choose your favourite in the poll.',box:'Use the clues to guess what’s in the mystery box.'};
+const names = {quick:'Scott’s Quickie',teaser:'Daily Teaser',hot:'Hot & Cold',box:'Mystery Box',showdown:'Showdown Saturday'};
+for (const key of Object.keys(defaults)) $('introGame').add(new Option(names[key]||lockGames[key].title,key));
+let sources=[],rounds=[],prefs={},rev=null,dirty=false,working=false,card=-1,timer,until=0,page=0,artVersion=0;
+function resetPanel(){
+  clearInterval(timer);
+  sources=[]; rounds=[];prefs={};rev=null;dirty=false;working=false;card=-1;until=0;page=0;artVersion++;
+  for(const id of ['gallery','timeline','clocks','question','answer','saveNote','quickNote','artStatus','clockNote','suggest','calendarNote']) $(id).replaceChildren();
+  $('poster').removeAttribute('src');
+  $('artLink').removeAttribute('href');
+  $('artLink').hidden=true;
+  $('intro').value='';
+  $('clock').textContent='Start 60s';
+  $('occasion').checked=false;
+}
+function controls(){
+  $('refresh').disabled=working;
+  $('emergency').disabled=working;
+  $('saveHub').disabled=working || rev===null || !dirty;
+  $('timeline').replaceChildren();
+  $('clocks').replaceChildren();
+  const [main,games]=sources;
+  const states={...main?.jobs,...games?.jobs};
+  for(const [key,label] of Object.entries(labels)){
+    const active=states[key],row=node('div','','item');
+    const available=typeof active==='boolean';
+    const btn=node('button',active?'Pause':'Resume');
+    const off=key==='themes'&&!main?.themeTime || key==='polls'&&!main?.pollsEnabled;
+    btn.disabled=working || !available || (!active && off);
+    btn.onclick=()=>change(key,active?'pause':'resume');
+    row.append(node('strong',label),node('span',!available?'Unavailable':!active?'Paused':off?'Clock on · check settings':'Clock on'));
+    if(available)row.append(btn);
+    $('clocks').append(row);
+  }
+  $('calendarNote').textContent=(main?.jobs.themes && main.themeTime?'Daily photo check at '+main.themeTime+' UK. ':'')+
+    'Game starts, test polls, theme history and schedule changes · UK time. Failed, uncertain or held items need review.';
+  const lines=[];
+  for(const x of main?.posts||[])lines.push([Date.parse(x.at),x.kind,x.status]);
+  for(const src of sources)for(const x of src?.events||[])lines.push([Date.parse(x.at),labels[x.feature],x.operation==='resume'?'Resumed':'Paused']);
+  for(const r of rounds)if(r.opensAt<Date.now()+7*86400000)lines.push([r.opensAt,names[r.kind]||lockGames[r.game]?.title||'Lock In',r.phase]);
+  for(const [at,title,status] of lines.sort((a,b)=>b[0]-a[0])){
+    const row=node('div','','item');
+    row.append(node('small',when(at)),node('strong',title),node('span',status));
+    $('timeline').append(row);
+  }
+  if(!lines.length)$('timeline').textContent='No activity available.';
+}
+async function loadPanel(data,id){
+  rounds=data;
+  working=true;
+  controls();
+  $('clockNote').textContent='Checking schedules…';
+  let results;
+  try {results=await hubRequest('both',{action:'read'});}catch {results=[null,null];}
+  if(id!==version)return;
+  sources=results;
+  const main=sources[0];
+  if(!dirty){
+    prefs=main?.preferences||{};
+    rev=main?.revision??null;
+  } else if(main?.revision!==rev){
+    $('saveNote').textContent='Defaults changed elsewhere or unavailable. Reload the page to discard your edits and check.';
+  }
+  $('occasion').checked=!!prefs.occasion;
+  $('intro').value=intro();
+  if(card<0)draw(); else question();
+  suggest();
+  $('artLink').hidden=true;
+  if(main && prefs.art)poster(prefs.art);
+  working=false;
+  controls();
+  $('clockNote').textContent=results.every(Boolean)?'': 'Some schedules are unavailable. Refresh to recheck. No changes confirmed for missing schedules.';
+}
+async function change(key,action){
+  if(working)return;
+  const all=action==='pause_all';
+  if(!confirm(all?'Pause all four test schedules? Already running posts may finish.':
+    (action==='resume'?'Resume '+labels[key]+'? Overdue items may post immediately.':'Pause '+labels[key]+'? In-progress games may miss updates.')))return;
+  const id=version;
+  working=true;
+  controls();
+  $('clockNote').textContent='Checking changes…';
+  const target=all?'both':key==='games'?'games':'main';
+  let result;
+  try{result=await hubRequest(target,{action,feature:key});}catch{result=[null,null];}
+  if(id!==version)return;
+  if(target!=='games')sources[0]=result[0];
+  if(target!=='main')sources[1]=result[1];
+  const states={...sources[0]?.jobs,...sources[1]?.jobs};
+  const keys=all?Object.keys(labels):[key];
+  const missed=keys.filter(k=>states[k] !== (action==='resume'));
+  $('clockNote').textContent=missed.length?'Unconfirmed: '+missed.map(k=>labels[k]).join(', ')+'. Refresh to check.':
+    all?'All four test schedules paused.':labels[key]+(action==='resume'?' resumed.':' paused.');
+  working=false;
+  controls();
+}
+$('emergency').onclick=()=>change('all','pause_all');
+function intro(key=$('introGame').value){return prefs.lines?.[key]??defaults[key];}
+function suggest(){
+  const clash=rounds.some(r=>['open','starting','paused'].includes(r.phase) || (r.phase==='draft' && Math.abs(r.opensAt-Date.now())<600000));
+  $('suggest').textContent=clash?'A game is active, paused or due shortly. Check the schedule before playing.':
+    prefs.occasion && suggestion(Date.now(),prefs.seed||0)?'Today’s a Quickie day! Try the round below when the chat is quiet.':'Pick a spontaneous one-minute challenge whenever you fancy.';
+}
+function edit(){
+  dirty=true;
+  $('saveNote').textContent='Unsaved changes';
+  $('saveHub').disabled=working||rev===null;
+}
+$('introGame').onchange=()=>{$('intro').value=intro();};
+$('intro').oninput=()=>{
+  prefs.lines={...prefs.lines,[$('introGame').value]:$('intro').value};
+  edit();question();
+};
+$('occasion').onchange=()=>{
+  prefs.occasion=$('occasion').checked;
+  prefs.seed??=Math.floor(Math.random()*100000);
+  edit();suggest();
+};
+$('saveHub').onclick=async()=>{
+  if(working||rev===null)return;
+  const id=version, settings=JSON.stringify(prefs);
+  working=true;controls();
+  try{
+    const [result]=await hubRequest('main',{action:'save',settings:JSON.parse(settings),revision:rev});
+    if(id!==version)return;
+    if(!result || result.revision!==rev+1)throw Error();
+    sources[0]=result;
+    rev=result.revision;
+    dirty=JSON.stringify(prefs)!==settings;
+    $('saveNote').textContent=dirty?'New edits still need saving.':'Saved for manual hosting.';
+  }catch{
+    if(id===version)$('saveNote').textContent='Save unconfirmed. Copy edits before reloading to check for changes.';
+  }finally{if(id===version){working=false;controls();}}
+};
+function question(){
+  if(card<0)return;
+  const [type,prompt]=cards[card];
+  $('question').textContent=['⚡ Scott’s Quickie · '+type,intro('quick').trim(),prompt].filter(Boolean).join('\n\n');
+}
+function draw(){
+  clearInterval(timer);until=0;
+  $('clock').textContent='Start 60s';
+  $('answer').hidden=$('copyAnswer').hidden=true;
+  $('answer').textContent=$('quickNote').textContent='';
+  card=pick(card);
+  question();
+}
+$('shuffle').onclick=()=>{if(until<=Date.now()||confirm('End this timer and draw another round?'))draw();};
+$('reveal').onclick=()=>{
+  $('answer').textContent='⚡ Scott’s Quickie · '+cards[card][2];
+  $('answer').hidden=$('copyAnswer').hidden=false;
+};
+$('clock').onclick=()=>{
+  if(until>Date.now())return;
+  until=Date.now()+60000;
+  const tick=()=>{
+    const left=Math.ceil((until-Date.now())/1000);
+    $('clock').textContent=left>0?left+'s remaining':'Time’s up · Restart';
+    if(left<=0)clearInterval(timer);
+  };
+  timer=setInterval(tick,250);tick();
+};
+for(const [btn,source] of [['copyQuestion','question'],['copyAnswer','answer'],['copyIntro','intro']]){
+  $(btn).onclick=async()=>{
+    if($(source).hidden)return;
+    const note=$(source==='intro'?'saveNote':'quickNote');
+    try{await navigator.clipboard.writeText(source==='intro'?intro():$(source).textContent);note.textContent='Text copied. Nothing sent.';}
+    catch{note.textContent='Select and copy the text manually.';}
+  };
+}
+function showPoster(url){
+  $('poster').onerror=()=>{ $('quickNote').textContent='Artwork unavailable. Refresh or choose another image.'; };
+  $('poster').src=url;
+  $('artLink').href=url;
+  $('artLink').hidden=false;
+}
+async function poster(path){
+  const v=version;
+  try{
+    const [url]=await hubRequest('art',{paths:[path]});
+    if(!url)throw Error();
+    if(v===version && path===prefs.art)showPoster(url);
+  }catch{if(v===version)$('quickNote').textContent='Artwork unavailable. Refresh to retry.';}
+}
+async function gallery(){
+  const id=++artVersion, paths=sources[0]?.art||[], start=page*8;
+  $('gallery').replaceChildren();
+  $('backArt').disabled=!page;
+  $('moreArt').disabled=start+8>=paths.length;
+  $('artStatus').textContent=paths.length?'Loading artwork…':'No inbox images available.';
+  if(!paths.length)return;
+  try{
+    const urls=await hubRequest('art',{paths:paths.slice(start,start+8)});
+    if(id!==artVersion)return;
+    $('artStatus').textContent='Artwork inbox · '+(start+1)+'–'+(start+urls.length)+' of '+paths.length+'. Choose an image, then save defaults.';
+    urls.forEach((url,i)=>{
+      if(!url)return;
+      const el=node('button'),img=node('img');
+      img.src=url;img.alt='Choose artwork '+(start+i+1);
+      el.append(img);
+      el.onclick=()=>{prefs.art=paths[start+i];showPoster(url);edit();$('artPicker').open=false;};
+      $('gallery').append(el);
+    });
+  }catch{if(id===artVersion)$('artStatus').textContent='Couldn’t load artwork. Close and reopen to retry.';}
+}
+$('artPicker').ontoggle=()=>{if($('artPicker').open)gallery();};
+$('backArt').onclick=()=>{page--;gallery();};
+$('moreArt').onclick=()=>{page++;gallery();};
+$('clearArt').onclick=()=>{delete prefs.art;$('artLink').hidden=true;edit();};
 refresh();

@@ -5,16 +5,48 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <title>Bot Management Hub · Pineapple Lounge</title>
-<link rel="stylesheet" href="bot-management.css">
+<link rel="stylesheet" href="bot-management.css?v=2">
 </head>
 <body>
 <header><div><a href="admin.html#bot-hub-heading">← Admin Hub</a><span>Games Test · No automatic posts</span></div>
 <h1>🍍 Bot Management Hub</h1>
-<nav><a href="#edition">Daily Pineapple</a><a href="#activity">Game activity</a><a href="#tools">Bot tools</a></nav></header>
+<nav><a href="#automation">Schedules</a><a href="#quickie">Quickie</a><a href="#edition">Daily Pineapple</a><a href="#activity">Game activity</a><a href="#tools">Bot tools</a></nav></header>
 <main>
 <div class="row"><p role="status" id="status">Checking owner access…</p><button id="refresh">Refresh</button></div>
 <div id="desk" hidden>
 <div class="stats" id="stats"></div>
+<section id="automation">
+<div class="row"><h2>Test schedules</h2><button id="emergency" class="stop">Pause all test schedules</button></div>
+<p>Controls four scheduled senders. Posts already in progress, manual sends and instant bot replies can still go through. Main group controls are locked.</p>
+<div id="clocks"></div><p id="clockNote" role="status"></p>
+<details><summary>Posting calendar &amp; recent activity</summary>
+<p id="calendarNote"></p><div id="timeline"></div></details>
+</section>
+<section id="quickie">
+<div class="row"><h2>⚡ Scott’s Quickie</h2><button id="shuffle">Random round</button></div>
+<p id="suggest"></p>
+<label><input type="checkbox" id="occasion"> Suggest a surprise round about twice a week</label>
+<p><small>Suggestions appear here when you open the Hub. You decide when to play. Nothing is sent automatically.</small></p>
+<div class="columns">
+<div>
+<label for="introGame">Game descriptions</label>
+<select id="introGame"></select>
+<textarea id="intro" rows="3" maxlength="400" aria-label="Default introduction"></textarea>
+<div class="row"><button id="saveHub">Save defaults</button><button id="copyIntro">Copy intro</button></div>
+<small>Saved across devices for manual hosting. Quickie uses its intro below. Other games keep their existing automated messages.</small>
+<p role="status" id="saveNote"></p>
+<details id="artPicker"><summary>Choose existing artwork</summary>
+<p id="artStatus"></p><div id="gallery"></div>
+<div class="row"><button id="backArt">Previous</button><button id="moreArt">Next</button><button id="clearArt">Remove selection</button></div>
+</details>
+</div>
+<div>
+<a id="artLink" target="_blank" rel="noopener noreferrer" hidden><img id="poster" alt="Open selected Quickie artwork"></a>
+<article id="question"></article>
+<div class="row"><button id="copyQuestion">Copy question</button><button id="clock">Start 60s</button></div>
+<button id="reveal">Show answer</button><p id="answer" hidden></p>
+<button id="copyAnswer" hidden>Copy reveal</button><p id="quickNote" role="status"></p>
+</div></div></section>
 <section id="edition">
 <div class="row"><h2>The Daily Pineapple</h2><small>Manual edition · UK time</small></div>
 <p id="window"></p>
@@ -49,5 +81,5 @@
 <a href="bot-posting-settings.html">Posting settings<small>Review the test posting plan</small></a>
 </div></section>
 </main>
-<script type="module" src="bot-management.js"></script>
+<script type="module" src="bot-management.js?v=2"></script>
 </body></html>

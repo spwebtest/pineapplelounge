@@ -37,3 +37,16 @@ article{background:#fff9e9;border:1px solid #eeddb3;border-radius:12px;padding:2
 #copy{display:block;margin-top:14px}
 .item{border-top:1px solid #eee9f6;padding:12px 0}
 @media(max-width:740px){.columns,.grid{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.proof{position:static}nav{gap:12px}.stats div{padding:10px}}
+.stop{background:#a02347}
+summary{cursor:pointer;font-weight:700;padding:10px 0}
+#question{white-space:pre-wrap}
+#introGame{width:100%;padding:10px;margin:10px 0;border-radius:10px;font:inherit}
+#gallery{display:grid;grid-template-columns:repeat(2,1fr);gap:6px}
+#gallery button{background:#efebfa;padding:4px}
+#gallery img,#poster{width:100%;display:block;border-radius:8px}
+#poster{max-height:220px;object-fit:contain;margin-bottom:10px}
+#timeline{max-height:360px;overflow:auto}
+#clocks .item span{margin-right:auto}
+#clockNote,#saveNote,#quickNote{font-weight:650;color:#65254c}
+#quickie .columns>div{min-width:0}
+[hidden]{display:none!important}

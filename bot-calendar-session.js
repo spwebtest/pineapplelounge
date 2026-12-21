@@ -94,3 +94,36 @@ async function ownerRequest(payload, endpoint) {
     throw new Error(error === signin ? 'signin' : error === denied ? 'denied' : error === conflict ? 'conflict' : 'unavailable');
   }
 }
+
+// Use the same owner sign-in and rotation lock for both test clocks.
+export async function hubRequest(target, payload) {
+  if (!allowedOrigins.has(location.origin)) throw Error('denied');
+  const {token,rotated} = await refresh(readRefresh());
+  requireCurrent(rotated);
+  const base = new URL(authEndpoint).origin;
+  const headers = {Authorization:'Bearer '+token};
+  const controller = async games => {
+    const endpoint = games ? new URL('/functions/v1/pineapple-hub-clock-owner',lockEndpoint).href : base+'/rest/v1/rpc/pine_hub_v1';
+    const r = await post(endpoint,JSON.stringify(payload),games ? headers : {...headers,apikey:publishableKey});
+    if(!r.ok) throw Error('unavailable');
+    const result = await r.json();
+    if(!result.jobs) throw Error('invalid');
+    return result;
+  };
+  if (target==='art') {
+    const paths = payload.paths;
+    if(!Array.isArray(paths) || !paths.length || paths.length>12 ||
+       paths.some(p=>!/^artwork-inbox\/[^/]+\.(png|jpe?g|webp)$/i.test(p))) throw Error();
+    const r = await post(base+'/storage/v1/object/sign/game-media',JSON.stringify({paths,expiresIn:600}),{...headers,apikey:publishableKey});
+    if(!r.ok)throw Error();
+    const urls = (await r.json()).map(item=>{
+      if (!item.signedURL?.startsWith('/object/sign/game-media/artwork-inbox/')) return null;
+      return base+'/storage/v1'+item.signedURL;
+    });
+    requireCurrent(rotated);
+    return urls;
+  }
+  const results = await Promise.allSettled([target==='games'?null:controller(false),target==='main'?null:controller(true)]);
+  requireCurrent(rotated);
+  return results.map(r=>r.status==='fulfilled'?r.value:null);
+}
