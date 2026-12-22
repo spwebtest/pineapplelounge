@@ -88,7 +88,7 @@ window.PineThemeArt=(()=>{
    const own=rows.filter(r=>r.owner_id===user);
    const saved=new Map();
    for(const row of own){
-     for(const ref of [...(row.artwork||[]),...(row.variations||[]).flatMap(v=>v.art||[])]){
+     for(const ref of [...(row.artwork||[]),...(row.variations||[]).flatMap(v=>v.art||[]),...(row.seasonal_artwork||[]).flatMap(v=>v?.art||[])]){
        if(typeof ref!=='string'||!ref.startsWith('media:'+user+'/'))continue;
        const k=key(ref);
        if(!saved.has(k))saved.set(k,new Set());
