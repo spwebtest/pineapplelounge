@@ -76,6 +76,23 @@ const server = http.createServer((req,res)=>{
               for(const id of ['schedule-planning','schedule-posts','schedule-live','schedule-settings']){
                 assert.ok(await scope.locator('#'+id).isVisible(),id+' missing or hidden');
               }
+              assert.ok(await scope.locator('#schedule-today').isVisible());
+              const expected={
+                'schedule-today':['community-planning.html?view=today'],
+                'schedule-planning':['community-planning.html','community-planning.html?view=prepare','community-planning.html?view=games','community-planning.html?view=themes','schedule.html'],
+                'schedule-posts':['bot-game-week.html','bot-teaser-week.html','bot-management.html#automation','attendance-weekly-test.html','telegram-poll-builder.html','community-planning.html?view=clubs&packs=1','bot-management.html#edition'],
+                'schedule-live':['bot-host-console.html','bot-lobby.html','bot-lock-in.html','bot-management.html#quickie'],
+                'schedule-settings':['bot-posting-settings.html','bot-welcome.html','bot-management.html#activity','bot-management.html']
+              };
+              for(const [id,hrefs] of Object.entries(expected)){
+                const links=scope.locator('#'+id+' .schedule-tool-link');
+                assert.deepEqual(await links.evaluateAll(es=>es.map(e=>e.getAttribute('href'))),hrefs);
+                for(const href of hrefs)assert.equal(await scope.locator('a[href="'+href+'"]').count(),1,href+' must be unique');
+              }
+              assert.equal(await scope.locator('.schedule-tool-link').count(),21);
+              const layout=await scope.locator('.schedule-workspace-grid').evaluate(e=>({columns:getComputedStyle(e).gridTemplateColumns.split(' ').length,minHeight:Math.min(...Array.from(e.querySelectorAll('a')).map(a=>a.getBoundingClientRect().height))}));
+              assert.equal(layout.columns,mobile?1:2);
+              assert.ok(layout.minHeight>=44,'Schedule links must have usable touch targets');
               for(const href of ['community-planning.html?view=themes','attendance-weekly-test.html','bot-management.html','bot-posting-settings.html','bot-teaser-week.html','community-planning.html?view=prepare']){
                 const link=scope.locator('a[href="'+href+'"]');
                 assert.equal(await link.count(),1,href+' must have one canonical shortcut');
