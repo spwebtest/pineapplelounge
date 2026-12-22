@@ -26,18 +26,53 @@ const server = http.createServer((req,res)=>{
   try {
     for (const width of [390,1024,1440]) {
       const mobile=width===390;
+      let unavailable=false;
       const context=await browser.newContext({viewport:{width,height:900},isMobile:mobile,hasTouch:mobile});
       await context.route('**/*', async route=>{
         const url=route.request().url();
         if(url.startsWith(base+'/'))return route.continue();
-        const headers={'access-control-allow-origin':'*','access-control-allow-headers':'*','access-control-allow-methods':'GET,POST,OPTIONS','content-range':'*/0'};
+        const headers={'access-control-allow-origin':'*','access-control-allow-headers':'*','access-control-allow-methods':'GET,HEAD,POST,OPTIONS','access-control-expose-headers':'content-range','content-range':'*/0'};
         if(route.request().method()==='OPTIONS')return route.fulfill({status:204,headers});
         if(url.includes('/auth/v1/token'))return route.fulfill({json:{user:{id:fixtureId},refresh_token:'local-fixture',access_token:'local-fixture'},headers});
+        const u=new URL(url);
+        const fixture=(data)=>route.fulfill({json:data,headers:{...headers,'content-range':'0-'+(data.length-1)+'/'+data.length}});
+        if(u.pathname.endsWith('/game_catalogue')&&u.searchParams.get('select')==='readiness'){
+          return fixture(['Ready','Testing','Development','Planned'].map(readiness=>({readiness})));
+        }
+        if(u.pathname.endsWith('/daily_themes')){
+          if(unavailable)return route.fulfill({status:503,headers});
+          const ready={owner_id:fixtureId,description:'Example',telegram_caption:'Example',is_ready:true,artwork:['media:'+fixtureId+'/sample.jpg']};
+          return fixture([ready,{...ready,artwork:[]},{...ready,is_ready:false}]);
+        }
+        if(route.request().method()==='HEAD'){
+          const selected=u.searchParams.get('status');
+          const n=selected==='eq.cancelled'?6:selected==='eq.failed'?1:2;
+          return route.fulfill({status:200,headers:{...headers,'content-range':'0-0/'+n}});
+        }
         if(url.includes('/rest/v1/')||url.includes('/storage/v1/'))return route.fulfill({json:[],headers});
         return route.abort();
       });
       await context.addInitScript(()=>localStorage.setItem('pineapple.community.auth.v1',JSON.stringify({refreshToken:'local-fixture'})));
       const page=await context.newPage();
+      page.setDefaultTimeout(8000);
+      page.on('pageerror',err=>console.error('Page error',err.message,err.stack));
+      async function expand(selector){
+        const card=page.locator(selector);
+        if(await card.getAttribute('open')===null)await card.locator(':scope > summary').click();
+      }
+      async function checkCards(selector,count){
+        const result=await page.locator(selector+' .pa-columns').evaluate(e=>({
+          columns:getComputedStyle(e).gridTemplateColumns.split(' ').length,
+          count:e.querySelectorAll(':scope > details').length,
+          width:document.documentElement.scrollWidth, viewport:innerWidth,
+          clipped:[...e.querySelectorAll('a,summary,input,button,select')].filter(c=>c.offsetWidth&&c.getBoundingClientRect().right>innerWidth+2).map(c=>c.innerText)
+        }));
+        console.log(selector,result);
+        assert.equal(result.columns,mobile?1:2);
+        assert.equal(result.count,count);
+        assert.ok(result.width<=result.viewport+2);
+        assert.deepEqual(result.clipped,[]);
+      }
       for(const [url,nav,ready] of [
         ['admin.html?workspace=Creative&organiser=1','#creative-studio > .hub-body > .manager-tabs','#centralGameOrganiser'],
         ['admin.html?workspace=Games','#hubWorkspaceNav','#unifiedGames'],
@@ -106,8 +141,29 @@ const server = http.createServer((req,res)=>{
               assert.equal(await hub.locator('[data-workspace="To-Do"]').count(),0,'To-Do should be consolidated into Admin');
               assert.ok(await page.locator('#hubTodoWorkspace a[href="community-planning.html?view=approvals"]').isVisible());
               assert.ok(await page.locator('#hubTodoWorkspace #pineTodo').isVisible());
-              assert.ok(await page.locator('#dashboard > a[href="website-guide.html"]').isVisible());
-              assert.ok(await page.locator('#dashboard .section-heading.forms').isVisible());
+              await page.getByText('1 / 4',{exact:true}).waitFor();
+              assert.equal(await page.locator('#paThemes strong').textContent(),'1 / 3');
+              assert.deepEqual(await page.locator('#admin-attention .pa-value').allTextContents(),['4','2','6','1']);
+              await checkCards('#hubTodoWorkspace',5);
+              await page.getByRole('textbox',{name:'Task',exact:true}).fill('Check a poster');
+              await page.locator('#paPersonal button[type=submit]').click();
+              assert.equal(await page.locator('#admin-tasks .pa-badge').textContent(),'1 open');
+              await expand('#admin-guide');
+              await expand('#admin-forms');
+              await expand('#admin-maintenance');
+              assert.ok(await page.locator('#admin-guide a[href="website-guide.html"]').isVisible());
+              assert.equal(await page.locator('#admin-forms a').count(),4);
+              assert.ok(await page.getByRole('button',{name:'Download tasks'}).isVisible());
+              assert.ok(await page.locator('#admin-tasks a[href="pinepal-development.html"]').isVisible());
+              await checkCards('#hubTodoWorkspace',5);
+              unavailable=true;
+              await page.locator('.pa-update button').click();
+              await page.getByText('Some checks unavailable',{exact:true}).waitFor();
+              assert.equal(await page.locator('#paThemes strong').textContent(),'—');
+              assert.equal(await page.locator('#paGames strong').textContent(),'1 / 4');
+              unavailable=false;
+              await page.locator('.pa-update button').click();
+              await page.getByText('1 / 3',{exact:true}).waitFor();
               assert.ok(!(await page.locator('#community-news-history').isVisible()));
               assert.ok(!(await page.locator('#community-workflow').isVisible()));
               const toggle=page.locator('#pineTodoToggle');
@@ -116,17 +172,35 @@ const server = http.createServer((req,res)=>{
               assert.equal(await hub.locator('[data-workspace="Games"]').getAttribute('aria-pressed'),'true','task link must open the Games workspace');
             }
             if(name==='Community'){
+              await checkCards('#hubCommunityWorkspace',7);
+              assert.ok(!(await page.locator('#community-workflow').isVisible()));
+              for(const id of ['community-news-history','community-achievements','community-pinepals','community-toolkit','health-fitness'])await expand('#'+id);
               for(const href of ['community-planning.html?view=history','daily-pineapple.html','racing-post.html']){
                 assert.ok(await page.locator('#community-news-history a[href="'+href+'"]').isVisible(),href+' missing in Community');
               }
-              const workflow=page.locator('#community-workflow');
-              assert.ok(await workflow.isVisible());
-              if(await workflow.getAttribute('open')===null)await workflow.locator('summary').click();
-              await workflow.locator('a[href="#unifiedGames"]').click();
-              assert.equal(await hub.locator('[data-workspace="Games"]').getAttribute('aria-pressed'),'true','workflow Play must open Games');
+              assert.ok(await page.locator('#community-achievements a[href="scoreboard.html"]').isVisible());
+              assert.ok(await page.locator('#community-themes a[href="daily-theme-picker.html"]').isVisible());
+              assert.ok(await page.locator('#community-themes a[href="daily-theme-picker.html?ecclesia=themes"]').isVisible());
+              assert.equal(await page.locator('#hubCommunityWorkspace a[href*="pinepal-development"]').count(),0);
+              const links=await page.locator('#hubCommunityWorkspace a').evaluateAll(a=>a.map(x=>x.href));
+              assert.equal(new Set(links).size,links.length);
+              await checkCards('#hubCommunityWorkspace',7);
+              await page.locator('#community-news-history > summary').click();
+              await hub.locator('[data-workspace="Games"]').click();
+              await expand('#community-workflow');
+              await page.locator('#community-workflow a[href="#unifiedGames"]').click();
+              assert.equal(await hub.locator('[data-workspace="Games"]').getAttribute('aria-pressed'),'true');
+              await page.locator('#gameHostNav').click();
+              assert.ok(await page.locator('#hostGamesPanel a[href="the-missing-notes-guest.html"]').isVisible());
+              await page.getByRole('button',{name:'All games',exact:true}).first().click();
+              assert.ok(!(await page.locator('#hostGamesPanel').isVisible()));
               await b.click();
+              await page.reload();
+              await page.locator('#hubCommunityWorkspace').waitFor({state:'visible'});
+              assert.equal(await page.locator('#community-news-history').getAttribute('open'),null);
+              assert.ok(await page.locator('#community-toolkit a[href="photo-toolkit.html"]').isVisible());
               for(const href of ['community-planning.html?view=clubs','community-planning.html?view=socials','community-planning.html?view=organisers','community-planning.html?abroad=1']){
-                assert.ok(await page.locator('a.tile[href="'+href+'"]').first().isVisible(),href+' missing in Community');
+                assert.ok(await page.locator('#community-clubs a[href="'+href+'"]').first().isVisible(),href+' missing in Community');
               }
               for(const href of ['community-toolkit.html','photo-toolkit.html']){
                 assert.ok(await page.locator('#community-toolkit a[href="'+href+'"]').isVisible());
@@ -134,6 +208,10 @@ const server = http.createServer((req,res)=>{
             }
             if(name==='Creative'){
               const tabs=page.locator('#creative-studio > .hub-body > .manager-tabs');
+              await tabs.getByRole('button',{name:'PinePal media',exact:true}).click();
+              for(const file of ['pinepal-media-factory.html','pinepal-avatar-lab.html','pinepal-encounter-lab.html']){
+                assert.ok(await page.locator('#creative-studio a[href="'+file+'"]').isVisible(),file);
+              }
               for(const label of ['Artwork','Content','Audio & effects','Games']){
                 const tab=tabs.getByRole('button',{name:label,exact:true});
                 await tab.click();
@@ -153,6 +231,9 @@ const server = http.createServer((req,res)=>{
       await page.goto(base+'/admin.html?workspace=To-Do',{waitUntil:'load'});
       await page.locator('#hubTodoWorkspace').waitFor({state:'visible'});
       assert.equal(await page.locator('#hubWorkspaceNav [data-workspace="Admin"]').getAttribute('aria-pressed'),'true','old To-Do link now opens Admin');
+      assert.ok(await page.locator('#paPersonal').getByText('Check a poster',{exact:true}).isVisible());
+      await page.goto(base+'/admin.html?workspace=PinePals#community-themes',{waitUntil:'load'});
+      await page.locator('#community-themes a').first().waitFor({state:'visible'});
       await context.close();
     }
     // Restricted guest retains their existing limited navigation; owner-only reorganisation never runs.
@@ -161,7 +242,7 @@ const server = http.createServer((req,res)=>{
     await guest.route('**/*',async route=>{
       const url=route.request().url();
       if(url.startsWith(base+'/'))return route.continue();
-      const headers={'access-control-allow-origin':'*','access-control-allow-headers':'*','access-control-allow-methods':'GET,POST,OPTIONS','content-range':'*/0'};
+      const headers={'access-control-allow-origin':'*','access-control-allow-headers':'*','access-control-allow-methods':'GET,HEAD,POST,OPTIONS','access-control-expose-headers':'content-range','content-range':'*/0'};
       if(route.request().method()==='OPTIONS')return route.fulfill({status:204,headers});
       if(url.includes('/auth/v1/token'))return route.fulfill({json:{user:{id:coralId},refresh_token:'local-guest',access_token:'local-guest'},headers});
       if(url.includes('/rest/v1/')||url.includes('/storage/v1/'))return route.fulfill({json:[],headers});
@@ -172,8 +253,10 @@ const server = http.createServer((req,res)=>{
     await gp.goto(base+'/admin.html#bot-hub-heading',{waitUntil:'load'});
     await gp.locator('#dashboard').waitFor({state:'visible'});
     assert.equal(await gp.locator('#schedule-planning').count(),0);
+    assert.equal(await gp.locator('#pineTodo,#hubWorkspaceNav,#hubTodoWorkspace,#paPersonal,#hubCommunityWorkspace').count(),0);
     assert.ok(!(await gp.locator('#bot-hub-heading').isVisible()));
     assert.ok(await gp.getByText('Ecclesia Artwork Gallery',{exact:true}).isVisible());
     await guest.close();
   } finally {await browser.close();server.close();}
+  await require('./admin-tasks-test.cjs');
 })().catch(e=>{console.error(e);server.close();process.exitCode=1;});

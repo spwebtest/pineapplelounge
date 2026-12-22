@@ -1,0 +1,126 @@
+/* Scoped to the owner workspace. Compact rows follow the management palette. */
+#dashboard :is(.pa-tasks, .pa-task-backup) {
+  container-type: inline-size;
+  min-width: 0;
+  color: var(--pine-ink);
+  text-align: left;
+  font-size: 14px;
+}
+#dashboard .pa-tasks form, #dashboard .pa-task-backup > div {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+#dashboard .pa-tasks form input, #dashboard .pa-tasks select {
+  width: auto;
+  max-width: 100%;
+  min-width: 0;
+  min-height: 40px;
+  margin: 0;
+  padding: 6px 9px;
+  text-align: left;
+  letter-spacing: normal;
+  font: inherit;
+  font-size: 16px;
+  border: 1px solid var(--pine-line);
+  border-radius: var(--pine-control-radius);
+}
+#dashboard .pa-tasks form input { flex: 1 1 140px; }
+#dashboard :is(.pa-tasks, .pa-task-backup) button {
+  width: auto;
+  min-height: 36px;
+  min-width: 0;
+  padding: 6px 10px;
+  margin: 0;
+  font: 650 13px/1.3 system-ui, sans-serif;
+  border-radius: var(--pine-control-radius);
+  cursor: pointer;
+}
+#dashboard .pa-tasks button.pa-remove {
+  background: transparent;
+  color: var(--pine-danger);
+}
+#dashboard :is(.pa-tasks, .pa-task-backup) button:hover { text-decoration: underline; }
+#dashboard :is(.pa-tasks, .pa-task-backup) small {
+  display: block;
+  color: var(--pine-muted);
+  font-size: 12px;
+  line-height: 1.45;
+  margin: 6px 0;
+}
+#dashboard .pa-tasks .pa-warning {
+  background: var(--pine-warning-bg);
+  color: var(--pine-warning-ink);
+  padding: 6px;
+}
+#dashboard :is(.pa-tasks, .pa-task-backup) .pa-feedback:not(:empty) {
+  margin-block: 5px;
+  font-size: 13px;
+  color: var(--pine-link);
+}
+#dashboard .pa-tasks ul { list-style: none; margin: 0; padding: 0; }
+#dashboard .pa-tasks li {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) auto auto auto;
+  gap: 4px;
+  align-items: center;
+  margin: 0;
+  padding-block: 4px;
+  border-top: 1px solid var(--pine-divider);
+  font-size: 14px;
+}
+#dashboard .pa-tasks label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 36px;
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+#dashboard .pa-tasks input[type=checkbox] {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  padding: 0;
+  margin: 2px;
+  cursor: pointer;
+}
+#dashboard .pa-tasks .pa-priority {
+  justify-self: start;
+  font-size: 11px;
+  line-height: 1.5;
+  font-weight: 650;
+  color: var(--pine-muted);
+  padding: 2px 8px;
+  border-radius: 20px;
+}
+#dashboard .pa-tasks [data-priority="High"] .pa-priority {
+  background: #ffebaf;
+  color: var(--pine-warning-ink);
+}
+#dashboard .pa-tasks [data-priority="Normal"] .pa-priority {
+  background: var(--pine-secondary);
+  color: var(--pine-secondary-ink);
+}
+#dashboard .pa-tasks details { padding: 0; margin: 0; }
+#dashboard .pa-tasks details label span { text-decoration: line-through; color: var(--pine-muted); }
+#dashboard .pa-tasks summary {
+  padding-block: 10px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 650;
+  color: var(--pine-link);
+}
+@container (max-width: 365px) {
+  #dashboard .pa-tasks form input { flex-basis: 100%; }
+  #dashboard .pa-tasks form select { flex: 1; }
+  #dashboard .pa-tasks li { grid-template-columns: 1fr auto auto; row-gap: 0; }
+  #dashboard .pa-tasks label { grid-column: 1/-1; }
+  #dashboard .pa-tasks .pa-priority { margin-left: 22px; }
+}
+@media (max-width: 740px), (pointer: coarse) {
+  #dashboard :is(.pa-tasks, .pa-task-backup) :is(button:not([hidden]),input[type=text],select,label,summary) {
+    min-height: 44px;
+  }
+}
