@@ -66,7 +66,7 @@ const server = http.createServer((req,res)=>{
         }
         if(url.includes('workspace=Games')){
           const hub=page.locator('#hubWorkspaceNav');
-          for(const name of ['Creative','Schedule','Community','Admin','To-Do','Games']){
+          for(const name of ['Creative','Schedule','Community','Admin','Games']){
             const b=hub.locator('[data-workspace="'+name+'"]');
             await b.click();
             assert.equal(await b.getAttribute('aria-pressed'),'true');
@@ -85,10 +85,29 @@ const server = http.createServer((req,res)=>{
               assert.ok(await scope.getByText('Main group posting on hold.',{exact:true}).isVisible());
               assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2));
             }
-            if(name==='To-Do'){
+            if(name==='Admin'){
+              assert.equal(await hub.locator('[data-workspace="To-Do"]').count(),0,'To-Do should be consolidated into Admin');
               assert.ok(await page.locator('#hubTodoWorkspace a[href="community-planning.html?view=approvals"]').isVisible());
+              assert.ok(await page.locator('#hubTodoWorkspace #pineTodo').isVisible());
+              assert.ok(await page.locator('#dashboard > a[href="website-guide.html"]').isVisible());
+              assert.ok(await page.locator('#dashboard .section-heading.forms').isVisible());
+              assert.ok(!(await page.locator('#community-news-history').isVisible()));
+              assert.ok(!(await page.locator('#community-workflow').isVisible()));
+              const toggle=page.locator('#pineTodoToggle');
+              if(await toggle.getAttribute('aria-expanded')!=='true')await toggle.click();
+              await page.locator('#pineTodoUnassigned').click();
+              assert.equal(await hub.locator('[data-workspace="Games"]').getAttribute('aria-pressed'),'true','task link must open the Games workspace');
             }
             if(name==='Community'){
+              for(const href of ['community-planning.html?view=history','daily-pineapple.html','racing-post.html']){
+                assert.ok(await page.locator('#community-news-history a[href="'+href+'"]').isVisible(),href+' missing in Community');
+              }
+              const workflow=page.locator('#community-workflow');
+              assert.ok(await workflow.isVisible());
+              if(await workflow.getAttribute('open')===null)await workflow.locator('summary').click();
+              await workflow.locator('a[href="#unifiedGames"]').click();
+              assert.equal(await hub.locator('[data-workspace="Games"]').getAttribute('aria-pressed'),'true','workflow Play must open Games');
+              await b.click();
               for(const href of ['community-planning.html?view=clubs','community-planning.html?view=socials','community-planning.html?view=organisers','community-planning.html?abroad=1']){
                 assert.ok(await page.locator('a.tile[href="'+href+'"]').first().isVisible(),href+' missing in Community');
               }
@@ -114,6 +133,9 @@ const server = http.createServer((req,res)=>{
       await page.goto(base+'/admin.html#bot-hub-heading',{waitUntil:'load'});
       await page.locator('#schedule-planning').waitFor({state:'visible'});
       assert.equal(await page.locator('#hubWorkspaceNav [data-workspace="Schedule"]').getAttribute('aria-pressed'),'true','legacy Bot Hub backlink should select Schedule');
+      await page.goto(base+'/admin.html?workspace=To-Do',{waitUntil:'load'});
+      await page.locator('#hubTodoWorkspace').waitFor({state:'visible'});
+      assert.equal(await page.locator('#hubWorkspaceNav [data-workspace="Admin"]').getAttribute('aria-pressed'),'true','old To-Do link now opens Admin');
       await context.close();
     }
     // Restricted guest retains their existing limited navigation; owner-only reorganisation never runs.
