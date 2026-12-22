@@ -145,6 +145,13 @@ const server = http.createServer((req,res)=>{
               assert.equal(await page.locator('#paThemes strong').textContent(),'1 / 3');
               assert.deepEqual(await page.locator('#admin-attention .pa-value').allTextContents(),['4','2','6','1']);
               await checkCards('#hubTodoWorkspace',5);
+              for(const [selector,expected] of [
+                ['#paGames','game-media-lab.html?artwork=gallery&readiness=Ready'],
+                ['#paThemes','daily-theme-picker.html?artwork=ready'],
+                ['#admin-attention a:has-text("Themes missing artwork")','daily-theme-picker.html?artwork=missing'],
+                ['#admin-attention a:has-text("Failed posts")','bot-management.html#activity'],
+                ['#admin-attention a:has-text("Skipped themes")','bot-management.html#automation']
+              ])assert.equal(await page.locator(selector).getAttribute('href'),expected);
               await page.getByRole('textbox',{name:'Task',exact:true}).fill('Check a poster');
               await page.locator('#paPersonal button[type=submit]').click();
               assert.equal(await page.locator('#admin-tasks .pa-badge').textContent(),'1 open');
@@ -232,11 +239,20 @@ const server = http.createServer((req,res)=>{
       await page.locator('#hubTodoWorkspace').waitFor({state:'visible'});
       assert.equal(await page.locator('#hubWorkspaceNav [data-workspace="Admin"]').getAttribute('aria-pressed'),'true','old To-Do link now opens Admin');
       assert.ok(await page.locator('#paPersonal').getByText('Check a poster',{exact:true}).isVisible());
+      await page.goto(base+'/admin.html?workspace=Admin#admin-maintenance',{waitUntil:'load'});
+      await page.getByRole('button',{name:'Download tasks'}).waitFor({state:'visible'});
       await page.goto(base+'/admin.html?workspace=PinePals#community-themes',{waitUntil:'load'});
       await page.locator('#community-themes a').first().waitFor({state:'visible'});
       await context.close();
     }
     // Restricted guest retains their existing limited navigation; owner-only reorganisation never runs.
+    const signedOut=await browser.newContext();
+    await signedOut.route('**/*',route=>route.request().url().startsWith(base+'/')?route.continue():route.abort());
+    const landing=await signedOut.newPage();
+    await landing.goto(base+'/admin.html?workspace=Admin#admin-tasks');
+    assert.equal(await landing.locator('#pineTodo,#hubWorkspaceNav,#hubTodoWorkspace,#paPersonal').count(),0);
+    assert.ok(await landing.locator('#accountLogin').isVisible());
+    await signedOut.close();
     const coralId=admin.match(/coral=auth\.user\.id==='([^']+)'/)[1];
     const guest=await browser.newContext({viewport:{width:390,height:900}});
     await guest.route('**/*',async route=>{

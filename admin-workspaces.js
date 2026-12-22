@@ -302,7 +302,7 @@ function buildOwnerPages(dash, management, approval, nav) {
   const approvals=row(attention,approval,'Event approvals','Draft events and new social submissions');
   const failed=row(attention,'bot-management.html#activity','Failed posts','Daily Themes and your polls · last 7 days');
   const skipped=row(attention,'bot-management.html#automation','Skipped themes','Cancelled posts · last 7 days');
-  const missing=row(attention,'daily-theme-picker.html','Themes missing artwork','Check Pineapple theme artwork');
+  const missing=row(attention,'daily-theme-picker.html?artwork=missing','Themes missing artwork','Check Pineapple theme artwork');
   const overview=make('div','pa-overview');
   overview.innerHTML=`
     <div class="pa-bar">
@@ -311,12 +311,12 @@ function buildOwnerPages(dash, management, approval, nav) {
         <button type="button" class="secondary">Refresh</button></div>
     </div>
     <div class="pa-metrics">
-      <a href="game-media-lab.html" id="paGames">
+      <a href="game-media-lab.html?artwork=gallery&amp;readiness=Ready" id="paGames">
         <div><span>Games ready</span><strong>…</strong></div>
         <progress aria-label="Games ready in the saved catalogue"></progress>
         <small>Saved game catalogue</small>
       </a>
-      <a href="daily-theme-picker.html" id="paThemes">
+      <a href="daily-theme-picker.html?artwork=ready" id="paThemes">
         <div><span>Photo themes ready</span><strong>…</strong></div>
         <progress aria-label="Pineapple photo themes ready"></progress>
         <small>Pineapple theme library</small>
