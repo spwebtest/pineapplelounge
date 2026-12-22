@@ -39,6 +39,17 @@ function clear() {
   $('refresh').disabled = false;
   $('status').textContent = 'Sign in through Admin Hub as the owner, then refresh.';
 }
+let openedSection='';
+function scrollToRequestedSection(){
+  const id=location.hash.slice(1);
+  if(!['automation','community','quickie','edition','activity','tools'].includes(id)||id===openedSection)return;
+  const section=$(id);
+  if(section&&!section.hidden&&(!$('desk').hidden||id==='tools')){
+    openedSection=id;
+    section.scrollIntoView({block:'start'});
+  }
+}
+window.addEventListener('hashchange',()=>{openedSection='';scrollToRequestedSection()});
 async function refresh() {
   const id = ++version;
   working=true;
@@ -53,15 +64,7 @@ async function refresh() {
     await loadPanel(result.rounds,id);
     if(id!==version)return;
     editor.load(sources[0]?.paper,rounds,now);
-    if(location.hash==='#community' && !window.communityShown){
-      $('community').scrollIntoView();window.communityShown=true;
-    }
-    if(location.hash==='#edition' && !window.editionShown){
-      $('edition').scrollIntoView();window.editionShown=true;
-    }
-    if(location.hash==='#quickie' && !window.quickieShown){
-      $('quickie').scrollIntoView();window.quickieShown=true;
-    }
+    scrollToRequestedSection();
     $('status').textContent = 'Owner · Updated '+when(now);
   } catch(e) {
     if (id!==version) return;
@@ -73,6 +76,7 @@ async function refresh() {
       for(const key of ['edition','activity','stats']) $(key).hidden=true;
       $('suggest').textContent='Check for live games manually before playing.';
       $('status').textContent='Game dashboard offline. Schedule controls are still available. Refresh to retry.';
+      scrollToRequestedSection();
     }else{
       $('status').textContent='Couldn’t load games or schedules. Refresh to retry.';
     }
