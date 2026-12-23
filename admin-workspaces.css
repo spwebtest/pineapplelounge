@@ -1,0 +1,169 @@
+/* Owner pages use the same surface, colour and spacing tokens as Schedule & Bot. */
+#dashboard .pa-page {
+  min-width:0;
+  padding:clamp(10px,1.5vw,20px);
+  text-align:left;
+  color:var(--pine-ink);
+  background:var(--pine-panel);
+  border-radius:var(--pine-panel-radius);
+  overflow-wrap:anywhere;
+}
+#dashboard .pa-columns, #dashboard .pa-metrics {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  align-items:start;
+  gap:var(--pine-gap);
+}
+#dashboard .pa-card {
+  min-width:0;
+  margin:0;
+  background:var(--pine-card);
+  border:1px solid var(--pine-divider);
+  border-radius:var(--pine-card-radius);
+  scroll-margin-top:76px;
+}
+#dashboard .pa-heading, #dashboard .pa-bar,
+#dashboard .pa-metrics a>div, #dashboard .pa-update {
+  display:flex;
+  align-items:center;
+  gap:8px;
+}
+#dashboard .pa-heading {
+  min-height:52px;
+  padding:12px 14px;
+  color:var(--pine-ink);
+  font-size:17px;
+  font-weight:720;
+  line-height:1.3;
+  cursor:pointer;
+  list-style:none;
+  border-radius:var(--pine-card-radius);
+}
+#dashboard .pa-heading::-webkit-details-marker { display:none }
+#dashboard .pa-heading::after {
+  content:"";
+  width:7px;
+  height:7px;
+  margin:0 4px 4px auto;
+  flex:none;
+  border:solid var(--pine-primary);
+  border-width:0 2px 2px 0;
+  transform:rotate(45deg);
+}
+#dashboard .pa-card[open]>.pa-heading::after { transform:rotate(225deg);margin-bottom:-3px }
+#dashboard .pa-badge, #dashboard .pa-value {
+  min-width:24px;
+  font-weight:700;
+  font-size:12px;
+  line-height:1.4;
+  text-align:center;
+  padding:3px 8px;
+  background:var(--pine-secondary);
+  color:var(--pine-secondary-ink);
+  border-radius:24px;
+}
+#dashboard .pa-value:empty { display:none }
+#dashboard .pa-flag, #dashboard #hubWorkspaceNav .pa-badge {
+  background:var(--pine-warning-bg);
+  color:var(--pine-warning-ink);
+  border:1px solid #efd8a7;
+}
+#dashboard #hubWorkspaceNav .pa-badge { margin-left:5px;padding:1px 5px }
+#dashboard .pa-links { display:grid;grid-template-columns:minmax(0,1fr);gap:6px;padding:0 12px 12px }
+#dashboard .pa-link {
+  display:flex;align-items:center;gap:10px;
+  min-height:48px;
+  padding:9px 11px;
+  background:var(--pine-panel);
+  text-decoration:none;
+  border:1px solid var(--pine-divider);
+  border-radius:var(--pine-control-radius);
+}
+#dashboard .pa-copy { min-width:0;flex:1 }
+#dashboard .pa-link strong,#dashboard .pa-metrics span {
+  display:block;color:var(--pine-link);font-size:14px;line-height:1.35;
+}
+#dashboard .pa-link small,#dashboard .pa-metrics small,#dashboard .pa-note,
+#dashboard .pa-update small,#dashboard .pa-check {
+  display:block;color:var(--pine-muted);font-size:12.5px;line-height:1.4;
+}
+#dashboard .pa-arrow { color:var(--pine-primary);font-size:21px;line-height:1 }
+#dashboard .pa-link:hover,#dashboard .pa-metrics a:hover,#dashboard .pa-heading:hover {
+  background:var(--pine-secondary);
+  border-color:var(--pine-primary);
+}
+#dashboard .pa-page :is(a,button,input,summary,select):focus-visible {
+  outline:3px solid var(--pine-primary);outline-offset:2px;
+}
+#dashboard .pa-overview {
+  margin:0 0 12px;padding:14px;
+  border:1px solid var(--pine-line);border-radius:var(--pine-panel-radius);
+  background:var(--pine-secondary);
+}
+#dashboard .pa-bar { justify-content:space-between;flex-wrap:wrap;margin-bottom:10px }
+#dashboard .pa-bar h2 { margin:0;color:var(--pine-ink);font-size:20px }
+#dashboard .pa-bar button { background:var(--pine-panel);border:1px solid var(--pine-line);min-height:36px;padding:6px 12px }
+#dashboard .pa-bar button:disabled { opacity:.65;cursor:progress }
+#dashboard .pa-metrics a {
+  padding:10px 14px;
+  text-decoration:none;
+  background:var(--pine-panel);
+  border:1px solid var(--pine-divider);
+  border-radius:var(--pine-card-radius);
+  min-width:0;align-self:stretch;
+}
+#dashboard .pa-metrics a>div { justify-content:space-between;flex-wrap:wrap;gap:2px 8px }
+#dashboard .pa-metrics span { font-weight:670 }
+#dashboard .pa-metrics strong { color:var(--pine-ink);font-size:20px;font-variant-numeric:tabular-nums }
+#dashboard .pa-metrics progress {
+  display:block;appearance:none;width:100%;height:6px;margin:7px 0;
+  background:var(--pine-secondary);border:none;border-radius:8px;overflow:hidden;
+}
+#dashboard .pa-metrics progress::-webkit-progress-bar { background:var(--pine-secondary) }
+#dashboard .pa-metrics progress::-webkit-progress-value { background:var(--pine-primary);border-radius:8px }
+#dashboard .pa-check { padding:6px 2px }
+#dashboard .pa-page #health-fitness-ideas { margin:0;background:var(--pine-panel) !important;border-color:var(--pine-line) }
+#dashboard .pa-page #health-fitness-ideas :is(p,li,h3) { color:var(--pine-ink);font-size:14px }
+#dashboard .pa-page #health-fitness-ideas summary { cursor:pointer;min-height:44px;padding:10px 0 }
+#dashboard #gamesWorkflow .pine-workflow { margin:6px 0 12px;padding:10px;border-color:var(--pine-divider) }
+#dashboard #gamesWorkflow summary { font-size:15px;color:var(--pine-link) }
+#dashboard #gamesWorkflow :is(p,.pw-extra a) { color:var(--pine-link) }
+#dashboard #gamesWorkflow .pine-workflow-grid a { background:var(--pine-panel)!important;border:1px solid var(--pine-line) }
+#dashboard #gamesWorkflow .pine-workflow-grid strong { color:var(--pine-ink) }
+#dashboard #gamesWorkflow .pw-number { position:static }
+#dashboard #gamesWorkflow .pw-open { display:none }
+#dashboard #gamesWorkflow, #dashboard #community-workflow, #dashboard #pineTodo, #dashboard #health-fitness-ideas { scroll-margin-top:80px }
+#dashboard .pa-page #pineTodo { margin:4px 0 0;border:1px solid var(--pine-line) }
+#dashboard .pa-page #pineTodoToggle { padding:10px 12px;min-height:44px;font-size:14px;letter-spacing:normal }
+#dashboard .pa-page #pineTodoContent { font-size:14px;line-height:1.4;background:var(--pine-panel) }
+#dashboard .pa-page #pineTodoContent a { color:var(--pine-link);border-color:var(--pine-divider);min-height:44px }
+#dashboard .pa-page #pineTodoContent strong { display:block;margin-top:6px }
+#dashboard .pa-page [hidden] {display:none!important}
+#dashboard .pa-page .pa-task-backup {padding:10px 0;border-top:1px solid var(--pine-line)}
+#dashboard .pa-page .pa-task-backup small { color:var(--pine-muted) }
+#dashboard .pa-page .pa-task-backup input[type=file][hidden] { display:none!important }
+#dashboard #gameHostNav { display:inline-block }
+#dashboard > #hubWorkspaceNav { margin:0;min-width:0;max-width:100%;scroll-padding-inline:8px }
+main:has(#hubWorkspaceNav) #message:empty { display:none }
+@media(max-width:720px){
+  #dashboard .pa-columns,#dashboard .pa-metrics { grid-template-columns:minmax(0,1fr);gap:8px }
+  #dashboard .pa-heading { min-height:52px;font-size:16px;padding:12px }
+  #dashboard .pa-links { padding:0 8px 8px }
+  #dashboard .pa-link { min-height:52px }
+  #dashboard .pa-overview { padding:10px }
+  #dashboard .pa-bar h2 { font-size:18px }
+  #dashboard .pa-bar { gap:3px 8px }
+  #dashboard .pa-update { flex:1 1 145px;justify-content:space-between }
+  #dashboard .pa-update small { margin-left:auto }
+  #dashboard .pa-bar button { min-height:44px }
+  #dashboard .pa-metrics a { padding:9px 11px }
+  #dashboard .pa-metrics strong { font-size:17px }
+  #dashboard .pa-metrics progress { margin:5px 0 }
+  #dashboard #hubWorkspaceNav button { font-size:13px;padding:8px 11px;min-height:44px }
+  main:has(#hubWorkspaceNav) > header {
+    padding:10px 14px;display:flex;align-items:center;justify-content:center;gap:10px;margin:8px 0;
+  }
+  main:has(#hubWorkspaceNav) > header div { font-size:22px!important }
+  main:has(#hubWorkspaceNav) > header h1 { font-size:22px }
+  main:has(#hubWorkspaceNav) > header p { display:none }
+}
