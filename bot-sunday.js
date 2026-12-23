@@ -1,12 +1,14 @@
-import {sundayRequest} from './bot-calendar-session.js?v=sunday1';
+import {sundayRequest} from './bot-calendar-session.js?v=sunday2';
 
 const $ = id => document.getElementById(id);
 const areaInfo = {
   themes: ['Photo themes', 'daily-theme-picker.html?plan=week'],
-  teasers: ['Daily Teasers', 'bot-teaser-week.html'],
+  teasers: ['Morning Glory', 'bot-teaser-week.html'],
   games: ['Games', 'bot-game-week.html']
 };
 const areas = Object.keys(areaInfo);
+const gameStartMin='10:05',gameStartMax='23:25';
+const validGameTime=time=>typeof time==='string'&&/^\d{2}:[0-5]\d$/.test(time)&&time>=gameStartMin&&time<=gameStartMax;
 const modes = {manual:'Manual', review:'Generate and approve', auto:'Fully automatic'};
 const meaning = {
   manual:'You choose what to plan. Sunday Review leaves gaps empty unless you fill them yourself.',
@@ -59,6 +61,7 @@ let plan=null, busy=false, epoch=0;
 const slotKey = ({date,area}) => date+'-'+area;
 function valid(result,week){
   if(result?.ok!==true||result.week!==week||!result.modes||
+     !validGameTime(result.gameTime)||
      !areas.every(a=>Object.hasOwn(modes,result.modes[a]))||
      !Array.isArray(result.items)||result.items.length!==21)return false;
   const expected=new Set(areas.flatMap(area=>Array.from({length:7},(_,i)=>add(week,i)+'-'+area)));
@@ -98,6 +101,7 @@ function lock(message){
 }
 function verifyWrite(data,request){
   if(request.op==='mode'&&data.modes[request.area]!==request.mode)throw Error('conflict');
+  if(request.op==='gameTime'&&data.gameTime!==request.time)throw Error('conflict');
   if(request.op==='approve'&&!request.selected.every(x=>data.items.some(y=>
     slotKey(y)===slotKey(x)&&y.status==='scheduled')))throw Error('partial');
 }
@@ -188,7 +192,7 @@ function changeMode(area){
   const label=el('label','Mode'),help=el('p');
   label.append(select);
   $('content').append(label,help);
-  if(area==='teasers')$('content').append(el('p','Drafts made in the Daily Teaser planner still need your approval.','hint'));
+  if(area==='teasers')$('content').append(el('p','Drafts made in the Morning Glory planner still need your approval.','hint'));
   $('content').append(el('p','After 06:00 on Sunday, use Fill gaps and Approve all to cover the week starting tomorrow.','hint'));
   select.onchange=()=>{
     help.textContent=meaning[select.value];
@@ -197,6 +201,39 @@ function changeMode(area){
     });
   };
   select.onchange();
+  showDialog();
+}
+function changeGameTime(){
+  const previous=plan.gameTime,input=el('input'),help=el('p',null,'hint');
+  input.type='time';
+  input.id='gameTime';
+  input.min=gameStartMin;
+  input.max=gameStartMax;
+  input.required=true;
+  input.value=previous;
+  help.id='timeHelp';
+  help.setAttribute('role','status');
+  input.setAttribute('aria-describedby',help.id);
+  const canSave=()=>validGameTime(input.value)&&input.value!==previous;
+  dialog('Fixed game start',
+    'Changing this time updates all pending Sunday game drafts and future suggestions. It also sets the default for new 30-minute games in the weekly planner. Booked games keep their times.',
+    'Save start time',()=>{
+      if(!canSave())return;
+      return [{op:'gameTime',week:plan.week,area:'games',time:input.value,previous},
+        'Game start saved for '+input.value+' UK. Booked games are unchanged.'];
+    });
+  const label=el('label','Start time (UK)');
+  label.append(input);
+  $('content').append(label,help);
+  input.oninput=()=>{
+    const valid=validGameTime(input.value);
+    input.setAttribute('aria-invalid',String(!valid));
+    help.dataset.invalid=String(!valid);
+    help.textContent=valid?'Choose a time from '+gameStartMin+' to '+gameStartMax+' UK. The default is 20:30.':
+      'Enter a valid start time between '+gameStartMin+' and '+gameStartMax+' UK.';
+    $('confirm').disabled=!canSave();
+  };
+  input.oninput();
   showDialog();
 }
 function areaCard(area){
@@ -211,6 +248,13 @@ function areaCard(area){
   fill.setAttribute('aria-label','Fill gaps for '+name);
   fill.disabled=!plan.items.some(x=>x.area===area&&x.status==='empty'&&x.date>today());
   box.append(title,planner(area),settings,fill);
+  if(area==='themes')box.append(el('p','Check weekday rules and theme rotations in the planner.','hint timing'));
+  if(area==='teasers')box.append(el('p','07:00–10:00 UK · The optional hint goes out at 08:30 by default.','hint timing'));
+  if(area==='games'){
+    const edit=button('Fixed start · '+plan.gameTime+' UK · Edit',changeGameTime,'secondary timing');
+    edit.setAttribute('aria-haspopup','dialog');
+    box.append(edit);
+  }
   return box;
 }
 function pick({area,date,revision}){return {area,date,revision};}

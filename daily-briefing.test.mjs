@@ -23,7 +23,7 @@ test('preview and published body use the same ordered fields and UK date',()=>{
   assert.equal(r.body,edition(now,r.fields));
   assert.ok(r.body.startsWith('🍍 THE DAILY PINEAPPLE\n'+issueDate(now)+'\n\n📸 Photo theme\nSilly socks'));
   assert.equal(field(r,'games').text,'23:50 · Guess the Song');
-  assert.equal(field(r,'recent').text,'Daily Teaser — 2 players · 1 correct\nQuickie · Winner announced');
+  assert.equal(field(r,'recent').text,'Morning Glory — 2 players · 1 correct\nQuickie · Winner announced');
   assert.equal(field(r,'socials').text,'Saturday social\n2 polls open');
   assert.match(field(r,'coming').text,/00:00 · Guess the Song/);
   assert.equal(r.body,buildBriefing(rounds,now,sources).body);
@@ -56,7 +56,7 @@ test('raw identifiers, private details, non-string sources and unverified result
     {...raw,kind:'hot',phase:'paused'},{...raw,kind:'hot',phase:'revealed',closesAt:now+1}];
   const input={...sources,news:secret,raw,theme:raw,events:[secret],polls:null,quickie:1};
   const r=buildBriefing(rounds,now,input,{extra:secret,news:[secret]});
-  assert.equal(field(r,'recent').text,'Daily Teaser — 2 players · 1 correct');
+  assert.equal(field(r,'recent').text,'Morning Glory — 2 players · 1 correct');
   assert.ok(!JSON.stringify(r).includes(secret));
   assert.throws(()=>buildBriefing(null,now,sources));
   assert.throws(()=>buildBriefing([],NaN,sources));

@@ -3,7 +3,7 @@
 'use strict';
 const workflows=Object.freeze([
  {id:'themes',title:'Daily Photo Themes',frequency:'daily',day:1,time:'07:00',destination:'Photo Themes · Test',state:'Existing tool',url:'daily-theme-picker.html?plan=week',description:'Open Daily Theme Hub to choose dates, review artwork and set weekday rules.'},
- {id:'teaser',title:'Daily Teaser',frequency:'daily',day:1,time:'07:00',reveal:'20:00',destination:'Pineapple Games · Test',state:'Owner approval',url:null,description:'Times here are a draft for this device. Open Daily Teasers to generate questions, edit hints and approve a week for Games Test.'},
+ {id:'teaser',title:'Morning Glory',frequency:'daily',day:1,time:'07:00',reveal:'10:00',destination:'Pineapple Games · Test',state:'Owner approval',url:null,description:'Plan between 07:00 and 10:00 UK. Open Morning Glory to schedule questions and add an optional hint, set to 08:30 by default.'},
  {id:'clubs',title:'Club Event Updates',frequency:'weekly',day:1,time:'09:00',destination:'Club topics · Test',state:'Existing tool',url:'community-planning.html?view=clubs&packs=1',description:'Review month-ahead packs and delivery history.'},
  {id:'attendance',title:'Who’s Going?',frequency:'weekly',day:1,time:'09:00',destination:'Attendance topics · Test',state:'Existing tool',url:'attendance-weekly-test.html',description:'Prepare attendance polls and review posting history.'},
  {id:'game-polls',title:'Game Polls & Quizzes',frequency:'manual',day:1,time:'19:00',destination:'Pineapple Games · Test',state:'Existing tool',url:'telegram-poll-builder.html',description:'Use existing scheduling and cancellation controls.'},
@@ -19,12 +19,24 @@ function validate(value){
  for(const w of workflows){
   const v=value.rows[w.id];if(!v||typeof v.enabled!=='boolean'||!['daily','weekly','manual'].includes(v.frequency)||!Number.isInteger(v.day)||v.day<0||v.day>6||!hhmm(v.time))return null;
   const allowed=['enabled','frequency','day','time',...(w.id==='teaser'?['reveal']:[])];if(Object.keys(v).some(k=>!allowed.includes(k)))return null;
-  if(w.id==='teaser'&&(!hhmm(v.reveal)||v.reveal<=v.time))return null;
+  if(w.id==='teaser'&&(!hhmm(v.reveal)||v.time<w.time||v.reveal>w.reveal||v.reveal<=v.time))return null;
   result.rows[w.id]={enabled:v.enabled,frequency:v.frequency,day:v.day,time:v.time,...(w.id==='teaser'?{reveal:v.reveal}:{})};
  }
  return result;
 }
-function load(raw){try{return validate(JSON.parse(raw))??makeDefault()}catch{return makeDefault()}}
+function load(raw){
+ try{
+  const plan=JSON.parse(raw),row=plan?.rows?.teaser;
+  // Older device drafts allowed any ordered pair, including a 20:00 reveal.
+  // Keep each time that still fits, and leave other draft choices in place.
+  if(hhmm(row?.time)&&hhmm(row.reveal)&&row.time<row.reveal){
+   const w=workflows.find(w=>w.id==='teaser');
+   if(row.time<w.time||row.time>=w.reveal)row.time=w.time;
+   if(row.reveal<=w.time||row.reveal>w.reveal)row.reveal=w.reveal;
+  }
+  return validate(plan)??makeDefault();
+ }catch{return makeDefault()}
+}
 function nextRun(plan,id,now){
  const v=validate(plan);if(!v||!Number.isSafeInteger(now)||!Object.hasOwn(v.rows,id))throw Error('Invalid draft plan');
  const row=v.rows[id];if(v.paused||!row.enabled||row.frequency==='manual')return null;

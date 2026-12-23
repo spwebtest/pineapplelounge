@@ -50,9 +50,9 @@ groupsSchedule.append(
     ['schedule.html','Public Schedule','View the member-facing calendar']
   ]),
   section('schedule-posts','Automated Posting',[
-    ['bot-sunday.html','Sunday Review','Review the week and choose how themes, teasers and games run'],
+    ['bot-sunday.html','Sunday Review','Review the week and choose how themes, Morning Glory and games run'],
     ['bot-game-week.html','Automated Weekly Games','Prepare and approve seven test games'],
-    ['bot-teaser-week.html','Daily Teasers','Generate, review and schedule a week of questions'],
+    ['bot-teaser-week.html','Morning Glory','Generate, review and schedule questions for 07:00–10:00 UK'],
     ['bot-management.html#automation','Bot schedules','Check delivery and pause or resume test schedules'],
     ['attendance-weekly-test.html','Who’s Going?','Attendance polls and posting history'],
     ['telegram-poll-builder.html','Game Polls & Quiz Series','Prepare questions and scheduling options'],
@@ -63,7 +63,7 @@ groupsSchedule.append(
     ['bot-host-console.html','Live Host Dashboard','Control live rounds, guesses and bot banter'],
     ['bot-lobby.html','Live Lobby','Players, spectators and ready checks'],
     ['bot-lock-in.html','Lock In or Pass','Prepare and schedule clues in Games Test'],
-    ['bot-management.html#quickie','Scott’s Quickie','Manual rounds and automatic surprises']
+    ['bot-management.html#quickie','Scotty’s Quickie','Manual rounds and automatic surprises']
   ]),
   section('schedule-settings','Bot Settings',[
     ['bot-posting-settings.html','Posting Times & Destinations','UK posting times and test topics'],

@@ -21,8 +21,10 @@ async function scenario(browser, width, owner) {
     sources:[{theme:'Today’s test theme'},{theme:'Tomorrow’s test theme'}]};
   const errors=[], writes=[], prompts=[], themeChecks=[];
   let mainDestination=false;
-  const desk = () => ({jobs:{daily:paper.enabled,quickie:false,themes:false,polls:false,teasers:false},
-    quickie:{mode:'off'},preferences:{},revision:1,community:welcome.config,paper});
+  const quickie={mode:'off',window:{start:'10:05',end:'20:00',frequency:'surprise',revision:1}};
+  let timingOffline=false;
+  const desk = () => ({jobs:{daily:paper.enabled,quickie:quickie.mode!=='off',themes:false,polls:false,teasers:false},
+    quickie,preferences:{},revision:1,community:welcome.config,paper});
   await ctx.addInitScript(()=>localStorage.setItem('pineapple.community.auth.v1',JSON.stringify({refreshToken:'fixture'})));
   await ctx.route('**/*',async route=>{
     const req=route.request(),u=new URL(req.url()),p=u.pathname;
@@ -63,6 +65,21 @@ async function scenario(browser, width, owner) {
     if(p==='/storage/v1/object/sign/game-media')return reply([]);
     if(p==='/rest/v1/rpc/pine_hub_v1'){
       if(action==='read')return reply(desk());
+      if(payload.feature==='quickie'){
+        if(action==='quick_window'){
+          if(timingOffline)return reply({},503);
+          if(payload.revision!==quickie.window.revision)return reply({...desk(),windowConflict:true});
+          quickie.window={...payload.settings,revision:payload.revision+1};
+          const windowRescheduled=quickie.mode==='auto' && quickie.phase==='scheduled';
+          if(windowRescheduled)quickie.due='2031-01-12T14:00:00Z';
+          return reply({...desk(),windowRescheduled});
+        }
+        if(!['quick_auto','quick_once','pause'].includes(action))return reply({},400);
+        quickie.mode={quick_auto:'auto',quick_once:'once',pause:'off'}[action];
+        quickie.phase=action==='pause'?null:'scheduled';
+        quickie.due=action==='pause'?null:action==='quick_once'?'2031-01-11T04:14:00Z':'2031-01-12T12:30:00Z';
+        return reply(desk());
+      }
       if(!['paper_save','paper_approve','paper_cancel'].includes(action))return reply({},400);
       const approved=action==='paper_approve';
       paper.issues=[{...payload.settings,phase:approved?'approved':'draft',
@@ -90,6 +107,7 @@ async function scenario(browser, width, owner) {
       await page.goto(origin+'/bot-management.html#edition');
       await text('#status','Sign in');
       assert.ok(await page.isHidden('#edition'));
+      assert.ok(await page.isHidden('#quickWindow'));
       assert.deepEqual(writes,[]);
       assert.deepEqual(errors,[]);
       return;
@@ -183,8 +201,75 @@ async function scenario(browser, width, owner) {
     assert.equal(await page.locator('#weekRows li').count(),0);
     assert.equal(themeChecks.length,7);
     assert.equal(writes.length,5);
+
+    await text('#clocks','Morning Glory');
+    await text('#quickie h2','Scotty’s Quickie');
+    assert.equal(await page.inputValue('#quickStart'),'10:05');
+    assert.equal(await page.inputValue('#quickFrequency'),'surprise');
+    assert.ok(await page.isDisabled('#saveQuickWindow'));
+    await page.fill('#quickStart','09:45');
+    await text('#quickWindowNote','10:05');
+    assert.ok(await page.isDisabled('#saveQuickWindow'));
+    await page.fill('#quickStart','20:00');
+    await text('#quickWindowNote','after earliest');
+    assert.ok(await page.isDisabled('#saveQuickWindow'));
+    await page.fill('#quickStart','11:30');
+    await page.fill('#quickEnd','19:45');
+    await page.selectOption('#quickFrequency','daily');
+    assert.ok(await page.isDisabled('#auto'));
+    await page.click('#checkQuick');
+    await text('#autoNote','Status refreshed');
+    assert.equal(await page.inputValue('#quickStart'),'11:30');
+    await page.click('#saveQuickWindow');
+    await text('#quickWindowNote','Surprises are still off');
+    await text('#autoState','Off');
+    assert.deepEqual(writes[5].payload,{action:'quick_window',feature:'quickie',revision:1,
+      settings:{frequency:'daily',start:'11:30',end:'19:45'}});
+    await checkWidth();
+    accept=false;
+    await page.click('#auto');
+    assert.match(prompts.at(-1),/11:30 and 19:45 UK time.*Daily from tomorrow/);
+    assert.equal(writes.length,6);
+    accept=true;
+    await page.click('#auto');
+    await text('#autoState','Surprises on');
+    await page.fill('#quickStart','13:00');
+    await page.click('#saveQuickWindow');
+    await text('#quickWindowNote','Next surprise rescheduled');
+    await text('#autoState','14:00');
+    assert.equal(writes[7].payload.revision,2);
+    await page.click('#stopQuick');
+    await text('#autoState','Off');
+    await page.click('#once');
+    await text('#autoState','One test');
+    assert.match(prompts.at(-1),/Morning Glory/);
+    await page.selectOption('#quickFrequency','surprise');
+    await page.click('#saveQuickWindow');
+    await text('#quickWindowNote','Timing saved');
+    await text('#autoState','One test');
+    assert.equal(quickie.due,'2031-01-11T04:14:00Z');
+    await page.fill('#quickEnd','18:30');
+    quickie.window.end='18:00';
+    quickie.window.revision++;
+    await page.click('#saveQuickWindow');
+    await text('#quickWindowNote','changed elsewhere');
+    assert.ok(await page.isDisabled('#saveQuickWindow'));
+    await page.click('#resetQuickWindow');
+    assert.equal(await page.inputValue('#quickEnd'),'18:00');
+    timingOffline=true;
+    await page.fill('#quickEnd','18:30');
+    await page.click('#saveQuickWindow');
+    await text('#autoNote','Couldn’t confirm the new timing');
+    assert.ok(await page.isDisabled('#saveQuickWindow'));
+    timingOffline=false;
+    await page.click('#checkQuick');
+    await text('#autoNote','Status refreshed');
+    assert.equal(await page.inputValue('#quickEnd'),'18:30');
+    await page.click('#resetQuickWindow');
+    assert.equal(await page.inputValue('#quickEnd'),'18:00');
+    assert.equal(writes.length,13);
     assert.deepEqual(errors,[]);
-    console.log('Welcome, FAQ and Daily Pineapple checks passed at '+width);
+    console.log('Welcome, FAQ, Daily Pineapple and Quickie checks passed at '+width);
   }finally{await ctx.close();}
 }
 module.exports=(async()=>{

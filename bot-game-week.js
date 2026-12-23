@@ -173,8 +173,8 @@ function paceLabel() {
     $('allDay').indeterminate = count > 0 && count < all.length;
   }
   $('paceNote').textContent = $('allDay').checked || count ?
-    'All-day clues at 08:00, 10:00, 12:00, 14:00, 16:00 and 18:00. Reveal at 20:00. Choose a shorter game on Daily Teaser dates.' :
-    'Short games start at 20:30 and run for 30 minutes. You can adjust each day separately.';
+    'All-day clues at 08:00, 10:00, 12:00, 14:00, 16:00 and 18:00. Reveal at 20:00. Choose a shorter game on Morning Glory dates.' :
+    'Games default to ' + (data?.gameTime ?? '20:30') + ' UK. You can set a fixed start time for each day before approval.';
 }
 function mount(s) {
   const el = s.el = $('slot').content.firstElementChild.cloneNode(true);
@@ -317,7 +317,7 @@ function generate(slot) {
       const old = draft[i];
       const card = cards[i];
       const allDay = game !== 'showdown' && (old ? old.minutes === 120 : $('allDay').checked);
-      return {game,card,time:allDay ? '08:00' : old?.time ?? '20:30',shortTime:old?.shortTime ?? '20:30',
+      return {game,card,time:allDay ? '08:00' : old?.time ?? data.gameTime ?? '20:30',shortTime:old?.shortTime ?? data.gameTime ?? '20:30',
         minutes:game === 'showdown' ? 1 : allDay ? 120 : 5,
         include:!!card && (!old?.card || old.include)};
     });

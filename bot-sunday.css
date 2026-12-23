@@ -19,11 +19,11 @@ section,dialog{border:1px solid var(--pine-divider);padding:18px;min-width:0}
 #status:not(:empty){font-size:14px;font-weight:600;margin:10px 0;padding:10px 12px;border-radius:10px}
 #status[data-type="ok"]:not(:empty){background:#e4f5f1;color:var(--pine-ready)}
 #status[data-type="error"]:not(:empty){background:#ffecf0;color:var(--pine-danger)}
-button,select{max-width:100%;min-width:0;min-height:44px;padding:8px 12px;border:1px solid transparent;font:inherit;cursor:pointer}
+button,select,#gameTime{max-width:100%;min-width:0;min-height:44px;padding:8px 12px;border:1px solid transparent;font:inherit;cursor:pointer}
 button{font-size:14px}
 button:hover:enabled{filter:brightness(.96)}
 button:disabled{opacity:.5;cursor:default}
-select{font-size:16px}
+select,#gameTime{font-size:16px}
 .week{font-size:13px;font-weight:650;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 #counts{display:flex;gap:6px 14px;flex-wrap:wrap;font-size:13px;font-weight:650;color:var(--pine-muted);padding:13px 0;margin-bottom:14px;border-bottom:1px solid var(--pine-divider)}
 #counts b{color:var(--pine-primary);font-size:16px}
@@ -36,6 +36,8 @@ select{font-size:16px}
 .family .mode{display:flex;gap:6px;align-items:center;justify-content:space-between;text-align:left}
 .family a{font-size:12px;text-align:right}
 .family .mode span:last-child{font-size:17px}
+.family .timing{grid-column:1/-1;align-self:center;font-variant-numeric:tabular-nums;margin:0}
+.quickie{font-size:14px;border-top:1px solid var(--pine-divider);padding-top:12px;margin-top:12px}
 .legend{margin:24px 0 5px}
 #lock{font-size:12px;font-weight:650;color:var(--pine-muted)}
 #calendar{margin-top:11px;gap:12px}
@@ -67,7 +69,8 @@ dialog{width:min(94vw,590px);max-height:90vh;max-height:90dvh;overscroll-behavio
 body:has(dialog[open]){overflow:hidden}
 dialog::backdrop{background:#160e30aa}
 #intro{margin:9px 0}
-#content select{display:block;width:100%;margin:6px 0 10px}
+#content select,#gameTime{display:block;width:100%;margin:6px 0 10px}
+#timeHelp[data-invalid="true"]{color:var(--pine-danger)}
 #content article{padding:12px;margin-bottom:10px}
 #content article p{margin-top:6px}
 .check{display:flex;gap:9px;align-items:flex-start;cursor:pointer;font-size:14px;font-weight:600}

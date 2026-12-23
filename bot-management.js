@@ -2,7 +2,7 @@ import {lockRequest,hubRequest,themeWeekRequest} from './bot-calendar-session.js
 import {lockGames} from './bot-lock-in-games.mjs';
 import {pick,suggestion} from './quickie.mjs?v=3';
 import {createPaperEditor} from './daily-editor.js?v=mainchat1';
-import {digest,when} from './daily-pineapple.mjs';
+import {digest,when} from './daily-pineapple.mjs?v=morning1';
 const $ = id => document.getElementById(id);
 let now=0, version=0;
 const editor=createPaperEditor(paperAction);
@@ -108,6 +108,7 @@ $('weekCheck').onclick=async()=>{
 };
 async function refresh() {
   clearWeek();
+  timingMessage='';
   const id = ++version;
   working=true;
   controls();
@@ -160,17 +161,86 @@ window.addEventListener('pageshow',e=>{if(e.persisted) refresh();});
 
 const original='bot-openers/scotts-quickie/original.webp';
 const jobKeys=['daily','quickie','themes','polls','teasers','games'];
-const labels = {welcome:'Welcome & FAQ',daily:'Daily Pineapple',quickie:'Scott’s Quickie',themes:'Photo themes',polls:'Polls',teasers:'Daily Teasers',games:'Scheduled games'};
+const labels = {welcome:'Welcome & FAQ',daily:'Daily Pineapple',quickie:'Scotty’s Quickie',themes:'Photo themes',polls:'Polls',teasers:'Morning Glory',games:'Scheduled games'};
 const defaults = {quick:'First correct answer in the chat wins. You’ve got 60 seconds!',
   ...Object.fromEntries(Object.entries(lockGames).map(([key,g])=>[key,'Guess the '+g.answerLabel+' from up to six clues. Lock in your answer or pass.'])),
   teaser:'Post your guess in the test topic. Watch for hints!',hot:'Guess the location and follow the hot and cold clues.',
   showdown:'Choose your favourite in the poll.',box:'Use the clues to guess what’s in the mystery box.'};
-const names = {quick:'Scott’s Quickie',teaser:'Daily Teaser',hot:'Hot & Cold',box:'Mystery Box',showdown:'Showdown Saturday'};
+const names = {quick:'Scotty’s Quickie',teaser:'Morning Glory',hot:'Hot & Cold',box:'Mystery Box',showdown:'Showdown Saturday'};
 for (const key of Object.keys(defaults)) $('introGame').add(new Option(names[key]||lockGames[key].title,key));
 let cards=[],sources=[],rounds=[],prefs={},rev=null,dirty=false,working=false,card=-1,timer,until=0,page=0,artVersion=0;
-let statusTimer;
+let statusTimer,timingBase=null,timingMessage='';
+function readTiming(){
+  return {start:$('quickStart').value,end:$('quickEnd').value,frequency:$('quickFrequency').value};
+}
+function timingChanged(saved,fields){
+  return !!saved && (saved.start!==fields.start || saved.end!==fields.end || saved.frequency!==fields.frequency);
+}
+function timingError({start,end,frequency}){
+  if(!['surprise','daily'].includes(frequency))return 'Choose how often to play.';
+  if(![start,end].every(t=>/^([01]\d|2[0-3]):[0-5]\d$/.test(t) && t>='10:05' && t<='23:55'))
+    return 'Choose both times between 10:05 and 23:55 UK.';
+  return start>=end?'Latest must be after earliest.':'';
+}
+function loadTiming(saved){
+  timingBase=saved;
+  timingMessage='';
+  $('quickStart').value=saved?.start||'';
+  $('quickEnd').value=saved?.end||'';
+  $('quickFrequency').value=saved?.frequency||'';
+}
+function timingControls(){
+  const q=sources[0]?.quickie,saved=q?.window;
+  const available=Number.isSafeInteger(saved?.revision) && !timingError(saved) &&
+    sources[0].jobs?.quickie===(q.mode==='auto'||q.mode==='once');
+  const edited=timingChanged(timingBase,readTiming());
+  if(available && !edited && saved.revision!==timingBase?.revision)loadTiming(saved);
+  const stale=available && saved.revision!==timingBase?.revision;
+  const error=timingError(readTiming());
+  for(const id of ['quickStart','quickEnd','quickFrequency'])$(id).disabled=working || !available || stale;
+  $('saveQuickWindow').disabled=working || !available || stale || !edited || !!error;
+  $('resetQuickWindow').disabled=working || !available || !edited;
+  $('auto').disabled=working || !available || !!edited || dirty;
+  $('quickWindowNote').textContent=!available?'Timing unavailable. Refresh status to check the saved settings.':
+    stale?'Timing changed elsewhere. Reset edits to load the latest settings.':
+    error || (edited?'Unsaved timing. Save or reset your edits.':timingMessage ||
+      (q.mode==='auto'?'Changes apply to future surprises.':'Saving timing leaves surprises off. Enable them separately.'));
+}
+for(const id of ['quickStart','quickEnd','quickFrequency'])$(id).oninput=()=>{
+  timingMessage='';
+  timingControls();
+};
+$('resetQuickWindow').onclick=()=>{
+  loadTiming(sources[0].quickie.window);
+  timingControls();
+};
+$('saveQuickWindow').onclick=async()=>{
+  if(working || $('saveQuickWindow').disabled)return;
+  const settings=readTiming(),revision=timingBase.revision,id=version,q=sources[0].quickie;
+  if(q.mode==='auto' && q.phase==='scheduled' && !confirm('Change the timing for Scotty’s Quickie? The next surprise may move.'))return;
+  working=true;
+  controls();
+  $('autoNote').textContent='';
+  $('quickWindowNote').textContent='Saving timing…';
+  let result;
+  try{[result]=await hubRequest('main',{action:'quick_window',feature:'quickie',settings,revision});}catch{}
+  if(id!==version)return;
+  const saved=result?.quickie?.window;
+  sources[0]=result;
+  if(!result?.windowConflict && saved?.revision===revision+1 && !timingChanged(saved,settings)){
+    loadTiming(saved);
+    timingMessage=result.windowRescheduled?'Timing saved. Next surprise rescheduled.':
+      result.quickie.mode==='auto'?'Timing saved for future surprises.':'Timing saved. Surprises are still off.';
+  }else if(!result?.windowConflict){
+    $('autoNote').textContent='Couldn’t confirm the new timing. Refresh status before trying again.';
+  }
+  working=false;
+  controls();
+};
 function resetPanel(){
   clearWeek();
+  loadTiming(null);
+  $('quickWindowNote').textContent='';
   clearTimeout(statusTimer);
   clearInterval(timer);
   cards=[];sources=[]; rounds=[];prefs={};rev=null;dirty=false;working=false;card=-1;until=0;page=0;artVersion++;
@@ -205,8 +275,8 @@ function controls(){
   const last=q?.last==='Game clash · skipped'?'Skipped because another game was active or due soon':q?.last;
   $('autoState').textContent=state+next+(!on&&last?' · '+last+' · '+when(Date.parse(q.at)):'');
   $('playRule').textContent=q?.phase==='open'?
-    (q.replyOnly?'Live · Reply directly to the Quickie poster. Other guesses go to the Daily Teaser.':'Live · Guess in the Games Test topic.'):
-    'During a Daily Teaser, use Reply on the Quickie poster to enter a one-off test. At other times, guess in the topic.';
+    (q.replyOnly?'Live · Reply directly to the Quickie poster. Other guesses go to Morning Glory.':'Live · Guess in the Games Test topic.'):
+    'One-off tests can run outside the window. During Morning Glory, reply directly to the Quickie poster. Tests skip clashes near the reveal.';
   clearTimeout(statusTimer);
   if(!working && on && !unavailable && q.due){
     const delay=Date.parse(q.due)-Date.now();
@@ -214,10 +284,10 @@ function controls(){
       statusTimer=setTimeout(()=>{if(!document.hidden)automation('read');},Math.max(10000,delay+8000));
     }
   }
-  for(const id of ['auto','once']){
-    $(id).hidden=on;
-    $(id).disabled=working||unavailable||dirty;
-  }
+  $('auto').hidden=on;
+  $('once').hidden=on;
+  $('once').disabled=working||unavailable||dirty;
+  timingControls();
   $('stopQuick').hidden=!on;
   $('stopQuick').disabled=working;
   $('checkQuick').disabled=working;
@@ -306,13 +376,16 @@ async function loadPanel(data,id){
 }
 async function automation(action){
   if(working)return;
+  if(action==='quick_auto' && $('auto').disabled)return;
+  const schedule=timingBase?.frequency==='daily'?'Daily from tomorrow.':'Every 2–5 days, starting in 1–4 days.';
   const prompt={
-    quick_once:'Schedule one Quickie in Pineapple Games Test in two minutes? If the Daily Teaser is open, players must reply directly to the Quickie poster.',
-    quick_auto:'Enable recurring surprise rounds in Pineapple Games Test? The first one is 1–4 days away.',
+    quick_once:'Schedule one Quickie in Pineapple Games Test in two minutes? If Morning Glory is open, players must reply directly to the Quickie poster.',
+    quick_auto:'Enable recurring surprises in Pineapple Games Test between '+timingBase?.start+' and '+timingBase?.end+' UK time? '+schedule,
     pause:'Stop Quickie? This cancels pending rounds and any unsent answer. A post already in progress may still arrive.'
   }[action];
   if(prompt&&!confirm(prompt))return;
   const id=version;
+  timingMessage='';
   working=true;
   controls();
   $('autoNote').textContent='Checking Quickie…';
@@ -352,6 +425,7 @@ async function change(key,action){
   if(id!==version)return;
   if(target!=='games')sources[0]=result[0];
   if(target!=='main')sources[1]=result[1];
+  if(all)timingMessage='';
   if(all && result[0]?.paper)editor.load(result[0].paper,rounds,Date.now());
   const states={...sources[0]?.jobs,...sources[1]?.jobs};
   const keys=all?jobKeys:[key];
@@ -403,7 +477,7 @@ $('saveHub').onclick=async()=>{
 function question(){
   if(card<0)return;
   const [type,prompt]=cards[card];
-  $('question').textContent=['⚡ Scott’s Quickie · '+type,intro('quick').trim(),prompt].filter(Boolean).join('\n\n');
+  $('question').textContent=['⚡ Scotty’s Quickie · '+type,intro('quick').trim(),prompt].filter(Boolean).join('\n\n');
 }
 function resetRound(){
   clearInterval(timer);until=0;
@@ -418,7 +492,7 @@ function draw(){
 }
 $('shuffle').onclick=()=>{if(until<=Date.now()||confirm('End this timer and draw another round?'))draw();};
 $('reveal').onclick=()=>{
-  $('answer').textContent='⚡ Scott’s Quickie · '+cards[card][2];
+  $('answer').textContent='⚡ Scotty’s Quickie · '+cards[card][2];
   $('answer').hidden=$('copyAnswer').hidden=false;
 };
 $('clock').onclick=()=>{

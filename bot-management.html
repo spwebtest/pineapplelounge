@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <title>Bot Management Hub · Pineapple Lounge</title>
-<link rel="stylesheet" href="bot-management.css?v=8">
+<link rel="stylesheet" href="bot-management.css?v=9">
 
 <link rel="stylesheet" href="pineapple-management.css?v=20261221-1">
 </head>
@@ -21,7 +21,7 @@
 <div class="row"><h2>Test schedules</h2><button id="emergency" class="stop">Pause all test schedules</button></div>
 <p>Pauses six test schedules, automatic welcomes and the FAQ. Posts already in progress, manual sends and instant bot replies can still go through. Main group controls are locked.</p>
 <div class="row"><h3>Sunday Review</h3><a href="bot-sunday.html">Plan and approve the week →</a></div>
-<small>See themes, teasers and games together. Choose how each one runs on Sundays.</small>
+<small>See themes, Morning Glory and scheduled games together. Choose how each one runs on Sundays.</small>
 <div id="clocks"></div><p id="clockNote" role="status"></p>
 <div id="themeWeek">
   <div class="row">
@@ -36,8 +36,8 @@
     <a href="daily-theme-picker.html?posting=rules#postControls">Weekday rules &amp; history</a>
   </div>
 </div>
-<div class="row"><h3>Daily Teasers · Games Test</h3><a href="bot-teaser-week.html">Plan and approve teasers →</a></div>
-<small>Generate a week of questions or write your own. Check the hints, answers and UK times before scheduling.</small>
+<div class="row"><h3>Morning Glory · Games Test</h3><a href="bot-teaser-week.html">Plan morning questions →</a></div>
+<small>07:00–10:00 UK time. Generate a week of questions or write your own. Check the hints and answers before scheduling.</small>
 <details><summary>Posting calendar &amp; recent activity</summary>
 <p id="calendarNote"></p><div id="timeline"></div></details>
 </section>
@@ -47,19 +47,29 @@
 <small>Welcomes and their media go to 😈Main Chat😈 only. Standalone FAQ commands stay in Pineapple Games.</small>
 </section>
 <section id="quickie">
-<h2>⚡ Scott’s Quickie</h2>
+<h2>⚡ Scotty’s Quickie</h2>
 <div class="columns feature">
 <div>
-<a id="artLink" target="_blank" rel="noopener noreferrer" hidden><img id="poster" alt="Open Scott’s Quickie poster"></a>
+<a id="artLink" target="_blank" rel="noopener noreferrer" hidden><img id="poster" alt="Open Scotty’s Quickie poster"></a>
 <small id="artLabel"></small>
 </div>
 <div>
 <h3>Automatic rounds · Games Test only</h3>
 <p id="autoState" role="status"></p>
-<p id="playRule"></p>
-<small>Players get 60 seconds. The bot replies to the first correct guess or reveals the answer if nobody wins.</small>
+<div id="quickWindow" role="group" aria-labelledby="quickWindowHeading">
+  <strong id="quickWindowHeading">Random start · UK time</strong>
+  <div class="quickFields">
+    <label>How often<select id="quickFrequency" disabled><option value="surprise">Every 2–5 days</option><option value="daily">Every day</option></select></label>
+    <label>Earliest<input type="time" id="quickStart" min="10:05" max="23:55" step="60" required disabled></label>
+    <label>Latest<input type="time" id="quickEnd" min="10:05" max="23:55" step="60" required disabled></label>
+  </div>
+  <small>Pick a window between 10:05 and 23:55, after Morning Glory. The bot skips clashes with other games.</small>
+  <div class="row"><button id="saveQuickWindow" disabled>Save timing</button><button class="secondary" id="resetQuickWindow" disabled>Reset edits</button></div>
+  <small id="quickWindowNote" role="status"></small>
+</div>
 <div class="row"><button id="once">Test once in 2 minutes</button><button id="auto">Enable surprises</button><button id="stopQuick" class="stop" hidden>Stop Quickie</button></div>
-<small>Surprises run every 2–5 days between 9:05 and 9:50 pm UK time. The first is 1–4 days away. Surprises skip clashes. A one-off test can run alongside an open Daily Teaser, except near its closing time. Other clashes still block posting.</small>
+<small>Players get 60 seconds. The bot replies to the first correct guess or reveals the answer if nobody wins.</small>
+<p id="playRule"></p>
 <p id="autoNote" role="status"></p><button class="secondary" id="checkQuick">Refresh status</button>
 </div></div>
 <hr>
@@ -126,5 +136,5 @@
 </div>
 <section id="tools"><h2>More tools</h2><p>Open Schedule &amp; Bot for planning, automated posting, live hosting and settings.</p><a href="admin.html?workspace=Schedule#bot-hub-heading">Back to Schedule &amp; Bot →</a></section>
 </main>
-<script type="module" src="bot-management.js?v=12"></script>
+<script type="module" src="bot-management.js?v=13"></script>
 </body></html>

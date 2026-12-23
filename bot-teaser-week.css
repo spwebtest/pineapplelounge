@@ -43,7 +43,7 @@ dialog{color:inherit;max-width:min(95vw,580px);max-height:90dvh}dialog::backdrop
 .generator select{min-height:44px;font:inherit;font-size:16px;padding:6px 9px}
 .generator p{flex:1 1 260px;margin:0}
 #replace{margin-top:12px}
-#duplicate{background:var(--pine-warning-bg);padding:9px 12px;margin:0;border-radius:9px}
+#duplicate,#timingIssue{background:var(--pine-warning-bg);padding:9px 12px;margin:0;border-radius:9px}
 footer{background:var(--pine-card);border-color:var(--pine-divider)}
 .actions{flex:1 1 auto;justify-content:end}
 #days{grid-template-columns:repeat(7,minmax(0,1fr))}

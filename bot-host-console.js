@@ -12,7 +12,7 @@ function make(tag, text, cls = '') {
 const clock = options => new Intl.DateTimeFormat('en-GB', {timeZone:'Europe/London',hour:'2-digit',minute:'2-digit',hourCycle:'h23',...options});
 const label = clock({weekday:'short',day:'numeric',month:'short'});
 const updated = clock({second:'2-digit'});
-const titles = {teaser:'Daily Teaser', hot:'Hot & Cold', box:'Mystery Box', showdown:'Showdown Saturday'};
+const titles = {teaser:'Morning Glory', hot:'Hot & Cold', box:'Mystery Box', showdown:'Showdown Saturday'};
 const title = r => titles[r.kind] || lockGames[r.game]?.title || 'Lock In or Pass';
 const states = {
   draft:'Scheduled',open:'Live',closed:'Revealing',paused:'Paused',held:'Needs review',

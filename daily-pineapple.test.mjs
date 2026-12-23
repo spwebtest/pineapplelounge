@@ -7,7 +7,7 @@ test('rolling 24 hours excludes unfinished, cancelled and older games',()=>{
   const result = digest([round,{...round,closesAt:now-86400000},{...round,closesAt:now+1},
     {...round,phase:'held'},{...round,phase:'cancelled'},{...round,kind:'showdown'}],now);
   assert.equal(result.stats[2][1],2);
-  assert.equal(result.fields[3][1],'Daily Teaser — 3 players · 2 correct\nShowdown Saturday — poll closed');
+  assert.equal(result.fields[3][1],'Morning Glory — 3 players · 2 correct\nShowdown Saturday — poll closed');
   assert.doesNotMatch(JSON.stringify(result),/hidden|private/);
 });
 test('UK summer midnight divides games, including the next seven days only',()=>{
