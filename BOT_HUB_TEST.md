@@ -20,7 +20,11 @@ Pause all requests two independent changes. It stops the six test schedules and 
 
 In Bot Management, open [Photo themes](bot-management.html#themeWeek) and choose **Check week**. This owner preview checks today and the following six UK dates. It only runs with the test destination selected and the main group locked. It reads the existing clock, weekday choices, approved calendar entries, time changes and posting history. It never schedules or sends a post.
 
-For a gap, approve a calendar entry or check the weekday rule. For a clash, keep one approved entry for the date. Run **Check week** again after editing. A paused schedule can still show planned choices. The worker checks the actual media at posting time and a random selection may change. Use posting history to confirm delivery and pinning. Check the test topic before retrying an unconfirmed post.
+Choose **Choose theme** on an empty date or open [Daily Theme Hub](daily-theme-picker.html?plan=week) from Creative, Community or Schedule. Pick one date or use **Fill empty days** for random suggestions. This keeps existing plans and drafts. Review the caption and artwork, then choose **Save to calendar** and confirm the dates. Copying a plan and previewing a random idea in the library leave the calendar unchanged. Unsaved drafts last until you leave or reload the page.
+
+Use **Weekday rules** for recurring automatic choices. A single approved calendar entry wins for that date. Without one, the worker checks whether the day is off, then checks for a specific occasion before applying the usual weekday rule. Manual weekdays with no occasion need a calendar pick. For a clash, keep one approved entry for the date. A paused schedule can still show planned choices. Dates beyond the seven-day forecast show only calendar entries and rules.
+
+Run **Check week** again after editing. The worker checks the actual media at posting time and a random selection may change. Use posting history to confirm delivery and pinning. Check the test topic before retrying an unconfirmed post.
 
 ## Attendance reminders
 
@@ -46,7 +50,7 @@ The site project hosts pine_welcome_owner_v1, pine_welcome_worker_v1, the privat
 
 The Quickie clock and webhook are deployed in Supabase separately from this static site. Preserve the verified Quickie intake before the daily teaser handler in pineapple-telegram-bot. Both that function and pineapple-quickie-clock-test need the same version of quickie-runtime.mjs and quickie-bank.mjs. The manual cards are returned only through the owner RPC. Update the private quickie_bank projection when changing the bank. Keep the questions, operational credentials and topic configuration out of public assets.
 
-Run `node --test bot-theme-week.test.mjs daily-pineapple.test.mjs daily-briefing.test.mjs quickie.test.mjs`. The responsive layout checks include simulated attendance, welcome, Daily Pineapple and game scheduling tests. Verify signed-out and owner views with simulated responses. Test partial pause, one-off, recurring, stop and failed dashboard states. Test database changes in rollback transactions without triggering network calls. A live Telegram delivery requires a deliberate test from the Hub.
+Run `node --test bot-theme-week.test.mjs daily-*.test.mjs quickie.test.mjs`. The responsive layout checks include simulated theme planning, attendance, welcome, Daily Pineapple and game scheduling tests. Verify signed-out and owner views with simulated responses. Test partial pause, one-off, recurring, stop and failed dashboard states. Test database changes in rollback transactions without triggering network calls. A live Telegram delivery requires a deliberate test from the Hub.
 
 ## The Daily Pineapple
 
