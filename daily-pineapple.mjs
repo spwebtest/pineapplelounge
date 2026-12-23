@@ -1,6 +1,6 @@
 import {lockGames} from './bot-lock-in-games.mjs';
 
-const names = {teaser:'Daily Teaser', hot:'Hot & Cold', box:'Mystery Box', showdown:'Showdown Saturday'};
+const names = {teaser:'Morning Glory', hot:'Hot & Cold', box:'Mystery Box', showdown:'Showdown Saturday'};
 const london = options => new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/London',...options});
 const date = london({weekday:'long',day:'numeric',month:'long',year:'numeric'});
 const time = london({hour:'2-digit',minute:'2-digit',hourCycle:'h23'});

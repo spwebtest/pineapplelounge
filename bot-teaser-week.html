@@ -3,13 +3,13 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src https://gbmsovbnvokdqxvihyek.supabase.co https://iiykbpyfgqnzuhapvubp.supabase.co; object-src 'none'; base-uri 'none'; form-action 'none'">
-<title>Daily Teaser · Pineapple Bot Hub</title>
-<link rel="stylesheet" href="bot-teaser-week.css?v=20261223-1">
+<title>Morning Glory · Pineapple Bot Hub</title>
+<link rel="stylesheet" href="bot-teaser-week.css?v=20261223-2">
 <link rel="stylesheet" href="pineapple-management.css?v=20261221-1">
 </head><body>
 <main>
 <nav><a href="bot-posting-settings.html">‹ Posting settings</a><a href="bot-sunday.html">Sunday Review →</a><span class="badge">Pineapple Games Test only</span></nav>
-<header><div><div class="eyebrow">PINEAPPLE GAMES &nbsp; / &nbsp; BOT HUB</div><h1>Daily Teaser</h1><p>Plan up to seven days. All times are UK local time.</p></div>
+<header><div><div class="eyebrow">PINEAPPLE GAMES &nbsp; / &nbsp; BOT HUB</div><h1>Morning Glory</h1><p>Plan up to seven mornings. All posts must fit between 07:00 and 10:00 UK time.</p></div>
 <div id="connection"><span id="identity">Owner access</span><button id="connect">Check login</button></div></header>
 <div id="status" role="status"></div>
 <section id="gate"><h2>Open your test calendar</h2><p>Sign in with your Pineapple admin account, then return here. Only the owner can view drafts or schedule teasers.</p><a href="admin.html#bot-hub-heading">Open Admin Hub →</a></section>
@@ -32,16 +32,17 @@
 <label>Answer <span class="sub">Private until the reveal</span><input id="answer" maxlength="256" autocomplete="off"></label>
 <details id="extras"><summary>Alternative answers and a hint</summary>
 <label>Other accepted answers <span class="sub">One per line</span><textarea id="variants" rows="2" maxlength="5140" autocomplete="off"></textarea></label>
-<div class="pair hint"><label>Optional hint<input id="hint" maxlength="1000" autocomplete="off"></label><label>Hint time<input type="time" id="hintTime" required></label></div>
+<div class="pair hint"><label>Optional hint<input id="hint" maxlength="1000" autocomplete="off"></label><label>Hint time<input type="time" id="hintTime" min="07:01" max="09:59" aria-describedby="timingIssue" required></label></div>
 </details>
-<div class="pair"><label>Question time<input id="release" type="time" required></label><label>Reveal time<input id="close" type="time" required></label></div>
+<div class="pair"><label>Question time<input id="release" type="time" min="07:00" max="09:59" aria-describedby="timingIssue" required></label><label>Reveal time<input id="close" type="time" min="07:01" max="10:00" aria-describedby="timingIssue" required></label></div>
+<p id="timingIssue" class="warning" role="status" hidden></p>
 <label class="check"><input type="checkbox" id="suspense">Announce the first correct guess anonymously</label>
 </fieldset>
 <div class="row"><button type="button" class="quiet" id="clear">Clear changes</button><button type="button" id="next">Next day →</button></div>
 </section>
 <aside class="panel">
 <div class="row"><h2 id="previewTitle">Group preview</h2><span class="tag">Pineapple Games</span></div>
-<div class="message" id="message"><div class="row"><strong>🍍 PINEAPPLE GAMES — DAILY TEASER</strong><time id="postTime"></time></div>
+<div class="message" id="message"><div class="row"><strong>🍍 PINEAPPLE GAMES — MORNING GLORY</strong><time id="postTime"></time></div>
 <p id="preview"></p><p>Type your guesses right here in this topic. You can guess more than once. No private messages or commands needed!</p></div>
 <div id="timeline"></div>
 <p class="sub">Only the question goes out at the start. Players see the answer at reveal time.</p>
@@ -55,4 +56,4 @@
 <p id="notice" role="status"></p>
 <div class="row"><button id="back">Keep editing</button><button class="primary" id="save" disabled>Save drafts</button></div></dialog>
 <noscript>Enable JavaScript to open the planner.</noscript>
-</main><script type="module" src="bot-teaser-week.js?v=20261223-1"></script></body></html>
+</main><script type="module" src="bot-teaser-week.js?v=20261223-2"></script></body></html>

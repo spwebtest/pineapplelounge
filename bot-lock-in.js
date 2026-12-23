@@ -102,7 +102,7 @@ function timing() {
 function updateTiming() {
   const {starts, ends} = timing();
   $('timing').textContent = starts == null ? 'Choose an unambiguous UK date and time.' :
-    $('minutes').value === '120' ? 'Clues at 08:00, 10:00, 12:00, 14:00, 16:00 and 18:00 · Reveal at 20:00. Choose a day without a Daily Teaser.' :
+    $('minutes').value === '120' ? 'Clues at 08:00, 10:00, 12:00, 14:00, 16:00 and 18:00 · Reveal at 20:00. Choose a day without Morning Glory.' :
     'First clue ' + clock.format(starts) + ' · Reveal ' +
       (ukDate(starts) === ukDate(ends) ? clock.format(ends) : timeLabel(ends));
 }
@@ -341,7 +341,7 @@ async function send(data) {
     dismiss();
     if (endedSession(e)) return;
     if (e.message === 'invalid') report('Check the clues, accepted answers and start time, then review again.', true);
-    else if (e.message === 'conflict') report('This time is already in use or the schedule has changed. Refresh the schedule and check for other games, including Daily Teasers.', true);
+    else if (e.message === 'conflict') report('This time is already in use or the schedule has changed. Refresh the schedule and check for other games, including Morning Glory.', true);
     else {
       // An unconfirmed write may already have succeeded. Never resend blindly.
       if (!read) uncertain = true;

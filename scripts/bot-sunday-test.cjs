@@ -14,13 +14,13 @@ const session=`
 const types={'.html':'text/html; charset=utf-8','.js':'application/javascript','.css':'text/css'};
 const monday='2027-03-22',areas=['themes','teasers','games'];
 const date=(week,i)=>new Date(Date.parse(week+'T12:00:00Z')+i*86400000).toISOString().slice(0,10);
-function rows(week){
+function rows(week,gameTime){
   return Array.from({length:7},(_,i)=>areas.map(area=>{
     const status=area==='themes'&&i===0?'scheduled':area==='themes'&&i===1?'blocked':
-      area==='teasers'&&!i?'draft':area==='games'&&i===1?'draft':'empty';
+      area==='teasers'&&!i?'draft':area==='games'&&i===1?'draft':area==='games'&&i===2?'scheduled':'empty';
     const title=status==='empty'?'':area==='teasers'?'A private question':area+' '+i;
-    return {area,date:date(week,i),status,title,revision:'r1',time:area==='games'?'20:30':'07:00',
-      detail:area==='teasers'&&!i?'13:00 · Extra clue\n20:00 · Secret answer <img src=x>':'Details'};
+    return {area,date:date(week,i),status,title,revision:'r1',time:area==='games'?(status==='scheduled'?'19:15':gameTime):'07:00',
+      detail:area==='teasers'&&!i?'08:30 · Extra clue\n10:00 · Secret answer <img src=x>':'Details'};
   })).flat();
 }
 async function check(browser,width){
@@ -43,11 +43,11 @@ async function check(browser,width){
     // It is already Monday in Tokyo. The dashboard uses the UK week.
     await page.clock.setFixedTime(new Date('2027-03-21T19:00:00Z'));
     const plans=new Map(),modes={themes:'manual',teasers:'review',games:'manual'};
-    let denied=true,fail='',rev=1;
+    let denied=true,fail='',rev=1,gameTime='20:30';
     await page.exposeFunction('fixture',p=>{
       calls.push(p);
       if(denied)return {error:'denied'};
-      if(!plans.has(p.week))plans.set(p.week,rows(p.week));
+      if(!plans.has(p.week))plans.set(p.week,rows(p.week,gameTime));
       const items=plans.get(p.week);
       const match=x=>items.find(y=>x.area===y.area&&x.date===y.date&&x.revision===y.revision);
       const patch=(x,status)=>{
@@ -64,6 +64,17 @@ async function check(browser,width){
         case 'view': break;
         case 'mode':
           assert.equal(p.previous,modes[p.area]);modes[p.area]=p.mode;break;
+        case 'gameTime':
+          assert.equal(p.area,'games');
+          assert.equal(p.previous,gameTime);
+          gameTime=p.time;
+          for(const week of plans.values())for(const x of week){
+            if(x.area==='games'&&['draft','empty'].includes(x.status)){
+              x.time=gameTime;
+              x.revision='r'+(++rev);
+            }
+          }
+          break;
         case 'prepare':
           for(const x of items)if(x.status==='empty'&&x.area===p.area)patch(x,'draft');
           break;
@@ -79,7 +90,7 @@ async function check(browser,width){
           break;
         default: errors.push('Unexpected '+p.op);return {error:'invalid'};
       }
-      return {ok:true,week:p.week,modes,items};
+      return {ok:true,week:p.week,modes,items,gameTime};
     });
     const status=text=>page.locator('#status').filter({hasText:text}).waitFor();
     const ready=()=>page.locator('#desk[aria-busy="false"]:visible').waitFor();
@@ -99,6 +110,36 @@ async function check(browser,width){
     assert.equal(await page.locator('#calendar img').count(),0);
     assert.equal(await slot(0,'themes').locator('button').count(),0);
     assert.equal(await slot(1,'themes').locator('button').count(),0);
+    assert.match(await page.innerText('#areas [data-area=teasers]'),/Morning Glory[\s\S]*07:00–10:00 UK[\s\S]*08:30/);
+    assert.equal(await page.getAttribute('.quickie a','href'),'bot-management.html#quickie');
+    const timing='#areas [data-area=games] .timing';
+    assert.match(await page.innerText(timing),/20:30 UK/);
+    await click(timing);
+    assert.equal(await page.inputValue('#gameTime'),'20:30');
+    assert.ok(await page.isDisabled('#confirm'));
+    for(const [time,valid] of [['10:04',false],['10:05',true],['23:25',true],['23:26',false],['',false],['21:15',true]]){
+      await page.fill('#gameTime',time);
+      assert.equal(await page.isDisabled('#confirm'),!valid,time);
+    }
+    await fits();
+    await click('#cancel');
+    assert.equal(requests('gameTime').length,0);
+    await click(timing);
+    await page.fill('#gameTime','21:15');
+    fail='conflict';
+    await click('#confirm');
+    await status('This week changed');
+    assert.equal(calls.at(-1).op,'view');
+    assert.match(await page.innerText(timing),/20:30 UK/);
+    await click(timing);
+    await page.fill('#gameTime','21:15');
+    await click('#confirm');
+    await status('Game start saved');
+    assert.deepEqual(requests('gameTime')[1],{op:'gameTime',week:monday,area:'games',time:'21:15',previous:'20:30'});
+    assert.match(await page.innerText(timing),/21:15 UK/);
+    assert.equal(await slot(1,'games').locator('time').innerText(),'21:15');
+    assert.equal(await slot(2,'games').locator('time').innerText(),'19:15','Existing booking must keep its time');
+    assert.equal(requests('approve').length,0);
     await fits();
     const themeMode='#areas [data-area=themes] .mode';
     await click(themeMode);
@@ -124,7 +165,7 @@ async function check(browser,width){
     assert.equal(requests('approve').length,0);
     const teaser=slot(0,'teasers');
     await teaser.locator('summary').click();
-    assert.match(await teaser.innerText(),/Secret answer/);
+    assert.match(await teaser.innerText(),/08:30 · Extra clue[\s\S]*10:00 · Secret answer/);
     await action(teaser,'Replace');
     assert.match(await page.innerText('#intro'),/saved private teaser/);
     await click('#cancel');
@@ -135,6 +176,7 @@ async function check(browser,width){
     const game=slot(0,'games');
     await game.locator('summary').click();
     await action(game,'Suggest');
+    assert.equal(await game.locator('time').innerText(),'21:15');
     await action(game,'Skip');
     await click('#confirm');
     assert.equal(await game.getAttribute('data-state'),'skipped');
@@ -162,6 +204,7 @@ async function check(browser,width){
     assert.ok(await page.isDisabled('#review'));
     await page.selectOption('#week','2027-03-29');await ready();
     assert.equal(calls.at(-1).week,'2027-03-29');
+    assert.match(await page.innerText(timing),/21:15 UK/);
     fail='conflict';
     await click('#areas [data-area=games] .fill');
     await status('This week changed');

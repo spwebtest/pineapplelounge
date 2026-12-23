@@ -15,7 +15,9 @@
   const {time,reveal}=plan.rows[w.id],n=nodes.get(w.id);
   if(!time)return [n.post,'Choose a posting time for '+w.title+'.'];
   if(n.reveal&&!reveal)return [n.reveal,'Choose a reveal time for '+w.title+'.'];
-  if(n.reveal&&reveal<=time)return [n.reveal,'Set the Daily Teaser reveal later than its posting time.'];
+  if(n.reveal&&(time<w.time||time>=w.reveal))return [n.post,'Post Morning Glory between 07:00 and 09:59 UK.'];
+  if(n.reveal&&reveal>w.reveal)return [n.reveal,'Reveal the Morning Glory answer by 10:00 UK.'];
+  if(n.reveal&&reveal<=time)return [n.reveal,'Set the Morning Glory reveal later than its posting time.'];
   return null;
  }
  function renderStatus(){const paused=plan.paused,valid=api.validate(plan);$('pause').textContent=paused?'Resume draft plan':'Pause draft plan';for(const w of api.workflows){
@@ -35,11 +37,17 @@
    const f=select([['daily','Daily'],['weekly','Weekly'],['manual','Manual']]);f.value=row.frequency;label(fields,'Repeat',f);
    const day=select(days.map((d,i)=>[String(i),d]));day.value=String(row.day);const dayLabel=label(fields,'Day',day);
    const t=time();t.value=row.time;const timeLabel=label(fields,'Posting time (UK)',t);
-   let reveal,revealLabel;if(w.id==='teaser'){reveal=time();reveal.value=row.reveal;revealLabel=label(fields,'Reveal time (UK)',reveal);reveal.onchange=()=>{row.reveal=reveal.value;changed()};}
+   let reveal,revealLabel;
+   if(w.id==='teaser'){
+    t.min=w.time;t.max='09:59';
+    reveal=time();reveal.min='07:01';reveal.max=w.reveal;reveal.value=row.reveal;
+    revealLabel=label(fields,'Reveal time (UK)',reveal);
+    reveal.onchange=()=>{row.reveal=reveal.value;changed()};
+   }
    card.append(fields);
    const next=el('div',undefined,'next'),links=el('div',undefined,'tool-links');
    function link(title,href){const a=el('a',title+' →');a.href=href;links.append(a);}
-   if(w.id==='teaser')link('Open Daily Teasers','bot-teaser-week.html');
+   if(w.id==='teaser')link('Open Morning Glory','bot-teaser-week.html');
    else if(games){link('Hot & Cold',w.url);link('Weekly planner','bot-game-week.html');}
    else if(w.url)link('Open '+w.title,w.url);
    card.append(next,links);$('cards').append(card);

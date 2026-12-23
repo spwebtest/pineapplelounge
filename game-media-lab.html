@@ -13,7 +13,7 @@ for(const {id,title} of formats){
 }
 hostSummary.textContent='Weekly games · media ('+hostGames.children.length+')';
 document.querySelector('.media-category').parentElement.append(hostGroup);
-summary.textContent='Master Games — additional artwork ('+box.children.length+')';document.querySelector('.media-category').parentElement.append(section);window.PineArtworkGames=async function(rememberRow){const norm=s=>String(s).toLowerCase().replace(/[^a-z0-9]/g,''),slug=s=>String(s).toLowerCase().replace(/[’']/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');const aliases=PineGameMatch.aliases;const map=new Map([['daily-teaser',{id:'daily-teaser',name:'Daily Teaser',aliases:[],catalogueStatus:'Testing'}]]);for(const x of document.querySelectorAll('[data-media-game]')){const id=x.dataset.mediaGame;if(id!=='pineapple-wheel')map.set(id,{id,name:x.firstChild.textContent.trim(),aliases:[],catalogueStatus:'Other'})}for(const [rows,idea] of [[window.PineMasterGames?.data||[],false],[window.PineMasterGames?.ideas||[],true]])for(const row of rows){const name=row[0];if(norm(name)==='pineapplewheel')continue;const id=aliases[norm(name)]||[...map.values()].find(g=>norm(g.name)===norm(name))?.id||slug(name);const g=map.get(id)||{id,name,aliases:[]};g.aliases.push(name);g.catalogueStatus=idea?'Suggested':row[2]||'Other';map.set(id,g)}try{
+summary.textContent='Master Games — additional artwork ('+box.children.length+')';document.querySelector('.media-category').parentElement.append(section);window.PineArtworkGames=async function(rememberRow){const norm=s=>String(s).toLowerCase().replace(/[^a-z0-9]/g,''),slug=s=>String(s).toLowerCase().replace(/[’']/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');const aliases=PineGameMatch.aliases;const map=new Map([['daily-teaser',{id:'daily-teaser',name:'Morning Glory',aliases:[],catalogueStatus:'Testing'}]]);for(const x of document.querySelectorAll('[data-media-game]')){const id=x.dataset.mediaGame;if(id!=='pineapple-wheel')map.set(id,{id,name:x.firstChild.textContent.trim(),aliases:[],catalogueStatus:'Other'})}for(const [rows,idea] of [[window.PineMasterGames?.data||[],false],[window.PineMasterGames?.ideas||[],true]])for(const row of rows){const name=row[0];if(norm(name)==='pineapplewheel')continue;const id=aliases[norm(name)]||[...map.values()].find(g=>norm(g.name)===norm(name))?.id||slug(name);const g=map.get(id)||{id,name,aliases:[]};g.aliases.push(name);g.catalogueStatus=idea?'Suggested':row[2]||'Other';map.set(id,g)}try{
  const local=JSON.parse(localStorage.getItem('pineapple.game.records.v1')||'{}');
  for(const [id,r] of Object.entries(local)){
   if(!/^[a-z0-9-]+$/.test(id)||map.has(id)||!r||!Object.hasOwn(aliases,norm(id)))continue;
@@ -51,7 +51,7 @@ const botArt=new URLSearchParams(location.search).get('artwork')==='bot';
 const botPosters=[
  {id:'guess-the-movie-lock-in-or-pass',name:'Guess the Movie — Lock In or Pass'},
  {id:'wheres-scotty-hot-cold',name:'Where’s Scotty? — Hot & Cold'},
- {id:'daily-teaser',name:'Daily Teaser'},
+ {id:'daily-teaser',name:'Morning Glory'},
  {id:'lock-in-song',name:'Guess the Song'},
  {id:'lock-in-celebrity',name:'Guess the Celebrity'},
  {id:'lock-in-scotty',name:'Where’s Scotty? — Lock In'},

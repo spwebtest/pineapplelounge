@@ -15,9 +15,10 @@ let start=first,selected=first,dates=new Map(),saved=new Map(),busy=false,connec
 let batch=[],action='',unconfirmed=false;
 const dirty=new Map(),seen=new Set();
 const fields=['question','answer','variants','hint','hintTime','release','close','suspense'];
-const empty=()=>({question:'',answer:'',variants:'',hint:'',hintTime:'13:00',release:'07:00',close:'20:00',suspense:true});
+const morning={release:'07:00',hintTime:'08:30',close:'10:00'};
+const empty=()=>({question:'',answer:'',variants:'',hint:'',...morning,suspense:true});
 const fromEntry=e=>({question:e.question,difficulty:e.difficulty,answer:e.answer,variants:e.variants.join('\n'),hint:e.hints[0]??'',
- hintTime:e.hintTimes[0]??'13:00',release:e.release,close:e.close,suspense:e.suspense});
+ hintTime:e.hintTimes[0]??morning.hintTime,release:e.release,close:e.close,suspense:e.suspense});
 const value=date=>dirty.get(date)??saved.get(date);
 const locked=date=>dates.get(date)?.locked===true;
 const lines=v=>v.split(/\r?\n/).map(s=>s.trim()).filter(Boolean);
@@ -36,16 +37,20 @@ function instant(date,value){
  const matches=[t,t-3600000].filter(x=>ukDate(x)===date&&clock.format(x)===value);
  return matches.length===1?matches[0]:NaN;
 }
+function timingIssue(date,e){
+ const times=[e.release,...(e.hint.trim()?[e.hintTime]:[]),e.close].map(t=>instant(date,t));
+ if(!times.every(Number.isFinite))return 'Choose valid UK times. Avoid missing or repeated hours when the clocks change.';
+ if(times.some((t,i)=>i>0&&t<=times[i-1]))return 'The hint must follow the question and the reveal must come last.';
+ if(e.release<morning.release||e.close>morning.close)return 'Choose times between 07:00 and 10:00 UK for Morning Glory.';
+ return '';
+}
 function issue(date,e){
  if(locked(date))return 'This date is locked.';
  if(!e.question.trim()||!e.answer.trim())return 'Add a question and an answer.';
  const repeated=duplicate(date,e);if(repeated)return repeated;
  const variants=lines(e.variants);
  if(variants.length>20||[e.answer,...variants].some(a=>a.length>256||!clean(a)||clean(a).length>256||clean(a).startsWith('/')))return 'Check your answers. Use up to 20 alternatives, each 256 characters or fewer, without a leading slash.';
- const times=[e.release,...(e.hint.trim()?[e.hintTime]:[]),e.close].map(t=>instant(date,t));
- if(!times.every(Number.isFinite))return 'Choose valid UK times. Avoid missing or repeated hours when the clocks change.';
- if(times.some((t,i)=>i>0&&t<=times[i-1]))return 'The hint must follow the question and the reveal must come last.';
- if(times.at(-1)-times[0]>23*3600000)return 'Allow no more than 23 hours between the question and the reveal.';
+ const problem=timingIssue(date,e);if(problem)return problem;
  if(date<=ukDate(Date.now()))return 'Pick a future day.';
  return '';
 }
@@ -95,6 +100,8 @@ function preview(){
  }
  const warning=duplicate(selected,e);
  $('duplicate').hidden=!warning;$('duplicate').textContent=warning;
+ const timing=readOnly?'':timingIssue(selected,e);
+ $('timingIssue').hidden=!timing;$('timingIssue').textContent=timing;
  const status=readOnly?'Locked':dirty.has(selected)?'Editing':old?'Saved':'New';
  $('state').textContent=status+(e.difficulty?' · '+e.difficulty:'');
  renderDays();
@@ -175,7 +182,7 @@ async function generate(single){
  if(!connected||busy||unconfirmed)return;
  const targets=single?[selected]:blanks();
  if(!targets.length||targets.some(locked))return;
- if(single&&value(selected)&&!confirm('Replace the question, answer, alternatives and hint for '+label(selected)+'? Your times stay the same. Any saved draft stays in place until you save or schedule.'))return;
+ if(single&&value(selected)&&!confirm('Replace the question, answer, alternatives and hint for '+label(selected)+'? Your question and reveal times stay the same. Any saved draft stays in place until you save or schedule.'))return;
  const difficulty=$('difficulty').value;
  const exclude=[...new Set([...seen,...Array.from(saved.values(),e=>e.question),...Array.from(dirty.values(),e=>e.question.trim())].filter(Boolean))].slice(-150);
  pending(true);state('Finding questions…');
@@ -191,7 +198,14 @@ async function generate(single){
      !Array.isArray(variants)||variants.some(v=>typeof v!=='string'||/[\r\n]/.test(v))||
      /[\r\n]/.test(answer+hint)||keys.has(questionKey(question)))throw Error();
    keys.add(questionKey(question));
-   const data={...(value(date)??empty()),question,answer,hint,variants:variants.join('\n'),difficulty:level};
+   const previous=value(date)??empty();
+   const data={...previous,question,answer,hint,variants:variants.join('\n'),difficulty:level};
+   // A new hint may need to fit a shorter custom morning. Keep existing scheduled hint times.
+   if(!previous.hint.trim()&&!(data.release<data.hintTime&&data.hintTime<data.close)){
+    const startAt=instant(date,data.release),endAt=instant(date,data.close);
+    const halfMinutes=Math.floor((endAt-startAt)/120000);
+    if(halfMinutes>=1)data.hintTime=clock.format(startAt+halfMinutes*60000);
+   }
    suggestions.set(date,data);
   }
   for(const [date,data] of suggestions){dirty.set(date,data);seen.add(data.question);}

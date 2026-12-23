@@ -268,7 +268,8 @@ export async function sundayRequest(request) {
       if(payload.op!=='view')wrote=true;
       return result;
     };
-    const combine=([site,games])=>({ok:true,week,modes:{...site.modes,...games.modes},items:[...site.items,...games.items]});
+    const combine=([site,games])=>({ok:true,week,gameTime:games.gameTime,
+      modes:{...site.modes,...games.modes},items:[...site.items,...games.items]});
     const projects=['site','games'];
     const route=area=>area==='themes'?'site':'games';
     const pull=()=>Promise.all(projects.map(db=>send(db,read)));

@@ -58,7 +58,7 @@ async function check(browser,width) {
     await page.exposeFunction('fixture',p=>{
       requests.push(p);
       switch(p.op){
-        case 'week': return deny ? {error:'denied'} : {ok:true,preferences,items:cards,rounds:[],blocked:[]};
+        case 'week': return deny ? {error:'denied'} : {ok:true,preferences,gameTime:'18:45',items:cards,rounds:[],blocked:[]};
         case 'weekCards': return {ok:true,cards};
         case 'approveWeek': {
           const rounds=p.days.map(d=>booking(d,p.tone));
@@ -110,6 +110,8 @@ async function check(browser,width) {
     await page.waitForSelector('#days article');
     assert.equal(await page.inputValue('#monday'),'2027-03-22');
     const sunday='#days [data-game="box"] .start';
+    assert.equal(await page.inputValue(sunday),'18:45');
+    assert.match(await page.innerText('#paceNote'),/fixed start time/);
     await page.fill(sunday,'01:30');
     assert.ok(await page.isDisabled('#review'),'Missing UK clock-change hour should be blocked');
     await page.fill(sunday,'20:30');
@@ -117,7 +119,7 @@ async function check(browser,width) {
     await click('#review');
     const summary=await page.innerText('#summary');
     assert.match(summary,/All day · Reveal 20:00/);
-    assert.match(summary,/Poll closes 20:36/);
+    assert.match(summary,/Poll closes 18:51/);
     assert.doesNotMatch(summary,/Hidden solution/);
     assert.equal(calls('approveWeek').length,0);
     await click('#approve');
@@ -130,7 +132,7 @@ async function check(browser,width) {
     await status('7 games scheduled in Pineapple Games Test');
     assert.equal(calls('approveWeek').length,2);
     assert.equal(await page.locator('#rounds .booking .sub').count(),7);
-    assert.match(await page.innerText('#rounds'),/Poll closes 20:36/);
+    assert.match(await page.innerText('#rounds'),/Poll closes 18:51/);
     assert.match(await page.locator('#rounds .booking').last().innerText(),/All day · Reveal 20:00/);
     assert.doesNotMatch(await page.innerText('#rounds'),/Hidden solution/);
     await fits();
@@ -172,12 +174,25 @@ async function check(browser,width) {
 
     await page.goto(base+'bot-teaser-week.html');
     await page.fill('#question','A test question');
+    assert.equal(await page.innerText('h1'),'Morning Glory');
+    assert.match(await page.innerText('#message'),/MORNING GLORY/);
+    assert.equal(await page.inputValue('#release'),'07:00');
+    assert.equal(await page.inputValue('#hintTime'),'08:30');
+    assert.equal(await page.inputValue('#close'),'10:00');
     await page.fill('#answer','Hidden solution');
     await page.fill('#close','06:00');
     await click('#review');
     await status('reveal must come last');
     assert.equal(calls('saveDraft').length,0);
-    await page.fill('#close','20:00');
+    await page.fill('#close','10:00');
+    await page.fill('#release','06:59');
+    assert.match(await page.innerText('#timingIssue'),/07:00 and 10:00 UK/);
+    await click('#review');
+    await status('07:00 and 10:00 UK');
+    assert.ok(await page.isHidden('#confirm'));
+    assert.equal(calls('saveDraft').length,0);
+    await page.fill('#release','07:00');
+    assert.ok(await page.isHidden('#timingIssue'));
     assert.doesNotMatch(await page.innerText('aside'),/Hidden solution/);
     await click('#review');
     assert.ok(await page.isDisabled('#save'));
@@ -188,10 +203,18 @@ async function check(browser,width) {
     assert.equal(calls('approve').length,0);
     assert.equal(await page.inputValue('#answer'),'Hidden solution');
     assert.ok(await page.isDisabled('#review'));
-    await page.fill('#release','00:01');
-    await page.fill('#close','23:59');
+    await page.fill('#close','10:01');
     await click('#reviewSchedule');
-    await status('no more than 23 hours');
+    await status('07:00 and 10:00 UK');
+    assert.ok(await page.isHidden('#confirm'));
+    assert.equal(calls('approve').length,0);
+    await page.fill('#close','10:00');
+    await click('#extras summary');
+    await page.fill('#hint','Test hint');
+    await page.fill('#hintTime','10:00');
+    await click('#reviewSchedule');
+    await status('reveal must come last');
+    assert.ok(await page.isHidden('#confirm'));
     page.once('dialog',d=>d.accept());
     await click('#clear');
     assert.equal(await page.inputValue('#release'),'07:00');
@@ -208,24 +231,26 @@ async function check(browser,width) {
     await page.clock.setFixedTime(new Date('2026-12-23T22:00:00Z'));
     teasers.clear();
     const draft={date:'2026-12-28',enabled:false,approved:true,revision:4,question:'Saved question',
-      answer:'Private answer',variants:['Alt'],hints:['Saved hint'],hintTimes:['12:05'],
-      release:'08:05',close:'19:35',suspense:false,difficulty:'medium'};
+      answer:'Private answer',variants:['Alt'],hints:['Saved hint'],hintTimes:['09:05'],
+      release:'08:05',close:'09:35',suspense:false,difficulty:'medium'};
     for(let day=24;day<=27;day++){
       const date='2026-12-'+day;
-      teasers.set(date,{...draft,date,enabled:true,question:'Locked question '+day});
+      teasers.set(date,{...draft,date,enabled:true,close:'19:35',question:'Locked question '+day});
     }
     teasers.set(draft.date,draft);
     await page.reload();
     await page.waitForSelector('#question');
     assert.equal(await page.inputValue('#first'),'2026-12-28');
     assert.equal(await page.inputValue('#question'),draft.question);
-    assert.equal(await page.inputValue('#hintTime'),'12:05');
+    assert.equal(await page.inputValue('#hintTime'),'09:05');
     assert.match(await page.innerText('#state'),/medium/);
     assert.doesNotMatch(await page.innerText('aside'),/Private answer/);
     await fits();
     await page.fill('#first','2026-12-27');
     assert.ok(await page.isHidden('#editor'));
     assert.ok(await page.isHidden('#replace'));
+    assert.match(await page.innerText('#timeline'),/19:35/,'Show actual locked times from older schedules');
+    assert.ok(await page.isHidden('#timingIssue'));
     const day=n=>click('#days button:nth-child('+n+')');
     await day(3);
     await page.fill('#question','Saved QUESTION?!');
@@ -249,8 +274,8 @@ async function check(browser,width) {
     assert.equal(generated.difficulty,'hard');
     assert.ok(generated.exclude.includes('My question')&&generated.exclude.includes('Saved question'));
     assert.equal(await page.inputValue('#release'),'07:00');
-    assert.equal(await page.inputValue('#hintTime'),'13:00');
-    assert.equal(await page.inputValue('#close'),'20:00');
+    assert.equal(await page.inputValue('#hintTime'),'08:30');
+    assert.equal(await page.inputValue('#close'),'10:00');
     assert.match(await page.innerText('#state'),/hard/);
     const suggested=await page.inputValue('#question');
     assert.ok(await page.isDisabled('#generate'));
@@ -271,6 +296,7 @@ async function check(browser,width) {
     assert.equal(replacement.difficulty,'mixed');
     assert.ok(replacement.exclude.includes(suggested));
     assert.equal(await page.inputValue('#release'),'08:45');
+    assert.equal(await page.inputValue('#hintTime'),'09:22','Fit a new hint inside the edited morning');
     await page.fill('#answer','Edited answer');
     await click('#review');
     assert.equal(await page.locator('#summary article').count(),5);
@@ -287,8 +313,8 @@ async function check(browser,width) {
     assert.equal(await page.inputValue('#answer'),'Edited answer');
     await click('#reviewSchedule');
     assert.equal(await page.locator('#summary article').count(),6);
-    assert.match(await page.innerText('#summary'),/12:05 · Hint · Saved hint/);
-    assert.match(await page.innerText('#summary'),/19:35 · Reveal · Private answer/);
+    assert.match(await page.innerText('#summary'),/09:05 · Hint · Saved hint/);
+    assert.match(await page.innerText('#summary'),/09:35 · Reveal · Private answer/);
     assert.match(await page.innerText('#summary'),/Edited answer/);
     assert.equal(await page.innerText('#save'),'Schedule in Games Test');
     assert.ok(await page.isDisabled('#save'));
@@ -312,6 +338,8 @@ async function check(browser,width) {
     assert.deepEqual(approved.map(e=>e.revision),[5,2,2,2,2,2]);
     assert.deepEqual(approved.map(e=>e.date),['2026-12-28','2026-12-29',...generated.dates]);
     assert.ok(approved.every(e=>e.approved&&!('difficulty' in e)&&!('enabled' in e)));
+    assert.ok(approved.every(e=>e.release>='07:00'&&e.close<='10:00'&&e.release<e.close&&
+      e.hintTimes.every(time=>time>e.release&&time<e.close)));
     assert.equal(approved[0].suspense,false);
     assert.deepEqual(approved[0].variants,['Alt']);
     assert.ok(await page.isHidden('#editor'));
