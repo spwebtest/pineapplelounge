@@ -51,7 +51,7 @@ groupsSchedule.append(
   ]),
   section('schedule-posts','Automated Posting',[
     ['bot-game-week.html','Automated Weekly Games','Prepare and approve seven test games'],
-    ['bot-teaser-week.html','Morning Teasers','Prepare daily clues and reveals'],
+    ['bot-teaser-week.html','Daily Teasers','Generate, review and schedule a week of questions'],
     ['bot-management.html#automation','Bot schedules','Check delivery and pause or resume test schedules'],
     ['attendance-weekly-test.html','Who’s Going?','Attendance polls and posting history'],
     ['telegram-poll-builder.html','Game Polls & Quiz Series','Prepare questions and scheduling options'],

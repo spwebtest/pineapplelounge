@@ -48,7 +48,13 @@ async function check(browser,width) {
     const first = {date:'2027-03-22',time:'08:00',minutes:120,game:'lock-in-mystery-monday'};
     const live={...booking(first),phase:'open',version:8,published:6,actions:['advance'],players:3,locks:2,passes:1,correct:1,
       nextAt:Date.parse('2027-03-22T20:00Z')};
-    let deny=true;
+    let deny=true,teaserError='',badReceipt=false;
+    const teasers=new Map();
+    function teaserDate(d){
+      const offset=d.date==='2027-03-28'?'+01:00':'Z';
+      return {date:d.date,revision:d.revision,locked:d.enabled,
+        releaseAt:Date.parse(d.date+'T'+d.release+offset),closeAt:Date.parse(d.date+'T'+d.close+offset)};
+    }
     await page.exposeFunction('fixture',p=>{
       requests.push(p);
       switch(p.op){
@@ -68,9 +74,27 @@ async function check(browser,width) {
         }
         case 'dashboard': return {ok:true,rounds:[live,{...live,kind:'teaser',roundId:'teaser'}]};
         case 'control': return {error:'conflict'};
-        case 'dates': return {ok:true,dates:[]};
-        case 'saveDraft': return {ok:true,schedule:p.entries.map(d=>({date:d.date,revision:d.revision,enabled:false,
-          releaseAt:Date.parse(d.date+'T07:00Z'),closeAt:Date.parse(d.date+'T20:00Z')}))};
+        case 'dates': return {ok:true,dates:Array.from(teasers.values(),teaserDate)};
+        case 'drafts': return {ok:true,entries:[...teasers.values()].filter(e=>!e.enabled).map(({enabled,...e})=>e)};
+        case 'generate': {
+          if(teaserError)return {error:teaserError};
+          const n=calls('generate').length;
+          return {ok:true,suggestions:p.dates.map((date,i)=>({date,
+            difficulty:p.difficulty==='mixed'?['easy','medium','hard'][i%3]:p.difficulty,
+            question:'Question '+n+' for '+date,answer:'Secret '+date,variants:['Alternative '+date],hint:'Hint '+date}))};
+        }
+        case 'saveDraft':
+        case 'approve': {
+          if(teaserError)return {error:teaserError};
+          const enabled=p.op==='approve';
+          for(const e of p.entries){
+            if(teasers.get(e.date)?.enabled)errors.push('Attempted to replace a locked game');
+            teasers.set(e.date,{...e,enabled});
+          }
+          const schedule=p.entries.map(e=>({...teaserDate(e),enabled}));
+          if(badReceipt)schedule[0].releaseAt+=minute;
+          return {ok:true,schedule};
+        }
         default: errors.push('Unexpected request '+p.op);return {error:'denied'};
       }
     });
@@ -161,8 +185,155 @@ async function check(browser,width) {
     await click('#save');
     await status('Scheduled games are unchanged');
     assert.equal(calls('saveDraft').length,1);
+    assert.equal(calls('approve').length,0);
+    assert.equal(await page.inputValue('#answer'),'Hidden solution');
+    assert.ok(await page.isDisabled('#review'));
+    await page.fill('#release','00:01');
+    await page.fill('#close','23:59');
+    await click('#reviewSchedule');
+    await status('no more than 23 hours');
+    page.once('dialog',d=>d.accept());
+    await click('#clear');
+    assert.equal(await page.inputValue('#release'),'07:00');
+    await page.fill('#first','2027-03-28');
+    await page.fill('#question','A clock change');
+    await page.fill('#answer','Secret');
+    await page.fill('#release','01:30');
+    await click('#reviewSchedule');
+    await status('Avoid missing or repeated hours');
+    page.once('dialog',d=>d.accept());
+    await click('#clear');
+
+    // A saved draft sits immediately after the existing run of approved games.
+    await page.clock.setFixedTime(new Date('2026-12-23T22:00:00Z'));
+    teasers.clear();
+    const draft={date:'2026-12-28',enabled:false,approved:true,revision:4,question:'Saved question',
+      answer:'Private answer',variants:['Alt'],hints:['Saved hint'],hintTimes:['12:05'],
+      release:'08:05',close:'19:35',suspense:false,difficulty:'medium'};
+    for(let day=24;day<=27;day++){
+      const date='2026-12-'+day;
+      teasers.set(date,{...draft,date,enabled:true,question:'Locked question '+day});
+    }
+    teasers.set(draft.date,draft);
+    await page.reload();
+    await page.waitForSelector('#question');
+    assert.equal(await page.inputValue('#first'),'2026-12-28');
+    assert.equal(await page.inputValue('#question'),draft.question);
+    assert.equal(await page.inputValue('#hintTime'),'12:05');
+    assert.match(await page.innerText('#state'),/medium/);
+    assert.doesNotMatch(await page.innerText('aside'),/Private answer/);
+    await fits();
+    await page.fill('#first','2026-12-27');
+    assert.ok(await page.isHidden('#editor'));
+    assert.ok(await page.isHidden('#replace'));
+    const day=n=>click('#days button:nth-child('+n+')');
+    await day(3);
+    await page.fill('#question','Saved QUESTION?!');
+    await page.fill('#answer','My answer');
+    await page.fill('#release','08:45');
+    assert.match(await page.innerText('#duplicate'),/also on Monday/);
+    await click('#reviewSchedule');
+    await status('also on Monday');
+    assert.equal(calls('approve').length,0);
+    await page.fill('#question','My question');
+    await page.selectOption('#difficulty','hard');
+    teaserError='empty';
+    await click('#generate');
+    await status('aren’t enough new questions');
+    assert.equal(await page.inputValue('#question'),'My question');
+    teaserError='';
+    await click('#generate');
+    await status('4 suggestions ready');
+    const generated=calls('generate').at(-1);
+    assert.deepEqual(generated.dates,['2026-12-30','2026-12-31','2027-01-01','2027-01-02']);
+    assert.equal(generated.difficulty,'hard');
+    assert.ok(generated.exclude.includes('My question')&&generated.exclude.includes('Saved question'));
+    assert.equal(await page.inputValue('#release'),'07:00');
+    assert.equal(await page.inputValue('#hintTime'),'13:00');
+    assert.equal(await page.inputValue('#close'),'20:00');
+    assert.match(await page.innerText('#state'),/hard/);
+    const suggested=await page.inputValue('#question');
+    assert.ok(await page.isDisabled('#generate'));
+    assert.equal(calls('saveDraft').length,1,'Generation must not save');
+    assert.equal(calls('approve').length,0);
+    await day(3);
+    assert.equal(await page.inputValue('#question'),'My question');
+    page.once('dialog',d=>d.dismiss());
+    await click('#replace');
+    assert.equal(calls('generate').length,2);
+    assert.equal(await page.inputValue('#question'),'My question');
+    await page.selectOption('#difficulty','mixed');
+    page.once('dialog',d=>d.accept());
+    await click('#replace');
+    await status('1 suggestion ready');
+    const replacement=calls('generate').at(-1);
+    assert.deepEqual(replacement.dates,['2026-12-29']);
+    assert.equal(replacement.difficulty,'mixed');
+    assert.ok(replacement.exclude.includes(suggested));
+    assert.equal(await page.inputValue('#release'),'08:45');
+    await page.fill('#answer','Edited answer');
+    await click('#review');
+    assert.equal(await page.locator('#summary article').count(),5);
+    assert.doesNotMatch(await page.innerText('#summary'),/Saved question|Locked question/);
+    await page.check('#approved');
+    await click('#save');
+    await status('5 drafts saved');
+    assert.equal(calls('approve').length,0);
+    assert.equal(calls('saveDraft').length,2);
+    assert.match(await page.innerText('#state'),/easy/);
+    await page.reload();
+    await page.waitForSelector('#question');
+    await day(2);
+    assert.equal(await page.inputValue('#answer'),'Edited answer');
+    await click('#reviewSchedule');
+    assert.equal(await page.locator('#summary article').count(),6);
+    assert.match(await page.innerText('#summary'),/12:05 · Hint · Saved hint/);
+    assert.match(await page.innerText('#summary'),/19:35 · Reveal · Private answer/);
+    assert.match(await page.innerText('#summary'),/Edited answer/);
+    assert.equal(await page.innerText('#save'),'Schedule in Games Test');
+    assert.ok(await page.isDisabled('#save'));
+    await page.check('#approved');
+    await click('#back');
+    assert.equal(calls('approve').length,0);
+    await click('#reviewSchedule');
+    assert.ok(await page.isDisabled('#save'),'Each schedule review needs a fresh confirmation');
+    teaserError='duplicate';
+    await page.check('#approved');
+    await click('#save');
+    await page.locator('#notice').filter({hasText:'used before'}).waitFor();
+    assert.ok(await page.isDisabled('#save'));
+    await click('#back');
+    teaserError='';
+    await click('#reviewSchedule');
+    await page.check('#approved');
+    await click('#save');
+    await status('6 teasers scheduled in Pineapple Games Test');
+    const approved=calls('approve').at(-1).entries;
+    assert.deepEqual(approved.map(e=>e.revision),[5,2,2,2,2,2]);
+    assert.deepEqual(approved.map(e=>e.date),['2026-12-28','2026-12-29',...generated.dates]);
+    assert.ok(approved.every(e=>e.approved&&!('difficulty' in e)&&!('enabled' in e)));
+    assert.equal(approved[0].suspense,false);
+    assert.deepEqual(approved[0].variants,['Alt']);
+    assert.ok(await page.isHidden('#editor'));
+    assert.doesNotMatch(await page.innerText('main'),/Edited answer|Private answer/);
+    await fits();
+
+    // A mismatched receipt leaves the outcome unknown. No automatic second write.
+    await page.reload();
+    await page.waitForSelector('#question');
+    assert.equal(await page.inputValue('#first'),'2027-01-03');
+    await click('#generate');
+    await status('7 suggestions ready');
+    await click('#reviewSchedule');
+    await page.check('#approved');
+    badReceipt=true;
+    await click('#save');
+    await page.locator('#notice').filter({hasText:'Couldn’t confirm'}).waitFor();
+    await click('#back');
+    assert.ok(await page.isDisabled('#reviewSchedule'));
+    assert.equal(calls('approve').length,3);
     assert.deepEqual(errors,[]);
-    console.log('Offline weekly, standalone, early reveal and teaser checks passed at '+width+'px');
+    console.log('Offline weekly, standalone, early reveal and teaser generation, draft and approval checks passed at '+width+'px');
   } finally {await ctx.close();}
 }
 module.exports=(async()=>{
