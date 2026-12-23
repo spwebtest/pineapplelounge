@@ -105,6 +105,16 @@ async function scenario(browser,width,user){
     assert.match(await row(26).innerText(),/Snowy Saturday/);
     assert.equal(await pick(24).inputValue(),'');
     assert.ok(await page.isDisabled('#saveThemes'));
+    // An idea from the filtered library becomes a draft for its own weekday.
+    await page.click('#themeNav [data-view="browse"]');
+    await page.fill('#search','Taste Thursday');
+    await page.click('#random');
+    await page.locator('#pick').getByRole('button',{name:'Use in plan'}).click();
+    await page.waitForFunction(id=>document.querySelector('#themeDays [data-date="2026-12-24"] select[data-pick]')?.value===id,thu.id);
+    assert.equal(await pick(25).inputValue(),'');
+    assert.deepEqual(calendar,[]);
+    await pick(24).selectOption({index:0});
+    assert.ok(await page.isDisabled('#saveThemes'));
     await pick(24).selectOption({index:1});
     assert.equal(await pick(24).inputValue(),thu.id);
     assert.equal(await pick(25).inputValue(),'');
@@ -143,6 +153,11 @@ async function scenario(browser,width,user){
     await page.click('#themeRules');
     await page.locator('#postControls[open] #postRules summary').first().waitFor();
     assert.equal(calendar.length,2);
+    await page.click('#themeWeekTab');
+    await planned(24,thu);
+    await page.evaluate(()=>{const key='pineapple.community.auth.v1';localStorage.removeItem(key);window.dispatchEvent(new StorageEvent('storage',{key}));});
+    assert.ok(await page.isHidden('#app'));
+    await page.getByRole('button',{name:'Reload',exact:true}).waitFor();
     assert.deepEqual(errors,[]);
     console.log('Theme hub checks passed at '+width+'px');
   }catch(error){

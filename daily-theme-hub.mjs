@@ -67,6 +67,7 @@ export function mount({api,owner,mediaHeaders,artworkBlob,downloadArtwork,author
   function update(){
     start.disabled=busy;
     for(const id of ['reloadThemes','startToday','nextWeek','themeMode','themeSeason'])$(id).disabled=busy;
+    season.disabled=busy||mode.value==='Adults-only';
     fill.disabled=busy||!plan||!openGaps().some(r=>pool(r).length);
     $('copyThemes').disabled=busy||!plan;
     days.inert=busy;
@@ -214,7 +215,7 @@ export function mount({api,owner,mediaHeaders,artworkBlob,downloadArtwork,author
       }
       if(drafts.has(row.date)&&!confirm('Replace your draft for '+label(row.date)+'?'))return;
       if(!pool(row).some(t=>t.id===theme.id)){
-        mode.value='Mixed';season.value='both';filter=[mode.value,season.value];
+        mode.value='Mixed';season.value='both';season.disabled=false;filter=[mode.value,season.value];
       }
       selectDraft(row,current,true);
     }
@@ -233,10 +234,11 @@ export function mount({api,owner,mediaHeaders,artworkBlob,downloadArtwork,author
   $('reloadThemes').onclick=()=>reset(start.value>=today()?start.value:today());
   mode.onchange=season.onchange=()=>{
     if(!plan)return;
-    if(mode.value==='Adults-only')season.value='regular';
+    season.disabled=mode.value==='Adults-only';
+    if(season.disabled)season.value='regular';
     const remove=[...drafts.values()].filter(d=>!eligible(d.theme,d.date,owner,mode.value,season.value));
     if(remove.length&&!confirm('Clear '+remove.length+' draft picks outside these filters?')){
-      [mode.value,season.value]=filter;return;
+      [mode.value,season.value]=filter;season.disabled=mode.value==='Adults-only';return;
     }
     filter=[mode.value,season.value];
     for(const d of remove)drafts.delete(d.date);
@@ -301,7 +303,18 @@ export function mount({api,owner,mediaHeaders,artworkBlob,downloadArtwork,author
   };
   window.addEventListener('storage',e=>{
     if(e.key!=='pineapple.community.auth.v1'&&e.key!==null)return;
-    if(!authorised())location.reload();
+    if($('app').hidden||authorised())return;
+    // A different tab can rotate the shared refresh token. Never start
+    // another refresh automatically and bounce both tabs back and forth.
+    dirty=true;
+    release();
+    drafts.clear();
+    plan=null;
+    $('app').hidden=true;
+    const expired=el('section');
+    expired.append(el('p','Your Pineapple sign-in changed in another tab. Reload to continue.'),
+      button('Reload',()=>location.reload()));
+    $('app').before(expired);
   });
   return {open,invalidate(){dirty=true;update()}};
 }

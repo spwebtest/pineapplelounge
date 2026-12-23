@@ -53,7 +53,7 @@
 #themeLogin button:disabled{opacity:.78;cursor:wait}
 #loginStatus{font-weight:650;color:#ffdd9a;margin:4px 0}
 #loginStatus:not(:empty){padding:10px 12px;border-radius:10px;background:#35204a}
-</style><main class="compact-tool theme-tool"><div style="text-align:right;margin:8px 0"><a style="color:#e9c8ff" href="account.html?next=daily-theme-picker.html">👤 Pineapple Account / Sign in</a></div><a href="admin.html">← Admin hub</a><header><h1>🍍 Daily Theme Hub</h1><p><span id="hubIntro">Choose photo themes and review the posting schedule.</span></p><p class="accountHint">🔒 Account sign-in required to manage and save changes</p></header><section id="gate" hidden><h2>Pineapple Account sign in</h2>
+</style><main class="compact-tool theme-tool"><div id="accountLink" style="text-align:right;margin:8px 0"><a style="color:#e9c8ff" href="account.html?next=daily-theme-picker.html">👤 Pineapple Account / Sign in</a></div><a href="admin.html">← Admin hub</a><header><h1>🍍 Daily Theme Hub</h1><p><span id="hubIntro">Choose photo themes and review the posting schedule.</span></p><p class="accountHint">🔒 Account sign-in required to manage and save changes</p></header><section id="gate" hidden><h2>Pineapple Account sign in</h2>
 <p>Use the same details you use for Pineapple Community.</p>
 <form id="themeLogin">
 <label>Username or email<input id="themeEmail" type="text" autocapitalize="none" autocorrect="off" spellcheck="false" autocomplete="username" enterkeyhint="next" required></label>
@@ -295,7 +295,7 @@ function openBatch(){
  batchPanel.scrollIntoView({block:'start'});
  batchPanel.querySelector('textarea').focus({preventScroll:true});
 }
-async function reloadRows(){rows=await db('?select=*&order=name');for(const k of fields){const old=$(k).value||'All';options(k,k==='day'?days:[...new Set(rows.map(r=>r[k]).filter(Boolean))].sort());$(k).value=[...$(k).options].some(o=>o.value===old)?old:'All'}newPanel.replaceChildren(editTheme({}));render();
+async function reloadRows(){rows=await db('?select=*&order=name');for(const k of fields){const old=$(k).value||'All';options(k,k==='day'?days:[...new Set(rows.map(r=>r[k]).filter(Boolean))].sort());$(k).value=[...$(k).options].some(o=>o.value===old)?old:'All'}newPanel.replaceChildren(editTheme({}));if(['browse','custom'].includes(view))render();
  if(approvalPanel.open&&!approvalBusy)drawApproval();
  themeHub?.invalidate()}
 function libraryOwner(r){return r.owner_id==='b5646017-ed08-4ee0-8979-bf80fa0b070e'?'Scott':'Coral'}
@@ -306,7 +306,7 @@ async function connected(){
  $('app').hidden=false;
  $('ownerFilter').value=owner;
  $('scott').hidden=false;
- setView('browse');
+ setView(new URLSearchParams(location.search).has('artwork')?'browse':'planner');
 }
 PineSeasonEditor.filters($('seasonFilters'));
 for(const k of [...fields,'seasonFilter','occasionFilter','artFilter'])$(k).onchange=render;
@@ -666,7 +666,7 @@ const orgConnected=connected;connected=async function(){if(owner==='Coral'){
 if(owner==='Coral'){
  const back=document.querySelector('main > a');
  if(back&&back.textContent.includes('Admin hub'))back.textContent='Back to Admin hub';
-}document.querySelector('header h1').textContent=owner==='Coral'?'Ecclesia Theme Hub':'🍍 Daily Theme Hub';$('coral').hidden=true;$('coral').style.display='none';$('scott').textContent='🍍 Pineapple themes';ecTab.textContent='Ecclesia themes';$('ownerFilter').replaceChildren(new Option('Pineapple','Scott'));$('ownerFilter').closest('label').hidden=true;backupScope.replaceChildren(new Option('Pineapple','Scott'));$('accountStatus').textContent=owner==='Scott'?'Signed in · Administrator':'Ecclesia editor';$('scott').onclick=()=>{if(owner==='Scott')showPlan()};if(owner==='Coral'){$('hubIntro').textContent='Browse and plan Ecclesia themes.';$('scott').style.display='';ecTab.click();$('scott').style.display='none';if(Object.hasOwn(ecDirect,ecDirectMode))ecMode(ecDirect[ecDirectMode])}else setView('browse')};
+}document.querySelector('header h1').textContent=owner==='Coral'?'Ecclesia Theme Hub':'🍍 Daily Theme Hub';$('coral').hidden=true;$('coral').style.display='none';$('scott').textContent='🍍 Pineapple themes';ecTab.textContent='Ecclesia themes';$('ownerFilter').replaceChildren(new Option('Pineapple','Scott'));$('ownerFilter').closest('label').hidden=true;backupScope.replaceChildren(new Option('Pineapple','Scott'));$('accountStatus').textContent=owner==='Scott'?'Signed in · Administrator':'Ecclesia editor';$('scott').onclick=()=>{if(owner==='Scott')showPlan()};if(owner==='Coral'){$('hubIntro').textContent='Browse and plan Ecclesia themes.';$('scott').style.display='';ecTab.click();$('scott').style.display='none';if(Object.hasOwn(ecDirect,ecDirectMode))ecMode(ecDirect[ecDirectMode])}};
 const orgView=setView;setView=function(v){orgView(owner==='Coral'?'browse':v);$('ownerFilter').value='Scott';$('scott').setAttribute('aria-pressed','true');$('ownerNote').textContent=owner==='Scott'?'Pineapple · manage themes':'Pineapple · view only';const manage=document.querySelector('[data-view="custom"]');if(manage)manage.hidden=owner==='Coral';if(owner==='Coral'){newPanel.hidden=true;bulk.hidden=true;loose.hidden=true;backup.hidden=true}};
 const simpleNav=$('themeNav');
 const backArt=node('a','Artwork Manager');
@@ -701,7 +701,13 @@ simpleNav.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>{
  if(v==='rules')return showRules();
  setView(v);
 });
-const simpleConnected=connected;connected=async function(){await simpleConnected();simpleNav.hidden=owner!=='Scott';if(owner==='Scott'){
+const simpleConnected=connected;
+connected=async function(){
+ await simpleConnected();
+ $('accountLink').hidden=true;
+ document.querySelector('.accountHint').hidden=true;
+ simpleNav.hidden=owner!=='Scott';
+ if(owner==='Scott'){
 if(Object.hasOwn(ecDirect,ecDirectMode)){ecTab.click();ecMode(ecDirect[ecDirectMode]);return}
 const params=new URLSearchParams(location.search);
 if(params.get('posting')==='rules'||['#postControls','#postHistory'].includes(location.hash))return showRules();
