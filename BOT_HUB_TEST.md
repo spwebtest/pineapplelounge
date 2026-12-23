@@ -16,6 +16,16 @@ The site database owns the theme, poll, Quickie and dated test-week clocks. The 
 
 Pause all requests two independent changes. It stops the six test schedules and switches off automatic welcomes and the interactive FAQ. If a connection fails, check each row and refresh. Manual posts, other immediate replies, external workers and in-flight requests are outside these controls. Check pending items before resuming individual clocks. A running clock does not guarantee delivery. The timeline combines test game starts, recent switch changes, up to 60 test polls and 14 recent theme records. It excludes raw chat content and error bodies.
 
+## Check the next seven days
+
+In Bot Management, open [Photo themes](bot-management.html#themeWeek) and choose **Check week**. This owner preview checks today and the following six UK dates. It only runs with the test destination selected and the main group locked. It reads the existing clock, weekday choices, approved calendar entries, time changes and posting history. It never schedules or sends a post.
+
+For a gap, approve a calendar entry or check the weekday rule. For a clash, keep one approved entry for the date. Run **Check week** again after editing. A paused schedule can still show planned choices. The worker checks the actual media at posting time and a random selection may change. Use posting history to confirm delivery and pinning. Check the test topic before retrying an unconfirmed post.
+
+## Attendance reminders
+
+In [Who’s Going?](attendance-weekly-test.html), open **Posting history & reminders** and find a confirmed test poll. Choose **Preview reminder** and **Copy reminder**. The message links back to the original test poll and includes no voter details. Copying does not send or schedule anything. Polls without a confirmed delivery and valid link have no reminder button.
+
 ## 😈Main Chat😈
 
 Use the server-side main-chat.mjs module for both welcome senders and the Daily Pineapple worker. Test and main have separate destinations. The main group is locked. Games and the standalone FAQ remain in the games topic. Each welcome button works in its own message. A failed delivery must never fall back to a different topic.
@@ -36,7 +46,7 @@ The site project hosts pine_welcome_owner_v1, pine_welcome_worker_v1, the privat
 
 The Quickie clock and webhook are deployed in Supabase separately from this static site. Preserve the verified Quickie intake before the daily teaser handler in pineapple-telegram-bot. Both that function and pineapple-quickie-clock-test need the same version of quickie-runtime.mjs and quickie-bank.mjs. The manual cards are returned only through the owner RPC. Update the private quickie_bank projection when changing the bank. Keep the questions, operational credentials and topic configuration out of public assets.
 
-Run node --test daily-pineapple.test.mjs daily-briefing.test.mjs quickie.test.mjs. Verify signed-out and owner views with simulated responses. Test partial pause, one-off, recurring, stop and failed dashboard states. Test database changes in rollback transactions without triggering network calls. A live Telegram delivery requires a deliberate test from the Hub.
+Run `node --test bot-theme-week.test.mjs daily-pineapple.test.mjs daily-briefing.test.mjs quickie.test.mjs`. The responsive layout checks include simulated attendance, welcome, Daily Pineapple and game scheduling tests. Verify signed-out and owner views with simulated responses. Test partial pause, one-off, recurring, stop and failed dashboard states. Test database changes in rollback transactions without triggering network calls. A live Telegram delivery requires a deliberate test from the Hub.
 
 ## The Daily Pineapple
 

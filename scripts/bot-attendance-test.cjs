@@ -29,7 +29,7 @@ class Element {
   toggle(){this.checked=!this.checked;this.onchange?.()}
 }
 function fixture(){
-  const calls=[],unexpected=[],prompts=[];
+  const calls=[],unexpected=[],prompts=[],clipboard=[];
   const ids=Object.fromEntries(Array.from(html.matchAll(/\bid="([^"]+)"/g),m=>[m[1],Object.assign(new Element(m[1]),{attached:true,id:m[1]})]));
   const doc={
     getElementById:id=>ids[id],
@@ -61,13 +61,13 @@ function fixture(){
       const body=JSON.parse(opts.body);
       calls.push(body);
       if(state.uncertain)throw Error('Offline mock timeout');
-      if(body.action==='history')return mock({status:'ok',deliveries:[{topic:'cjs',status:'sent',thread_id:777,message_id:11,created_at:'2026-12-15T10:00:00Z'}]});
+      if(body.action==='history')return mock({status:'ok',deliveries:[{topic:'cjs',status:'sent',thread_id:777,message_id:11,created_at:'2026-12-15T10:00:00Z'},{topic:'cjs',status:'uncertain',thread_id:777,message_id:12,created_at:'2026-12-15T11:00:00Z'}]});
       return mock({status:'sent',duplicate:state.duplicate,topic:776,message_id:10});
     }
     unexpected.push(endpoint);
     throw Error('Unexpected mock request');
   };
-  const scope={document:doc,URLSearchParams,api:'https://example.invalid',key:'test',sessionKey:'local',
+  const scope={document:doc,navigator:{clipboard:{writeText:async value=>clipboard.push(value)}},URLSearchParams,api:'https://example.invalid',key:'test',sessionKey:'local',
     access:'',fetch,localStorage:{getItem:()=>'{"refreshToken":"fixture"}',setItem(){}},
     options:[],draw(){},confirm:text=>{prompts.push(text);return true}};
   vm.runInNewContext(auth+'\n'+attendance,scope);
@@ -76,10 +76,10 @@ function fixture(){
     return {heading:heading.textContent,question,answers,note,anon:privacy.children[0],approve:approval.children[0],send,result};
   });
   const batch=()=>ids.attendanceWeeklyPreview.children.find(el=>el.tag==='button');
-  return {ids,calls,unexpected,prompts,state,doc,cards,batch,scope};
+  return {ids,calls,unexpected,prompts,state,doc,cards,batch,scope,clipboard};
 }
 module.exports=(async()=>{
-  const {ids,calls,state,cards,batch,unexpected,doc,scope}=fixture();
+  const {ids,calls,state,cards,batch,unexpected,doc,scope,clipboard}=fixture();
   await tick();
   assert.equal(calls.length,0);
   assert.match(html,/<option value="main" disabled>/);
@@ -125,7 +125,17 @@ module.exports=(async()=>{
   assert.match(social.result.textContent,/check Telegram/);
   state.uncertain=false;
   await ids.attendanceHistoryLoad.click();
-  assert.equal(ids.attendanceHistoryRows.children[0].children.at(-1).href,'https://t.me/c/3721235759/777/11');
+  const [sentRow,unconfirmed]=ids.attendanceHistoryRows.children;
+  const pollUrl='https://t.me/c/3721235759/777/11';
+  assert.equal(sentRow.children[2].href,pollUrl);
+  assert.ok(!unconfirmed.children.some(el=>el.tag==='details'));
+  const [,body,copy,feedback]=sentRow.children[3].children;
+  assert.equal(clipboard.length,0);
+  await copy.click();
+  assert.equal(clipboard[0],body.value);
+  assert.ok(body.value.includes('[TEST]')&&body.value.endsWith(pollUrl));
+  assert.match(feedback.textContent,/Nothing sent/);
+  assert.equal(calls.length,5,'Copying the reminder must not send any request');
   assert.deepEqual(calls.map(b=>[b.environment,b.action]),Array(4).fill(['test','send_attendance']).concat([['test','history']]));
   ids.attendanceMode.value='multi';ids.attendanceMode.onchange();
   const choose=(...numbers)=>ids.attendanceEvents.children.forEach((l,i)=>l.children[0].checked=numbers.includes(i));
