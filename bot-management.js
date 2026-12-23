@@ -1,4 +1,4 @@
-import {lockRequest,hubRequest} from './bot-calendar-session.js?v=hub3';
+import {lockRequest,hubRequest,themeWeekRequest} from './bot-calendar-session.js?v=hub4';
 import {lockGames} from './bot-lock-in-games.mjs';
 import {pick,suggestion} from './quickie.mjs?v=3';
 import {createPaperEditor} from './daily-editor.js?v=mainchat1';
@@ -42,7 +42,7 @@ function clear() {
 let openedSection='';
 function scrollToRequestedSection(){
   const id=location.hash.slice(1);
-  if(!['automation','community','quickie','edition','activity','tools'].includes(id)||id===openedSection)return;
+  if(!['automation','themeWeek','community','quickie','edition','activity','tools'].includes(id)||id===openedSection)return;
   const section=$(id);
   if(section&&!section.hidden&&(!$('desk').hidden||id==='tools')){
     openedSection=id;
@@ -50,7 +50,59 @@ function scrollToRequestedSection(){
   }
 }
 window.addEventListener('hashchange',()=>{openedSection='';scrollToRequestedSection()});
+// Keep checks independent of schedule mutations. Drop stale results on logout,
+ // settings changes or a page refresh, even when a response is already in flight.
+let checkingWeek=null;
+function clearWeek(){
+  checkingWeek?.abort();
+  checkingWeek=null;
+  $('weekCheck').textContent='Check week';
+  $('weekRows').replaceChildren();
+  $('weekStatus').textContent='';
+}
+const ukDay=new Intl.DateTimeFormat('en-GB',{weekday:'short',day:'numeric',month:'short',timeZone:'Europe/London'});
+$('weekCheck').onclick=async()=>{
+  if(working||checkingWeek||!sources[0]?.jobs||$('desk').hidden)return;
+  clearWeek();
+  const check=new AbortController();
+  checkingWeek=check;
+  const timeout=setTimeout(()=>check.abort(),45000);
+  $('weekCheck').disabled=true;
+  $('weekStatus').textContent='Checking the test schedule…';
+  try{
+    const {rows,active,mainTime}=await themeWeekRequest(check.signal);
+    if(checkingWeek!==check||check.signal.aborted)return;
+    const states={planned:active?'Planned':'Paused',gap:'Needs a theme',off:'Skipped',review:'Check',posted:'Posted'};
+    const count=k=>rows.filter(r=>r.kind===k).length;
+    const summary=active?count('planned')+' planned':'Posting paused · preview only';
+    $('weekStatus').textContent=[summary,count('gap')+' without a theme',count('review')+' to check'].join(' · ');
+    $('weekRows').replaceChildren(...rows.map(r=>{
+      const item=node('li'),date=node('time',ukDay.format(new Date(r.date+'T12:00:00Z')));
+      date.dateTime=r.date;
+      date.append(node('small',r.time+' UK'+(r.time!==mainTime?' · override':'')));
+      const info=node('div');
+      info.append(node('strong',r.title),node('small',r.note));
+      const badge=node('span',states[r.kind],'weekState');
+      item.dataset.kind=!active&&r.kind==='planned'?'paused':r.kind;
+      item.append(date,info,badge);
+      return item;
+    }));
+  }catch(error){
+    if(checkingWeek!==check)return;
+    $('weekStatus').textContent=error.message==='not-test'?
+      'Test destination not confirmed. Check the posting settings.':
+      'Week unavailable. Refresh the Hub and try again. Nothing was sent.';
+  }finally{
+    clearTimeout(timeout);
+    if(checkingWeek===check){
+      checkingWeek=null;
+      $('weekCheck').disabled=working||!sources[0]?.jobs;
+      $('weekCheck').textContent='Check again';
+    }
+  }
+};
 async function refresh() {
+  clearWeek();
   const id = ++version;
   working=true;
   controls();
@@ -113,6 +165,7 @@ for (const key of Object.keys(defaults)) $('introGame').add(new Option(names[key
 let cards=[],sources=[],rounds=[],prefs={},rev=null,dirty=false,working=false,card=-1,timer,until=0,page=0,artVersion=0;
 let statusTimer;
 function resetPanel(){
+  clearWeek();
   clearTimeout(statusTimer);
   clearInterval(timer);
   cards=[];sources=[]; rounds=[];prefs={};rev=null;dirty=false;working=false;card=-1;until=0;page=0;artVersion++;
@@ -134,6 +187,7 @@ function controls(){
   $('timeline').replaceChildren();
   $('clocks').replaceChildren();
   const [main,games]=sources;
+  $('weekCheck').disabled=working||!!checkingWeek||!main?.jobs;
   const states={...main?.jobs,...games?.jobs};
   const community=main?.community;
   $('communityState').textContent=community?'Test group · Welcomes '+(community.enabled?'on':'off')+' · FAQ '+(community.faqEnabled?'on':'off'):'Welcome status unavailable. Open the editor to check.';
@@ -190,7 +244,7 @@ function controls(){
     if(available)row.append(btn);
     $('clocks').append(row);
   }
-  $('calendarNote').textContent=(main?.jobs.themes && main.themeTime?'Daily photo check at '+main.themeTime+' UK. ':'')+
+  $('calendarNote').textContent=(main?.jobs?.themes && main.themeTime?'Daily photo check at '+main.themeTime+' UK. ':'')+
     'Game starts, test polls, theme history and schedule changes · UK time. Failed, uncertain or held items need review.';
   const lines=[];
   if(main?.paper?.next)lines.push([Date.parse(main.paper.next),labels.daily,'Daily check']);
@@ -198,8 +252,14 @@ function controls(){
   if(q?.due)lines.push([Date.parse(q.due),labels.quickie,q.phase==='open'?'Reveal due':q.phase]);
   for(const x of main?.posts||[])lines.push([Date.parse(x.at),x.kind,x.status]);
   for(const src of sources)for(const x of src?.events||[])lines.push([Date.parse(x.at),labels[x.feature],['daily','quickie','welcome'].includes(x.feature)?x.operation:x.operation==='resume'?'Resumed':'Paused']);
-  for(const r of rounds)if(r.opensAt<Date.now()+7*86400000)lines.push([r.opensAt,names[r.kind]||lockGames[r.game]?.title||'Lock In',r.phase]);
-  for(const [at,title,status] of lines.sort((a,b)=>b[0]-a[0])){
+  for(const r of rounds){
+    if(!Number.isFinite(r.opensAt)||r.opensAt>=Date.now()+7*86400000)continue;
+    const name=names[r.kind]||lockGames[r.game]?.title||'Lock In';
+    lines.push([r.opensAt,name,r.phase]);
+    if(['draft','open'].includes(r.phase)&&!r.control&&Number.isFinite(r.closesAt)&&r.closesAt>r.opensAt)
+      lines.push([r.closesAt,name,r.kind==='showdown'?'Poll closes':'Reveal due']);
+  }
+  for(const [at,title,status] of lines.filter(([at])=>Number.isFinite(at)).sort((a,b)=>b[0]-a[0])){
     const row=node('div','','item');
     row.append(node('small',when(at)),node('strong',title),node('span',status));
     $('timeline').append(row);
@@ -224,9 +284,14 @@ async function loadPanel(data,id){
   }
   $('occasion').checked=!!prefs.occasion;
   $('intro').value=intro();
+  const previous=cards[card];
+  cards=[];
   if(Array.isArray(main?.manualCards)&&main.manualCards.length>1&&main.manualCards.every(a=>Array.isArray(a)&&a.length===3&&a.every(v=>typeof v==='string')))cards=main.manualCards;
-  if(!cards.length)$('question').textContent='Refresh to load the question bank.';
-  else if(card<0||card>=cards.length)draw(); else question();
+  if(!cards.length){
+    resetRound();card=-1;
+    $('question').textContent='Refresh to load the question bank.';
+  }else if(!previous||!cards[card]||cards[card].some((v,i)=>v!==previous[i]))draw();
+  else question();
   suggest();
   $('artLink').hidden=true;
   if(main)poster(prefs.art||original);
@@ -274,6 +339,7 @@ async function change(key,action){
   working=true;
   controls();
   $('autoNote').textContent='';
+  if(all||key==='themes')clearWeek();
   $('clockNote').textContent='Checking changes…';
   const target=all?'both':key==='games'?'games':'main';
   let result;
@@ -334,12 +400,15 @@ function question(){
   const [type,prompt]=cards[card];
   $('question').textContent=['⚡ Scott’s Quickie · '+type,intro('quick').trim(),prompt].filter(Boolean).join('\n\n');
 }
-function draw(){
+function resetRound(){
   clearInterval(timer);until=0;
   $('clock').textContent='Start 60s';
   $('answer').hidden=$('copyAnswer').hidden=true;
   $('answer').textContent=$('quickNote').textContent='';
-  card=pick(card,cards.length);
+}
+function draw(){
+  resetRound();
+  card=pick(card<cards.length?card:-1,cards.length);
   question();
 }
 $('shuffle').onclick=()=>{if(until<=Date.now()||confirm('End this timer and draw another round?'))draw();};

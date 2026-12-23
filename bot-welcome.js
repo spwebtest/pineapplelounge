@@ -234,6 +234,7 @@ async function request(action){
     $('gate').hidden=true;$('desk').hidden=false;
     if(!$('sample').value)$('sample').value='New PinePal';
     draw();stats(result);
+    if(action==='read')openLink();
     const tests={sent:'Test welcome sent to 😈Main Chat😈 in the test group.',partial:'Only part of the sample arrived. Check 😈Main Chat😈 in the test group before retrying.',failed:'The sample failed. Check 😈Main Chat😈 in the test group before retrying.'};
     say(action==='test'?(tests[result.test]||'Delivery unconfirmed. Check 😈Main Chat😈 in the test group before retrying.'):
       action==='save'?'Saved for the test group. Welcomes go to 😈Main Chat😈.':action==='stop'?'Welcomes and FAQ switched off.':'');
@@ -279,13 +280,18 @@ $('showTest').onclick=()=>{mode='test';preview();};
 $('showFaq').onclick=()=>{mode='faq';preview();};
 $('sample').oninput=preview;
 function openLink(){
-  if(location.hash==='#faq'){
+  // The editor is hidden while owner access is checked, so the browser's
+  // initial fragment jump can happen before the target has a position.
+  const id=location.hash.slice(1);
+  if(!config||!['editor','previewPanel','faq','activity'].includes(id))return;
+  if(id==='faq'){
     $('faq').open=true;
-    if(config){mode='faq';preview();}
+    mode='faq';preview();
   }
+  $(id).scrollIntoView({block:'start'});
 }
 window.addEventListener('hashchange',openLink);
 window.addEventListener('storage',e=>{if(!e.newValue&&(!e.key||e.key==='pineapple.community.auth.v1'))scrub();});
 window.addEventListener('pagehide',scrub);
 window.addEventListener('pageshow',e=>{if(e.persisted)request('read');});
-request('read').then(openLink);
+request('read');

@@ -60,6 +60,11 @@ function booking(ms, name, detail) {
   if (detail) row.append(make('span',detail,'state'));
   return row;
 }
+function addFinish(row, start, end, poll, minutes) {
+  const action = poll ? 'Poll closes' : minutes === 120 ? 'All day · Reveal' : 'Reveal';
+  const time = ukDate(start) === ukDate(end) ? clock.format(end) : label(end);
+  row.querySelector('strong').append(make('span',action + ' ' + time,'sub'));
+}
 function schedule() {
   $('rounds').replaceChildren();
   const rows = data.rounds.filter(r => !['cancelled','revealed'].includes(r.phase)).sort((a,b) => a.opensAt-b.opensAt);
@@ -67,7 +72,11 @@ function schedule() {
   for (const r of rows) {
     const status = r.control ? capital(r.control) : {draft:'Scheduled',open:'Playing',closed:'Revealing',held:'Needs review'}[r.phase];
     const tone = r.tone ? ' · ' + capital(r.tone) : '';
-    $('rounds').append(booking(r.opensAt,weekend[r.kind] || title(r.game),status + tone));
+    const row = booking(r.opensAt,weekend[r.kind] || title(r.game),status + tone);
+    if (['draft','open'].includes(r.phase) && !r.control && Number.isSafeInteger(r.closesAt)) {
+      addFinish(row,r.opensAt,r.closesAt,r.kind === 'showdown',r.minutes);
+    }
+    $('rounds').append(row);
   }
 }
 const reserved = date => data.rounds.some(r => r.kind && r.phase !== 'cancelled' && ukDate(r.opensAt) === date);
@@ -330,9 +339,8 @@ function showReview() {
   for (const s of review.days) {
     const start = opens(s);
     const end = start + 6*s.minutes*minute;
-    const action = s.game === 'showdown' ? 'Poll closes' : s.minutes === 120 ? 'All day · Reveal' : 'Reveal';
     const item = booking(start,title(s.game));
-    item.lastElementChild.append(make('span',action + ' ' + (s.date === ukDate(end) ? clock.format(end) : label(end)),'sub'));
+    addFinish(item,start,end,s.game === 'showdown',s.minutes);
     $('summary').append(item);
   }
   $('approve').textContent = 'Approve ' + n + (n === 1 ? ' test game' : ' test games');
@@ -350,6 +358,7 @@ function approve() {
   request(approved,result => {
     const confirmed = approved.days.every(s => result.rounds.some(r =>
       r.phase === 'draft' && r.opensAt === opens(s) && r.tone === approved.tone &&
+      r.minutes === s.minutes && r.closesAt === r.opensAt + 6*s.minutes*minute &&
       (hasBank(s.game) ? r.game === s.game && r.kind === 'lock' : r.kind === s.game)));
     if (!confirmed) throw Error();
     dismiss();
