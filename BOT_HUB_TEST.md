@@ -26,6 +26,14 @@ Use **Weekday rules** for recurring automatic choices. A single approved calenda
 
 Run **Check week** again after editing. The worker checks the actual media at posting time and a random selection may change. Use posting history to confirm delivery and pinning. Check the test topic before retrying an unconfirmed post.
 
+### Repeat & Rotate
+
+In [Weekday rules](daily-theme-picker.html?posting=rules), choose a weekday, then Repeat & Rotate. Choose a Ready main theme and a start date on that weekday. Each run can be 1–52 weeks. Add one or more alternatives, set their individual durations and use the up and down buttons to reorder them. Review the first eight dates before saving that weekday. The example preview shows the rule by itself. The seven-day plan includes actual calendar overrides.
+
+The main theme applies before the start, then returns between alternatives. With Repeat cycle off only the first change applies, followed by the main theme indefinitely. Random order shuffles the alternatives once per pass. Artwork selection is independent. A calendar pick, special occasion or skipped post does not shift later weeks. A theme that loses its Ready status or has no usable artwork needs review.
+
+The browser and the deployed pineapple-daily-theme-post function share daily-theme-cycle.mjs. Keep both copies in sync. Apply database support and the worker before publishing a new rule mode. Use simulated clocks and media responses to check schedule previews, posting, pinning, duplicate reservations and overrides. No cycle is active until an owner saves it.
+
 ## Attendance reminders
 
 In [Who’s Going?](attendance-weekly-test.html), open **Posting history & reminders** and find a confirmed test poll. Choose **Preview reminder** and **Copy reminder**. The message links back to the original test poll and includes no voter details. Copying does not send or schedule anything. Polls without a confirmed delivery and valid link have no reminder button.

@@ -1,5 +1,5 @@
 import {weekAt} from './bot-theme-week.mjs?v=2';
-import {readPlan,eligible,choose,draftFor,choicesFor,prepare,verified} from './daily-theme-plan.mjs?v=1';
+import {readPlan,eligible,choose,draftFor,choicesFor,prepare,verified} from './daily-theme-plan.mjs?v=2';
 
 const $=id=>document.getElementById(id);
 const uk=new Intl.DateTimeFormat('en-GB',{weekday:'short',day:'numeric',month:'short',timeZone:'Europe/London'});

@@ -54,3 +54,28 @@
   #themePlan .planFilters{grid-template-columns:1fr}
   #themePlan .planFilters label{min-width:0}
 }
+
+/* Each alternative keeps its duration when it moves in the queue. */
+#postRules .themeCycle{display:grid;gap:10px;min-width:0;grid-template-columns:minmax(0,1fr);padding:14px;overflow-wrap:anywhere}
+#postRules .themeCycle :is(label,input,select,button){min-width:0;max-width:100%;margin:0}
+#postRules .themeCycle :is(select,input:not([type=checkbox]),button){min-height:42px;padding:9px;font-size:1rem}
+#postRules .themeCycle input[aria-invalid=true]{outline:2px solid var(--pine-danger)}
+#postRules .themeCycle label{display:grid;gap:5px;grid-template-columns:minmax(0,1fr);font-size:.92rem}
+#postRules .cycleSettings{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,188px),1fr));gap:10px;align-items:end}
+#postRules .themeCycle .repeatLabel{display:flex;gap:9px;align-items:center;min-height:42px;font-weight:650}
+#postRules .themeCycle .cycleRepeat{width:20px;height:20px;flex:none}
+#postRules .themeCycle :is(.cycleList,.cyclePreview){list-style:none;padding:0;margin:0;display:grid;gap:7px;grid-template-columns:minmax(0,1fr)}
+#postRules .themeCycle :is(.cycleList,.cycleFeedback):empty{display:none}
+#postRules .cycleAlternative{display:grid;align-items:center;gap:8px;grid-template-columns:minmax(0,1fr) 5rem;background:var(--pine-card);border-radius:10px;padding:10px}
+#postRules .cycleActions{display:grid;grid-template-columns:44px 44px minmax(0,1fr);gap:6px;grid-column:1/-1}
+#postRules .cyclePicker{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:7px}
+#postRules .themeCycle button:disabled{opacity:.55;cursor:default}
+#postRules .themeCycle .cycleFeedback{color:var(--pine-warning-ink);background:var(--pine-warning-bg);padding:9px;border-radius:8px;font-size:.92rem}
+#postRules .cyclePreview li{display:grid;grid-template-columns:4rem minmax(0,1fr);gap:6px;padding:7px 9px;background:var(--pine-card);border-radius:8px;font-size:.9rem}
+#postRules .cyclePreview time{color:var(--pine-muted);font-variant-numeric:tabular-nums}
+#postRules .cyclePreview .cycleChange{font-weight:650;color:var(--pine-secondary-ink);background:var(--pine-secondary)}
+@media(min-width:660px){
+  #postRules .cycleAlternative{grid-template-columns:minmax(0,1fr) 5rem auto}
+  #postRules .cycleActions{grid-column:auto;align-self:end}
+  #postRules .themeCycle .cyclePreview{grid-template-columns:repeat(2,minmax(0,1fr))}
+}

@@ -2,9 +2,11 @@
 // the hub become approved calendar entries. A shuffle never writes anything.
 import {checkTestWeek,weekAt} from './bot-theme-week.mjs?v=2';
 
+import {cyclePick} from './daily-theme-cycle.mjs?v=1';
+
 const weekdays=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
 const day=date=>new Date(date+'T12:00Z').getUTCDay();
-const modes={manual:'Manual',fixed:'Fixed',random:'Random',rotate:'Rotation',weighted:'Weighted',off:'Off'};
+const modes={manual:'Manual',fixed:'Fixed',cycle:'Repeat & Rotate',random:'Random',rotate:'Rotation',weighted:'Weighted',off:'Off'};
 export function matchesDate(theme,date){
   if(theme.register!=='Seasonal')return theme.day===weekdays[day(date)];
   const md=date.slice(5),start=theme.season_start,end=theme.season_end;
@@ -37,7 +39,7 @@ export function choose(pool,previous){
 export async function readPlan(request,owner,start,now=Date.now()){
   const [week,rules,library]=await Promise.all([
     checkTestWeek(request,now,start),
-    request('/rest/v1/daily_theme_post_rules?select=weekday,mode&order=weekday'),
+    request('/rest/v1/daily_theme_post_rules?select=*&order=weekday'),
     request('/rest/v1/daily_themes?select=*&order=name')
   ]);
   if(!Array.isArray(library)||!Array.isArray(rules)||rules.length!==7)throw Error('unavailable');
@@ -52,11 +54,20 @@ export async function readPlan(request,owner,start,now=Date.now()){
     }
     const occasion=themes.some(t=>t.register==='Seasonal'&&t.is_ready&&
       t.season_start===row.date.slice(5)&&t.season_end===t.season_start);
+    const cycle=rule.mode==='cycle'&&!occasion;
     if(row.kind==='later'){
       if(rule.mode==='off')Object.assign(row,{kind:'off',title:'Day switched off'});
       else if(rule.mode==='manual'&&!occasion)Object.assign(row,{kind:'gap',title:'No approved theme'});
       else row.title=occasion?'Fixed-date occasion':row.rule+' weekday rule';
       row.note='Bot preview available within seven days.';
+      if(cycle){
+        const pick=cyclePick(rule,row.date);
+        const theme=themes.find(t=>t.id===pick);
+        if(eligible(theme,row.date,owner,'Mixed')){
+          row.title=theme.name;
+          row.note='Repeat & Rotate · estimated until the seven-day bot preview';
+        }else Object.assign(row,{kind:'review',title:'Check Repeat & Rotate',note:'The expected theme is unavailable for this date.'});
+      }
     }
     if(row.kind==='planned'&&row.source==='rule')row.note=occasion?'Fixed-date occasion':row.rule+' weekday rule';
     if(row.kind==='gap'&&(rule.mode!=='manual'||occasion||row.eventId)){
