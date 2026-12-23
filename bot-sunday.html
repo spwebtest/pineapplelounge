@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en" data-pine-management="planner">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src https://gbmsovbnvokdqxvihyek.supabase.co https://iiykbpyfgqnzuhapvubp.supabase.co; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Sunday Review · Pineapple Bot Hub</title>
+<link rel="stylesheet" href="bot-sunday.css?v=1">
+<link rel="stylesheet" href="pineapple-management.css?v=20261221-1">
+</head>
+<body>
+<main>
+  <nav aria-label="Management">
+    <a href="admin.html#bot-hub-heading">‹ Schedule &amp; Bot</a>
+    <a href="bot-management.html#automation">Bot controls →</a>
+  </nav>
+  <header>
+    <div>
+      <div class="eyebrow">PINEAPPLE LOUNGE &nbsp; / &nbsp; TEST GROUP ONLY</div>
+      <h1>Sunday Review</h1>
+      <p>Photo themes, teasers and games for the week ahead. All times are UK local.</p>
+    </div>
+    <button class="secondary" id="refresh" type="button">Check login</button>
+  </header>
+  <div id="status" role="status" aria-live="polite"></div>
+  <section id="gate">
+    <h2>Owner access</h2>
+    <p>Sign in with your Pineapple admin account to see private drafts and answers. Then come back and check your login.</p>
+    <a href="admin.html#bot-hub-heading">Open Admin Hub →</a>
+    <noscript>Enable JavaScript to use Sunday Review.</noscript>
+  </section>
+  <div id="desk" hidden>
+    <section aria-label="Week and automation settings">
+      <div class="bar">
+        <label class="week">Week starting <select id="week"></select></label>
+        <button type="button" id="review" class="primary" disabled>Approve all</button>
+      </div>
+      <div id="counts"></div>
+      <h2>Sunday settings</h2>
+      <p class="hint">Choose what happens every Sunday at 06:00 for the following Monday to Sunday. Existing bookings and weekday rules stay in place.</p>
+      <div id="areas"></div>
+      <p class="hint">Fill gaps adds drafts for this week only. You can review them before scheduling.</p>
+    </section>
+    <div class="bar legend">
+      <h2 id="range">This week</h2>
+      <span id="lock">Main group locked</span>
+    </div>
+    <p class="hint">Tap a row to see the details, replace a suggestion or skip it for this week.</p>
+    <div id="calendar" aria-labelledby="range"></div>
+    <div class="bar end"><a href="#desk">Back to settings ↑</a>
+      <button type="button" class="primary" id="reviewEnd" disabled>Approve all</button>
+    </div>
+  </div>
+</main>
+<dialog id="dialog" aria-labelledby="dialogTitle">
+  <h2 id="dialogTitle"></h2>
+  <p id="intro"></p>
+  <div id="content"></div>
+  <label class="check" id="consent" hidden>
+    <input type="checkbox" id="agree" autocomplete="off"><span id="agreement"></span>
+  </label>
+  <div class="bar decisions">
+    <button type="button" id="cancel" class="secondary">Go back</button>
+    <button type="button" id="confirm" class="primary" disabled>Confirm</button>
+  </div>
+</dialog>
+<script type="module" src="bot-sunday.js?v=1"></script>
+</body>
+</html>

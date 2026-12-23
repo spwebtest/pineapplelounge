@@ -117,7 +117,7 @@ const server = http.createServer((req,res)=>{
               const expected={
                 'schedule-today':['community-planning.html?view=today'],
                 'schedule-planning':['community-planning.html','community-planning.html?view=prepare','community-planning.html?view=games','daily-theme-picker.html?plan=week','schedule.html'],
-                'schedule-posts':['bot-game-week.html','bot-teaser-week.html','bot-management.html#automation','attendance-weekly-test.html','telegram-poll-builder.html','community-planning.html?view=clubs&packs=1','bot-management.html#edition'],
+                'schedule-posts':['bot-sunday.html','bot-game-week.html','bot-teaser-week.html','bot-management.html#automation','attendance-weekly-test.html','telegram-poll-builder.html','community-planning.html?view=clubs&packs=1','bot-management.html#edition'],
                 'schedule-live':['bot-host-console.html','bot-lobby.html','bot-lock-in.html','bot-management.html#quickie'],
                 'schedule-settings':['bot-posting-settings.html','bot-welcome.html','bot-management.html#activity','bot-management.html']
               };
@@ -126,7 +126,7 @@ const server = http.createServer((req,res)=>{
                 assert.deepEqual(await links.evaluateAll(es=>es.map(e=>e.getAttribute('href'))),hrefs);
                 for(const href of hrefs)assert.equal(await scope.locator('a[href="'+href+'"]').count(),1,href+' must be unique');
               }
-              assert.equal(await scope.locator('.schedule-tool-link').count(),21);
+              assert.equal(await scope.locator('.schedule-tool-link').count(),22);
               const layout=await scope.locator('.schedule-workspace-grid').evaluate(e=>({columns:getComputedStyle(e).gridTemplateColumns.split(' ').length,minHeight:Math.min(...Array.from(e.querySelectorAll('a')).map(a=>a.getBoundingClientRect().height))}));
               assert.equal(layout.columns,mobile?1:2);
               assert.ok(layout.minHeight>=44,'Schedule links must have usable touch targets');
@@ -288,5 +288,6 @@ const server = http.createServer((req,res)=>{
   await require('./bot-attendance-test.cjs');
   await require('./bot-welcome-edition-test.cjs');
   await require('./bot-game-automation-test.cjs');
+  await require('./bot-sunday-test.cjs');
   await require('./theme-hub-test.cjs');
 })().catch(e=>{console.error(e);server.close();process.exitCode=1;});
