@@ -50,6 +50,7 @@ groupsSchedule.append(
     ['schedule.html','Public Schedule','View the member-facing calendar']
   ]),
   section('schedule-posts','Automated Posting',[
+    ['bot-sunday.html','Sunday Review','Review the week and choose how themes, teasers and games run'],
     ['bot-game-week.html','Automated Weekly Games','Prepare and approve seven test games'],
     ['bot-teaser-week.html','Daily Teasers','Generate, review and schedule a week of questions'],
     ['bot-management.html#automation','Bot schedules','Check delivery and pause or resume test schedules'],

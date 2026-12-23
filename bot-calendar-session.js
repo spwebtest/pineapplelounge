@@ -238,3 +238,64 @@ export async function themeWeekRequest(signal){
   if(report.rows[0].date!==weekAt(Date.now()).dates[0])throw Error('new-day');
   return report;
 }
+
+// One owner sign-in, two existing test calendars. Validate a combined approval
+// against both current weeks before writing. Never retry an uncertain write.
+export async function sundayRequest(request) {
+  if (!allowedOrigins.has(location.origin)) throw Error('denied');
+  let wrote=false;
+  try {
+    const {token,rotated}=await refresh(readRefresh());
+    const week=request.week;
+    const read={op:'view',week};
+    const send=async(project,payload)=>{
+      requireCurrent(rotated);
+      const site=project==='site';
+      const headers={Authorization:'Bearer '+token};
+      if(site)headers.apikey=publishableKey;
+      const url=site?new URL(authEndpoint).origin+'/rest/v1/rpc/pine_sunday_owner_v1':calendarEndpoint;
+      const data=site?{p:payload}:{op:'sunday',request:payload};
+      const r=await post(url,JSON.stringify(data),headers);
+      requireCurrent(rotated);
+      if(r.status===401)throw signin;
+      if(r.status===403)throw denied;
+      if(r.status===409)throw conflict;
+      if(!r.ok)throw Error('unavailable');
+      const result=await r.json();
+      requireCurrent(rotated);
+      if(result?.error)throw Error(result.error);
+      if(result?.ok!==true||result.week!==week||!result.modes||!Array.isArray(result.items))throw Error('unavailable');
+      if(payload.op!=='view')wrote=true;
+      return result;
+    };
+    const combine=([site,games])=>({ok:true,week,modes:{...site.modes,...games.modes},items:[...site.items,...games.items]});
+    const projects=['site','games'];
+    const route=area=>area==='themes'?'site':'games';
+    const pull=()=>Promise.all(projects.map(db=>send(db,read)));
+    if(request.op==='view')return combine(await pull());
+    if(request.op==='approve'){
+      const before=await pull(),current=combine(before);
+      const keys=new Set();
+      if(!Array.isArray(request.selected)||!request.selected.length)throw Error('invalid');
+      for(const row of request.selected){
+        const key=row.area+row.date;
+        if(keys.has(key)||!current.items.some(x=>x.area===row.area&&x.date===row.date&&x.status==='draft'&&x.revision===row.revision))throw conflict;
+        keys.add(key);
+      }
+      // Games and teasers share one atomic transaction.
+      for(const index of [1,0]){
+        const db=projects[index], selected=request.selected.filter(x=>route(x.area)===db);
+        if(selected.length)before[index]=await send(db,{op:'approve',week,selected});
+      }
+      return combine(before);
+    }
+    const db=route(request.area);
+    const changed=await send(db,request);
+    const other=await send(db==='site'?'games':'site',read);
+    return combine(db==='site'?[changed,other]:[other,changed]);
+  } catch(e) {
+    if(e===signin||e===denied)throw Error(e===signin?'signin':'denied');
+    if(wrote)throw Error('partial');
+    throw Error(e===conflict?'conflict':['empty','invalid','conflict'].includes(e?.message)?e.message:'unavailable');
+  }
+}
