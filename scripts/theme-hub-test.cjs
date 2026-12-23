@@ -172,7 +172,9 @@ async function scenario(browser,width,user){
     for(const [key,value] of Object.entries(expected))assert.deepEqual(first[key],value,key);
     await page.reload();
     await planned(28,mono);
-    await openRule();
+    await page.goto(origin+'/daily-theme-picker.html?posting=rules&weekday=1');
+    await monday.locator('.ruleMode').waitFor();
+    assert.ok(await monday.evaluate(d=>d.open),'Monday link opens the saved rule');
     assert.equal(await field('ruleMode').inputValue(),'cycle');
     assert.equal(await field('rulePrimary').inputValue(),mono.id);
     assert.equal(await field('ruleArt').inputValue(),'shuffle');
@@ -193,7 +195,7 @@ async function scenario(browser,width,user){
     const last=await saveRule();
     assert.equal(last.mode,'fixed');
     assert.equal(last.regular_theme_id,mono.id);
-    await page.reload();
+    await page.goto(target);
     await planned(28,mono);
     await openRule();
     assert.equal(await field('ruleMode').inputValue(),'fixed');
