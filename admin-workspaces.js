@@ -1,4 +1,6 @@
-(()=>{const dash=document.getElementById('dashboard');if(!dash)return;let done=false;function setup(){if(done||dash.hidden||!dash.querySelector('#creative-studio'))return;done=true;observer.disconnect();const groups=['Games','Creative','Schedule','Community','Admin'];const nav=document.createElement('nav');nav.id='hubWorkspaceNav';nav.setAttribute('aria-label','Admin workspaces');
+(()=>{
+const themeHub=['daily-theme-picker.html?plan=week','Daily Theme Hub','Choose photo themes, plan the week and set weekday rules','📸'];
+const dash=document.getElementById('dashboard');if(!dash)return;let done=false;function setup(){if(done||dash.hidden||!dash.querySelector('#creative-studio'))return;done=true;observer.disconnect();const groups=['Games','Creative','Schedule','Community','Admin'];const nav=document.createElement('nav');nav.id='hubWorkspaceNav';nav.setAttribute('aria-label','Admin workspaces');
 /* Owner-only navigation grouping. Move the existing links rather than adding duplicate controls. */
 const mg=dash.querySelector('.management').closest('.hub-section');
 const mgGrid=mg.querySelector('.grid');
@@ -44,13 +46,13 @@ groupsSchedule.append(
     ['community-planning.html','Master Calendar','See the full calendar and upcoming week'],
     ['community-planning.html?view=prepare','Manual Weekly Game Planner','Prepare games for manual hosting'],
     ['community-planning.html?view=games','Games Schedule','Plan scheduled games'],
-    ['community-planning.html?view=themes','Themes Schedule','Plan photo themes'],
+    themeHub,
     ['schedule.html','Public Schedule','View the member-facing calendar']
   ]),
   section('schedule-posts','Automated Posting',[
     ['bot-game-week.html','Automated Weekly Games','Prepare and approve seven test games'],
     ['bot-teaser-week.html','Morning Teasers','Prepare daily clues and reveals'],
-    ['bot-management.html#automation','Daily Theme Posting & Schedules','Check scheduled delivery and pause test schedules'],
+    ['bot-management.html#automation','Bot schedules','Check delivery and pause or resume test schedules'],
     ['attendance-weekly-test.html','Who’s Going?','Attendance polls and posting history'],
     ['telegram-poll-builder.html','Game Polls & Quiz Series','Prepare questions and scheduling options'],
     ['community-planning.html?view=clubs&packs=1','Weekly Club Calendars','Month-ahead posters and test delivery'],
@@ -87,6 +89,9 @@ const entries=[...dash.children].filter(e=>!e.hidden).map(e=>{
 });
 dash.prepend(nav);
 const unc=document.createElement('section');unc.id='unclassifiedArtwork';unc.innerHTML='<h2>Unclassified artwork</h2><p>Review custom artwork names and save them permanently before clearing browser data.</p><button type="button">Refresh custom names</button><div></div>';nav.after(unc);entries.push([unc,'Creative']);const organiser=document.getElementById('centralGameOrganiser');if(organiser){dash.querySelector('#creative-studio .hub-body').prepend(organiser);}const creativeBody=dash.querySelector('#creative-studio .hub-body');const creativeGrid=creativeBody.querySelector('.grid');const groupsUI=[['Games',a=>a.href.includes('organiser=1')],['Artwork',a=>/game-artwork-library/.test(a.href)],['Content',a=>/community-planning|game-prompt-maker/.test(a.href)],['PinePal media',a=>/pinepal-(media-factory|avatar-lab|encounter-lab)/.test(a.href)],['Audio & effects',a=>true]];const tabs=document.createElement('div');tabs.className='manager-tabs';const panes=groupsUI.map(([name])=>{const p=document.createElement('section');p.className='grid';p.hidden=true;return p});for(const a of [...creativeGrid.children]){const i=groupsUI.findIndex(([,test])=>test(a));panes[Math.max(0,i)].append(a)}creativeGrid.replaceWith(tabs,...panes);const audioEditorLink=document.createElement('a');audioEditorLink.className='tile';audioEditorLink.href='game-media-lab.html?workspace=audio&v=20261217-7';audioEditorLink.innerHTML='<span>🎧</span><strong>Audio Editor &amp; Batch Tools</strong><small>Trim, fade, reverse and export audio without selecting a game.</small><b>OPEN →</b>';panes[panes.length-1].prepend(audioEditorLink);const bulkArtworkLink=document.createElement('a');bulkArtworkLink.id='creativeBulkArtworkShortcut';bulkArtworkLink.href='game-media-lab.html?artwork=match&v=20261215-ocr';bulkArtworkLink.style.cssText='display:block;box-sizing:border-box;width:100%;padding:15px 16px;margin:0 0 12px;border:2px solid #f59e0b;border-radius:12px;background:#fde047;color:#21152f;font-weight:800;text-decoration:none;text-align:center;line-height:1.35';bulkArtworkLink.textContent='📤 Bulk Upload & Assign Artwork';creativeBody.prepend(bulkArtworkLink);if(organiser){panes[0].querySelector('a[href*="organiser=1"]')?.remove();panes[0].append(organiser);organiser.style.gridColumn='1/-1'}entries.splice(entries.findIndex(e=>e[0]===unc),1);panes[1].append(unc);unc.style.gridColumn='1/-1';const unclassifiedDetails=document.createElement('details');unclassifiedDetails.innerHTML='<summary>Review unclassified artwork</summary>';unc.before(unclassifiedDetails);unclassifiedDetails.append(unc);unclassifiedDetails.style.gridColumn='1/-1';groupsUI.forEach(([name],i)=>{const b=document.createElement('button');b.type='button';b.textContent=name;b.onclick=()=>{panes.forEach((p,j)=>p.hidden=i!==j);[...tabs.children].forEach((t,j)=>t.setAttribute('aria-pressed',String(i===j)))};tabs.append(b)});tabs.firstChild.click();const list=unc.lastElementChild;async function loadCustom(){list.textContent='Loading…';let local={};try{local=JSON.parse(localStorage.getItem('pineapple.artwork.unclassified')||'{}');const cloud=await PineMedia.catalogue();for(const r of cloud)if(r.description?.startsWith('Artwork classification: Unclassified'))local[r.game_id]=r.title;list.replaceChildren();for(const [id,name] of Object.entries(local)){const existing=cloud.find(r=>r.game_id===id);if(existing&&!existing.description?.startsWith('Artwork classification: Unclassified'))continue;const card=document.createElement('article'),img=document.createElement('img'),input=document.createElement('input'),kind=document.createElement('select'),day=document.createElement('select'),save=document.createElement('button'),msg=document.createElement('p');card.style.cssText='padding:12px;border:1px solid #ffffff40;margin:8px 0';img.style.cssText='width:180px;max-width:100%;display:block';img.alt=name;input.value=name;for(const n of ['Unclassified','Individual game','Weekly game theme'])kind.add(new Option(n,n));for(const n of ['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'])day.add(new Option(n,n));day.hidden=true;kind.onchange=()=>day.hidden=kind.value!=='Weekly game theme';save.textContent='Save to catalogue';save.onclick=async()=>{if(!input.value.trim())return;save.disabled=true;try{const description='Artwork classification: '+kind.value+(kind.value==='Weekly game theme'?' — '+day.value:'');const result=await PineMedia.catalogue({game_id:id,title:input.value.trim(),description,published:false});if(!result.some(r=>r.game_id===id))throw Error('Save not verified');msg.textContent='Saved permanently — artwork retained';if(kind.value!=='Unclassified'){delete local[id];localStorage.setItem('pineapple.artwork.unclassified',JSON.stringify(local));}else{local[id]=input.value.trim();localStorage.setItem('pineapple.artwork.unclassified',JSON.stringify(local));}}catch(e){msg.textContent=e.message}finally{save.disabled=false}};card.append(img,input,kind,day,save,msg);list.append(card);(async()=>{for(const cue of ['thumbnail','thumbnail-alternative','thumbnail-christmas'])try{const u=await PineMedia.url(id,cue);if(u){img.src=u;break}}catch{}})()}if(!list.children.length)list.textContent='No unclassified names found on this device or in the saved catalogue.'}catch(e){list.textContent='Unable to load: '+e.message}}unc.querySelector('button').onclick=loadCustom;loadCustom();
+// Open the same weekly planner from Creative, Schedule and Community.
+const contentPane=panes[groupsUI.findIndex(([name])=>name==='Content')];
+contentPane.prepend(take(...themeHub));
 let active='Games';
 try {
   const q=new URLSearchParams(location.search);
@@ -262,7 +267,9 @@ function buildOwnerPages(dash, management, approval, nav) {
   move(clubs,management,'community-planning.html?view=socials','Scottish socials','Manage upcoming social events');
   move(clubs,management,'community-planning.html?view=organisers','Scottish organisers','Contacts and linked events');
   move(clubs,management,'community-planning.html?abroad=1','Clubs abroad','Trips, travellers and posts');
-  move(themes,management,'daily-theme-picker.html','Pineapple themes','Browse, create and review photo prompts');
+  const picker=management.querySelector('a[href="daily-theme-picker.html"]');
+  if(picker)picker.href=themeHub[0];
+  row(themes,picker||themeHub[0],themeHub[1],themeHub[2]);
   row(themes,'daily-theme-picker.html?ecclesia=themes','Ecclesia themes','Open the Ecclesia theme library');
   move(achievements,pine,'scoreboard.html','Scoreboards','Winners, scores and previous results');
   remaining(people,pine);
@@ -301,7 +308,7 @@ function buildOwnerPages(dash, management, approval, nav) {
 
   const approvals=row(attention,approval,'Event approvals','Draft events and new social submissions');
   const failed=row(attention,'bot-management.html#activity','Failed posts','Daily Themes and your polls · last 7 days');
-  const skipped=row(attention,'bot-management.html#automation','Skipped themes','Cancelled posts · last 7 days');
+  const skipped=row(attention,'daily-theme-picker.html?posting=rules#postHistory','Skipped themes','Cancelled posts · last 7 days');
   const missing=row(attention,'daily-theme-picker.html?artwork=missing','Themes missing artwork','Check Pineapple theme artwork');
   const overview=make('div','pa-overview');
   overview.innerHTML=`

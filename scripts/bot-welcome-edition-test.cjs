@@ -170,6 +170,8 @@ async function scenario(browser, width, owner) {
     await text('#weekStatus','Posting paused');
     assert.equal(await page.locator('#weekRows li').count(),7);
     assert.equal(await page.locator('#weekRows [data-kind="gap"]').count(),6);
+    assert.equal(await page.locator('#weekRows a.weekState').count(),6);
+    assert.equal(await page.locator('#weekRows a.weekState').first().getAttribute('href'),'daily-theme-picker.html?plan=week&date=2031-01-12');
     assert.equal(await page.locator('#weekRows [data-kind="paused"]').count(),1);
     assert.equal(themeChecks.length,7);
     assert.deepEqual(themeChecks[0],{action:'preview',date:'2031-01-11'});

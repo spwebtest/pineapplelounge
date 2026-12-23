@@ -122,3 +122,5 @@ summary{cursor:pointer;font-weight:700;padding:10px 0}
   #weekRows li>div {grid-row:2;grid-column:1/-1}
   #weekCheck {min-height:44px}
 }
+
+#weekRows a.weekState{display:inline-flex;align-items:center;min-height:42px;text-underline-offset:3px}
