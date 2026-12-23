@@ -37,3 +37,35 @@ dialog{color:inherit;max-width:min(95vw,580px);max-height:90dvh}dialog::backdrop
 #summary article{margin:15px 0;padding:13px;background:#1a1224;border-radius:9px;white-space:pre-wrap}#summary strong{color:var(--gold)}dialog .row{margin-top:16px}#notice:empty{display:none}
 [hidden]{display:none!important}p,#timeline,article{overflow-wrap:anywhere}
 @media(max-width:740px){main{padding:13px 12px 30px}.layout{grid-template-columns:minmax(0,1fr)}.panel,dialog,footer{padding:14px}header{margin:16px 0}#days{gap:4px;margin:9px 0 12px}#days button{font-size:12px;border-radius:8px}#days small{font-size:10px}#days b{font-size:19px}.period{gap:6px}button,input{min-height:44px}.badge,.tag{padding:4px 8px}footer button{width:100%}#connection{width:100%}.pair{gap:8px}h2{font-size:17px}#progress{font-size:13px}}
+#planner{padding:clamp(14px,2vw,20px)}
+.generator{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:var(--pine-card);border-radius:12px;padding:14px;margin:14px 0}
+.generator label{display:flex;align-items:center;gap:10px}
+.generator select{min-height:44px;font:inherit;font-size:16px;padding:6px 9px}
+.generator p{flex:1 1 260px;margin:0}
+#replace{margin-top:12px}
+#duplicate{background:var(--pine-warning-bg);padding:9px 12px;margin:0;border-radius:9px}
+footer{background:var(--pine-card);border-color:var(--pine-divider)}
+.actions{flex:1 1 auto;justify-content:end}
+#days{grid-template-columns:repeat(7,minmax(0,1fr))}
+#days button{min-width:0}
+#editor label,.pair>label{min-width:0}
+dialog{width:min(95vw,580px);overscroll-behavior:contain}
+#reviewText{margin:8px 0 16px}
+#summary article{border-inline-start:3px solid var(--pine-line)}
+@media(max-width:740px){
+ .generator{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;padding:12px}
+ .generator label{display:grid;gap:4px}
+ .generator button{align-self:end}
+ .generator p{grid-column:1/-1}
+ #days small{font-size:clamp(9px,2.65vw,11px)}
+ .actions,dialog .row{display:grid;grid-template-columns:1fr;gap:8px}
+ .actions button,dialog .row button{width:100%}
+ .pair.hint{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:360px){
+ #days{gap:2px}
+ #days small{font-size:8px}
+ .generator{grid-template-columns:1fr}
+ .generator label{display:flex;justify-content:space-between}
+ .pair{grid-template-columns:1fr}
+}

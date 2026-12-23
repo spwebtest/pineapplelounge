@@ -1,4 +1,4 @@
-import {calendarRequest} from './bot-calendar-session.js';
+import {calendarRequest} from './bot-calendar-session.js?v=20261223-teasers';
 const $=id=>document.getElementById(id);
 const el=(tag,text)=>{const n=document.createElement(tag);n.textContent=text;return n};
 const fmt=(options,tz='UTC')=>new Intl.DateTimeFormat('en-GB',{timeZone:tz,...options});
@@ -7,80 +7,108 @@ const clock=fmt({hour:'2-digit',minute:'2-digit',hourCycle:'h23'},'Europe/London
 const dateLabel=fmt({weekday:'long',day:'numeric',month:'long'});
 const weekday=fmt({weekday:'short'});
 const dateAt=date=>new Date(date+'T12:00Z');
+const label=date=>dateLabel.format(dateAt(date));
 const ukDate=t=>ymd.format(t).split('/').reverse().join('-');
 const add=(d,n)=>new Date(+dateAt(d)+n*86400000).toISOString().slice(0,10);
-const today=ukDate(Date.now());
-const first=add(today,1);
-let start=first,selected=first,dates=new Map(),dirty=new Map(),batch=[],busy=false,connected=false;
+const today=ukDate(Date.now()),first=add(today,1),lastStart=add(today,25);
+let start=first,selected=first,dates=new Map(),saved=new Map(),busy=false,connected=false;
+let batch=[],action='',unconfirmed=false;
+const dirty=new Map(),seen=new Set();
 const fields=['question','answer','variants','hint','hintTime','release','close','suspense'];
 const empty=()=>({question:'',answer:'',variants:'',hint:'',hintTime:'13:00',release:'07:00',close:'20:00',suspense:true});
-const draft=()=>{
- const old=dates.get(selected);
- return dirty.get(selected)??(old?{...empty(),release:clock.format(old.releaseAt),close:clock.format(old.closeAt)}:empty());
-};
+const fromEntry=e=>({question:e.question,difficulty:e.difficulty,answer:e.answer,variants:e.variants.join('\n'),hint:e.hints[0]??'',
+ hintTime:e.hintTimes[0]??'13:00',release:e.release,close:e.close,suspense:e.suspense});
+const value=date=>dirty.get(date)??saved.get(date);
+const locked=date=>dates.get(date)?.locked===true;
 const lines=v=>v.split(/\r?\n/).map(s=>s.trim()).filter(Boolean);
 const clean=v=>v.normalize('NFKC').trim().replace(/\s+/gu,' ').toLowerCase();
-function validTime(date,value){
- if(!/^([01]\d|2[0-3]):[0-5]\d$/.test(value))return false;
+const questionKey=q=>clean(q).replace(/[^\p{L}\p{N}]/gu,'');
+function duplicate(date,e){
+ const key=questionKey(e.question);
+ if(key)for(const other of new Set([...saved.keys(),...dirty.keys()])){
+  if(other!==date&&questionKey(value(other).question)===key)return 'This question is also on '+label(other)+'. Choose another question.';
+ }
+ return '';
+}
+function instant(date,value){
+ if(!/^([01]\d|2[0-3]):[0-5]\d$/.test(value))return NaN;
  const t=Date.parse(date+'T'+value+':00Z');
- return [t,t-3600000].filter(x=>ukDate(x)===date&&clock.format(x)===value).length===1;
+ const matches=[t,t-3600000].filter(x=>ukDate(x)===date&&clock.format(x)===value);
+ return matches.length===1?matches[0]:NaN;
 }
 function issue(date,e){
- if(dates.get(date)?.locked)return 'This date is locked.';
+ if(locked(date))return 'This date is locked.';
  if(!e.question.trim()||!e.answer.trim())return 'Add a question and an answer.';
+ const repeated=duplicate(date,e);if(repeated)return repeated;
  const variants=lines(e.variants);
  if(variants.length>20||[e.answer,...variants].some(a=>a.length>256||!clean(a)||clean(a).length>256||clean(a).startsWith('/')))return 'Check your answers. Use up to 20 alternatives, each 256 characters or fewer, without a leading slash.';
- const times=[e.release,...(e.hint.trim()?[e.hintTime]:[]),e.close];
- if(!times.every(t=>validTime(date,t)))return 'Choose valid UK times. Avoid missing or repeated hours when the clocks change.';
+ const times=[e.release,...(e.hint.trim()?[e.hintTime]:[]),e.close].map(t=>instant(date,t));
+ if(!times.every(Number.isFinite))return 'Choose valid UK times. Avoid missing or repeated hours when the clocks change.';
  if(times.some((t,i)=>i>0&&t<=times[i-1]))return 'The hint must follow the question and the reveal must come last.';
+ if(times.at(-1)-times[0]>23*3600000)return 'Allow no more than 23 hours between the question and the reveal.';
  if(date<=ukDate(Date.now()))return 'Pick a future day.';
  return '';
 }
-function week(){return Array.from({length:7},(_,i)=>add(start,i));}
+function week(from=start){return Array.from({length:7},(_,i)=>add(from,i));}
+function firstWeek(){
+ // Prefer the first complete free week, but keep an earlier existing draft in view.
+ for(let d=first;d<=lastStart;d=add(d,1)){
+  if(saved.has(d)||week(d).every(day=>!locked(day)))return d;
+ }
+ return week(lastStart).some(d=>!locked(d))?lastStart:first;
+}
+const blanks=()=>week().filter(d=>!dates.has(d)&&!dirty.has(d));
 function renderDays(){
  const days=week(),changed=days.filter(d=>dirty.has(d));
  const ready=changed.filter(d=>!issue(d,dirty.get(d)));
- const locked=days.filter(d=>dates.get(d)?.locked).length;
- $('progress').textContent=days.filter(d=>dates.has(d)).length+' of 7 saved'+(locked?' · '+locked+' locked':'');
+ const locks=days.filter(locked).length,pending=days.filter(d=>!locked(d)&&value(d)).length;
+ $('progress').textContent=days.filter(d=>saved.has(d)).length+' saved drafts · '+locks+' locked';
  $('count').textContent=changed.length?ready.length+' of '+changed.length+' changes ready':'No unsaved changes';
- $('review').disabled=!connected||!changed.length||busy;
+ const blocked=!connected||busy||unconfirmed;
+ $('review').disabled=blocked||!changed.length;
+ $('reviewSchedule').disabled=blocked||!pending;
+ $('reviewSchedule').textContent='Review schedule'+(pending?' ('+pending+')':'')+' →';
+ $('generate').disabled=blocked||!blanks().length;
+ $('replace').disabled=blocked||locked(selected);
+ $('replace').textContent=value(selected)?'Replace this question':'Suggest a question';
  $('days').replaceChildren(...days.map(d=>{
-  const tab=el('button',''),value=dirty.get(d),old=dates.get(d);
-  const state=value?(issue(d,value)?'Edit':'Ready'):old?.locked?'Locked':old?'Saved':'Empty';
-  tab.append(el('span',weekday.format(dateAt(d))),el('b',Number(d.slice(-2))),el('small',state));
+  const tab=el('button',''),edit=dirty.get(d);
+  const status=locked(d)?'Locked':edit?(issue(d,edit)?'Edit':'Ready'):saved.has(d)?'Saved':'Empty';
+  tab.append(el('span',weekday.format(dateAt(d))),el('b',Number(d.slice(-2))),el('small',status));
   tab.setAttribute('aria-pressed',String(d===selected));
-  tab.setAttribute('aria-label',dateLabel.format(dateAt(d))+', '+state);
-  tab.classList.toggle('changed',!!value);tab.onclick=()=>select(d);return tab;
+  tab.setAttribute('aria-label',label(d)+', '+status);
+  tab.classList.toggle('changed',!!edit);tab.onclick=()=>select(d);return tab;
  }));
 }
 function preview(){
- const e=draft(),old=dates.get(selected);
- // The dates API returns only times and a lock flag. Do not invent hint or
- // first-correct settings for a saved date, or treat a lock as a delivery receipt.
- const saved=old&&!dirty.has(selected);
- $('previewTitle').textContent=saved?'Saved times (UK)':'Group preview';
- $('message').hidden=!!saved;
- $('postTime').textContent=saved?'':e.release;
- $('preview').textContent=saved?'':e.question.trim()||'Your question will appear here.';
+ const e=value(selected)??empty(),old=dates.get(selected),readOnly=locked(selected);
+ $('previewTitle').textContent=readOnly?'Saved times (UK)':'Group preview';
+ $('message').hidden=readOnly;
+ $('postTime').textContent=readOnly?'':e.release;
+ $('preview').textContent=readOnly?'':e.question.trim()||'Your question will appear here.';
  const timeline=$('timeline');timeline.replaceChildren();
- const events=saved?[[e.release,'Question'],[e.close,'Reveal']]:
+ const events=readOnly?[[clock.format(old.releaseAt),'Question'],[clock.format(old.closeAt),'Reveal']]:
   [[e.hintTime,e.hint.trim()],['First',e.suspense?'One anonymous correct guess notice':''],[e.close,'Answer and number of correct players']];
- for(const [time,label] of events){
-  if(!label)continue;
-  const row=el('div','');row.append(el('time',time),el('span',label));timeline.append(row);
+ for(const [time,text] of events){
+  if(!text)continue;
+  const row=el('div','');row.append(el('time',time),el('span',text));timeline.append(row);
  }
- $('state').textContent=dirty.has(selected)?'Editing':old?.locked?'Locked':old?'Saved':'New';
+ const warning=duplicate(selected,e);
+ $('duplicate').hidden=!warning;$('duplicate').textContent=warning;
+ const status=readOnly?'Locked':dirty.has(selected)?'Editing':old?'Saved':'New';
+ $('state').textContent=status+(e.difficulty?' · '+e.difficulty:'');
  renderDays();
 }
 function select(date){
  selected=date;
- const old=dates.get(date);
- $('day').textContent=dateLabel.format(dateAt(date));
+ const old=dates.get(date),readOnly=locked(date);
+ $('day').textContent=label(date);
  $('previous').hidden=!old;
- $('previous').textContent=old?(old.locked?'This test date is read-only. The saved times don’t confirm delivery.':
-  'Saving here replaces the draft for '+clock.format(old.releaseAt)+' – '+clock.format(old.closeAt)+' UK time.'):'';
- $('editor').disabled=$('editor').hidden=$('clear').hidden=!!old?.locked;
- const e=draft();
+ $('previous').textContent=!old?'':readOnly?'This date is read-only. Saved times don’t confirm delivery.':
+  'Saved draft. You can edit it or include it in the schedule review.';
+ $('editor').disabled=$('editor').hidden=$('clear').hidden=$('replace').hidden=readOnly;
+ $('clear').disabled=!dirty.has(date);
+ const e=value(date)??empty();
  for(const key of fields)$(key)[key==='suspense'?'checked':'value']=e[key];
  $('extras').open=!!(e.variants||e.hint);
  $('next').disabled=selected===week()[6];
@@ -90,74 +118,180 @@ function state(message){$('status').textContent=message;}
 function report(error){
  return error.message==='signin'?'Sign in through Admin Hub, then check your login again.':
  error.message==='denied'?'Only the Pineapple owner can open this calendar. Check your account in Admin Hub.':
- error.message==='conflict'?'The saved version has changed. Keep your changes here and check the latest dates in another tab.':
+ error.message==='duplicate'?'A question has been used before. Choose another question before continuing.':
+ error.message==='empty'?'There aren’t enough new questions at this difficulty. Try Mixed or enter a question.':
+ error.message==='invalid'?'Check the dates, times and question details before trying again.':
+ error.message==='conflict'?'Check for a repeated question, a changed draft or a clash with another game. Check the latest dates in another tab.':
  'Could not confirm the calendar request. Check saved dates before retrying.';
+}
+function pending(b){
+ busy=b;$('planner').inert=b;$('connect').disabled=b;
+ $('planner').setAttribute('aria-busy',String(b));
 }
 async function connect(){
  if(busy)return;
  if(dirty.size){state('Save or clear your changes before refreshing dates.');return;}
- busy=true;$('connect').disabled=true;
+ pending(true);
  try{
   const r=await calendarRequest({op:'dates'});
   if(r?.ok!==true||!Array.isArray(r.dates))throw Error();
-  dates=new Map(r.dates.map(d=>[d.date,d]));connected=true;
+  const existing=new Map(r.dates.map(d=>[d.date,d]));
+  const result=await calendarRequest({op:'drafts'});
+  if(result?.ok!==true||!Array.isArray(result.entries))throw Error();
+  const drafts=new Map();
+  for(const e of result.entries){
+   const old=existing.get(e.date);
+   if(!old||old.locked!==false||old.revision!==e.revision||drafts.has(e.date))throw Error('conflict');
+   // The editor represents one hint and one variant per line. Never truncate an older draft.
+   if(e.hints.length>1||e.hintTimes.length!==e.hints.length||e.variants.some(v=>/[\r\n]/.test(v))||
+      [e.answer,...e.hints].some(v=>/[\r\n]/.test(v)))continue;
+   drafts.set(e.date,fromEntry(e));
+  }
+  for(const row of existing.values())if(!drafts.has(row.date))row.locked=true;
+  dates=existing;saved=drafts;unconfirmed=false;
+  if(!connected){start=selected=firstWeek();$('first').value=start;}
+  connected=true;$('approved').disabled=false;
   $('identity').textContent='Owner signed in';$('connect').textContent='Refresh dates';
   $('gate').hidden=true;$('planner').hidden=false;state('');
- }catch(e){state(report(e));}
- finally{busy=false;$('connect').disabled=false;if(connected)select(selected);}
+ }catch(e){scrub();state(report(e));}
+ finally{pending(false);if(connected)select(selected);}
 }
 $('connect').onclick=connect;
-$('first').min=first;$('first').max=add(today,25);$('first').value=first;
+$('first').min=first;$('first').max=lastStart;$('first').value=first;
 $('first').onchange=()=>{
- if(!$('first').checkValidity()||dirty.size){$('first').value=start;state(dirty.size?'Save or clear your changes before switching weeks.':'Pick a week within the next 31 days.');return;}
+ if(!$('first').checkValidity()||dirty.size||busy){$('first').value=start;state(dirty.size?'Save or clear your changes before switching weeks.':'Pick a week within the next 31 days.');return;}
  state('');start=$('first').value;select(start);
 };
 for(const key of fields)$(key).oninput=()=>{
+ if(!connected||busy||locked(selected))return;
  const data=Object.fromEntries(fields.map(k=>[k,$(k)[k==='suspense'?'checked':'value']]));
- data.revision=dirty.get(selected)?.revision??((dates.get(selected)?.revision??0)+1);
- dirty.set(selected,data);state('');preview();
+ if(data.question===value(selected)?.question)data.difficulty=value(selected).difficulty;
+ dirty.set(selected,data);$('clear').disabled=false;state('');preview();
 };
 $('clear').onclick=()=>{if(!dirty.has(selected)||confirm('Discard unsaved changes for this day? Any saved draft will stay in place.')){dirty.delete(selected);select(selected);state('');}};
 $('next').onclick=()=>{select(add(selected,1));if(!$('editor').disabled)$('question').focus();};
-$('review').onclick=()=>{
- if(!connected||busy||!dirty.size)return;
- batch=[];$('summary').replaceChildren();
- for(const date of week()){
-  const e=dirty.get(date);if(!e)continue;
-  const problem=issue(date,e);
-  if(problem){select(date);state(dateLabel.format(dateAt(date))+' — '+problem);$('status').scrollIntoView({block:'nearest'});return;}
-  const {revision,release,close,suspense}=e,hasHint=!!e.hint.trim();
-  const entry={date,revision,release,close,suspense,question:e.question.trim(),answer:e.answer.trim(),variants:lines(e.variants),
+
+async function generate(single){
+ if(!connected||busy||unconfirmed)return;
+ const targets=single?[selected]:blanks();
+ if(!targets.length||targets.some(locked))return;
+ if(single&&value(selected)&&!confirm('Replace the question, answer, alternatives and hint for '+label(selected)+'? Your times stay the same. Any saved draft stays in place until you save or schedule.'))return;
+ const difficulty=$('difficulty').value;
+ const exclude=[...new Set([...seen,...Array.from(saved.values(),e=>e.question),...Array.from(dirty.values(),e=>e.question.trim())].filter(Boolean))].slice(-150);
+ pending(true);state('Finding questions…');
+ try{
+  const r=await calendarRequest({op:'generate',difficulty,dates:targets,exclude});
+  if(!connected)return;
+  if(r?.ok!==true||!Array.isArray(r.suggestions)||r.suggestions.length!==targets.length)throw Error();
+  const suggestions=new Map(),keys=new Set(exclude.map(questionKey));
+  for(const item of r.suggestions){
+   const {date,question,answer,hint,variants,difficulty:level}=item;
+   if(!targets.includes(date)||suggestions.has(date)||!['easy','medium','hard'].includes(level)||
+     (difficulty!=='mixed'&&level!==difficulty)||![question,answer,hint].every(v=>typeof v==='string'&&v.trim())||
+     !Array.isArray(variants)||variants.some(v=>typeof v!=='string'||/[\r\n]/.test(v))||
+     /[\r\n]/.test(answer+hint)||keys.has(questionKey(question)))throw Error();
+   keys.add(questionKey(question));
+   const data={...(value(date)??empty()),question,answer,hint,variants:variants.join('\n'),difficulty:level};
+   suggestions.set(date,data);
+  }
+  for(const [date,data] of suggestions){dirty.set(date,data);seen.add(data.question);}
+  state(targets.length+(targets.length===1?' suggestion ready.':' suggestions ready.')+' Review and edit before saving or scheduling.');
+  selected=targets[0];
+ }catch(e){
+  state(['signin','denied','duplicate','empty','invalid','conflict'].includes(e.message)?report(e):'Couldn’t load new questions. Your edits are unchanged.');
+ }finally{pending(false);if(connected)select(selected);}
+}
+$('generate').onclick=()=>generate(false);
+$('replace').onclick=()=>generate(true);
+
+function review(op){
+ if(!connected||busy||unconfirmed)return;
+ const schedule=op==='approve';
+ const entries=[];
+ $('summary').replaceChildren();
+ const days=week().filter(d=>!locked(d)&&(schedule?value(d):dirty.has(d)));
+ // Direct the owner to their edit first if it duplicates a saved question.
+ for(const date of [...days].sort((a,b)=>Number(dirty.has(b))-Number(dirty.has(a)))){
+  const problem=issue(date,value(date));
+  if(problem){select(date);state(label(date)+' — '+problem);$('status').scrollIntoView({block:'nearest'});return;}
+ }
+ for(const date of days){
+  const e=value(date);
+  const {release,close,suspense}=e,hasHint=!!e.hint.trim();
+  const entry={date,revision:(dates.get(date)?.revision??0)+1,release,close,suspense,
+   question:e.question.trim(),answer:e.answer.trim(),variants:lines(e.variants),
    hints:hasHint?[e.hint.trim()]:[],hintTimes:hasHint?[e.hintTime]:[],approved:true};
-  batch.push(entry);
+  entries.push(entry);
   const item=el('article','');
-  item.append(el('strong',dateLabel.format(dateAt(date))+' · '+release+' – '+close+(dates.has(date)?' · REPLACE':'')),
-   el('p',entry.question),el('p','Answer · '+[entry.answer,...entry.variants].join(' / ')));
-  if(hasHint)item.append(el('p','Hint at '+e.hintTime+' · '+e.hint.trim()));
+  item.append(el('strong',label(date)+(e.difficulty?' · '+e.difficulty:'')+(saved.has(date)?dirty.has(date)?' · Edited draft':' · Saved draft':'')),
+   el('p',release+' · '+entry.question));
+  if(hasHint)item.append(el('p',e.hintTime+' · Hint · '+e.hint.trim()));
+  item.append(el('p',close+' · Reveal · '+entry.answer));
+  if(entry.variants.length)item.append(el('p','Also accept · '+entry.variants.join(' / ')));
   item.append(el('p','Anonymous notice '+(suspense?'on':'off')));
   $('summary').append(item);
  }
- $('approved').checked=false;$('save').disabled=true;$('notice').textContent='';$('confirm').showModal();
-};
-$('approved').onchange=()=>{$('save').disabled=busy||!$('approved').checked;};
+ if(!entries.length)return;
+ batch=entries;action=op;
+ const count=batch.length+(batch.length===1?' teaser':' teasers');
+ $('reviewTitle').textContent=schedule?'Schedule '+count+'?':'Review your drafts';
+ $('reviewText').textContent=schedule?'The bot will post these questions, hints and reveals in Pineapple Games Test at the UK times shown. These dates will be locked.':
+  'Check the answers and UK times. Saving replaces any drafts shown here and schedules nothing.';
+ $('approvalText').textContent=schedule?'I approve these dates, answers and times for Pineapple Games Test.':'I’ve checked the answers and timings.';
+ $('save').textContent=schedule?'Schedule in Games Test':'Save drafts';
+ $('approved').checked=false;$('save').disabled=true;$('notice').textContent='';
+ $('confirm').showModal();$('confirm').scrollTop=0;
+}
+$('review').onclick=()=>review('saveDraft');
+$('reviewSchedule').onclick=()=>review('approve');
+$('approved').onchange=()=>{$('save').disabled=busy||unconfirmed||!$('approved').checked;};
 $('back').onclick=()=>$('confirm').close();
 $('confirm').oncancel=e=>{if(busy)e.preventDefault();};
-$('confirm').onclose=()=>{$('summary').replaceChildren();batch=[];};
+$('confirm').onclose=()=>{$('summary').replaceChildren();batch=[];action='';};
+function confirmed(row,e,enabled){
+ return row?.date===e.date&&row.revision===e.revision&&row.enabled===enabled&&
+  Number.isSafeInteger(row.releaseAt)&&Number.isSafeInteger(row.closeAt)&&
+  ukDate(row.releaseAt)===e.date&&ukDate(row.closeAt)===e.date&&
+  clock.format(row.releaseAt)===e.release&&clock.format(row.closeAt)===e.close;
+}
 $('save').onclick=async()=>{
- if(!batch.length||!$('approved').checked||busy)return;
- busy=true;$('back').disabled=$('approved').disabled=$('save').disabled=true;$('notice').textContent='Saving…';
+ if(!connected||!batch.length||!$('approved').checked||busy||unconfirmed||!$('confirm').open)return;
+ const schedule=action==='approve';
+ pending(true);$('back').disabled=$('approved').disabled=$('save').disabled=true;
+ $('notice').textContent=schedule?'Scheduling…':'Saving…';
  try{
-  const r=await calendarRequest({op:'saveDraft',entries:batch});
+  const r=await calendarRequest({op:action,entries:batch});
+  if(!connected)return;
   if(r?.ok!==true||!Array.isArray(r.schedule)||r.schedule.length!==batch.length||
-   !batch.every((d,i)=>r.schedule[i]?.date===d.date&&r.schedule[i]?.revision===d.revision&&r.schedule[i]?.enabled===false))throw Error();
-  for(const d of r.schedule){dates.set(d.date,{...d,locked:false});dirty.delete(d.date);}
-  state(batch.length+(batch.length===1?' draft':' drafts')+' saved in Pineapple Games Test. Scheduled games are unchanged.');
+   !batch.every((e,i)=>confirmed(r.schedule[i],e,schedule)))throw Error();
+  for(const [i,d] of r.schedule.entries()){
+   dates.set(d.date,{...d,locked:schedule});
+   if(schedule)saved.delete(d.date);
+   else saved.set(d.date,{...fromEntry(batch[i]),difficulty:value(d.date).difficulty});
+   dirty.delete(d.date);
+  }
+  state(schedule?batch.length+(batch.length===1?' teaser':' teasers')+' scheduled in Pineapple Games Test.':
+   batch.length+(batch.length===1?' draft':' drafts')+' saved in Pineapple Games Test. Scheduled games are unchanged.');
   $('confirm').close();$('status').scrollIntoView({block:'nearest'});
- }catch(e){$('notice').textContent=report(e);}
- finally{busy=false;$('approved').disabled=$('back').disabled=false;$('approved').checked=false;select(selected);}
+ }catch(e){
+  if(!['signin','denied','conflict','duplicate','empty','invalid'].includes(e.message)){
+   unconfirmed=true;
+   state('Couldn’t confirm the calendar update. Reopen the planner in another tab to check saved dates before trying again.');
+   $('notice').textContent=$('status').textContent;
+  }else $('notice').textContent=report(e);
+ }finally{
+  pending(false);$('approved').disabled=unconfirmed;$('back').disabled=false;$('approved').checked=false;
+  if(connected)select(selected);
+ }
 };
 window.addEventListener('beforeunload',e=>{if(dirty.size){e.preventDefault();e.returnValue=true;}});
-function scrub(){dirty.clear();batch=[];$('summary').replaceChildren();$('planner').hidden=true;connected=false;for(const id of fields)if(id!=='suspense')$(id).value='';$('preview').textContent='';$('timeline').replaceChildren();$('gate').hidden=false;$('identity').textContent='Owner access';if($('confirm').open)$('confirm').close();}
+function scrub(){
+ dirty.clear();saved.clear();dates.clear();seen.clear();batch=[];action='';$('summary').replaceChildren();
+ $('planner').hidden=true;connected=false;
+ for(const id of fields)if(id!=='suspense')$(id).value='';
+ $('preview').textContent='';$('timeline').replaceChildren();$('gate').hidden=false;$('identity').textContent='Owner access';$('connect').textContent='Check login';
+ if($('confirm').open)$('confirm').close();
+}
 window.addEventListener('pagehide',scrub);
 window.addEventListener('pageshow',e=>{if(e.persisted)location.reload();});
 window.addEventListener('storage',e=>{if((e.key===null||e.key==='pineapple.community.auth.v1')&&!e.newValue){scrub();location.reload();}});

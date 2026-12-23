@@ -39,7 +39,7 @@
    card.append(fields);
    const next=el('div',undefined,'next'),links=el('div',undefined,'tool-links');
    function link(title,href){const a=el('a',title+' →');a.href=href;links.append(a);}
-   if(w.id==='teaser')link('Open weekly drafts','bot-teaser-week.html');
+   if(w.id==='teaser')link('Open Daily Teasers','bot-teaser-week.html');
    else if(games){link('Hot & Cold',w.url);link('Weekly planner','bot-game-week.html');}
    else if(w.url)link('Open '+w.title,w.url);
    card.append(next,links);$('cards').append(card);

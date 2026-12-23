@@ -160,7 +160,7 @@ window.addEventListener('pageshow',e=>{if(e.persisted) refresh();});
 
 const original='bot-openers/scotts-quickie/original.webp';
 const jobKeys=['daily','quickie','themes','polls','teasers','games'];
-const labels = {welcome:'Welcome & FAQ',daily:'Daily Pineapple',quickie:'Scott’s Quickie',themes:'Photo themes',polls:'Polls',teasers:'Teaser test week',games:'Scheduled games'};
+const labels = {welcome:'Welcome & FAQ',daily:'Daily Pineapple',quickie:'Scott’s Quickie',themes:'Photo themes',polls:'Polls',teasers:'Daily Teasers',games:'Scheduled games'};
 const defaults = {quick:'First correct answer in the chat wins. You’ve got 60 seconds!',
   ...Object.fromEntries(Object.entries(lockGames).map(([key,g])=>[key,'Guess the '+g.answerLabel+' from up to six clues. Lock in your answer or pass.'])),
   teaser:'Post your guess in the test topic. Watch for hints!',hot:'Guess the location and follow the hot and cold clues.',

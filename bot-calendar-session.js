@@ -83,14 +83,19 @@ async function ownerRequest(payload, endpoint) {
     requireCurrent(rotated);
     if (response.status === 401) throw signin;
     if (response.status === 403) throw denied;
-    if (endpoint === lockEndpoint && response.status === 400) throw new Error('invalid');
+    if (response.status === 400) throw new Error('invalid');
+    if (endpoint === calendarEndpoint && response.status === 422) throw new Error('empty');
+    if (endpoint === calendarEndpoint && response.status === 409) {
+      const error = await response.json().catch(() => null);
+      if (error?.reason === 'duplicate') throw new Error('duplicate');
+    }
     if (response.status === 409) throw conflict;
     if (!response.ok) throw new Error();
     const result = await response.json();
     requireCurrent(rotated);
     return result;
   } catch (error) {
-    if (endpoint === lockEndpoint && error?.message === 'invalid') throw error;
+    if (['invalid','empty','duplicate'].includes(error?.message)) throw error;
     throw new Error(error === signin ? 'signin' : error === denied ? 'denied' : error === conflict ? 'conflict' : 'unavailable');
   }
 }

@@ -3,7 +3,7 @@
 'use strict';
 const workflows=Object.freeze([
  {id:'themes',title:'Daily Photo Themes',frequency:'daily',day:1,time:'07:00',destination:'Photo Themes · Test',state:'Existing tool',url:'daily-theme-picker.html?plan=week',description:'Open Daily Theme Hub to choose dates, review artwork and set weekday rules.'},
- {id:'teaser',title:'Daily Teaser',frequency:'daily',day:1,time:'07:00',reveal:'20:00',destination:'Pineapple Games · Test',state:'Owner drafts',url:null,description:'Plan local times below. Open the weekly planner to see locked dates and save new drafts. Drafts do not start or stop scheduled games.'},
+ {id:'teaser',title:'Daily Teaser',frequency:'daily',day:1,time:'07:00',reveal:'20:00',destination:'Pineapple Games · Test',state:'Owner approval',url:null,description:'Times here are a draft for this device. Open Daily Teasers to generate questions, edit hints and approve a week for Games Test.'},
  {id:'clubs',title:'Club Event Updates',frequency:'weekly',day:1,time:'09:00',destination:'Club topics · Test',state:'Existing tool',url:'community-planning.html?view=clubs&packs=1',description:'Review month-ahead packs and delivery history.'},
  {id:'attendance',title:'Who’s Going?',frequency:'weekly',day:1,time:'09:00',destination:'Attendance topics · Test',state:'Existing tool',url:'attendance-weekly-test.html',description:'Prepare attendance polls and review posting history.'},
  {id:'game-polls',title:'Game Polls & Quizzes',frequency:'manual',day:1,time:'19:00',destination:'Pineapple Games · Test',state:'Existing tool',url:'telegram-poll-builder.html',description:'Use existing scheduling and cancellation controls.'},

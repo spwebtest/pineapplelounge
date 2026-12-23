@@ -4,24 +4,31 @@
 <meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src https://gbmsovbnvokdqxvihyek.supabase.co https://iiykbpyfgqnzuhapvubp.supabase.co; object-src 'none'; base-uri 'none'; form-action 'none'">
 <title>Daily Teaser · Pineapple Bot Hub</title>
-<link rel="stylesheet" href="bot-teaser-week.css">
+<link rel="stylesheet" href="bot-teaser-week.css?v=20261223-1">
 <link rel="stylesheet" href="pineapple-management.css?v=20261221-1">
 </head><body>
 <main>
-<nav><a href="bot-posting-settings.html">‹ Posting settings</a><span class="badge">Test topic · Draft editor</span></nav>
+<nav><a href="bot-posting-settings.html">‹ Posting settings</a><span class="badge">Pineapple Games Test only</span></nav>
 <header><div><div class="eyebrow">PINEAPPLE GAMES &nbsp; / &nbsp; BOT HUB</div><h1>Daily Teaser</h1><p>Plan up to seven days. All times are UK local time.</p></div>
 <div id="connection"><span id="identity">Owner access</span><button id="connect">Check login</button></div></header>
 <div id="status" role="status"></div>
-<section id="gate"><h2>Open your test calendar</h2><p>Sign in with your Pineapple admin account, then return here. Only the owner can save drafts.</p><a href="admin.html#bot-hub-heading">Open Admin Hub →</a></section>
+<section id="gate"><h2>Open your test calendar</h2><p>Sign in with your Pineapple admin account, then return here. Only the owner can view drafts or schedule teasers.</p><a href="admin.html#bot-hub-heading">Open Admin Hub →</a></section>
 <section id="planner" hidden>
 <div class="row period"><label>Week starting <input id="first" type="date" required></label><span id="progress"></span></div>
+<div class="generator">
+<label>Difficulty<select id="difficulty"><option value="mixed">Mixed</option><option value="easy">Easy</option><option value="medium">Medium</option><option value="hard">Hard</option></select></label>
+<button id="generate">Fill empty days</button>
+<p class="sub">Suggestions include a question, answer and hint. Saved drafts and edits stay in place. Nothing is saved automatically.</p>
+</div>
 <div id="days" role="group" aria-label="Select a day"></div>
 <div class="layout">
 <section class="panel">
 <div class="row"><h2 id="day"></h2><span class="tag" id="state"></span></div>
 <p id="previous" hidden></p>
+<button id="replace" class="secondary">Suggest a question</button>
 <fieldset id="editor">
-<label>Question<textarea id="question" rows="3" placeholder="What will the group try to solve?" maxlength="1000" autocomplete="off"></textarea></label>
+<label>Question<textarea id="question" rows="3" placeholder="What will the group try to solve?" maxlength="1000" autocomplete="off" aria-describedby="duplicate"></textarea></label>
+<p id="duplicate" class="warning" role="status" hidden></p>
 <label>Answer <span class="sub">Private until the reveal</span><input id="answer" maxlength="256" autocomplete="off"></label>
 <details id="extras"><summary>Alternative answers and a hint</summary>
 <label>Other accepted answers <span class="sub">One per line</span><textarea id="variants" rows="2" maxlength="5140" autocomplete="off"></textarea></label>
@@ -37,14 +44,15 @@
 <div class="message" id="message"><div class="row"><strong>🍍 PINEAPPLE GAMES — DAILY TEASER</strong><time id="postTime"></time></div>
 <p id="preview"></p><p>Type your guesses right here in this topic. You can guess more than once. No private messages or commands needed!</p></div>
 <div id="timeline"></div>
-<p class="sub">Saved questions and answers stay hidden in this calendar. To replace an unlocked draft, enter its details again.</p>
+<p class="sub">Only the question goes out at the start. Players see the answer at reveal time.</p>
 </aside>
 </div>
-<footer><div><strong id="count">No changes</strong><p>Saving a draft won’t start or stop any Telegram games.</p></div><button class="primary" id="review" disabled>Review drafts →</button></footer>
+<footer><div><strong id="count">No changes</strong><p>Save changes as drafts or review this week’s teasers for Pineapple Games Test.</p></div>
+<div class="row actions"><button class="secondary" id="review" disabled>Review drafts</button><button class="primary" id="reviewSchedule" disabled>Review schedule →</button></div></footer>
 </section>
-<dialog id="confirm"><h2>Review your drafts</h2><p>Check each question, answer and time. Existing drafts for these dates will be replaced.</p>
-<div id="summary"></div><label class="check"><input type="checkbox" id="approved">I've checked the answers and timings.</label>
+<dialog id="confirm" aria-labelledby="reviewTitle"><h2 id="reviewTitle">Review your drafts</h2><p id="reviewText"></p>
+<div id="summary"></div><label class="check"><input type="checkbox" id="approved"><span id="approvalText"></span></label>
 <p id="notice" role="status"></p>
 <div class="row"><button id="back">Keep editing</button><button class="primary" id="save" disabled>Save drafts</button></div></dialog>
 <noscript>Enable JavaScript to open the planner.</noscript>
-</main><script type="module" src="bot-teaser-week.js?v=20261220-testweek"></script></body></html>
+</main><script type="module" src="bot-teaser-week.js?v=20261223-1"></script></body></html>
