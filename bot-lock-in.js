@@ -309,7 +309,8 @@ async function send(data) {
     if (current !== generation) return;
     if (!validList(result)) throw Error('unavailable');
     if (data.op === 'schedule' && !result.rounds.some(r =>
-      r.game === data.game && r.opensAt === instant(data.date, data.time) && r.phase === 'draft')) throw Error('unavailable');
+      r.game === data.game && r.opensAt === instant(data.date, data.time) && r.phase === 'draft' &&
+      r.minutes === data.minutes && r.closesAt === r.opensAt + 6*data.minutes*minute)) throw Error('unavailable');
     if (data.op === 'cancel' && result.rounds.some(r => r.roundId === data.roundId && r.phase !== 'cancelled'))
       throw Error('unavailable');
     connected = true;

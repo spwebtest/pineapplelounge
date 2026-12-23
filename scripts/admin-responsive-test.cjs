@@ -275,4 +275,8 @@ const server = http.createServer((req,res)=>{
     await guest.close();
   } finally {await browser.close();server.close();}
   await require('./admin-tasks-test.cjs');
+  // Follow the Schedule & Bot links through to their isolated screen checks.
+  await require('./bot-attendance-test.cjs');
+  await require('./bot-welcome-edition-test.cjs');
+  await require('./bot-game-automation-test.cjs');
 })().catch(e=>{console.error(e);server.close();process.exitCode=1;});

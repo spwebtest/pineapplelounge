@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <title>Bot Management Hub · Pineapple Lounge</title>
-<link rel="stylesheet" href="bot-management.css?v=6">
+<link rel="stylesheet" href="bot-management.css?v=7">
 
 <link rel="stylesheet" href="pineapple-management.css?v=20261221-1">
 </head>
@@ -21,11 +21,24 @@
 <div class="row"><h2>Test schedules</h2><button id="emergency" class="stop">Pause all test schedules</button></div>
 <p>Pauses six test schedules, automatic welcomes and the FAQ. Posts already in progress, manual sends and instant bot replies can still go through. Main group controls are locked.</p>
 <div id="clocks"></div><p id="clockNote" role="status"></p>
+<div id="themeWeek">
+  <div class="row">
+    <h3>Photo themes · next 7 days</h3>
+    <button type="button" id="weekCheck" aria-controls="weekRows" disabled>Check week</button>
+  </div>
+  <small id="weekHint">Preview the test schedule in UK time. This check never sends or changes a post.</small>
+  <p id="weekStatus" role="status"></p>
+  <ol id="weekRows" aria-label="Photo theme schedule"></ol>
+  <div class="weekLinks">
+    <a href="community-planning.html?view=themes">Plan themes</a>
+    <a href="daily-theme-picker.html?posting=rules#postControls">Weekday rules &amp; history</a>
+  </div>
+</div>
 <details><summary>Posting calendar &amp; recent activity</summary>
 <p id="calendarNote"></p><div id="timeline"></div></details>
 </section>
 <section id="community">
-<div class="row"><h2>👋 Welcome &amp; FAQ</h2><a href="bot-welcome.html">Manage welcomes →</a></div>
+<div class="row"><h2>👋 Welcome &amp; FAQ</h2><a href="bot-welcome.html">Manage welcomes →</a><a href="bot-welcome.html#faq">Edit FAQ →</a></div>
 <p id="communityState">Checking welcome settings…</p>
 <small>Welcomes and their media go to 😈Main Chat😈 only. Standalone FAQ commands stay in Pineapple Games.</small>
 </section>
@@ -109,5 +122,5 @@
 </div>
 <section id="tools"><h2>More tools</h2><p>Open Schedule &amp; Bot for planning, automated posting, live hosting and settings.</p><a href="admin.html?workspace=Schedule#bot-hub-heading">Back to Schedule &amp; Bot →</a></section>
 </main>
-<script type="module" src="bot-management.js?v=9"></script>
+<script type="module" src="bot-management.js?v=10"></script>
 </body></html>

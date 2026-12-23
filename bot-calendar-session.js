@@ -206,3 +206,30 @@ export async function lobbyRequest(payload){
     throw Error(e===signin?'signin':e===denied?'denied':e===conflict?'conflict':'unavailable');
   }
 }
+
+// Fixed read-only operations. No caller-supplied endpoint, delivery action or date.
+export async function themeWeekRequest(signal){
+  if(!allowedOrigins.has(location.origin))throw Error('denied');
+  const {checkTestWeek,weekAt}=await import('./bot-theme-week.mjs?v=1');
+  const {token,rotated}=await refresh(readRefresh());
+  const base=new URL(authEndpoint).origin;
+  const now=Date.now();
+  const request=async(path,payload)=>{
+    requireCurrent(rotated);
+    const headers={Authorization:'Bearer '+token,apikey:publishableKey};
+    const opts={headers,credentials:'omit',cache:'no-store',redirect:'error',referrerPolicy:'no-referrer',signal};
+    if(payload){
+      headers['Content-Type']='application/json';
+      opts.method='POST';opts.body=JSON.stringify(payload);
+    }
+    const response=await fetch(base+path,opts);
+    requireCurrent(rotated);
+    if(response.status===401||response.status===403)throw Error('signin');
+    if(!response.ok)throw Error('unavailable');
+    return response.json();
+  };
+  const report=await checkTestWeek(request,now);
+  requireCurrent(rotated);
+  if(report.rows[0].date!==weekAt(Date.now()).dates[0])throw Error('new-day');
+  return report;
+}

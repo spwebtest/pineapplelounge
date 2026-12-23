@@ -66,9 +66,14 @@ dialog .actions{padding-top:12px}
  .check{gap:6px}
 }
 
-#summary .sub{display:block;margin-top:2px}
+#rounds .booking .sub,#summary .sub{display:block;margin-top:2px}
 .setup>.check{margin-top:12px}
 .setup>.sub{margin-top:0}
 #days .pace{grid-column:3;justify-self:end;min-height:32px;color:var(--muted)}
 @media(max-width:650px){#days .pace{grid-column:2;justify-self:start}}
 @media(max-width:370px){#days .pace{grid-column:1/-1}}
+:root[data-pine-management="planner"] #days .private{background:var(--pine-card);color:var(--pine-ink)}
+:root[data-pine-management="planner"] #days .private .answer,
+:root[data-pine-management="planner"] #days .private li::marker{color:var(--pine-link)}
+:root[data-pine-management="planner"] #days .error,
+:root[data-pine-management="planner"] #check.warning{color:var(--pine-danger)}

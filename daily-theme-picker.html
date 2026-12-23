@@ -591,6 +591,13 @@ if(owner==='Coral'){
 const orgView=setView;setView=function(v){orgView(owner==='Coral'?'browse':v);$('ownerFilter').value='Scott';$('scott').setAttribute('aria-pressed','true');$('ownerNote').textContent=owner==='Scott'?'Pineapple · manage themes':'Pineapple · view only';const manage=document.querySelector('[data-view="custom"]');if(manage)manage.hidden=owner==='Coral';if(owner==='Coral'){newPanel.hidden=true;bulk.hidden=true;loose.hidden=true;backup.hidden=true}render()};
 const simpleNav=node('nav');simpleNav.className='modeButtons';simpleNav.style.cssText='display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0';const backArt=node('a','← Artwork Manager');backArt.href='game-artwork-library.html?library=themes';const browseBtn=action('Browse themes',()=>{setView('browse');$('workspace').scrollIntoView()}),sortBtn=action('Sort artwork',()=>{setView('custom');inboxMatch.hidden=false;inboxMatch.open=true;inboxMatch.scrollIntoView()}),createBtn=action('Create / manage themes',()=>{setView('custom');newPanel.hidden=false;if(newPanel.tagName==='DETAILS')newPanel.open=true;newPanel.scrollIntoView()}),planBtn=node('a','Plan & schedule');planBtn.href='community-planning.html';simpleNav.append(browseBtn,planBtn,createBtn,action('Create multiple themes',openBatch),sortBtn,action('Import matched posters',openMatchedPanel),backArt);$('workspace').before(simpleNav);simpleNav.hidden=true;const simpleConnected=connected;connected=async function(){await simpleConnected();simpleNav.hidden=owner!=='Scott';if(owner==='Scott'){
 if(Object.hasOwn(ecDirect,ecDirectMode)){ecTab.click();ecMode(ecDirect[ecDirectMode]);return}
+if(owner==='Scott' && new URLSearchParams(location.search).get('posting')==='rules'){
+  const panel=$('postControls');
+  panel.open=true;
+  panel.scrollIntoView({block:'start'});
+  await $('postLoad').onclick();
+  return;
+}
 const mode=new URLSearchParams(location.search).get('artwork');if(mode==='match'||mode==='named')sortBtn.click();if(mode==='batch')openBatch();
 if(mode==='seasons'){setView('browse');$('seasonFilters').scrollIntoView({block:'center'})}
 if(mode==='import')openMatchedPanel();if(['review','ready','missing','photos','overview'].includes(mode)){
