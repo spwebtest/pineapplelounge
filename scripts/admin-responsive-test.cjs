@@ -112,9 +112,11 @@ const server = http.createServer((req,res)=>{
                 assert.ok(await scope.locator('#'+id).isVisible(),id+' missing or hidden');
               }
               assert.ok(await scope.locator('#schedule-today').isVisible());
+              assert.ok(await scope.locator('#schedule-planning a[href="daily-theme-picker.html?plan=week"]').getByText('Daily Theme Hub',{exact:true}).isVisible());
+              assert.equal(await page.locator('a[href="community-planning.html?view=themes"]').count(),0);
               const expected={
                 'schedule-today':['community-planning.html?view=today'],
-                'schedule-planning':['community-planning.html','community-planning.html?view=prepare','community-planning.html?view=games','community-planning.html?view=themes','schedule.html'],
+                'schedule-planning':['community-planning.html','community-planning.html?view=prepare','community-planning.html?view=games','daily-theme-picker.html?plan=week','schedule.html'],
                 'schedule-posts':['bot-game-week.html','bot-teaser-week.html','bot-management.html#automation','attendance-weekly-test.html','telegram-poll-builder.html','community-planning.html?view=clubs&packs=1','bot-management.html#edition'],
                 'schedule-live':['bot-host-console.html','bot-lobby.html','bot-lock-in.html','bot-management.html#quickie'],
                 'schedule-settings':['bot-posting-settings.html','bot-welcome.html','bot-management.html#activity','bot-management.html']
@@ -128,7 +130,7 @@ const server = http.createServer((req,res)=>{
               const layout=await scope.locator('.schedule-workspace-grid').evaluate(e=>({columns:getComputedStyle(e).gridTemplateColumns.split(' ').length,minHeight:Math.min(...Array.from(e.querySelectorAll('a')).map(a=>a.getBoundingClientRect().height))}));
               assert.equal(layout.columns,mobile?1:2);
               assert.ok(layout.minHeight>=44,'Schedule links must have usable touch targets');
-              for(const href of ['community-planning.html?view=themes','attendance-weekly-test.html','bot-management.html','bot-posting-settings.html','bot-teaser-week.html','community-planning.html?view=prepare']){
+              for(const href of ['daily-theme-picker.html?plan=week','attendance-weekly-test.html','bot-management.html','bot-posting-settings.html','bot-teaser-week.html','community-planning.html?view=prepare']){
                 const link=scope.locator('a[href="'+href+'"]');
                 assert.equal(await link.count(),1,href+' must have one canonical shortcut');
                 assert.ok(await link.isVisible(),href+' missing in Schedule & Bot');
@@ -150,7 +152,7 @@ const server = http.createServer((req,res)=>{
                 ['#paThemes','daily-theme-picker.html?artwork=ready'],
                 ['#admin-attention a:has-text("Themes missing artwork")','daily-theme-picker.html?artwork=missing'],
                 ['#admin-attention a:has-text("Failed posts")','bot-management.html#activity'],
-                ['#admin-attention a:has-text("Skipped themes")','bot-management.html#automation']
+                ['#admin-attention a:has-text("Skipped themes")','daily-theme-picker.html?posting=rules#postHistory']
               ])assert.equal(await page.locator(selector).getAttribute('href'),expected);
               await page.getByRole('textbox',{name:'Task',exact:true}).fill('Check a poster');
               await page.locator('#paPersonal button[type=submit]').click();
@@ -186,7 +188,7 @@ const server = http.createServer((req,res)=>{
                 assert.ok(await page.locator('#community-news-history a[href="'+href+'"]').isVisible(),href+' missing in Community');
               }
               assert.ok(await page.locator('#community-achievements a[href="scoreboard.html"]').isVisible());
-              assert.ok(await page.locator('#community-themes a[href="daily-theme-picker.html"]').isVisible());
+              assert.ok(await page.locator('#community-themes a[href="daily-theme-picker.html?plan=week"]').getByText('Daily Theme Hub',{exact:true}).isVisible());
               assert.ok(await page.locator('#community-themes a[href="daily-theme-picker.html?ecclesia=themes"]').isVisible());
               assert.equal(await page.locator('#hubCommunityWorkspace a[href*="pinepal-development"]').count(),0);
               const links=await page.locator('#hubCommunityWorkspace a').evaluateAll(a=>a.map(x=>x.href));
@@ -223,6 +225,11 @@ const server = http.createServer((req,res)=>{
                 const tab=tabs.getByRole('button',{name:label,exact:true});
                 await tab.click();
                 assert.equal(await tab.getAttribute('aria-pressed'),'true');
+                if(label==='Content'){
+                  const picker=page.locator('#creative-studio a[href="daily-theme-picker.html?plan=week"]');
+                  assert.ok(await picker.getByText('Daily Theme Hub',{exact:true}).isVisible());
+                  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2));
+                }
               }
             }
           }
@@ -271,6 +278,8 @@ const server = http.createServer((req,res)=>{
     assert.equal(await gp.locator('#schedule-planning').count(),0);
     assert.equal(await gp.locator('#pineTodo,#hubWorkspaceNav,#hubTodoWorkspace,#paPersonal,#hubCommunityWorkspace').count(),0);
     assert.ok(!(await gp.locator('#bot-hub-heading').isVisible()));
+    assert.equal(await gp.locator('a[href="daily-theme-picker.html?plan=week"]:visible').count(),0);
+    assert.ok(await gp.locator('a[href*="daily-theme-picker.html?ecclesia=artwork"]').isVisible());
     assert.ok(await gp.getByText('Ecclesia Artwork Gallery',{exact:true}).isVisible());
     await guest.close();
   } finally {await browser.close();server.close();}
@@ -279,4 +288,5 @@ const server = http.createServer((req,res)=>{
   await require('./bot-attendance-test.cjs');
   await require('./bot-welcome-edition-test.cjs');
   await require('./bot-game-automation-test.cjs');
+  await require('./theme-hub-test.cjs');
 })().catch(e=>{console.error(e);server.close();process.exitCode=1;});

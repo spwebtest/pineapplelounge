@@ -1,4 +1,4 @@
-import {lockRequest,hubRequest,themeWeekRequest} from './bot-calendar-session.js?v=hub4';
+import {lockRequest,hubRequest,themeWeekRequest} from './bot-calendar-session.js?v=hub5';
 import {lockGames} from './bot-lock-in-games.mjs';
 import {pick,suggestion} from './quickie.mjs?v=3';
 import {createPaperEditor} from './daily-editor.js?v=mainchat1';
@@ -82,7 +82,12 @@ $('weekCheck').onclick=async()=>{
       date.append(node('small',r.time+' UK'+(r.time!==mainTime?' · override':'')));
       const info=node('div');
       info.append(node('strong',r.title),node('small',r.note));
-      const badge=node('span',states[r.kind],'weekState');
+      const badge=node(r.kind==='gap'?'a':'span',states[r.kind],'weekState');
+      if(r.kind==='gap'){
+        badge.href='daily-theme-picker.html?plan=week&date='+encodeURIComponent(r.date);
+        badge.textContent='Choose theme →';
+        badge.setAttribute('aria-label','Choose theme for '+date.firstChild.textContent);
+      }
       item.dataset.kind=!active&&r.kind==='planned'?'paused':r.kind;
       item.append(date,info,badge);
       return item;

@@ -61,6 +61,7 @@ test('main and unknown destinations stop before previews',async()=>{
 test('honour override times, cancellations, conflicting entries and previous reservations',async()=>{
   const {dates}=weekAt(now);
   const {request,calls}=mock({
+    preview:date=>({date,source:'calendar',has_artwork:true,caption:'Test caption'}),
     events:[0,1,2,2].map((index,i)=>({event_date:dates[index],id:i+1})),
     overrides:[{event_id:1,posting_time:'10:15:00'},{event_id:2,cancelled:true}],
     history:['posted','cancelled','uncertain','failed'].map((status,i)=>({post_date:dates[3+i],status}))

@@ -210,7 +210,7 @@ export async function lobbyRequest(payload){
 // Fixed read-only operations. No caller-supplied endpoint, delivery action or date.
 export async function themeWeekRequest(signal){
   if(!allowedOrigins.has(location.origin))throw Error('denied');
-  const {checkTestWeek,weekAt}=await import('./bot-theme-week.mjs?v=1');
+  const {checkTestWeek,weekAt}=await import('./bot-theme-week.mjs?v=2');
   const {token,rotated}=await refresh(readRefresh());
   const base=new URL(authEndpoint).origin;
   const now=Date.now();
