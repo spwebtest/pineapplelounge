@@ -60,3 +60,23 @@ video,audio{display:block;width:100%;max-height:230px;border-radius:10px}
  #desk section,details{scroll-margin-top:150px}
  #message{font-size:.84rem}
 }
+/* The rehearsal is local. Keep Telegram delivery in its own labelled section. */
+#desk input[type=text],#desk select{height:auto;min-height:44px;font-size:1rem}
+#desk button,.keyRow a{min-height:44px}
+#desk :is(button,a,select,input,textarea):focus-visible{outline:3px solid #9d60ec;outline-offset:2px}
+#previewHelp{margin-bottom:12px}
+.localBadge{background:#efe8fc;color:#4d2287;border-radius:40px;padding:5px 10px;font-size:.8rem;font-weight:700}
+#joinSize{display:block;width:100%;margin:5px 0 10px}
+.trialNames{display:flex;gap:10px;flex-wrap:wrap}
+.trialNames>div{flex:1 1 140px;min-width:0}
+#routeHint{border-left:3px solid #7848bd;background:#f5f3fc;padding:9px 12px;font-size:.9rem;line-height:1.5;margin:10px 0 14px}
+#response{scroll-margin-top:70px;margin:8px 0 10px;overflow-wrap:anywhere}
+#response::before{content:'Only you can see this answer';display:block;font-size:.8rem;font-weight:700;color:#ffdc85;margin-bottom:4px}
+.deliveryArea{border-top:1px solid #e5dfee;padding-top:16px;margin-top:16px}
+.deliveryArea h3{font-size:1rem}
+.deliveryArea #test{background:#efe8fc;color:#4d2287}
+#nextGreeting{font-size:.84rem}
+#desk .stats>div{overflow-wrap:anywhere}
+#desk .switch input,#desk .check input{flex-shrink:0}
+#previewPanel{position:static}
+@media(min-width:801px) and (min-height:1050px){#previewPanel{position:sticky}}

@@ -1,5 +1,5 @@
 import {welcomeRequest,welcomeUpload,welcomeMedia} from './bot-calendar-session.js?v=welcome1';
-import {welcomeView,faqRows,defaults} from './welcome-kit.mjs';
+import {welcomeView,faqRows,defaults,cleanName} from './welcome-kit.mjs';
 
 const $=id=>document.getElementById(id);
 function make(tag,text=''){
@@ -12,6 +12,7 @@ const buttonNames={rules:'Group rules',start:'Getting started',activities:'Activ
 const date=new Intl.DateTimeFormat('en-GB',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit',timeZone:'Europe/London'});
 const say=text=>{$('message').textContent=text;};
 const sampleHelp=$('testInfo').textContent;
+let sampleHold=false;
 let config=null,saved=null,revision=null,index=0,question=0,mode='welcome',working=false,uncertain=false,generation=0;
 const dirty=()=>config&&JSON.stringify(saved)!==JSON.stringify(config);
 function controls(){
@@ -20,20 +21,25 @@ function controls(){
   $('save').disabled=working||!changed||uncertain;
   $('stop').disabled=working||!config;
   $('reload').disabled=working;
-  $('test').disabled=working||!config||changed||uncertain;
-  $('testInfo').textContent=changed?'Save your changes before sending a sample.':sampleHelp;
+  $('nextGreeting').disabled=working;
+  $('test').disabled=working||!config||changed||uncertain||sampleHold;
+  $('testInfo').textContent=sampleHold?'Check Main Chat in the test group first. Reload the saved settings before another sample.':changed?'Save your changes before sending a sample.':sampleHelp;
   $('state').textContent=working?'Working…':!config?'Owner sign-in':uncertain?'Check saved settings':changed?'Unsaved edits':
     'Welcomes '+(saved.enabled?'on':'off')+' · FAQ '+(saved.faqEnabled?'on':'off');
 }
 function scrub(){
   generation++;
+  sampleHold=false;
+  $('joinSize').value='1';
   config=saved=revision=null;
   index=question=0;working=uncertain=false;mode='welcome';
+  $('keys').after($('response'));
+  $('response').hidden=true;
   $('desk').hidden=true;
   $('gate').hidden=false;
-  for(const k of ['greeting','faqLabel','faqAnswer','sample'])$(k).value='';
+  for(const k of ['greeting','faqLabel','faqAnswer','sample','secondName'])$(k).value='';
   for(const k of ['ack','enabled','faqEnabled'])$(k).checked=false;
-  for(const k of ['keys','bubble','response','last','stats','introPreview','songPreview','variant','faqChoice','faqMove','files','links','greetCount','faqCount','number'])$(k).replaceChildren();
+  for(const k of ['keys','bubble','response','last','stats','introPreview','songPreview','variant','faqChoice','faqMove','files','links','greetCount','faqCount','number','routeHint','previewTopic'])$(k).replaceChildren();
   say('Sign in to manage welcomes.');controls();
 }
 function authError(e){
@@ -41,26 +47,60 @@ function authError(e){
   scrub();
   return true;
 }
-function answer(text){
-  $('response').textContent=text;
-  $('response').hidden=!text;
+function answer(text,button){
+  const panel=$('response');
+  panel.textContent=text;
+  panel.hidden=!text;
+  if(!text)return;
+  if(button)button.closest('.keyRow').after(panel);
+  // Keep the private reply visible even on the shortest phone screens.
+  panel.scrollIntoView({block:'center',behavior:'instant'});
 }
-function preview(){
+function joinName(){
+  const size=$('joinSize').value;
+  const first=$('sample').value.trim()||'New PinePal';
+  if(size==='group')return 'new PinePals';
+  if(size!=='2')return first;
+  return [first,$('secondName').value.trim()||'Jamie']
+    .map(name=>Array.from(cleanName(name)).slice(0,28).join('')).join(' & ');
+}
+function preview(expanded=false){
   if(!config)return;
-  const faq=mode==='faq',test=mode==='test';
-  $('showWelcome').setAttribute('aria-pressed',String(mode==='welcome'));
+  const faq=mode==='faq',test=mode==='test',join=mode==='welcome';
+  const size=$('joinSize').value;
+  $('showWelcome').setAttribute('aria-pressed',String(join));
   $('showTest').setAttribute('aria-pressed',String(test));
   $('showFaq').setAttribute('aria-pressed',String(faq));
-  $('number').textContent=faq?'8 questions':'Message '+(index+1)+' of '+config.messages.length;
-  $('sample').disabled=faq||test;
-  $('sample').hidden=faq||test;
-  document.querySelector('label[for=sample]').hidden=faq||test;
-  for(const slot of slots)$(slot+'Preview').hidden=faq;
-  const view=welcomeView(config,test?'New PinePal':$('sample').value.trim()||'New PinePal',index,test);
-  $('bubble').textContent=faq?'🍍 Group FAQ\nTap a question to see the answer.':view.text;
+  $('number').textContent=faq?config.faq.length+' questions':'Greeting '+(index+1)+' of '+config.messages.length;
+  $('nextGreeting').hidden=faq||config.messages.length<2;
+  $('joinInputs').hidden=!join;
+  $('firstInput').hidden=size==='group';
+  $('secondInput').hidden=size!=='2';
+  $('sample').disabled=!join||size==='group';
+  $('secondName').disabled=!join||size!=='2';
+  $('previewTopic').textContent=faq?'PINEAPPLE GAMES · /FAQ':'MAIN CHAT · TEST GROUP';
+  const changed=dirty()?'Unsaved preview. ':'';
+  $('routeHint').textContent=changed+(faq?
+    (config.faqEnabled?'FAQ on. ':'FAQ off. ')+
+      'The questions appear in the group. Only the person who taps sees the answer.':
+    test?'The sample always includes the FAQ. Preview names stay on this page.':
+      (config.enabled?'Automatic welcomes on. ':'Automatic welcomes off. ')+
+      (config.faqEnabled?'FAQ included.':'To try the FAQ while it’s off, choose Sample.'));
+  for(const slot of slots){
+    const box=$(slot+'Preview');
+    box.hidden=faq;
+    if(faq)box.querySelector('video,audio')?.pause();
+  }
+  const view=welcomeView(config,test?'New PinePal':joinName(),index,test);
+  $('bubble').textContent=faq?'🍍 Group FAQ\nTap a question to read the answer privately.':view.text;
+  // Restore the live region before removing the last question's buttons.
+  $('keys').after($('response'));
   $('keys').replaceChildren();
   answer('');
-  for(const buttons of faq?faqRows(config):view.rows){
+  const rows=faq?faqRows(config):expanded?
+    [...view.rows.map(r=>r.filter(b=>b.callback_data!=='pw:menu')).filter(r=>r.length),...faqRows(config)]:view.rows;
+  let firstQuestion;
+  for(const buttons of rows){
     const row=make('div');
     row.className='keyRow';
     for(const {text,url,callback_data:key} of buttons){
@@ -68,21 +108,27 @@ function preview(){
       if(url){
         el.href=url;el.target='_blank';el.rel='noopener noreferrer';
       }else{
+        if(key.startsWith('pw:q:'))firstQuestion??=el;
+        el.setAttribute('aria-controls',key==='pw:menu'?'keys':'response');
         el.onclick=()=>{
-          if(key==='pw:menu'){mode='faq';preview();return;}
-          if(key==='pw:ack'){answer('Thanks for reading the rules! This preview records nothing.');return;}
+          if(key==='pw:menu'){preview(true);return;}
+          if(key==='pw:ack'){answer('Thanks for reading the rules! This preview records nothing.',el);return;}
           const item=config.faq.find(f=>key==='pw:q:'+f.id);
-          if(item)answer(item.answer||'Write an answer in the editor.');
+          if(item)answer(item.answer||'Write an answer in the editor.',el);
         };
       }
       row.append(el);
     }
     $('keys').append(row);
   }
+  if(expanded&&firstQuestion){
+    firstQuestion.focus({preventScroll:true});
+    firstQuestion.scrollIntoView({block:'center'});
+  }
 }
 function edit(tab){
   if(tab)mode=tab;
-  if(!uncertain)say('');
+  if(!uncertain&&!sampleHold)say('');
   controls();preview();
 }
 function arrows(list,i,caption,after){
@@ -128,7 +174,7 @@ function drawQuestion(){
 }
 function stats(result){
   $('stats').replaceChildren();
-  for(const [k,title] of [['welcomed','Welcomed'],['acknowledged','Acknowledged'],['tests','Tests'],['failed','Failed']]){
+  for(const [k,title] of [['welcomed','Welcomed'],['acknowledged','Acknowledged'],['tests','Tests'],['failed','Check delivery']]){
     const n=make('div');n.append(make('strong',String(result.stats?.[k]??0)),title);
     $('stats').append(n);
   }
@@ -138,7 +184,7 @@ async function loadMedia(slot,path){
   const panel=$(slot+'Preview'),id=generation;
   panel.replaceChildren();
   if(!path)return;
-  const fail=()=>panel.replaceChildren(make('small','Preview unavailable. Reload to renew the media link.'));
+  const fail=()=>panel.replaceChildren(make('small','Preview unavailable. Reload to check the attachment. '+(slot==='intro'?'If the bot cannot load the video it may send the greeting as text.':'The greeting can arrive without the song.')));
   try{
     const url=await welcomeMedia(path);
     if(id!==generation||config?.[slot]!==path)return;
@@ -220,7 +266,7 @@ async function request(action){
   }
   if(action==='stop'&&!confirm('Switch off automatic welcomes and the FAQ in the test group? Unsaved edits will be discarded.'))return;
   if(action==='test'){
-    if(dirty()||uncertain||!confirm('Send saved message '+(index+1)+' for “New PinePal” and any attached media to 😈Main Chat😈 in the test group now?'))return;
+    if(sampleHold||dirty()||uncertain||!confirm('Send saved message '+(index+1)+' for “New PinePal” and any attached media to 😈Main Chat😈 in the test group now?'))return;
     payload.revision=revision;payload.index=index;
   }
   const id=++generation;
@@ -230,18 +276,22 @@ async function request(action){
     const result=await welcomeRequest(payload);
     if(id!==generation)return;
     if(!result.config||result.revision==null)throw Error();
+    if(action==='read')sampleHold=false;
+    if(action==='test')sampleHold=result.test!=='sent';
     saved=result.config;revision=result.revision;config=structuredClone(saved);uncertain=false;
     $('gate').hidden=true;$('desk').hidden=false;
+    if(!$('secondName').value)$('secondName').value='Jamie';
     if(!$('sample').value)$('sample').value='New PinePal';
     draw();stats(result);
     if(action==='read')openLink();
-    const tests={sent:'Test welcome sent to 😈Main Chat😈 in the test group.',partial:'Only part of the sample arrived. Check 😈Main Chat😈 in the test group before retrying.',failed:'The sample failed. Check 😈Main Chat😈 in the test group before retrying.'};
-    say(action==='test'?(tests[result.test]||'Delivery unconfirmed. Check 😈Main Chat😈 in the test group before retrying.'):
+    const tests={sent:'Test welcome sent to 😈Main Chat😈 in the test group.',partial:'Only part of the sample was confirmed. Check 😈Main Chat😈 in the test group before reloading.',failed:'Delivery unconfirmed. Check 😈Main Chat😈 in the test group before reloading.'};
+    say(action==='test'?(tests[result.test]||'Delivery unconfirmed. Check 😈Main Chat😈 in the test group before reloading.'):
       action==='save'?'Saved for the test group. Welcomes go to 😈Main Chat😈.':action==='stop'?'Welcomes and FAQ switched off.':'');
   }catch(e){
     if(id!==generation||authError(e))return;
     if(!config)$('gate').hidden=false;
-    uncertain=!!config;
+    if(action==='test')sampleHold=true;
+    else uncertain=!!config;
     say(action==='test'?'Delivery unconfirmed. Check 😈Main Chat😈 in the test group before reloading.':
       action==='read'?'Couldn’t load settings. Check your sign-in and connection, then reload.':
       'Update unconfirmed. Copy your edits before reloading the latest settings.');
@@ -278,12 +328,18 @@ $('faqAnswer').oninput=()=>{
 $('showWelcome').onclick=()=>{mode='welcome';preview();};
 $('showTest').onclick=()=>{mode='test';preview();};
 $('showFaq').onclick=()=>{mode='faq';preview();};
-$('sample').oninput=preview;
+$('sample').oninput=$('secondName').oninput=$('joinSize').onchange=()=>preview();
+$('nextGreeting').onclick=()=>{
+  if(working||!config)return;
+  index=(index+1)%config.messages.length;
+  drawGreeting();preview();
+};
 function openLink(){
   // The editor is hidden while owner access is checked, so the browser's
   // initial fragment jump can happen before the target has a position.
   const id=location.hash.slice(1);
   if(!config||!['editor','previewPanel','faq','activity'].includes(id))return;
+  if(id==='previewPanel'){mode='welcome';preview();}
   if(id==='faq'){
     $('faq').open=true;
     mode='faq';preview();
