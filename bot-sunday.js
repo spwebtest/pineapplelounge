@@ -27,7 +27,15 @@ const problems = {
   unavailable:'Couldn’t confirm the update. Check the latest plan before trying again.'
 };
 const ukDate = new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/London',day:'2-digit',month:'2-digit',year:'numeric'});
-const today = () => ukDate.format(Date.now()).split('/').reverse().join('-');
+const ukTime = new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/London',hour:'2-digit',minute:'2-digit',hourCycle:'h23'});
+const ukDay = stamp => ukDate.format(stamp).split('/').reverse().join('-');
+const today = () => ukDay(Date.now());
+function hasTimeToEdit(date,time){
+  // Game starts have minute precision. Both the old and new starts must be
+  // strictly more than five minutes away, even on a phone in another zone.
+  const cutoff=Date.now()+5*60000;
+  return date+'T'+time>ukDay(cutoff)+'T'+ukTime.format(cutoff);
+}
 const midday = date => new Date(date+'T12:00:00Z');
 const add = (date,n) => new Date(+midday(date)+n*86400000).toISOString().slice(0,10);
 const fmt = options => new Intl.DateTimeFormat('en-GB',{timeZone:'UTC',...options});
@@ -59,7 +67,7 @@ function planner(area){
   a.setAttribute('aria-label','Open '+areaInfo[area][0]+' planner');
   return a;
 }
-let plan=null, busy=false, epoch=0;
+let plan=null, planDay='', busy=false, epoch=0;
 const slotKey = ({date,area}) => date+'-'+area;
 function valid(result,week){
   if(result?.ok!==true||result.week!==week||!result.modes||
@@ -93,6 +101,7 @@ function clearDialog(){
 function lock(message){
   ++epoch;
   plan=null;
+  planDay='';
   clearDialog();
   $('desk').hidden=true;
   for(const id of ['week','calendar','areas','counts'])$(id).replaceChildren();
@@ -112,14 +121,18 @@ function verifyWrite(data,request){
   if(request.op==='approve'&&!request.selected.every(x=>data.items.some(y=>
     slotKey(y)===slotKey(x)&&y.status==='scheduled')))throw Error('partial');
 }
+function refreshExpired(message){
+  const choices=weeks();
+  clearDialog();
+  return load({op:'view',week:choices.includes(plan?.week)?plan.week:choices[0]},message);
+}
+const newDayMessage='The UK date has changed. Check the refreshed plan before making changes.';
+const cutoffMessage='The game is too close to its start time to edit. Check the refreshed plan.';
 async function load(request,message='',focusKey=''){
   if(busy)return;
-  const session=epoch;
-  if(!weeks().includes(request.week)){
-    lock('The UK date has changed. Refresh to see the next week.');
-    return;
-  }
+  const session=epoch, requestDay=today();
   const write=request.op!=='view';
+  if((write&&planDay!==requestDay)||!weeks().includes(request.week))return refreshExpired(newDayMessage);
   pending(true);
   report(write?'Updating the plan…':'Checking the schedule…');
   try{
@@ -128,12 +141,14 @@ async function load(request,message='',focusKey=''){
     if(!valid(result,request.week))throw Error('unavailable');
     verifyWrite(result,request);
     plan=result;
+    planDay=requestDay;
     if(request.op==='prepare'){
       const count=plan.items.filter(x=>x.area===request.area&&x.status==='draft').length;
       message=count?areaInfo[request.area][0]+' · '+count+(count===1?' draft':' drafts')+' to review.':'No new suggestions. Check availability in the planner.';
     }
     render(focusKey);
     report(message);
+    if(!write&&message)$('status').scrollIntoView({block:'nearest'});
   }catch(e){
     if(session!==epoch)return;
     const error=Object.hasOwn(problems,e?.message)?e.message:'unavailable';
@@ -146,6 +161,7 @@ async function load(request,message='',focusKey=''){
       if(session!==epoch)return;
       if(!valid(fresh,request.week))throw Error();
       plan=fresh;
+      planDay=requestDay;
       render(focusKey);
       report(problems[error]+' The latest plan is shown.','error');
       $('status').scrollIntoView({block:'nearest'});
@@ -168,6 +184,7 @@ function dialog(title,intro,submit,run){
   $('confirm').disabled=false;
   $('confirm').onclick=()=>{
     if(!plan||busy||!$('dialog').open||$('confirm').disabled)return;
+    if(planDay!==today())return refreshExpired(newDayMessage);
     const send=run();
     if(!send)return;
     clearDialog();
@@ -211,10 +228,12 @@ function changeMode(area){
   showDialog();
 }
 function canRetime(x){
-  return x.area==='games'&&x.canRetime===true&&['empty','draft','scheduled'].includes(x.status)&&x.date>=today();
+  return x.area==='games'&&x.canRetime===true&&['empty','draft','scheduled'].includes(x.status)&&
+    (x.date>today()||(x.date===today()&&validGameTime(x.time)&&hasTimeToEdit(x.date,x.time)));
 }
 function changeGameTime(item){
-  if(item&&!canRetime(item))return;
+  if(planDay!==today())return refreshExpired(newDayMessage);
+  if(item&&!canRetime(item))return refreshExpired(cutoffMessage);
   const previous=item?.time||plan.gameTime,input=el('input'),help=el('p',null,'hint');
   const day=item?dayLabel.format(midday(item.date)):'';
   const reset=el('input');
@@ -229,14 +248,28 @@ function changeGameTime(item){
   help.id='timeHelp';
   help.setAttribute('role','status');
   input.setAttribute('aria-describedby',help.id);
-  const canSave=()=>reset.checked?item?.customTime===true:validGameTime(input.value)&&input.value!==previous;
+  const chosenTime=()=>reset.checked?plan.gameTime:input.value;
+  const validate=()=>{
+    const time=chosenTime(),inRange=validGameTime(time);
+    const valid=inRange&&(!item||hasTimeToEdit(item.date,time));
+    input.setAttribute('aria-invalid',String(!valid));
+    help.dataset.invalid=String(!valid);
+    help.textContent=!inRange?'Enter a valid start time between '+gameStartMin+' and '+gameStartMax+' UK.':
+      !valid?'Choose a start more than five minutes from now.':
+      'Choose a time from '+gameStartMin+' to '+gameStartMax+' UK.';
+    $('confirm').disabled=!valid||(reset.checked?item?.customTime!==true:time===previous);
+    return !$('confirm').disabled;
+  };
   dialog(item?'Game time · '+day:'Default game start',
     item?'Only this date changes. Other days and the weekly default keep their times.':
     'New suggestions and drafts using the default will start at this time. Individual times and booked games stay as they are.',
     'Save start time',()=>{
-      if(!canSave())return;
+      if(item&&!canRetime(item)){
+        refreshExpired(cutoffMessage);
+        return;
+      }
+      if(!validate())return;
       if(item){
-        if(!canRetime(item))return;
         const time=reset.checked?'default':input.value;
         return [{op:'dayTime',week:plan.week,...pick(item),time},
           day+' · Game time saved for '+(reset.checked?plan.gameTime:time)+' UK.',slotKey(item)];
@@ -258,15 +291,8 @@ function changeGameTime(item){
       input.oninput();
     };
   }
-  input.oninput=()=>{
-    const valid=validGameTime(input.value);
-    input.setAttribute('aria-invalid',String(!valid));
-    help.dataset.invalid=String(!valid);
-    help.textContent=valid?'Choose a time from '+gameStartMin+' to '+gameStartMax+' UK.':
-      'Enter a valid start time between '+gameStartMin+' and '+gameStartMax+' UK.';
-    $('confirm').disabled=!canSave();
-  };
-  input.oninput();
+  input.oninput=validate;
+  validate();
   showDialog();
 }
 function areaCard(area){
@@ -356,8 +382,9 @@ function render(focusKey){
   $('areas').replaceChildren(...areas.map(areaCard));
   $('counts').replaceChildren();
   const count=drafts().length;
+  const visible=items.filter(x=>x.date>now||canRetime(x));
   for(const [key,label] of Object.entries({draft:'to approve',scheduled:'scheduled',empty:'empty',blocked:'to check',skipped:'skipped'})){
-    const n=items.filter(x=>x.date>now&&x.status===key).length;
+    const n=key==='draft'?count:visible.filter(x=>x.status===key).length;
     if(!n&&['blocked','skipped'].includes(key))continue;
     const summary=el('span',null,key==='blocked'?'issue':'');
     summary.append(el('b',n),' '+label);
@@ -374,7 +401,7 @@ function render(focusKey){
     if(date<first)continue;
     const day=el('section',null,'day'),slots=el('div',null,'slots');
     day.append(el('h3',dayLabel.format(midday(date))),slots);
-    for(const item of items.filter(x=>x.date===date&&(date>now||canRetime(x)))){
+    for(const item of visible.filter(x=>x.date===date)){
       const row=slot(item);
       row.open=focusKey===row.id;
       slots.append(row);
@@ -386,7 +413,9 @@ function render(focusKey){
   $('desk').hidden=false;
 }
 function review(){
-  if(!plan||!drafts().length||busy)return;
+  if(!plan||busy)return;
+  if(planDay!==today())return refreshExpired(newDayMessage);
+  if(!drafts().length)return;
   const checked=new Map();
   const selected=()=>[...checked].filter(([,box])=>box.checked).map(([item])=>pick(item));
   dialog('Review your week','Check the UK times, questions and answers. Untick anything you want to leave as a draft.',
