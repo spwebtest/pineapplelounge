@@ -1,7 +1,46 @@
 <!doctype html><html data-pine-management="workspace" lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Attendance Builder — TEST</title>
 <link rel="stylesheet" href="pineapple-management.css?v=20261221-1">
-<style>*{box-sizing:border-box}body{margin:0;background:#160d25;color:#fff;font:16px system-ui}main{max-width:760px;margin:auto;padding:16px}section,header{background:#2c1940;border:1px solid #594268;border-radius:16px;padding:16px;margin:12px 0}h1,h2{margin:0 0 12px}label{display:block;margin:12px 0 4px;color:#e4cdec}input,textarea,select,button{font:inherit;width:100%;padding:12px;border:1px solid #9972b8;border-radius:9px;background:#1b102c;color:white}button{background:#f4ca50;color:#21132e;font-weight:bold;margin:6px 0;cursor:pointer}button.secondary{background:#39254c;color:white}button:disabled{opacity:.5;cursor:not-allowed}input[type=checkbox]{width:auto}small,p{line-height:1.5}small{color:#dac4e8}.row{display:flex;gap:8px;align-items:center}.row input{flex:1;min-width:0}.row button{width:auto}.preview{background:#203344;border-radius:14px;padding:16px;overflow-wrap:anywhere}.choice{border-bottom:1px solid #577084;padding:12px 0}.circle{display:inline-block;width:17px;height:17px;border:2px solid #a9c4d5;border-radius:50%;margin-right:10px;vertical-align:middle}a{color:#e5baff}[hidden]{display:none!important}.collection-actions{display:flex;gap:6px}.collection-actions button{flex:1;width:auto;font-size:13px;padding:8px 4px}.collection-question{display:flex;align-items:center;gap:8px;border-bottom:1px solid #594268;padding:8px 0}.collection-question p{flex:1;margin:0;font-size:14px;overflow-wrap:anywhere}.collection-question .collection-actions{flex:none;gap:3px}.collection-question .collection-actions button{min-width:34px;min-height:38px;padding:4px;margin:0;font-size:18px}.collection-question .collection-actions button:last-child{color:#ffb5b5}.posting-options{margin:12px 0;padding:10px;border:1px solid #594268;border-radius:8px}.posting-options summary{cursor:pointer;font-weight:600}h3{font-size:16px;margin:18px 0 8px}.library-question{padding:10px 0;border-bottom:1px solid #594268}.library-question p{margin:4px 0;font-size:14px}.library-question button{padding:8px;font-size:14px}[data-poll-panel][hidden]{display:none!important}.poll-tabs{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}.poll-tabs button{flex:1 1 auto;width:auto;margin:0;font-size:14px;padding:9px}.poll-tabs button[aria-pressed=false]{background:#29153e;color:#fff;border:1px solid #9972b8}#attendanceWeeklyPreview section{padding:12px;margin:12px 0;min-width:0}#attendanceWeeklyPreview textarea{display:block;resize:vertical;line-height:1.45;min-height:76px;overflow-wrap:anywhere}#attendanceWeeklyPreview label,#attendanceEvents label{display:flex;align-items:flex-start;gap:10px;line-height:1.45}#attendance input[type=checkbox]{flex:none;width:22px;height:22px;margin:0;accent-color:#f4ca50}#attendanceWeeklyPreview p{overflow-wrap:anywhere}.attendance-advanced{margin-top:20px;border-top:1px solid #594268;padding-top:12px}#attendanceWeeklyPreview h3{margin-top:0}#attendanceWeeklyPreview button{min-height:48px} @media(max-width:480px){main{padding:10px}section,header{padding:12px}#attendanceWeeklyPreview section{padding:10px}} </style><main class="compact-tool poll-tool"><a href="telegram-poll-builder.html">← Game polls</a><header><h1>🍍 Who’s Going?</h1><p>Review each poll before sending. Anyone who can see the poll in Telegram can see each voter’s name and choices. Reminders are manual.</p><small>Test group only · Main group disabled.</small></header><details id="login"><summary>Sign in if required</summary><label>Email</label><input id="email" type="email" autocomplete="username"><label>Password</label><input id="password" type="password" autocomplete="current-password"><button id="signin">Sign in</button></details><p id="sendStatus" role="status"></p>
-<section><h2>Weekly attendance</h2><details id="attendance"><summary>🍍 Who's Going? · Club &amp; social attendance</summary><p id="attendanceTiming"><strong>Attendance polls stay open.</strong> There’s no countdown or automatic results post.</p><label for="attendanceWeek">Week commencing (Monday)</label><input type="date" id="attendanceWeek"><p id="attendanceWeekLabel"></p><label for="attendanceTone">Wording style</label><select id="attendanceTone"><option value="standard">Standard</option><option value="playful">Playful</option><option value="pun">Pineapple puns</option><option value="seasonal">Festive</option></select><button type="button" id="attendanceWeekly">Generate weekly polls</button><p id="attendanceStatus" role="status"></p><div id="attendanceWeeklyPreview"></div><details class="attendance-advanced" id="attendanceHistory"><summary>Posting history &amp; reminders · TEST</summary><p>Open a sent poll to check it is still current. Copy a reminder to share manually in the test topic. No new poll is created.</p><button type="button" class="secondary" id="attendanceHistoryLoad">Refresh posting history</button><p id="attendanceHistoryStatus" role="status"></p><div id="attendanceHistoryRows"></div></details><details class="attendance-advanced"><summary>Advanced / manual event selection</summary><button type="button" class="secondary" id="attendanceCombinedDemo">Simulate club + pre-drinks poll</button><label for="attendanceSource">Club or socials</label><select id="attendanceSource"><option value="cjs">CJ’s</option><option value="afterdark">Afterdark</option><option value="ecclesia">Ecclesia</option><option value="socials">Socials / Events</option><option value="both">All events / combine manually</option></select><label><input type="checkbox" id="attendanceRelated" checked> Include associated club socials</label><label for="attendanceDestination">Telegram destination</label><select id="attendanceDestination"><option value="cjs">CJ’s</option><option value="afterdark">Afterdark</option><option value="ecclesia">Ecclesia</option><option value="socials">Socials / Events</option><option value="dual">Club and Socials / Events</option></select><label for="attendanceEnvironment">Group</label><select id="attendanceEnvironment"><option value="test">Test group</option><option value="main" disabled>Main group (locked)</option></select><div id="attendanceLinks"></div><button type="button" class="secondary" id="attendanceTestSend">Send sample attendance poll · TEST</button><p id="attendanceTestStatus" role="status"></p><label for="attendanceMode">Poll format</label><select id="attendanceMode"><option value="single">Single event</option><option value="multi">Multiple events</option><option value="combined">Club + pre-drinks</option></select><button type="button" class="secondary" id="attendanceLoad">Load upcoming events</button><div id="attendanceEvents"></div><button type="button" class="secondary" id="attendanceShuffle">Shuffle wording in current draft</button><button type="button" id="attendanceBuild" disabled>Use selected events in poll</button><small>Attendance polls stay open and have no game points. Copy manual drafts into Telegram or use weekly cards for test delivery.</small></details></details></section>
+<style>*{box-sizing:border-box}body{margin:0;background:#160d25;color:#fff;font:16px system-ui}main{max-width:760px;margin:auto;padding:16px}section,header{background:#2c1940;border:1px solid #594268;border-radius:16px;padding:16px;margin:12px 0}h1,h2{margin:0 0 12px}label{display:block;margin:12px 0 4px;color:#e4cdec}input,textarea,select,button{font:inherit;width:100%;padding:12px;border:1px solid #9972b8;border-radius:9px;background:#1b102c;color:white}button{background:#f4ca50;color:#21132e;font-weight:bold;margin:6px 0;cursor:pointer}button.secondary{background:#39254c;color:white}button:disabled{opacity:.5;cursor:not-allowed}input[type=checkbox]{width:auto}small,p{line-height:1.5}small{color:#dac4e8}.row{display:flex;gap:8px;align-items:center}.row input{flex:1;min-width:0}.row button{width:auto}.preview{background:#203344;border-radius:14px;padding:16px;overflow-wrap:anywhere}.choice{border-bottom:1px solid #577084;padding:12px 0}.circle{display:inline-block;width:17px;height:17px;border:2px solid #a9c4d5;border-radius:50%;margin-right:10px;vertical-align:middle}a{color:#e5baff}[hidden]{display:none!important}.collection-actions{display:flex;gap:6px}.collection-actions button{flex:1;width:auto;font-size:13px;padding:8px 4px}.collection-question{display:flex;align-items:center;gap:8px;border-bottom:1px solid #594268;padding:8px 0}.collection-question p{flex:1;margin:0;font-size:14px;overflow-wrap:anywhere}.collection-question .collection-actions{flex:none;gap:3px}.collection-question .collection-actions button{min-width:34px;min-height:38px;padding:4px;margin:0;font-size:18px}.collection-question .collection-actions button:last-child{color:#ffb5b5}.posting-options{margin:12px 0;padding:10px;border:1px solid #594268;border-radius:8px}.posting-options summary{cursor:pointer;font-weight:600}h3{font-size:16px;margin:18px 0 8px}.library-question{padding:10px 0;border-bottom:1px solid #594268}.library-question p{margin:4px 0;font-size:14px}.library-question button{padding:8px;font-size:14px}[data-poll-panel][hidden]{display:none!important}.poll-tabs{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}.poll-tabs button{flex:1 1 auto;width:auto;margin:0;font-size:14px;padding:9px}.poll-tabs button[aria-pressed=false]{background:#29153e;color:#fff;border:1px solid #9972b8}#attendanceWeeklyPreview section{padding:12px;margin:12px 0;min-width:0}#attendanceWeeklyPreview textarea{display:block;resize:vertical;line-height:1.45;min-height:76px;overflow-wrap:anywhere}#attendanceWeeklyPreview label,#attendanceEvents label{display:flex;align-items:flex-start;gap:10px;line-height:1.45}#attendance input[type=checkbox]{flex:none;width:22px;height:22px;margin:0;accent-color:#f4ca50}#attendanceWeeklyPreview p{overflow-wrap:anywhere}.attendance-advanced{margin-top:20px;border-top:1px solid #594268;padding-top:12px}#attendanceWeeklyPreview h3{margin-top:0}#attendanceWeeklyPreview button{min-height:48px} @media(max-width:480px){main{padding:10px}section,header{padding:12px}#attendanceWeeklyPreview section{padding:10px}}  
+#attendance {min-width:0;color-scheme:dark}
+#attendance input[type=date],#attendance input[type=datetime-local]{display:block;min-width:0;max-width:100%;width:100%;min-height:48px}
+#attendance .week-links{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#attendance .week-links button{min-height:44px;padding:8px;white-space:normal}
+#attendance summary{cursor:pointer;line-height:1.5}
+#attendance .arrival,#attendanceBatchesRows article{
+  padding:14px;margin:12px 0;border-radius:14px;border:1px solid #694c80;background:#211431;min-width:0;overflow-wrap:anywhere
+}
+#attendance .arrival h3,#attendanceMonitor h3{margin:0 0 6px;font-size:1.08rem}
+#attendance #attendanceApproved,#attendance #attendanceBatchStatus,#attendanceClock:not(:empty){
+  color:#ffe192;font-weight:650;line-height:1.45;overflow-wrap:anywhere
+}
+#attendance .arrival label,#attendance #attendanceWeeklyPreview section label{
+  font-weight:650;cursor:pointer;min-height:36px;align-items:center
+}
+#attendance .arrival button{margin-top:12px}
+#attendance .arrival small,#attendanceBatchesRows small{display:block;margin:6px 0}
+#attendance p:empty{margin:0}
+#attendance .stamp{display:block;color:#fad568;font-size:.81rem;letter-spacing:.04em;text-transform:uppercase;margin-bottom:4px}
+#attendanceMonitor button{min-height:44px;white-space:normal}
+#attendanceMonitor article p{margin:6px 0}
+#attendanceMonitor .stop-queue{color:#ffd4df;border-color:#946878}
+#attendance #attendanceWeeklyPreview section:has(input:checked){border-color:#f4ca50}
+@media(max-width:480px){#attendance .arrival,#attendanceBatchesRows article{padding:10px}}
+</style><main class="compact-tool poll-tool"><a href="telegram-poll-builder.html">← Game polls</a><header><h1>🍍 Who’s Going?</h1><p>Review each poll before sending. Anyone who can see the poll in Telegram can see each voter’s name and choices. Reminders are manual.</p><small>Test group only · Main group disabled.</small></header><details id="login"><summary>Sign in if required</summary><label>Email</label><input id="email" type="email" autocomplete="username"><label>Password</label><input id="password" type="password" autocomplete="current-password"><button id="signin">Sign in</button></details><p id="sendStatus" role="status"></p>
+<section><h2>Weekly attendance</h2><details id="attendance"><summary>🍍 Who's Going? · Club &amp; social attendance</summary><p id="attendanceTiming"><strong>Attendance polls stay open.</strong> There’s no countdown or automatic results post.</p><small>Quick previews · Choose a week to see the polls. Nothing is approved or sent.</small>
+<div class="week-links">
+  <button id="attendanceThisWeek" type="button" class="secondary">This week</button>
+  <button id="attendanceNextWeek" type="button" class="secondary">Next week</button>
+</div>
+<label for="attendanceWeek">Week commencing (Monday)</label><input type="date" id="attendanceWeek"><p id="attendanceWeekLabel"></p><label for="attendanceTone">Wording style</label><select id="attendanceTone"><option value="standard">Standard</option><option value="playful">Playful</option><option value="pun">Pineapple puns</option><option value="seasonal">Festive</option></select><button type="button" id="attendanceWeekly">Generate weekly polls</button><p id="attendanceStatus" role="status"></p><div id="attendanceWeeklyPreview"></div>
+<div class="attendance-advanced" id="attendanceMonitor">
+  <h3>Upcoming &amp; recent batches</h3>
+  <small>UK time · Test group only. You can cancel queued or held polls. If the calendar changes or a poll is over 10 minutes late, it will be held for review.</small>
+  <button type="button" id="attendanceBatchesLoad" class="secondary">Refresh batches</button>
+  <p id="attendanceClock" role="status"></p>
+  <p id="attendanceBatchesStatus" role="status"></p>
+  <div id="attendanceBatchesRows"></div>
+</div>
+<details class="attendance-advanced" id="attendanceHistory"><summary>Posting history &amp; reminders · TEST</summary><p>Open a sent poll to check it is still current. Copy a reminder to share manually in the test topic. No new poll is created.</p><button type="button" class="secondary" id="attendanceHistoryLoad">Refresh posting history</button><p id="attendanceHistoryStatus" role="status"></p><div id="attendanceHistoryRows"></div></details><details class="attendance-advanced"><summary>Advanced / manual event selection</summary><button type="button" class="secondary" id="attendanceCombinedDemo">Simulate club + pre-drinks poll</button><label for="attendanceSource">Club or socials</label><select id="attendanceSource"><option value="cjs">CJ’s</option><option value="afterdark">Afterdark</option><option value="ecclesia">Ecclesia</option><option value="socials">Socials / Events</option><option value="both">All events / combine manually</option></select><label><input type="checkbox" id="attendanceRelated" checked> Include associated club socials</label><label for="attendanceDestination">Telegram destination</label><select id="attendanceDestination"><option value="cjs">CJ’s</option><option value="afterdark">Afterdark</option><option value="ecclesia">Ecclesia</option><option value="socials">Socials / Events</option><option value="dual">Club and Socials / Events</option></select><label for="attendanceEnvironment">Group</label><select id="attendanceEnvironment"><option value="test">Test group</option><option value="main" disabled>Main group (locked)</option></select><div id="attendanceLinks"></div><button type="button" class="secondary" id="attendanceTestSend">Send sample attendance poll · TEST</button><p id="attendanceTestStatus" role="status"></p><label for="attendanceMode">Poll format</label><select id="attendanceMode"><option value="single">Single event</option><option value="multi">Multiple events</option><option value="combined">Club + pre-drinks</option></select><button type="button" class="secondary" id="attendanceLoad">Load upcoming events</button><div id="attendanceEvents"></div><button type="button" class="secondary" id="attendanceShuffle">Shuffle wording in current draft</button><button type="button" id="attendanceBuild" disabled>Use selected events in poll</button><small>Attendance polls stay open and have no game points. Copy manual drafts into Telegram or use weekly cards for test delivery.</small></details></details></section>
 <section>
 <details id="manualDraft">
   <summary>Manual attendance draft</summary>
@@ -88,7 +127,18 @@ const api='https://gbmsovbnvokdqxvihyek.supabase.co',key='sb_publishable_atO5ihb
 <script>
 (()=>{
 const visibility='Anyone who can see the poll in Telegram can see each voter’s name and choices.';
-let events=[],request=0,attendanceDraft=false,lastChosen=[],lastMulti=false,wordIndex=0;const el=id=>document.getElementById(id),root=el('attendanceEvents'),status=el('attendanceStatus'),build=el('attendanceBuild');const week=el('attendanceWeek');function monday(value){const d=new Date(value+'T12:00:00Z');d.setUTCDate(d.getUTCDate()-((d.getUTCDay()+6)%7));return d.toISOString().slice(0,10)}function weekEnd(value){const d=new Date(value+'T12:00:00Z');d.setUTCDate(d.getUTCDate()+6);return d.toISOString().slice(0,10)}week.value=monday(new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/London',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date()));function showWeek(){el('attendanceWeekLabel').textContent=dateLabel(week.value)+' – '+dateLabel(weekEnd(week.value))}week.onchange=()=>{if(!week.value){week.value=monday(new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/London',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date()))}week.value=monday(week.value);showWeek();el('attendanceWeeklyPreview').replaceChildren();el('attendanceLoad').click()};const dateLabel=d=>new Date(d+'T12:00:00Z').toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'Europe/London'});showWeek();const destinations={cjs:['3/716431','777/779'],afterdark:['4/715990','776/780'],ecclesia:['329651/712005','775/778'],socials:['15/716310','781/782']};const clubKey=v=>{const n=String(v||'').toLowerCase().replace(/[^a-z]/g,'');return n.includes('ecclesia')?'ecclesia':n.includes('afterdark')?'afterdark':n.includes('cjs')?'cjs':''};const route=e=>e.attendanceSource==='socials'?((e.associated_club?clubKey(e.associated_club):'socials')):clubKey(e.club);function links(){const box=el('attendanceLinks');box.replaceChildren();const test=true,dest=el('attendanceDestination').value,club=el('attendanceSource').value;const keys=dest==='dual'?[clubKey(club)||(lastChosen[0]?route(lastChosen[0]):''),'socials'].filter(Boolean):[dest];for(const k of new Set(keys)){if(!destinations[k])continue;const a=document.createElement('a');a.href='https://t.me/c/'+(test?'3721235759':'2148997657')+'/'+destinations[k][test?1:0];a.target='_blank';a.rel='noopener noreferrer';a.textContent='Open '+({cjs:'CJ’s',afterdark:'Afterdark',ecclesia:'Ecclesia',socials:'Socials / Events'}[k])+' · '+(test?'TEST':'MAIN');a.style.display='block';box.append(a)}}el('attendanceTestSend').onclick=async()=>{const button=el('attendanceTestSend'),out=el('attendanceTestStatus'),topic=el('attendanceDestination').value;if(!['cjs','afterdark','ecclesia','socials'].includes(topic)){out.textContent='Select one test topic.';return}if(!confirm('Send a sample attendance poll to '+topic+' TEST?\n\n'+visibility))return;button.disabled=true;try{await ensureAuth();const r=await fetch(api+'/functions/v1/pineapple-attendance-test',{method:'POST',headers:{apikey:key,Authorization:'Bearer '+access,'Content-Type':'application/json'},body:JSON.stringify({action:'send_test',environment:'test',topic})});const d=await r.json();if(!r.ok||d.status!=='sent')throw Error(d.error||'Delivery not confirmed');out.textContent='Test poll sent. Telegram message '+d.message_id+'. Open the test topic to vote.'}catch(e){out.textContent=e.message+' Check the test topic before retrying.';if(!access)el('login').open=true}finally{button.disabled=false}};el('attendanceDestination').onchange=links;el('attendanceEnvironment').onchange=links;function wording(chosen,multi){const e=chosen[0],combined=multi==='combined',name=combined?chosen.map(x=>x.title).join(' + '):multi?'these upcoming events':e.title;const variants={standard:['Who’s going to '+name+'?','Who’s joining us for '+name+'?','Anyone heading to '+name+'?','Who’s got '+name+' in their diary?'],playful:['Who’s coming out to play at '+name+'?','Who’s up for '+name+'?','Who’s making plans for '+name+'?','Who will we see at '+name+'?'],pun:['Who’s getting a slice of the action at '+name+'?','Which PinePals are ripe for '+name+'?','Who’s joining the Pineapple crew for '+name+'?'],seasonal:['Who’s on the festive guest list for '+name+'?','Who’s bringing the festive cheer to '+name+'?','Who’s pencilling in '+name+' for the festive season?']};const v=variants[el('attendanceTone').value]||variants.standard;return [v[wordIndex%v.length],...(combined?[dateLabel(e.event_date)]:multi?[]:[dateLabel(e.event_date),e.club,e.event_time])].filter(Boolean).join(' · ')}el('attendanceShuffle').onclick=()=>{if(!attendanceDraft||!lastChosen.length){status.textContent='Build an attendance draft first.';return}wordIndex++;const q=wording(lastChosen,lastMulti);if(q.length>300){status.textContent='Wording too long; edit the question manually.';return}el('question').value=q;draw()};links();function render(){root.replaceChildren();build.disabled=!events.length;events.forEach((e,i)=>{const l=document.createElement('label'),c=document.createElement('input');c.type=el('attendanceMode').value==='single'?'radio':'checkbox';c.name='attendanceEvent';c.value=i;l.append(c,document.createTextNode(' '+[dateLabel(e.event_date),e.title,e.club,e.event_time,e.attendanceSource==='socials'?(e.associated_club?'Social linked to '+e.associated_club:'Independent social'):'Club'].filter(Boolean).join(' · ')));root.append(l)})}el('attendanceMode').onchange=render;el('attendanceRelated').onchange=()=>el('attendanceLoad').click();el('attendanceSource').onchange=()=>{request++;events=[];render();el('attendanceDestination').value=destinations[el('attendanceSource').value]?el('attendanceSource').value:'socials';links();el('attendanceLoad').click()};el('attendanceLoad').onclick=async()=>{const seq=++request;events=[];render();status.textContent='Loading upcoming events…';try{const source=el('attendanceSource').value,tables=source==='socials'?['upcoming_public_socials']:['weekly_public_events','upcoming_public_socials'];const today=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/London',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());const rows=await Promise.all(tables.map(async t=>{const q=new URLSearchParams({select:'id,title,event_date,event_time,club'+(t==='upcoming_public_socials'?',associated_club':''),event_date:'gte.'+(week.value>today?week.value:today),and:'(event_date.lte.'+weekEnd(week.value)+')',order:'event_date.asc,title.asc'});const res=await fetch(api+'/rest/v1/'+t+'?'+q,{headers:{apikey:key},cache:'no-store'});if(!res.ok)throw Error('Could not load '+t);return (await res.json()).map(e=>({...e,attendanceSource:t==='weekly_public_events'?'clubs':'socials'}))}));if(seq!==request)return false;events=[...new Map(rows.flat().map(e=>[e.id,e])).values()].sort((a,b)=>a.event_date.localeCompare(b.event_date));if(source==='socials')events=events.filter(e=>route(e)==='socials');else if(destinations[source])events=events.filter(e=>route(e)===source&&(e.attendanceSource==='clubs'||el('attendanceRelated').checked));render();status.textContent=events.length+' upcoming events this week. Club associations determine the suggested topic; independent socials remain separate.';return true}catch(e){if(seq===request)status.textContent=e.message;return false}};el('attendanceWeekly').onclick=async()=>{const preview=el('attendanceWeeklyPreview');preview.replaceChildren();el('attendanceSource').value='both';el('attendanceRelated').checked=true;const loading=el('attendanceLoad').onclick(),generation=request;const loaded=await loading;if(generation!==request)return;if(!loaded){preview.textContent='Event loading failed or was superseded. Generate again.';return}if(!events.length){preview.textContent='No upcoming events loaded for this week.';return}renderWeekly(events,false)};function addReminder(row,topic,link){
+let events=[],request=0,attendanceDraft=false,lastChosen=[],lastMulti=false,wordIndex=0;const el=id=>document.getElementById(id),root=el('attendanceEvents'),status=el('attendanceStatus'),build=el('attendanceBuild');const week=el('attendanceWeek');function monday(value){const d=new Date(value+'T12:00:00Z');d.setUTCDate(d.getUTCDate()-((d.getUTCDay()+6)%7));return d.toISOString().slice(0,10)}function weekEnd(value){const d=new Date(value+'T12:00:00Z');d.setUTCDate(d.getUTCDate()+6);return d.toISOString().slice(0,10)}week.value=monday(new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/London',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date()));function showWeek(){el('attendanceWeekLabel').textContent=dateLabel(week.value)+' – '+dateLabel(weekEnd(week.value))}week.onchange=()=>{if(!week.value){week.value=monday(new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/London',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date()))}week.value=monday(week.value);showWeek();el('attendanceWeeklyPreview').replaceChildren();el('attendanceLoad').click()};const dateLabel=d=>new Date(d+'T12:00:00Z').toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'Europe/London'});showWeek();const destinations={cjs:['3/716431','777/779'],afterdark:['4/715990','776/780'],ecclesia:['329651/712005','775/778'],socials:['15/716310','781/782']};const clubKey=v=>{const n=String(v||'').toLowerCase().replace(/[^a-z]/g,'');return n.includes('ecclesia')?'ecclesia':n.includes('afterdark')?'afterdark':n.includes('cjs')?'cjs':''};const route=e=>e.attendanceSource==='socials'?((e.associated_club?clubKey(e.associated_club):'socials')):clubKey(e.club);function links(){const box=el('attendanceLinks');box.replaceChildren();const test=true,dest=el('attendanceDestination').value,club=el('attendanceSource').value;const keys=dest==='dual'?[clubKey(club)||(lastChosen[0]?route(lastChosen[0]):''),'socials'].filter(Boolean):[dest];for(const k of new Set(keys)){if(!destinations[k])continue;const a=document.createElement('a');a.href='https://t.me/c/'+(test?'3721235759':'2148997657')+'/'+destinations[k][test?1:0];a.target='_blank';a.rel='noopener noreferrer';a.textContent='Open '+({cjs:'CJ’s',afterdark:'Afterdark',ecclesia:'Ecclesia',socials:'Socials / Events'}[k])+' · '+(test?'TEST':'MAIN');a.style.display='block';box.append(a)}}el('attendanceTestSend').onclick=async()=>{const button=el('attendanceTestSend'),out=el('attendanceTestStatus'),topic=el('attendanceDestination').value;if(!['cjs','afterdark','ecclesia','socials'].includes(topic)){out.textContent='Select one test topic.';return}if(!confirm('Send a sample attendance poll to '+topic+' TEST?\n\n'+visibility))return;button.disabled=true;try{await ensureAuth();const r=await fetch(api+'/functions/v1/pineapple-attendance-test',{method:'POST',headers:{apikey:key,Authorization:'Bearer '+access,'Content-Type':'application/json'},body:JSON.stringify({action:'send_test',environment:'test',topic})});const d=await r.json();if(!r.ok||d.status!=='sent')throw Error(d.error||'Delivery not confirmed');out.textContent='Test poll sent. Telegram message '+d.message_id+'. Open the test topic to vote.'}catch(e){out.textContent=e.message+' Check the test topic before retrying.';if(!access)el('login').open=true}finally{button.disabled=false}};el('attendanceDestination').onchange=links;el('attendanceEnvironment').onchange=links;function wording(chosen,multi){const e=chosen[0],combined=multi==='combined',name=combined?chosen.map(x=>x.title).join(' + '):multi?'these upcoming events':e.title;const variants={standard:['Who’s going to '+name+'?','Who’s joining us for '+name+'?','Anyone heading to '+name+'?','Who’s got '+name+' in their diary?'],playful:['Who’s coming out to play at '+name+'?','Who’s up for '+name+'?','Who’s making plans for '+name+'?','Who will we see at '+name+'?'],pun:['Who’s getting a slice of the action at '+name+'?','Which PinePals are ripe for '+name+'?','Who’s joining the Pineapple crew for '+name+'?'],seasonal:['Who’s on the festive guest list for '+name+'?','Who’s bringing the festive cheer to '+name+'?','Who’s pencilling in '+name+' for the festive season?']};const v=variants[el('attendanceTone').value]||variants.standard;return [v[wordIndex%v.length],...(combined?[dateLabel(e.event_date)]:multi?[]:[dateLabel(e.event_date),e.club,e.event_time])].filter(Boolean).join(' · ')}el('attendanceShuffle').onclick=()=>{if(!attendanceDraft||!lastChosen.length){status.textContent='Build an attendance draft first.';return}wordIndex++;const q=wording(lastChosen,lastMulti);if(q.length>300){status.textContent='Wording too long; edit the question manually.';return}el('question').value=q;draw()};links();function render(){root.replaceChildren();build.disabled=!events.length;events.forEach((e,i)=>{const l=document.createElement('label'),c=document.createElement('input');c.type=el('attendanceMode').value==='single'?'radio':'checkbox';c.name='attendanceEvent';c.value=i;l.append(c,document.createTextNode(' '+[dateLabel(e.event_date),e.title,e.club,e.event_time,e.attendanceSource==='socials'?(e.associated_club?'Social linked to '+e.associated_club:'Independent social'):'Club'].filter(Boolean).join(' · ')));root.append(l)})}el('attendanceMode').onchange=render;el('attendanceRelated').onchange=()=>el('attendanceLoad').click();el('attendanceSource').onchange=()=>{request++;events=[];render();el('attendanceDestination').value=destinations[el('attendanceSource').value]?el('attendanceSource').value:'socials';links();el('attendanceLoad').click()};el('attendanceLoad').onclick=async()=>{const seq=++request;events=[];render();status.textContent='Loading upcoming events…';try{const source=el('attendanceSource').value,tables=source==='socials'?['upcoming_public_socials']:['weekly_public_events','upcoming_public_socials'];const today=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/London',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());const rows=await Promise.all(tables.map(async t=>{const q=new URLSearchParams({select:'id,title,event_date,event_time,club'+(t==='upcoming_public_socials'?',associated_club':''),event_date:'gte.'+(week.value>today?week.value:today),and:'(event_date.lte.'+weekEnd(week.value)+')',order:'event_date.asc,title.asc'});const res=await fetch(api+'/rest/v1/'+t+'?'+q,{headers:{apikey:key},cache:'no-store'});if(!res.ok)throw Error('Could not load '+t);return (await res.json()).map(e=>({...e,attendanceSource:t==='weekly_public_events'?'clubs':'socials'}))}));if(seq!==request)return false;events=[...new Map(rows.flat().map(e=>[e.attendanceSource+':'+e.id,e])).values()].sort((a,b)=>a.event_date.localeCompare(b.event_date));if(source==='socials')events=events.filter(e=>route(e)==='socials');else if(destinations[source])events=events.filter(e=>route(e)===source&&(e.attendanceSource==='clubs'||el('attendanceRelated').checked));render();status.textContent=events.length+' upcoming events this week. Club associations determine the suggested topic; independent socials remain separate.';return true}catch(e){if(seq===request)status.textContent=e.message;return false}};el('attendanceWeekly').onclick=async()=>{const preview=el('attendanceWeeklyPreview');preview.replaceChildren();el('attendanceSource').value='both';el('attendanceRelated').checked=true;const loading=el('attendanceLoad').onclick(),generation=request;const loaded=await loading;if(generation!==request)return;if(!loaded){preview.textContent='Event loading failed or was superseded. Generate again.';return}if(!events.length){preview.textContent='No upcoming events loaded for this week.';return}renderWeekly(events,false)};
+function previewWeek(days){
+  const today=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/London',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+  const start=new Date(monday(today)+'T12:00:00Z');
+  start.setUTCDate(start.getUTCDate()+days);
+  week.value=start.toISOString().slice(0,10);
+  showWeek();
+  return el('attendanceWeekly').onclick();
+}
+el('attendanceThisWeek').onclick=()=>previewWeek(0);
+el('attendanceNextWeek').onclick=()=>previewWeek(7);
+function addReminder(row,topic,link){
   const box=document.createElement('details'),heading=document.createElement('summary');
   const text=document.createElement('textarea'),copy=document.createElement('button'),status=document.createElement('small');
   heading.textContent='Preview reminder';
@@ -111,7 +161,124 @@ let events=[],request=0,attendanceDraft=false,lastChosen=[],lastMulti=false,word
   box.append(heading,text,copy,status);
   row.append(box);
 }
-el('attendanceHistoryLoad').onclick=async()=>{const btn=el('attendanceHistoryLoad'),out=el('attendanceHistoryRows'),msg=el('attendanceHistoryStatus');btn.disabled=true;out.replaceChildren();msg.textContent='Loading…';try{await ensureAuth();const r=await fetch(api+'/functions/v1/pineapple-attendance-test',{method:'POST',headers:{apikey:key,Authorization:'Bearer '+access,'Content-Type':'application/json'},body:JSON.stringify({action:'history',environment:'test'})});const d=await r.json();if(!r.ok||d.status!=='ok')throw Error(d.error||'Could not load history');const names={cjs:'CJ’s',afterdark:'Afterdark',ecclesia:'Ecclesia',socials:'Socials / Events'};for(const item of d.deliveries){const row=document.createElement('section'),h=document.createElement('strong'),p=document.createElement('p');h.textContent=(names[item.topic]||item.topic)+' · '+item.status;p.textContent=new Date(item.created_at).toLocaleString('en-GB',{timeZone:'Europe/London'});row.append(h,p);if(item.status==='sent'&&Number.isSafeInteger(item.message_id)&&item.message_id>0&&Number.isSafeInteger(item.thread_id)&&item.thread_id>0){const a=document.createElement('a');a.href='https://t.me/c/3721235759/'+item.thread_id+'/'+item.message_id;a.textContent='Open Telegram poll';a.target='_blank';a.rel='noopener noreferrer';row.append(a);if(Object.hasOwn(names,item.topic))addReminder(row,names[item.topic],a.href)}else{const note=document.createElement('small');note.textContent='Check Telegram before attempting another delivery.';row.append(note)}out.append(row)}msg.textContent=d.deliveries.length+' recent delivery records · Test group only'}catch(e){msg.textContent=e.message;el('login').open=true}finally{btn.disabled=false}};el('attendanceCombinedDemo').onclick=()=>{request++;const date=week.value;const preview=el('attendanceWeeklyPreview');try{renderWeekly([{id:'demo-club',title:'DEMO Club night',event_date:date,club:'Afterdark',attendanceSource:'clubs'},{id:'demo-social',title:'DEMO Pre-drinks',event_date:date,associated_club:'Afterdark',attendanceSource:'socials'}],true);el('attendanceCombinedDemo').closest('details').open=false;preview.scrollIntoView({block:'start',behavior:'smooth'})}catch(e){preview.textContent='Simulation error: '+e.message;preview.scrollIntoView({block:'center'});status.textContent=preview.textContent}};function renderWeekly(events,demo){const preview=el('attendanceWeeklyPreview');preview.replaceChildren();const names={cjs:'CJ’s',afterdark:'Afterdark',ecclesia:'Ecclesia',socials:'Socials / Events'};let count=0;const batch=[];for(const topic of Object.keys(names)){const group=events.filter(e=>route(e)===topic);for(let offset=0;offset<group.length;offset+=10){const chosen=group.slice(offset,offset+10),combined=chosen.length===2&&chosen.filter(e=>e.attendanceSource==='clubs').length===1&&chosen[0].event_date===chosen[1].event_date&&chosen.some(e=>e.attendanceSource==='socials'&&/pre[ -]?drinks/i.test(e.title));const question=combined?wording(chosen,'combined'):chosen.length===1?wording(chosen,false):'Who’s joining us at '+names[topic]+' this week? · '+dateLabel(week.value)+' – '+dateLabel(weekEnd(week.value));const answers=combined?['Pre-drinks only','Club only','Both','Still deciding','Can’t make it']:chosen.length===1?['I’m going!','We’re going!','Still deciding','Hoping to book','Can’t make it']:[...chosen.map(e=>dateLabel(e.event_date)+' · '+e.title),'Still deciding','None of these'];const card=document.createElement('section'),heading=document.createElement('h3'),q=document.createElement('textarea'),a=document.createElement('textarea'),note=document.createElement('p');heading.textContent=names[topic]+' · TEST';q.value=(demo?'DEMO — not a real event: ':'')+question;q.maxLength=290;q.setAttribute('aria-label','Poll question');a.value=answers.join('\n');a.rows=Math.min(18,answers.reduce((n,x)=>n+Math.max(1,Math.ceil(x.length/32)),0)+1);a.setAttribute('aria-label','One answer per line');
+el('attendanceHistoryLoad').onclick=async()=>{const btn=el('attendanceHistoryLoad'),out=el('attendanceHistoryRows'),msg=el('attendanceHistoryStatus');btn.disabled=true;out.replaceChildren();msg.textContent='Loading…';try{await ensureAuth();const r=await fetch(api+'/functions/v1/pineapple-attendance-test',{method:'POST',headers:{apikey:key,Authorization:'Bearer '+access,'Content-Type':'application/json'},body:JSON.stringify({action:'history',environment:'test'})});const d=await r.json();if(!r.ok||d.status!=='ok')throw Error(d.error||'Could not load history');const names={cjs:'CJ’s',afterdark:'Afterdark',ecclesia:'Ecclesia',socials:'Socials / Events'};for(const item of d.deliveries){const row=document.createElement('section'),h=document.createElement('strong'),p=document.createElement('p');h.textContent=(names[item.topic]||item.topic)+' · '+item.status;p.textContent=new Date(item.created_at).toLocaleString('en-GB',{timeZone:'Europe/London'});row.append(h,p);if(item.status==='sent'&&Number.isSafeInteger(item.message_id)&&item.message_id>0&&Number.isSafeInteger(item.thread_id)&&item.thread_id>0){const a=document.createElement('a');a.href='https://t.me/c/3721235759/'+item.thread_id+'/'+item.message_id;a.textContent='Open Telegram poll';a.target='_blank';a.rel='noopener noreferrer';row.append(a);if(Object.hasOwn(names,item.topic))addReminder(row,names[item.topic],a.href)}else{const note=document.createElement('small');note.textContent='Check Telegram before attempting another delivery.';row.append(note)}out.append(row)}msg.textContent=d.deliveries.length+' recent delivery records · Test group only'}catch(e){msg.textContent=e.message;el('login').open=true}finally{btn.disabled=false}};el('attendanceCombinedDemo').onclick=()=>{request++;const date=week.value;const preview=el('attendanceWeeklyPreview');try{renderWeekly([{id:'demo-club',title:'DEMO Club night',event_date:date,club:'Afterdark',attendanceSource:'clubs'},{id:'demo-social',title:'DEMO Pre-drinks',event_date:date,associated_club:'Afterdark',attendanceSource:'socials'}],true);el('attendanceCombinedDemo').closest('details').open=false;preview.scrollIntoView({block:'start',behavior:'smooth'})}catch(e){preview.textContent='Simulation error: '+e.message;preview.scrollIntoView({block:'center'});status.textContent=preview.textContent}};
+const batchesLoad=el('attendanceBatchesLoad'), batchRows=el('attendanceBatchesRows'), batchesStatus=el('attendanceBatchesStatus');
+let clockActive;
+function clockState(data){
+  const value=data?.clock_active;
+  if(typeof value!=='boolean')return;
+  clockActive=value;
+  el('attendanceClock').textContent=value?'':'The test poll schedule is paused. Polls more than 10 minutes late will be held for review.';
+}
+function ukStamp(iso){
+  return new Date(iso).toLocaleString('en-GB',{timeZone:'Europe/London',dateStyle:'medium',timeStyle:'short'})+' UK';
+}
+// UK wall times can occur twice or not at all when the clocks change.
+function ukTime(value){
+  if(!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/.test(value))throw Error('Choose a UK date and time.');
+  const utc=Date.parse(value+'Z');
+  if(!Number.isFinite(utc))throw Error('Choose a valid UK date and time.');
+  const local=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/London',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'});
+  const valid=[utc,utc-3600000].filter(t=>{
+    const p=Object.fromEntries(local.formatToParts(t).map(part=>[part.type,part.value]));
+    return p.year+'-'+p.month+'-'+p.day+'T'+p.hour+':'+p.minute===value;
+  });
+  if(valid.length!==1)throw Error('UK clocks change around that time. Choose a different hour.');
+  if(valid[0]<Date.now()+120000||valid[0]>Date.now()+56*86400000)throw Error('Choose a UK time between 2 minutes and 8 weeks from now.');
+  return valid[0];
+}
+function node(tag,text,id){
+  const item=document.createElement(tag);
+  if(text)item.textContent=text;
+  if(id)item.id=id;
+  return item;
+}
+async function batchRequest(action,body={}){
+  const res=await fetch(api+'/functions/v1/pineapple-attendance-test',{
+    method:'POST',headers:{apikey:key,Authorization:'Bearer '+access,'Content-Type':'application/json'},
+    body:JSON.stringify({action,environment:'test',...body})
+  });
+  const data=await res.json();
+  clockState(data);
+  if(!res.ok||data.error){
+    const error=Error(data.error||'Request could not be confirmed.');
+    error.rejected=res.status>=400&&res.status<500&&data.status!=='uncertain';
+    if(res.status===401||res.status===403)el('login').open=true;
+    throw error;
+  }
+  return data;
+}
+async function cancelBatch(item,row,button){
+  if(!row.isConnected||batchesLoad.disabled||!confirm('Cancel queued and held polls for the week of '+dateLabel(item.week)+' at '+ukStamp(item.scheduled_at)+'? Polls already sending or sent will stay as they are.'))return;
+  button.disabled=batchesLoad.disabled=true;
+  batchesStatus.textContent='Checking the queue…';
+  let submitted=false;
+  try{
+    await ensureAuth();
+    if(!row.isConnected)return;
+    submitted=true;
+    const data=await batchRequest('cancel_attendance',{batch_id:item.batch_id});
+    if(data.status!=='cancelled'||!Number.isInteger(data.count)||data.count<1)throw Error('Cancellation not confirmed.');
+    await refreshBatches(data.count+' pending '+(data.count===1?'poll':'polls')+' cancelled. ');
+  }catch(e){
+    if(!submitted)el('login').open=true;
+    batchesStatus.textContent=(submitted&&!e.rejected?'Cancellation not confirmed.':e.message)+' Refresh batches to check.';
+  }finally{
+    batchesLoad.disabled=false;
+    if(!submitted)button.disabled=false;
+  }
+}
+async function refreshBatches(prefix=''){
+  batchesLoad.disabled=true;
+  batchesStatus.textContent=prefix+'Checking batches…';
+  batchRows.replaceChildren();
+  let authenticated=false;
+  try{
+    await ensureAuth();
+    authenticated=true;
+    const data=await batchRequest('list_attendance');
+    if(data.status!=='ok'||!Array.isArray(data.batches))throw Error('Could not verify the batch list.');
+    const rows=data.batches.map(item=>{
+      const row=node('article'),counts=item.counts||{};
+      const when=node('strong',ukStamp(item.scheduled_at));
+      const details=['queued','sending','sent','uncertain','failed','held','cancelled']
+        .filter(key=>counts[key]>0).map(key=>counts[key]+' '+key);
+      row.append(when,node('small','Week of '+dateLabel(item.week)),node('p',details.join(' · ')||'No polls'));
+      if(counts.uncertain||counts.failed||counts.held)row.append(node('small','Check posting history and the test topic before taking further action.'));
+      if((counts.queued>0||counts.held>0)&&item.batch_id){
+        const button=node('button',counts.held?'Cancel pending polls':'Cancel queued polls');
+        button.type='button';
+        button.className='secondary stop-queue';
+        button.onclick=()=>cancelBatch(item,row,button);
+        row.append(button);
+      }
+      return row;
+    });
+    batchRows.replaceChildren(...rows);
+    batchesStatus.textContent=prefix+(rows.length?'':'No upcoming or recent batches.');
+  }catch(e){
+    if(!authenticated)el('login').open=true;
+    batchesStatus.textContent=prefix+(e.message||'Could not load batches.')+' Refresh to check the queue.';
+  }finally{
+    batchesLoad.disabled=false;
+  }
+}
+batchesLoad.onclick=()=>refreshBatches();
+function renderWeekly(events,demo){
+const weekStart=week.value;
+const preview=el('attendanceWeeklyPreview');preview.replaceChildren();const names={cjs:'CJ’s',afterdark:'Afterdark',ecclesia:'Ecclesia',socials:'Socials / Events'};let count=0;const batch=[];
+let updateApproved=()=>{};
+const labelKey=e=>e.event_date+' '+String(e.title||'').trim().toLowerCase();
+function eventLabel(e,group){
+  const duplicate=group.some(other=>other!==e&&labelKey(other)===labelKey(e));
+  return [dateLabel(e.event_date),e.title,duplicate?String(e.event_time||'').replace(/^(\d\d:\d\d):00$/,'$1'):''].filter(Boolean).join(' · ');
+}
+for(const topic of Object.keys(names)){const group=events.filter(e=>route(e)===topic);for(let offset=0;offset<group.length;offset+=10){const chosen=group.slice(offset,offset+10),combined=chosen.length===2&&chosen.filter(e=>e.attendanceSource==='clubs').length===1&&chosen[0].event_date===chosen[1].event_date&&chosen.some(e=>e.attendanceSource==='socials'&&/pre[ -]?drinks/i.test(e.title));const question=combined?wording(chosen,'combined'):chosen.length===1?wording(chosen,false):'Who’s joining us at '+names[topic]+' this week? · '+dateLabel(week.value)+' – '+dateLabel(weekEnd(week.value));const answers=combined?['Pre-drinks only','Club only','Both','Still deciding','Can’t make it']:chosen.length===1?['I’m going!','We’re going!','Still deciding','Hoping to book','Can’t make it']:[...chosen.map(e=>eventLabel(e,group)),'Still deciding','None of these'];const card=document.createElement('section'),heading=document.createElement('h3'),q=document.createElement('textarea'),a=document.createElement('textarea'),note=document.createElement('p');heading.textContent=names[topic]+' · TEST';q.value=(demo?'DEMO — not a real event: ':'')+question;q.maxLength=290;q.setAttribute('aria-label','Poll question');a.value=answers.join('\n');a.rows=Math.min(18,answers.reduce((n,x)=>n+Math.max(1,Math.ceil(x.length/32)),0)+1);a.setAttribute('aria-label','One answer per line');
+const references=chosen.map(e=>({source:e.attendanceSource,id:String(e.id),date:e.event_date,
+  title:String(e.title||''),time:String(e.event_time||''),club:String(e.club||''),association:String(e.associated_club||'')}));
+const ambiguous=chosen.some(e=>group.some(other=>other!==e&&labelKey(other)===labelKey(e)&&
+    (!e.event_time||!other.event_time||eventLabel(e,group).toLowerCase()===eventLabel(other,group).toLowerCase())));
+const current=()=>card.isConnected&&weekStart===week.value;
 const send=document.createElement('button'),result=document.createElement('p');
 send.type='button';
 send.textContent='Send this poll · TEST';
@@ -122,11 +289,13 @@ approved.type='checkbox';
 approval.append(approved,document.createTextNode(' Approve for weekly batch'));
 note.textContent='Named voting · '+(multiple?'Multiple answers':'Single answer')+' · Stays open. '+visibility;
 result.setAttribute('role','status');
+approved.onchange=()=>updateApproved();
 function changed(){
   if(approved.checked){
     approved.checked=false;
     result.textContent='Poll changed. Review and approve it again for the batch.';
   }else result.textContent='';
+  updateApproved();
 }
 q.addEventListener('input',changed);
 a.addEventListener('input',changed);
@@ -135,7 +304,7 @@ function lock(value){
   for(const control of [send,q,a,approved])control.disabled=value;
 }
 function prepare(){
-  if(attempted||busy||!card.isConnected)return;
+  if(attempted||busy||!current()||ambiguous||demo)return;
   const question=q.value.trim(),options=a.value.split('\n').map(x=>x.trim()).filter(Boolean);
   if(!question||question.length>290||options.length<2||options.length>12||options.some(x=>x.length>100)||new Set(options.map(x=>x.toLowerCase())).size!==options.length){
     result.textContent='Check question and answer lengths, count and duplicates.';
@@ -146,10 +315,10 @@ function prepare(){
 // Both single and batch sends freeze the reviewed poll before
 // authentication. Never send from a preview replaced while a request was pending.
 async function deliver(poll){
-  if(!card.isConnected||attempted)return false;
+  if(!current()||attempted)return false;
   attempted=true;
   try{
-    const r=await fetch(api+'/functions/v1/pineapple-attendance-test',{method:'POST',headers:{apikey:key,Authorization:'Bearer '+access,'Content-Type':'application/json'},body:JSON.stringify({action:'send_attendance',environment:'test',topic,poll})});
+    const r=await fetch(api+'/functions/v1/pineapple-attendance-test',{method:'POST',headers:{apikey:key,Authorization:'Bearer '+access,'Content-Type':'application/json'},body:JSON.stringify({action:'send_attendance',environment:'test',topic,poll,week:weekStart,events:references})});
     const d=await r.json();
     if(!r.ok||d.status!=='sent')throw Error(d.error||'Delivery not confirmed');
     result.textContent=(d.duplicate?'Already sent':'Sent to TEST')+' · message '+d.message_id;
@@ -177,45 +346,113 @@ send.onclick=async()=>{
     return;
   }
   await deliver(poll);
+  updateApproved();
 };
-batch.push({approved,prepare,deliver,lock,unlockUnsent:()=>{if(!attempted)lock(false)},available:()=>!attempted&&!busy&&card.isConnected});
+if(demo){
+  lock(true);
+  send.hidden=approval.hidden=true;
+  result.textContent='Preview only. Generate weekly polls to use real events.';
+}else if(ambiguous){
+  lock(true);
+  result.textContent='Two events share a date and title. Give them distinct times or titles in the calendar, then generate the previews again.';
+}else{
+  batch.push({
+    topic,events:references,approved,prepare,deliver,lock,current,
+    finish(text){attempted=true;approved.checked=false;result.textContent=text},
+    unlockUnsent:()=>{if(!attempted)lock(false)},
+    available:()=>!attempted&&!busy&&current()
+  });
+}
 card.append(heading,q,a,note,approval,send,result);
 preview.append(card);
 count++;
 }}
 if(batch.length){
-  const bulk=document.createElement('button'),summary=document.createElement('p');
-  bulk.type='button';
-  bulk.textContent='Post all approved polls · TEST';
+  const bulk=node('button','Send approved polls now · TEST','attendancePostNow');
+  const approvedCount=node('p','','attendanceApproved'),summary=node('p','','attendanceBatchStatus');
+  const scheduleBox=node('div'),when=node('input','','attendanceScheduleAt');
+  const schedule=node('button','Schedule approved polls · TEST','attendanceSchedule');
+  const label=node('label','Date and time in the UK');
+  const selected=()=>batch.filter(item=>item.approved.checked&&item.available());
+  let working=false;
+  updateApproved=()=>{
+    const count=selected().length;
+    approvedCount.textContent=count?count+' approved for this batch':'Tick the polls to include in this batch.';
+    schedule.disabled=bulk.disabled=working||!count;
+  };
+  approvedCount.setAttribute('role','status');
   summary.setAttribute('role','status');
-  bulk.onclick=async()=>{
-    const selected=batch.filter(x=>x.approved.checked&&x.available());
-    if(!selected.length){summary.textContent='Approve at least one unsent poll.';return}
-    const polls=selected.map(x=>x.prepare());
-    if(polls.some(p=>!p)){summary.textContent='Check the highlighted polls. Nothing was sent.';return}
-    const count=selected.length;
-    if(!confirm('Send '+count+' approved '+(count===1?'poll':'polls')+' to TEST topics?\n\n'+visibility))return;
-    bulk.disabled=true;
-    selected.forEach(item=>item.lock(true));
-    let sent=0;
+  bulk.type=schedule.type='button';
+  bulk.className='secondary';
+  scheduleBox.className='arrival';
+  when.type='datetime-local';
+  when.value=weekStart+'T09:00';
+  label.setAttribute('for',when.id);
+  when.setAttribute('aria-describedby','attendanceTimeHelp');
+  scheduleBox.append(node('h3','Schedule this batch once'),node('small','Choose a time from 2 minutes to 8 weeks ahead, no later than the first event date. Only the polls you tick will be queued.','attendanceTimeHelp'),label,when,schedule);
+  preview.append(approvedCount,bulk,scheduleBox,summary);
+  updateApproved();
+  async function submit(later){
+    if(working||!bulk.isConnected||week.value!==weekStart)return;
+    const cards=selected();
+    if(!cards.length){summary.textContent='Approve at least one unsent poll.';return}
+    const items=cards.map(item=>({topic:item.topic,poll:item.prepare(),events:item.events}));
+    if(items.some(item=>!item.poll)){summary.textContent='Check the highlighted polls. Nothing was sent or queued.';return}
+    const count=items.length,localTime=when.value;
+    let delivery;
+    if(later){
+      if(clockActive===false){summary.textContent='The attendance schedule is paused. Refresh batches to check its status.';return}
+      try{delivery=ukTime(localTime)}catch(e){summary.textContent=e.message;return}
+      if(items.some(item=>item.events.some(e=>e.date<localTime.slice(0,10)))){
+        summary.textContent='Choose a time on or before the first selected event date.';
+        return;
+      }
+    }
+    const prompt=(later?'Schedule ':'Send ')+count+' approved '+(count===1?'poll':'polls')+' to TEST topics '+(later?'for '+ukStamp(delivery):'now')+'?';
+    if(!confirm(prompt+'\n'+[...new Set(items.map(item=>names[item.topic]))].join(' · ')+'\n\n'+visibility))return;
+    working=when.disabled=bulk.disabled=schedule.disabled=true;
+    cards.forEach(item=>item.lock(true));
+    summary.textContent=later?'Checking the schedule…':'Checking the approved polls…';
+    let authenticated=false,submitted=false;
     try{
       await ensureAuth();
-      for(let i=0;i<selected.length;i++){
-        if(!await selected[i].deliver(polls[i]))break;
-        sent++;
+      authenticated=true;
+      if(!cards.every(item=>item.current()))return;
+      if(later){
+        submitted=true;
+        const data=await batchRequest('schedule_attendance',{week:weekStart,local_time:localTime,items});
+        if(data.status!=='queued'||data.count!==count||!data.batch_id||!Number.isFinite(Date.parse(data.scheduled_at)))throw Error('Queue status unknown.');
+        const receipt='Queued for '+ukStamp(data.scheduled_at)+'.';
+        cards.forEach(item=>item.finish(receipt));
+        summary.textContent=count+' '+(count===1?'poll':'polls')+' queued for '+ukStamp(data.scheduled_at)+'. '+(clockActive===false?'Schedule paused. ':'')+'Check delivery in Upcoming & recent batches.';
+        if(!batchesLoad.disabled)await refreshBatches();
+      }else{
+        let sent=0;
+        for(let i=0;i<cards.length;i++){
+          if(!await cards[i].deliver(items[i].poll))break;
+          sent++;
+        }
+        summary.textContent=sent===count?'Batch finished. Review each poll’s delivery status.':'Batch stopped. Check Telegram before continuing.';
       }
-      summary.textContent=sent===selected.length?'Batch finished. Review each poll’s delivery status.':'Batch stopped. Check Telegram before continuing.';
     }catch(e){
-      summary.textContent=e.message;
-      el('login').open=true;
+      if(!authenticated)el('login').open=true;
+      if(submitted&&!e.rejected){
+        const warning='Scheduling unconfirmed. Refresh batches and check the test topic before trying again.';
+        cards.forEach(item=>item.finish(warning));
+        summary.textContent=warning;
+      }else{
+        summary.textContent=e.message;
+      }
     }finally{
-      selected.forEach(item=>item.unlockUnsent());
-      bulk.disabled=false;
+      cards.forEach(item=>item.unlockUnsent());
+      working=when.disabled=false;
+      updateApproved();
     }
-  };
-  preview.append(bulk,summary);
+  }
+  bulk.onclick=()=>submit(false);
+  schedule.onclick=()=>submit(true);
 }
-if(events.some(e=>!Object.hasOwn(names,route(e)))){const warning=document.createElement('p');warning.textContent='Some events have an unsupported club association and were not included.';preview.append(warning)}status.textContent=demo?'Simulation only — no calendar records created. Review and send to TEST if desired.':count+' weekly poll previews generated. Review and approve before sending to TEST.'}build.onclick=()=>{const chosen=[...root.querySelectorAll('input:checked')].map(c=>events[Number(c.value)]);const mode=el('attendanceMode').value,multi=mode==='combined'?'combined':mode==='multi';if(mode==='combined'&&(chosen.length!==2||chosen.filter(x=>x.attendanceSource==='clubs').length!==1||!route(chosen[0])||route(chosen[0])==='socials'||route(chosen[0])!==route(chosen[1])||chosen[0].event_date!==chosen[1].event_date||!chosen.some(x=>x.attendanceSource==='socials'&&/pre[ -]?drinks/i.test(x.title)))){status.textContent='Choose one club event and one associated pre-drinks social on the same date.';return}if(!chosen.length||(multi&&(chosen.length<2||chosen.length>10))){status.textContent=multi?'Choose 2–10 events.':'Choose an event.';return}const selectedRoutes=[...new Set(chosen.map(route))];if(selectedRoutes.length!==1||!destinations[selectedRoutes[0]]){status.textContent='Choose events belonging to one supported Telegram topic.';return}const e=chosen[0];const q=wording(chosen,multi);const answers=mode==='combined'?['🍻 Pre-drinks only','🎉 Club only','🍻🎉 Both','🤔 Still deciding','😢 Can’t make it']:multi?[...chosen.map(x=>[dateLabel(x.event_date),x.title,x.club].filter(Boolean).join(' · ')),'🤔 Still deciding','😢 None of these']:['🙋 I’m going!','👫 We’re going!','🤔 Still deciding','🎟️ Hoping to book','😢 Can’t make it'];if(q.length>300||answers.some(a=>a.length>100)||new Set(answers).size!==answers.length){status.textContent='Event text is too long or duplicated for Telegram. Use a custom poll with shorter labels.';return}attendanceDraft=true;lastChosen=chosen;lastMulti=multi;const routes=[...new Set(chosen.map(route))];if(routes.length===1&&destinations[routes[0]])el('attendanceDestination').value=routes[0];else if(routes.length>1){status.textContent='Choose events belonging to one Telegram topic.';attendanceDraft=false;return}links();el('manualDraft').open=true;el('question').value=q;el('multiple').checked=mode==='multi';options=answers;draw();status.textContent='Manual draft created. Copy it into Telegram or use Generate weekly polls for test delivery.';el('question').scrollIntoView({block:'center'})};
+if(events.some(e=>!Object.hasOwn(names,route(e)))){const warning=document.createElement('p');warning.textContent='Some events have an unsupported club association and were not included.';preview.append(warning)}status.textContent=demo?'Simulation only. Demo events cannot be sent or scheduled.':count+' weekly poll previews generated. Review and approve before sending to TEST.'}build.onclick=()=>{const chosen=[...root.querySelectorAll('input:checked')].map(c=>events[Number(c.value)]);const mode=el('attendanceMode').value,multi=mode==='combined'?'combined':mode==='multi';if(mode==='combined'&&(chosen.length!==2||chosen.filter(x=>x.attendanceSource==='clubs').length!==1||!route(chosen[0])||route(chosen[0])==='socials'||route(chosen[0])!==route(chosen[1])||chosen[0].event_date!==chosen[1].event_date||!chosen.some(x=>x.attendanceSource==='socials'&&/pre[ -]?drinks/i.test(x.title)))){status.textContent='Choose one club event and one associated pre-drinks social on the same date.';return}if(!chosen.length||(multi&&(chosen.length<2||chosen.length>10))){status.textContent=multi?'Choose 2–10 events.':'Choose an event.';return}const selectedRoutes=[...new Set(chosen.map(route))];if(selectedRoutes.length!==1||!destinations[selectedRoutes[0]]){status.textContent='Choose events belonging to one supported Telegram topic.';return}const e=chosen[0];const q=wording(chosen,multi);const answers=mode==='combined'?['🍻 Pre-drinks only','🎉 Club only','🍻🎉 Both','🤔 Still deciding','😢 Can’t make it']:multi?[...chosen.map(x=>[dateLabel(x.event_date),x.title,x.club,x.event_time].filter(Boolean).join(' · ')),'🤔 Still deciding','😢 None of these']:['🙋 I’m going!','👫 We’re going!','🤔 Still deciding','🎟️ Hoping to book','😢 Can’t make it'];if(q.length>300||answers.some(a=>a.length>100)||new Set(answers.map(answer=>answer.toLowerCase())).size!==answers.length){status.textContent='Event text is too long or duplicated for Telegram. Use a custom poll with shorter labels.';return}attendanceDraft=true;lastChosen=chosen;lastMulti=multi;const routes=[...new Set(chosen.map(route))];if(routes.length===1&&destinations[routes[0]])el('attendanceDestination').value=routes[0];else if(routes.length>1){status.textContent='Choose events belonging to one Telegram topic.';attendanceDraft=false;return}links();el('manualDraft').open=true;el('question').value=q;el('multiple').checked=mode==='multi';options=answers;draw();status.textContent='Manual draft created. Copy it into Telegram or use Generate weekly polls for test delivery.';el('question').scrollIntoView({block:'center'})};
 el('attendance').open=true;
 el('attendanceLoad').click();
 })();
