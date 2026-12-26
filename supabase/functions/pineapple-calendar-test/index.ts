@@ -5,6 +5,15 @@ const owner="b5646017-ed08-4ee0-8979-bf80fa0b070e",chat="-1003721235759";
 const topics:Record<string,number>={cjs:777,afterdark:776,ecclesia:775,socials:781};
 const db={apikey:key,Authorization:"Bearer "+key,"Content-Type":"application/json"};
 const table=url+"/rest/v1/calendar_test_deliveries";
+function validMessage(id:unknown):id is number {
+  return typeof id==="number" && Number.isSafeInteger(id) && id>0;
+}
+// A pack has one receipt per picture followed by one for its announcement.
+function complete(ids:unknown,expected?:number){
+  return Array.isArray(ids) && ids.length>=2 && ids.length<=7 &&
+    (expected===undefined || ids.length===expected) &&
+    ids.every(validMessage) && new Set(ids).size===ids.length;
+}
 Deno.serve(async req=>{
 const cors={"Access-Control-Allow-Origin":"https://thepineapplelounge.co.uk","Access-Control-Allow-Headers":"authorization,apikey,content-type","Access-Control-Allow-Methods":"POST,OPTIONS"};
 const reply=(x:unknown,status=200)=>Response.json(x,{status,headers:cors});
@@ -27,7 +36,10 @@ if((await auth.json()).id!==owner)return reply({error:"Forbidden"},403);
 if(worker&&req.headers.get("content-type")?.includes("application/json"))return reply({status:"worker_authenticated",destination:"test"});
 if(req.headers.get("content-type")?.includes("application/json")){
 const b=await req.json();if(b.environment!=="test")return reply({error:"Test only"},400);
-if(b.action==="history"){const r=await fetch(table+"?select=topic,status,message_ids,created_at,updated_at&order=created_at.desc&limit=100",{headers:db});if(!r.ok)return reply({error:"History unavailable"},502);return reply({deliveries:(await r.json()).map((x:any)=>({...x,thread_id:topics[x.topic]}))})}
+if(b.action==="history"){const r=await fetch(table+"?select=topic,status,message_ids,created_at,updated_at&order=created_at.desc&limit=100",{headers:db});if(!r.ok)return reply({error:"History unavailable"},502);return reply({deliveries:(await r.json()).map((x:any)=>({
+  ...x,thread_id:topics[x.topic],
+  status:x.status==="sent" && (!Object.hasOwn(topics,x.topic) || !complete(x.message_ids)) ? "uncertain" : x.status
+}))})}
 if(b.action==="check")return reply({status:"configured",destination:"test",topics});
 return reply({error:"Invalid action"},400);
 }
@@ -38,10 +50,22 @@ const hashes:string[]=[];const hex=async (b:BufferSource)=>Array.from(new Uint8A
 for(const file of files){if(!(file instanceof File)||file.type!=="image/png"||file.size<24||file.size>5000000)return reply({error:"PNG required (max 5 MB each)"},400);const bytes=new Uint8Array(await file.arrayBuffer());if(![137,80,78,71,13,10,26,10].every((v,i)=>bytes[i]===v))return reply({error:"Invalid PNG"},400);const v=new DataView(bytes.buffer),w=v.getUint32(16),h=v.getUint32(20);if(!w||!h||w+h>10000||Math.max(w/h,h/w)>20)return reply({error:"Invalid image dimensions"},400);hashes.push(await hex(bytes))}
 const fp=await hex(new TextEncoder().encode(JSON.stringify([topic,announcement.trim(),hashes])));
 const reserve=await fetch(table,{method:"POST",headers:db,body:JSON.stringify({fingerprint:fp,topic,status:"sending"})});
-if(!reserve.ok){const old=await fetch(table+"?fingerprint=eq."+fp,{headers:db});const rows=old.ok?await old.json():[];if(rows[0]?.status==="sent")return reply({status:"sent",duplicate:true,message_ids:rows[0].message_ids,thread_id:topics[topic]});return reply({error:"Existing or unavailable reservation; inspect test topic before retrying"},409)}
+if(!reserve.ok){const old=await fetch(table+"?fingerprint=eq."+fp,{headers:db});const rows=old.ok?await old.json():[];if(rows.length===1 && rows[0]?.topic===topic && rows[0].status==="sent" && complete(rows[0].message_ids,files.length+1)){
+  return reply({status:"sent",duplicate:true,message_ids:rows[0].message_ids,thread_id:topics[topic]});
+}return reply({error:"Existing or unavailable reservation; inspect test topic before retrying"},409)}
 fingerprint=fp;
-async function send(method:string,body:FormData){body.set("chat_id",chat);body.set("message_thread_id",String(topics[topic as string]));const r=await fetch("https://api.telegram.org/bot"+bot+"/"+method,{method:"POST",body,signal:AbortSignal.timeout(20000)});const d=await r.json();if(!d.ok||!d.result?.message_id||String(d.result.chat?.id)!==chat||Number(d.result.message_thread_id)!==topics[topic as string])throw Error("Delivery not confirmed");ids.push(d.result.message_id);await record("sending")}
+async function send(method:string,body:FormData){body.set("chat_id",chat);body.set("message_thread_id",String(topics[topic as string]));const r=await fetch("https://api.telegram.org/bot"+bot+"/"+method,{method:"POST",body,signal:AbortSignal.timeout(20000)});const d=await r.json();
+const m=d.result;
+if(!r.ok || d.ok!==true || !validMessage(m?.message_id) || ids.includes(m.message_id) ||
+  m.chat?.id!==Number(chat) || m.message_thread_id!==topics[topic as string]){
+  throw Error("Delivery not confirmed");
+}
+ids.push(m.message_id);
+await record("sending");
+}
 for(const file of files){const body=new FormData();body.set("photo",file);body.set("caption","[TEST] Upcoming events — month ahead");await send("sendPhoto",body)}
-const body=new FormData();body.set("text","[TEST] "+announcement.trim());await send("sendMessage",body);await record("sent");return reply({status:"sent",message_ids:ids,thread_id:topics[topic]});
+const body=new FormData();body.set("text","[TEST] "+announcement.trim());await send("sendMessage",body);
+if(!complete(ids,files.length+1))throw Error("Incomplete calendar receipts");
+await record("sent");return reply({status:"sent",message_ids:ids,thread_id:topics[topic]});
 }catch{if(fingerprint){try{await record("uncertain")}catch{}}return reply({status:"uncertain",message_ids:ids,error:"Delivery not confirmed; inspect test topic before retrying"},502)}
 });
