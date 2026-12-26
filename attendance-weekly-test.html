@@ -1,17 +1,17 @@
-<!doctype html><html data-pine-management="workspace" lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Attendance Builder — TEST</title>
+<!doctype html><html data-pine-management="workspace" lang="en-GB"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Who’s Going? · Weekly attendance · Test group</title>
 <link rel="stylesheet" href="pineapple-management.css?v=20261221-1">
 <style>*{box-sizing:border-box}body{margin:0;background:#160d25;color:#fff;font:16px system-ui}main{max-width:760px;margin:auto;padding:16px}section,header{background:#2c1940;border:1px solid #594268;border-radius:16px;padding:16px;margin:12px 0}h1,h2{margin:0 0 12px}label{display:block;margin:12px 0 4px;color:#e4cdec}input,textarea,select,button{font:inherit;width:100%;padding:12px;border:1px solid #9972b8;border-radius:9px;background:#1b102c;color:white}button{background:#f4ca50;color:#21132e;font-weight:bold;margin:6px 0;cursor:pointer}button.secondary{background:#39254c;color:white}button:disabled{opacity:.5;cursor:not-allowed}input[type=checkbox]{width:auto}small,p{line-height:1.5}small{color:#dac4e8}.row{display:flex;gap:8px;align-items:center}.row input{flex:1;min-width:0}.row button{width:auto}.preview{background:#203344;border-radius:14px;padding:16px;overflow-wrap:anywhere}.choice{border-bottom:1px solid #577084;padding:12px 0}.circle{display:inline-block;width:17px;height:17px;border:2px solid #a9c4d5;border-radius:50%;margin-right:10px;vertical-align:middle}a{color:#e5baff}[hidden]{display:none!important}.collection-actions{display:flex;gap:6px}.collection-actions button{flex:1;width:auto;font-size:13px;padding:8px 4px}.collection-question{display:flex;align-items:center;gap:8px;border-bottom:1px solid #594268;padding:8px 0}.collection-question p{flex:1;margin:0;font-size:14px;overflow-wrap:anywhere}.collection-question .collection-actions{flex:none;gap:3px}.collection-question .collection-actions button{min-width:34px;min-height:38px;padding:4px;margin:0;font-size:18px}.collection-question .collection-actions button:last-child{color:#ffb5b5}.posting-options{margin:12px 0;padding:10px;border:1px solid #594268;border-radius:8px}.posting-options summary{cursor:pointer;font-weight:600}h3{font-size:16px;margin:18px 0 8px}.library-question{padding:10px 0;border-bottom:1px solid #594268}.library-question p{margin:4px 0;font-size:14px}.library-question button{padding:8px;font-size:14px}[data-poll-panel][hidden]{display:none!important}.poll-tabs{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}.poll-tabs button{flex:1 1 auto;width:auto;margin:0;font-size:14px;padding:9px}.poll-tabs button[aria-pressed=false]{background:#29153e;color:#fff;border:1px solid #9972b8}#attendanceWeeklyPreview section{padding:12px;margin:12px 0;min-width:0}#attendanceWeeklyPreview textarea{display:block;resize:vertical;line-height:1.45;min-height:76px;overflow-wrap:anywhere}#attendanceWeeklyPreview label,#attendanceEvents label{display:flex;align-items:flex-start;gap:10px;line-height:1.45}#attendance input[type=checkbox]{flex:none;width:22px;height:22px;margin:0;accent-color:#f4ca50}#attendanceWeeklyPreview p{overflow-wrap:anywhere}.attendance-advanced{margin-top:20px;border-top:1px solid #594268;padding-top:12px}#attendanceWeeklyPreview h3{margin-top:0}#attendanceWeeklyPreview button{min-height:48px} @media(max-width:480px){main{padding:10px}section,header{padding:12px}#attendanceWeeklyPreview section{padding:10px}}  
-#attendance {min-width:0;color-scheme:dark}
+#attendance {min-width:0;color-scheme:light;accent-color:var(--pine-primary,#5c33a8)}
 #attendance input[type=date],#attendance input[type=datetime-local]{display:block;min-width:0;max-width:100%;width:100%;min-height:48px}
 #attendance .week-links{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 #attendance .week-links button{min-height:44px;padding:8px;white-space:normal}
 #attendance summary{cursor:pointer;line-height:1.5}
 #attendance .arrival,#attendanceBatchesRows article{
-  padding:14px;margin:12px 0;border-radius:14px;border:1px solid #694c80;background:#211431;min-width:0;overflow-wrap:anywhere
+  padding:14px;margin:12px 0;border-radius:14px;border:1px solid var(--pine-line,#cbc5da);background:var(--pine-card,#f5f3fc);color:var(--pine-ink,#221e39);min-width:0;overflow-wrap:anywhere
 }
 #attendance .arrival h3,#attendanceMonitor h3{margin:0 0 6px;font-size:1.08rem}
 #attendance #attendanceApproved,#attendance #attendanceBatchStatus,#attendanceClock:not(:empty){
-  color:#ffe192;font-weight:650;line-height:1.45;overflow-wrap:anywhere
+  color:var(--pine-secondary-ink,#4d2287);font-weight:650;line-height:1.45;overflow-wrap:anywhere
 }
 #attendance .arrival label,#attendance #attendanceWeeklyPreview section label{
   font-weight:650;cursor:pointer;min-height:36px;align-items:center
@@ -19,14 +19,14 @@
 #attendance .arrival button{margin-top:12px}
 #attendance .arrival small,#attendanceBatchesRows small{display:block;margin:6px 0}
 #attendance p:empty{margin:0}
-#attendance .stamp{display:block;color:#fad568;font-size:.81rem;letter-spacing:.04em;text-transform:uppercase;margin-bottom:4px}
+#attendance .stamp{display:block;color:var(--pine-secondary-ink,#4d2287);font-size:.81rem;letter-spacing:.04em;text-transform:uppercase;margin-bottom:4px}
 #attendanceMonitor button{min-height:44px;white-space:normal}
 #attendanceMonitor article p{margin:6px 0}
-#attendanceMonitor .stop-queue{color:#ffd4df;border-color:#946878}
-#attendance #attendanceWeeklyPreview section:has(input:checked){border-color:#f4ca50}
+#attendanceMonitor .stop-queue{color:var(--pine-danger,#a02347)!important;border-color:#946878!important}
+#attendance #attendanceWeeklyPreview section:has(input:checked){border-color:var(--pine-primary,#5c33a8)!important}
 @media(max-width:480px){#attendance .arrival,#attendanceBatchesRows article{padding:10px}}
 </style><main class="compact-tool poll-tool"><a href="telegram-poll-builder.html">← Game polls</a><header><h1>🍍 Who’s Going?</h1><p>Review each poll before sending. Anyone who can see the poll in Telegram can see each voter’s name and choices. Reminders are manual.</p><small>Test group only · Main group disabled.</small></header><details id="login"><summary>Sign in if required</summary><label>Email</label><input id="email" type="email" autocomplete="username"><label>Password</label><input id="password" type="password" autocomplete="current-password"><button id="signin">Sign in</button></details><p id="sendStatus" role="status"></p>
-<section><h2>Weekly attendance</h2><details id="attendance"><summary>🍍 Who's Going? · Club &amp; social attendance</summary><p id="attendanceTiming"><strong>Attendance polls stay open.</strong> There’s no countdown or automatic results post.</p><small>Quick previews · Choose a week to see the polls. Nothing is approved or sent.</small>
+<section><h2>Weekly attendance</h2><details id="attendance"><summary>🍍 Who's Going? · Club &amp; social attendance</summary><p id="attendanceTiming"><strong>Attendance polls stay open.</strong> There’s no countdown or automatic results post.</p><small>Choose a week to preview polls. Nothing is approved or sent.</small>
 <div class="week-links">
   <button id="attendanceThisWeek" type="button" class="secondary">This week</button>
   <button id="attendanceNextWeek" type="button" class="secondary">Next week</button>
@@ -389,7 +389,7 @@ if(batch.length){
   when.value=weekStart+'T09:00';
   label.setAttribute('for',when.id);
   when.setAttribute('aria-describedby','attendanceTimeHelp');
-  scheduleBox.append(node('h3','Schedule this batch once'),node('small','Choose a time from 2 minutes to 8 weeks ahead, no later than the first event date. Only the polls you tick will be queued.','attendanceTimeHelp'),label,when,schedule);
+  scheduleBox.append(node('h3','Schedule this week’s polls'),node('small','Choose a time 2 minutes to 8 weeks ahead, before the first event. Only ticked polls go out. Review each new week separately.','attendanceTimeHelp'),label,when,schedule);
   preview.append(approvedCount,bulk,scheduleBox,summary);
   updateApproved();
   async function submit(later){

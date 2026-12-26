@@ -165,6 +165,20 @@ async function run(browser,width){
     assert.equal(calls.length,0);
     await noPost();
     await checked(1).check();
+    const contrast=await at('.arrival').evaluate(box=>{
+      const brightness=colour=>colour.match(/[0-9]+/g).slice(0,3).map(Number).map(n=>n/255).map(n=>n<=0.04045?n/12.92:((n+0.055)/1.055)**2.4)
+        .reduce((v,n,i)=>v+n*[0.2126,0.7152,0.0722][i],0);
+      const bg=brightness(getComputedStyle(box).backgroundColor);
+      return [...box.querySelectorAll('h3,small,label')].map(el=>{
+        const ink=brightness(getComputedStyle(el).color);
+        return (Math.max(bg,ink)+0.05)/(Math.min(bg,ink)+0.05);
+      });
+    });
+    assert.ok(contrast.length>=3&&contrast.every(n=>n>=4.5),'Timing instructions should contrast against the schedule panel');
+    if(process.env.ATTENDANCE_SCREENSHOT_DIR){
+      await when.evaluate(el=>el.scrollIntoView({block:'center'}));
+      await page.screenshot({path:path.join(process.env.ATTENDANCE_SCREENSHOT_DIR,'attendance-'+width+'.png')});
+    }
     await when.fill('');
     await noPost();
     for(const invalid of [week+'T00:15',week+'T00:31','2026-12-31T08:00','2027-03-01T09:00']){
