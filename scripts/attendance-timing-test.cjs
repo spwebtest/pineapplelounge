@@ -32,8 +32,8 @@ const calendar={
     {id:2,title:'New year social',club:'CJ’s',event_date:'2027-01-01'},
     {id:3,title:'First dance',club:'Ecclesia',event_date:'2027-01-02'},
     {id:4,title:'Second dance',club:'Ecclesia',event_date:'2027-01-03'},
-    {id:6,title:'Spring change',club:'CJ’s',event_date:'2027-03-28'},
-    {id:7,title:'Autumn change',club:'CJ’s',event_date:'2027-10-31'}
+    {id:6,title:'Spring change',club:'CJ’s',event_time:'10:00',event_date:'2027-03-28'},
+    {id:7,title:'Autumn change',club:'CJ’s',event_time:'10:00',event_date:'2027-10-31'}
   ],
   upcoming_public_socials:[
     {id:1,title:'Pre-drinks',event_time:'18:30:00',associated_club:'Afterdark',club:'Cafe',event_date:'2026-12-30'},
@@ -82,7 +82,9 @@ async function run(browser,width){
         const start=url.searchParams.get('event_date')?.match(/^gte\.(\d{4}-\d{2}-\d{2})$/)?.[1];
         const end=url.searchParams.get('and')?.match(/^\(event_date\.lte\.(\d{4}-\d{2}-\d{2})\)$/)?.[1];
         if(!start||!end)return deny('Missing calendar boundaries');
-        return reply(calendar[table].filter(e=>e.event_date>=start&&e.event_date<=end));
+        if(fail==='calendar')return reply({},503);
+        const entries=calendar[table].filter(e=>e.event_date>=start&&e.event_date<=end);
+        return reply(fail==='removed'?entries.filter(e=>e.id!==4):entries);
       }
     }
     if(req.method()!=='POST')return deny('Unexpected route or method');
@@ -111,7 +113,8 @@ async function run(browser,width){
         if(fail==='network')return route.abort('connectionreset');
         const count=body.items.length;
         queued={batch_id:batchId,week,scheduled_at:time+':00Z',counts:{...counts,queued:count}};
-        return reply({status:'queued',count,scheduled_at:queued.scheduled_at,batch_id:batchId});
+        const scheduled_at=fail==='wrong-time'?'2026-12-28T10:00:00Z':queued.scheduled_at;
+        return reply({status:'queued',count,scheduled_at,batch_id:batchId});
       }
       case 'send_attendance':
         if(fail==='send')return route.abort('connectionreset');
@@ -165,6 +168,12 @@ async function run(browser,width){
     assert.equal(calls.length,0);
     await noPost();
     await checked(1).check();
+    // The earlier linked social sets the cutoff for the club poll.
+    await when.fill('2026-12-30T18:30');
+    await noPost();
+    await batchMessage(/pre-drinks.*18:30 UK/i);
+    await when.fill(time);
+    assert.equal(await at('#attendanceBatchStatus').textContent(),'');
     const contrast=await at('.arrival').evaluate(box=>{
       const brightness=colour=>colour.match(/[0-9]+/g).slice(0,3).map(Number).map(n=>n/255).map(n=>n<=0.04045?n/12.92:((n+0.055)/1.055)**2.4)
         .reduce((v,n,i)=>v+n*[0.2126,0.7152,0.0722][i],0);
@@ -307,10 +316,17 @@ async function run(browser,width){
     await noPost();
     await fit();
 
-    // A partial, uncertain immediate batch must stop before sending the next approved item.
-    fail='send';
+    // The second poll changed or could not be checked. Do not send the first.
     await checked(1).check();
     await checked(2).check();
+    for(const [fault,pattern] of [['removed',/calendar changed/i],['calendar',/calendar unavailable/i]]){
+      fail=fault;
+      await at('#attendancePostNow').click();
+      await batchMessage(pattern);
+      assert.equal(sendCalls().length,0);
+    }
+    // A partial, uncertain immediate batch must stop before sending the next approved item.
+    fail='send';
     await at('#attendancePostNow').click();
     await batchMessage(/stopped.*check Telegram/i);
     assert.equal(sendCalls().length,1);
@@ -324,6 +340,49 @@ async function run(browser,width){
       assert.equal(sentWeek,week);
       verifyItem(item);
     }
+    // A response confirming a different time must not unlock the poll for another booking.
+    await generate();
+    fail='wrong-time';
+    await checked(0).check();
+    await schedule.click();
+    await batchMessage(/unconfirmed.*test topic/i);
+    assert.ok(await checked(0).isDisabled());
+    assert.equal(scheduleCalls().length,4);
+    fail='';
+
+    // Both directions of the planner hand-off preserve the actual UK Monday.
+    const beforeLink=calls.length,dialogs=prompts.length;
+    await page.clock.setFixedTime(new Date('2026-12-26T16:00:00Z'));
+    for(const invalid of ['2026-12-29','2026-12-28&week=2027-01-04','2026-12-14','2027-02-30','bad']){
+      await page.goto(origin+file+'?week='+invalid);
+      await at('#attendanceStatus').filter({hasText:/invalid|out of date/i}).waitFor();
+      assert.equal(await cards.count(),0);
+    }
+    await page.goto(origin+file+'?week='+week+'&send=true&approve=1');
+    await cards.nth(3).waitFor();
+    assert.equal(await at('#attendanceWeek').inputValue(),week);
+    assert.equal(await at('#attendanceReturn').getAttribute('href'),'bot-sunday.html?week='+week);
+    assert.equal(await cards.locator('input:checked').count(),0);
+    assert.ok(await schedule.isDisabled()&&await at('#attendancePostNow').isDisabled());
+    await fit();
+    assert.equal(calls.length,beforeLink);
+    assert.equal(prompts.length,dialogs);
+    // One later card has already started. Reject the whole batch before confirmation or login.
+    await checked(0).check();
+    await checked(1).check();
+    await page.clock.setFixedTime(new Date('2026-12-30T18:30:00Z'));
+    await at('#attendancePostNow').click();
+    await batchMessage(/pre-drinks.*18:30 UK/i);
+    await cards.nth(1).locator('button').click();
+    assert.equal(prompts.length,dialogs);
+    assert.equal(calls.length,beforeLink);
+    // More than a week before the selected Monday is too early even inside eight weeks.
+    await page.clock.setFixedTime(new Date('2027-03-02T10:00:00Z'));
+    await page.goto(origin+file+'?week=2027-03-22');
+    await checked(0).check();
+    await when.fill('2027-03-14T23:59');
+    await noPost();
+    await batchMessage(/Monday before/i);
     // The chosen UK time must exist exactly once, even in a US browser.
     const beforeDst=calls.length;
     accept=false;
@@ -335,6 +394,11 @@ async function run(browser,width){
       await when.fill(sunday+'T01:30');
       await noPost();
       await batchMessage(/clocks change/i);
+      await when.fill(sunday+'T10:00');
+      await noPost();
+      await batchMessage(/before.*10:00 UK/i);
+      await when.fill(monday+'T00:31');
+      await noPost();
       await when.fill(sunday+'T09:00');
       const beforeValid=prompts.length;
       await schedule.click();
@@ -342,7 +406,7 @@ async function run(browser,width){
       assert.match(prompts.at(-1),/09:00 UK/);
     }
     assert.equal(calls.length,beforeDst);
-    assert.equal(scheduleCalls().length,3);
+    assert.equal(scheduleCalls().length,4);
     assert.deepEqual(errors,[]);
     console.log('Offline attendance timing passed at '+width+'px');
   }finally{await ctx.close()}

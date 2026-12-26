@@ -239,9 +239,39 @@ export async function themeWeekRequest(signal){
   return report;
 }
 
+// Read only after the owner calendars have loaded. Reuse that session, never
+// block the calendar on this optional read, and do not expose batch IDs.
+async function attendanceForWeek(token,rotated,week){
+  requireCurrent(rotated);
+  const response=await post(new URL(authEndpoint).origin+'/functions/v1/pineapple-attendance-test',
+    JSON.stringify({action:'list_attendance',environment:'test'}),
+    {Authorization:'Bearer '+token,apikey:publishableKey});
+  if(!response.ok)return null;
+  const data=await response.json();
+  requireCurrent(rotated);
+  if(data?.status!=='ok'||typeof data.clock_active!=='boolean'||!Array.isArray(data.batches))return null;
+  const batches=[];
+  const states=['queued','sending','sent','uncertain','failed','held','cancelled'];
+  for(const batch of data.batches){
+    if(typeof batch?.week!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(batch.week))return null;
+    const monday=new Date(batch.week+'T12:00Z');
+    if(monday.getUTCDay()!==1||monday.toISOString().slice(0,10)!==batch.week)return null;
+    if(batch.week!==week)continue;
+    const {counts,scheduled_at}=batch;
+    const due=Date.parse(scheduled_at);
+    if(typeof scheduled_at!=='string'||!Number.isFinite(due)||!/(?:Z|[+-]\d\d:\d\d)$/.test(scheduled_at)||
+       !counts||typeof counts!=='object'||Array.isArray(counts)||
+       Object.keys(counts).some(k=>!states.includes(k)||!Number.isSafeInteger(counts[k])||counts[k]<0))return null;
+    const size=Object.values(counts).reduce((n,v)=>n+v,0);
+    if(size<1||size>16)return null;
+    batches.push({counts,due});
+  }
+  return {active:data.clock_active,batches,limited:data.batches.length>=100};
+}
+
 // One owner sign-in, two existing test calendars. Validate a combined approval
 // against both current weeks before writing. Never retry an uncertain write.
-export async function sundayRequest(request) {
+export async function sundayRequest(request,{includeAttendance=false}={}) {
   if (!allowedOrigins.has(location.origin)) throw Error('denied');
   let wrote=false;
   try {
@@ -270,10 +300,15 @@ export async function sundayRequest(request) {
     };
     const combine=([site,games])=>({ok:true,week,gameTime:games.gameTime,
       modes:{...site.modes,...games.modes},items:[...site.items,...games.items]});
+    function result(calendars){
+      const plan=combine(calendars);
+      if(includeAttendance)plan.attendance=attendanceForWeek(token,rotated,week).catch(()=>null);
+      return plan;
+    }
     const projects=['site','games'];
     const route=area=>area==='themes'?'site':'games';
     const pull=()=>Promise.all(projects.map(db=>send(db,read)));
-    if(request.op==='view')return combine(await pull());
+    if(request.op==='view')return result(await pull());
     if(request.op==='approve'){
       const before=await pull(),current=combine(before);
       const keys=new Set();
@@ -288,12 +323,12 @@ export async function sundayRequest(request) {
         const db=projects[index], selected=request.selected.filter(x=>route(x.area)===db);
         if(selected.length)before[index]=await send(db,{op:'approve',week,selected});
       }
-      return combine(before);
+      return result(before);
     }
     const db=route(request.area);
     const changed=await send(db,request);
     const other=await send(db==='site'?'games':'site',read);
-    return combine(db==='site'?[changed,other]:[other,changed]);
+    return result(db==='site'?[changed,other]:[other,changed]);
   } catch(e) {
     if(e===signin||e===denied)throw Error(e===signin?'signin':'denied');
     if(wrote)throw Error('partial');

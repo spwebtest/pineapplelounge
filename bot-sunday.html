@@ -7,7 +7,7 @@
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src https://gbmsovbnvokdqxvihyek.supabase.co https://iiykbpyfgqnzuhapvubp.supabase.co; object-src 'none'; base-uri 'none'; form-action 'none'">
 <title>Sunday Review · Pineapple Bot Hub</title>
-<link rel="stylesheet" href="bot-sunday.css?v=3">
+<link rel="stylesheet" href="bot-sunday.css?v=attendance-1">
 <link rel="stylesheet" href="pineapple-management.css?v=20261221-1">
 </head>
 <body>
@@ -20,7 +20,7 @@
     <div>
       <div class="eyebrow">PINEAPPLE LOUNGE &nbsp; / &nbsp; TEST GROUP ONLY</div>
       <h1>Sunday Review</h1>
-      <p>Photo themes, Morning Glory and games for the week ahead. All times are UK local.</p>
+      <p>Plan your themes, Morning Glory, games and attendance polls. All times are UK local.</p>
     </div>
     <button class="secondary" id="refresh" type="button">Check login</button>
   </header>
@@ -43,6 +43,14 @@
       <div id="areas"></div>
       <p class="hint">Fill gaps adds drafts for this week only. You can review them before scheduling.</p>
       <p class="quickie">Scotty’s Quickie runs at random after Morning Glory when enabled. <a href="bot-management.html#quickie">Change Quickie times →</a></p>
+    </section>
+    <section id="attendanceReview" aria-labelledby="attendanceTitle">
+      <div>
+        <h2 id="attendanceTitle">Who’s Going? <span id="attendanceDates"></span></h2>
+        <div id="attendanceSummary" role="status"></div>
+        <p class="hint">Approve attendance polls separately. Voting stays open and everyone who sees the poll can see each voter’s name and choices.</p>
+      </div>
+      <a id="attendanceLink" href="attendance-weekly-test.html">Preview attendance polls →</a>
     </section>
     <div class="bar legend">
       <h2 id="range">This week</h2>
@@ -69,6 +77,6 @@
     <button type="button" id="confirm" class="primary" disabled>Confirm</button>
   </div>
 </dialog>
-<script type="module" src="bot-sunday.js?v=review-date-4"></script>
+<script type="module" src="bot-sunday.js?v=attendance-1"></script>
 </body>
 </html>

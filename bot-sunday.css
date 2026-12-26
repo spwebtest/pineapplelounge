@@ -38,6 +38,14 @@ select,#gameTime{font-size:16px}
 .family .mode span:last-child{font-size:17px}
 .family .timing{grid-column:1/-1;align-self:center;font-variant-numeric:tabular-nums;margin:0}
 .quickie{font-size:14px;border-top:1px solid var(--pine-divider);padding-top:12px;margin-top:12px}
+#attendanceReview{display:flex;align-items:center;justify-content:space-between;gap:12px 24px;flex-wrap:wrap;margin-top:12px}
+#attendanceReview>div{flex:1 1 380px;min-width:0}
+#attendanceDates{display:inline-block;font-size:14px;font-weight:550;color:var(--pine-muted)}
+#attendanceSummary{margin-top:6px;font-size:14px;font-weight:650;line-height:1.5;font-variant-numeric:tabular-nums;white-space:pre-line}
+#attendanceSummary[data-warn=true]{background:var(--pine-warning-bg);color:var(--pine-warning-ink);border-radius:9px;padding:8px 10px}
+#attendanceLink{display:flex;align-items:center;justify-content:center;min-height:44px;padding:9px 12px;background:var(--pine-secondary);border:1px solid var(--pine-line);border-radius:10px;font-size:14px;text-decoration:none}
+#attendanceLink:hover{text-decoration:underline}
+@media(max-width:620px){#attendanceLink{width:100%}}
 .legend{margin:24px 0 5px}
 #lock{font-size:12px;font-weight:650;color:var(--pine-muted)}
 #calendar{margin-top:11px;gap:12px}

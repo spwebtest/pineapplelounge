@@ -45,7 +45,9 @@ function fixture(){
   const mock=data=>({ok:true,json:async()=>data});
   const fetch=async(url,opts)=>{
     const endpoint=new URL(url).pathname;
-    const event=(id,title,club,associated_club)=>({id,title,club,associated_club,event_date:ids.attendanceWeek.value});
+    // As in the public calendar, this week's results start on today's UK date.
+    const event_date=ids.attendanceWeek.value<'2026-12-26'?'2026-12-26':ids.attendanceWeek.value;
+    const event=(id,title,club,associated_club)=>({id,title,club,associated_club,event_date});
     if(endpoint==='/rest/v1/weekly_public_events')return mock([
       event(1,'Club night','Afterdark'), {...event(2,'Night one','Ecclesia'),event_time:'18:00:00'},
       {...event(3,state.repeated?'Night one':'Night two','Ecclesia'),event_time:state.ambiguous?'18:00:00':'19:30:00'},event(6,'Night three','CJ’s')
@@ -171,7 +173,7 @@ module.exports=(async()=>{
   for(const request of calls.filter(x=>x.action==='send_attendance')){
     assert.deepEqual(Object.keys(request).sort(),['action','environment','events','poll','topic','week']);
     assert.equal(request.week,'2026-12-21');
-    assert.ok(request.events.length>0&&request.events.every(e=>e.date===request.week));
+    assert.ok(request.events.length>0&&request.events.every(e=>e.date==='2026-12-26'));
     assert.deepEqual(Object.keys(request.poll).sort(),['anonymous','multiple_answers','options','question']);
     assert.equal(request.poll.anonymous,false,'Attendance votes always have names');
   }

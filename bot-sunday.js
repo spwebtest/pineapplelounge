@@ -1,4 +1,4 @@
-import {sundayRequest} from './bot-calendar-session.js?v=sunday2';
+import {sundayRequest} from './bot-calendar-session.js?v=sunday-attendance-1';
 
 const $ = id => document.getElementById(id);
 const areaInfo = {
@@ -104,7 +104,8 @@ function lock(message){
   planDay='';
   clearDialog();
   $('desk').hidden=true;
-  for(const id of ['week','calendar','areas','counts'])$(id).replaceChildren();
+  for(const id of ['week','calendar','areas','counts','attendanceSummary','attendanceDates'])$(id).replaceChildren();
+  $('attendanceLink').removeAttribute('href');
   $('gate').hidden=false;
   $('refresh').textContent='Check login';
   pending(false);
@@ -136,7 +137,7 @@ async function load(request,message='',focusKey=''){
   pending(true);
   report(write?'Updating the plan…':'Checking the schedule…');
   try{
-    const result=await sundayRequest(request);
+    const result=await sundayRequest(request,{includeAttendance:true});
     if(session!==epoch)return;
     if(!valid(result,request.week))throw Error('unavailable');
     verifyWrite(result,request);
@@ -157,7 +158,7 @@ async function load(request,message='',focusKey=''){
     // A write may have committed on one or both calendars. Never retry blindly.
     report(problems[error]+' Refreshing…','error');
     try{
-      const fresh=await sundayRequest({op:'view',week:request.week});
+      const fresh=await sundayRequest({op:'view',week:request.week},{includeAttendance:true});
       if(session!==epoch)return;
       if(!valid(fresh,request.week))throw Error();
       plan=fresh;
@@ -369,8 +370,46 @@ function slot(x){
   return wrap;
 }
 function drafts(){return plan.items.filter(x=>x.status==='draft'&&x.date>today());}
+// Attendance has its own per-poll review. Never mix it with Sunday approvals.
+async function showAttendance(snapshot){
+  const {week}=snapshot;
+  const summary=$('attendanceSummary');
+  $('attendanceDates').textContent=weekLabel.formatRange(midday(week),midday(add(week,6)));
+  $('attendanceLink').href='attendance-weekly-test.html?week='+week;
+  summary.dataset.warn='false';
+  summary.textContent='Checking scheduled attendance polls…';
+  const data=await snapshot.attendance;
+  if(plan!==snapshot)return;
+  if(!data){
+    summary.dataset.warn='true';
+    summary.textContent='Attendance status unavailable. Check Upcoming & recent batches before scheduling.';
+    return;
+  }
+  const {active,batches,limited}=data;
+  const totals={queued:0,sending:0,sent:0,uncertain:0,failed:0,held:0,cancelled:0};
+  let next=Infinity;
+  for(const {counts,due} of batches){
+    for(const key of Object.keys(totals))totals[key]+=counts[key]||0;
+    if(counts.queued)next=Math.min(next,due);
+  }
+  const lines=[];
+  if(!active)lines.push('Attendance scheduling is paused.');
+  if(batches.length){
+    lines.push(Object.entries(totals).filter(([,n])=>n).map(([state,n])=>n+' '+state).join(' · '));
+  }else if(!limited)lines.push('No scheduled batches for this week.');
+  if(limited)lines.push('Only the latest 100 batches are shown. Check posting history before scheduling.');
+  if(totals.queued){
+    const when=shortDay.format(midday(ukDay(next)))+' at '+ukTime.format(next)+' UK';
+    lines.push((active&&next>Date.now()?'Next poll due ':'Earliest queued time · ')+when);
+  }
+  if(totals.uncertain||totals.failed)lines.push('Check the test topic and posting history before any manual retry.');
+  else if(totals.held)lines.push('Check the calendar and held polls before scheduling again.');
+  summary.dataset.warn=String(Boolean(!active||limited||totals.uncertain||totals.failed||totals.held));
+  summary.textContent=lines.join('\n');
+}
 function render(focusKey){
   const {items,week}=plan;
+  showAttendance(plan);
   const now=today();
   items.sort((a,b)=>a.date.localeCompare(b.date)||areas.indexOf(a.area)-areas.indexOf(b.area));
   $('week').replaceChildren(...weeks().map(w=>new Option((w<=now?'Rest of this week · ':'')+weekLabel.format(midday(w)),w)));
