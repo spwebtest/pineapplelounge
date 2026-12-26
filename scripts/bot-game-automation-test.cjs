@@ -114,12 +114,22 @@ async function check(browser,width) {
     assert.match(await page.innerText('#paceNote'),/fixed start time/);
     await page.fill(sunday,'01:30');
     assert.ok(await page.isDisabled('#review'),'Missing UK clock-change hour should be blocked');
+    for(const [value,disabled] of [['11:59',true],['12:00',false],['23:26',true],['23:25',false]]){
+      await page.fill(sunday,value);
+      assert.equal(await page.isDisabled('#review'),disabled,value);
+    }
+    await page.fill(sunday,'12:00');
+    await click('#review');
+    assert.match(await page.innerText('#summary'),/12:00[\s\S]*10:00 UK · Artwork, description and start time/);
+    assert.equal(await page.locator('#summary .booking').filter({hasText:'10:00 UK'}).count(),7);
+    await click('#edit');
     await page.fill(sunday,'20:30');
     await page.check('#allDay');
     await click('#review');
     const summary=await page.innerText('#summary');
     assert.match(summary,/All day · Reveal 20:00/);
     assert.match(summary,/Poll closes 18:51/);
+    assert.equal(await page.locator('#summary .booking').filter({hasText:'10:00 UK'}).count(),1,'Only the short poll gets a morning announcement');
     assert.doesNotMatch(summary,/Hidden solution/);
     assert.equal(calls('approveWeek').length,0);
     await click('#approve');

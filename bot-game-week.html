@@ -50,7 +50,7 @@
           <button id="generate" class="primary" type="button">Generate week</button>
         </div>
         <label class="check" for="allDay"><input id="allDay" type="checkbox" autocomplete="off">All-day games · 08:00–20:00</label>
-        <p class="sub" id="paceNote">Set the default in <a href="bot-sunday.html">Sunday Review</a> or choose a fixed start time for each day before approval.</p>
+        <p class="sub" id="paceNote">Set the default in <a href="bot-sunday.html">Sunday Review</a> or choose a start between 12:00 and 23:25 UK for each short game.</p>
         <div class="message">
           <strong>Sample opening</strong>
           <p id="voice" aria-live="polite"></p>
@@ -116,13 +116,13 @@
         </div>
       </details>
       <div class="tools">
-        <input type="time" step="60" class="start" required autocomplete="off">
+        <input type="time" min="12:00" max="23:25" step="60" class="start" required autocomplete="off">
         <button class="swap" type="button">Swap</button>
       </div>
       <p class="error" role="status"></p>
     </article>
   </template>
 </main>
-<script type="module" src="bot-game-week.js?v=timing3"></script>
+<script type="module" src="bot-game-week.js?v=day-time-1"></script>
 </body>
 </html>

@@ -105,6 +105,8 @@ function issue(slot, windows) {
   if (!data.items.some(c => !c.used && c.id === card.id && c.game === game && c.answer === card.answer))
     return 'That round has been used. Swap it or skip this day.';
   if (opensAt === null) return 'Choose a valid UK time. Avoid the hour when the clocks change.';
+  if (slot.minutes !== 120 && (slot.time < '12:00' || slot.time > '23:25'))
+    return 'Choose a start between 12:00 and 23:25 UK.';
   if (opensAt < Date.now()+2*minute || opensAt > Date.now()+90*day)
     return 'Choose a start between 2 minutes and 90 days ahead, or skip this day.';
   const overlap = r => opensAt < r.until && until > r.opensAt;
@@ -174,7 +176,7 @@ function paceLabel() {
   }
   $('paceNote').textContent = $('allDay').checked || count ?
     'All-day clues at 08:00, 10:00, 12:00, 14:00, 16:00 and 18:00. Reveal at 20:00. Choose a shorter game on Morning Glory dates.' :
-    'Games default to ' + (data?.gameTime ?? '20:30') + ' UK. You can set a fixed start time for each day before approval.';
+    'Games default to ' + (data?.gameTime ?? '20:30') + ' UK. Choose a fixed start time for each day from 12:00 to 23:25 UK.';
 }
 function mount(s) {
   const el = s.el = $('slot').content.firstElementChild.cloneNode(true);
@@ -330,6 +332,12 @@ function payload() {
     clues:hasBank(s.game) ? s.card.clues : []
   }))};
 }
+function announcement(day) {
+  if (day.minutes === 120) return '';
+  return opens({date:day.date,time:'10:00'}) > Date.now()
+    ? '10:00 UK · Artwork, description and start time in Games Test'
+    : 'Today’s announcement window has passed';
+}
 function showReview() {
   if (!data || busy || review || !check()) return;
   review = payload();
@@ -341,6 +349,8 @@ function showReview() {
     const end = start + 6*s.minutes*minute;
     const item = booking(start,title(s.game));
     addFinish(item,start,end,s.game === 'showdown',s.minutes);
+    const note = announcement(s);
+    if (note) item.querySelector('strong').append(make('span',note,'sub'));
     $('summary').append(item);
   }
   $('approve').textContent = 'Approve ' + n + (n === 1 ? ' test game' : ' test games');

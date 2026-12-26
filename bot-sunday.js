@@ -7,8 +7,9 @@ const areaInfo = {
   games: ['Games', 'bot-game-week.html']
 };
 const areas = Object.keys(areaInfo);
-const gameStartMin='10:05',gameStartMax='23:25';
-const validGameTime=time=>typeof time==='string'&&/^\d{2}:[0-5]\d$/.test(time)&&time>=gameStartMin&&time<=gameStartMax;
+const gameStartMin='12:00',gameStartMax='23:25';
+const validGameTime=(time,min=gameStartMin)=>typeof time==='string'&&/^\d{2}:[0-5]\d$/.test(time)&&time>=min&&time<=gameStartMax;
+const promoLabels={pending:'Announcement due at 10:00 UK',sent:'Announcement sent',held:'Announcement on hold',sending:'Sending announcement',updating:'Updating announcement',missed:'Announcement missed'};
 const modes = {manual:'Manual', review:'Generate and approve', auto:'Fully automatic'};
 const meaning = {
   manual:'You choose what to plan. Sunday Review leaves gaps empty unless you fill them yourself.',
@@ -36,7 +37,8 @@ const weekLabel = fmt({day:'numeric',month:'short',year:'numeric'});
 function weeks(){
   const now=today(), monday=add(now,7-((midday(now).getUTCDay()+6)%7));
   const result=[0,7,14,21].map(n=>add(monday,n)).filter(s=>s<=add(now,25));
-  if(add(monday,-1)>now)result.push(add(monday,-7));
+  // A Sunday booking can still be changed on the day.
+  result.push(add(monday,-7));
   return result;
 }
 function el(tag,text,cls){
@@ -61,7 +63,7 @@ let plan=null, busy=false, epoch=0;
 const slotKey = ({date,area}) => date+'-'+area;
 function valid(result,week){
   if(result?.ok!==true||result.week!==week||!result.modes||
-     !validGameTime(result.gameTime)||
+     !validGameTime(result.gameTime,'10:05')||
      !areas.every(a=>Object.hasOwn(modes,result.modes[a]))||
      !Array.isArray(result.items)||result.items.length!==21)return false;
   const expected=new Set(areas.flatMap(area=>Array.from({length:7},(_,i)=>add(week,i)+'-'+area)));
@@ -102,6 +104,11 @@ function lock(message){
 function verifyWrite(data,request){
   if(request.op==='mode'&&data.modes[request.area]!==request.mode)throw Error('conflict');
   if(request.op==='gameTime'&&data.gameTime!==request.time)throw Error('conflict');
+  if(request.op==='dayTime'){
+    const item=data.items.find(x=>x.area==='games'&&x.date===request.date);
+    const custom=request.time!=='default';
+    if(!item||item.customTime!==custom||item.time!==(custom?request.time:data.gameTime))throw Error('conflict');
+  }
   if(request.op==='approve'&&!request.selected.every(x=>data.items.some(y=>
     slotKey(y)===slotKey(x)&&y.status==='scheduled')))throw Error('partial');
 }
@@ -203,8 +210,16 @@ function changeMode(area){
   select.onchange();
   showDialog();
 }
-function changeGameTime(){
-  const previous=plan.gameTime,input=el('input'),help=el('p',null,'hint');
+function canRetime(x){
+  return x.area==='games'&&x.canRetime===true&&['empty','draft','scheduled'].includes(x.status)&&x.date>=today();
+}
+function changeGameTime(item){
+  if(item&&!canRetime(item))return;
+  const previous=item?.time||plan.gameTime,input=el('input'),help=el('p',null,'hint');
+  const day=item?dayLabel.format(midday(item.date)):'';
+  const reset=el('input');
+  reset.type='checkbox';
+  reset.autocomplete='off';
   input.type='time';
   input.id='gameTime';
   input.min=gameStartMin;
@@ -214,22 +229,40 @@ function changeGameTime(){
   help.id='timeHelp';
   help.setAttribute('role','status');
   input.setAttribute('aria-describedby',help.id);
-  const canSave=()=>validGameTime(input.value)&&input.value!==previous;
-  dialog('Fixed game start',
-    'Changing this time updates all pending Sunday game drafts and future suggestions. It also sets the default for new 30-minute games in the weekly planner. Booked games keep their times.',
+  const canSave=()=>reset.checked?item?.customTime===true:validGameTime(input.value)&&input.value!==previous;
+  dialog(item?'Game time · '+day:'Default game start',
+    item?'Only this date changes. Other days and the weekly default keep their times.':
+    'New suggestions and drafts using the default will start at this time. Individual times and booked games stay as they are.',
     'Save start time',()=>{
       if(!canSave())return;
+      if(item){
+        if(!canRetime(item))return;
+        const time=reset.checked?'default':input.value;
+        return [{op:'dayTime',week:plan.week,...pick(item),time},
+          day+' · Game time saved for '+(reset.checked?plan.gameTime:time)+' UK.',slotKey(item)];
+      }
       return [{op:'gameTime',week:plan.week,area:'games',time:input.value,previous},
         'Game start saved for '+input.value+' UK. Booked games are unchanged.'];
     });
   const label=el('label','Start time (UK)');
   label.append(input);
+  if(item?.promoStatus==='sent')$('content').append(el('p','Changing the time updates the original announcement.','hint'));
   $('content').append(label,help);
+  if(item?.customTime&&validGameTime(plan.gameTime)){
+    const useDefault=el('label',null,'check');
+    useDefault.append(reset,el('span','Use the default start of '+plan.gameTime+' UK'));
+    $('content').append(useDefault);
+    reset.onchange=()=>{
+      input.disabled=reset.checked;
+      input.value=reset.checked?plan.gameTime:previous;
+      input.oninput();
+    };
+  }
   input.oninput=()=>{
     const valid=validGameTime(input.value);
     input.setAttribute('aria-invalid',String(!valid));
     help.dataset.invalid=String(!valid);
-    help.textContent=valid?'Choose a time from '+gameStartMin+' to '+gameStartMax+' UK. The default is 20:30.':
+    help.textContent=valid?'Choose a time from '+gameStartMin+' to '+gameStartMax+' UK.':
       'Enter a valid start time between '+gameStartMin+' and '+gameStartMax+' UK.';
     $('confirm').disabled=!canSave();
   };
@@ -251,7 +284,7 @@ function areaCard(area){
   if(area==='themes')box.append(el('p','Check weekday rules and theme rotations in the planner.','hint timing'));
   if(area==='teasers')box.append(el('p','07:00–10:00 UK · The optional hint goes out at 08:30 by default.','hint timing'));
   if(area==='games'){
-    const edit=button('Fixed start · '+plan.gameTime+' UK · Edit',changeGameTime,'secondary timing');
+    const edit=button('Default start · '+plan.gameTime+' UK · Edit',()=>changeGameTime(),'secondary timing');
     edit.setAttribute('aria-haspopup','dialog');
     box.append(edit);
   }
@@ -290,14 +323,20 @@ function slot(x){
   summary.append(line,el('span',x.title||fallback[x.status],'headline'));
   const more=el('div',null,'more');
   if(x.detail)more.append(el('p',x.detail));
+  if(x.area==='games'&&Object.hasOwn(promoLabels,x.promoStatus))more.append(el('p',promoLabels[x.promoStatus],'hint'));
   if(x.status==='draft'&&plan.modes[x.area]==='auto'){
     more.append(el('p','Sunday suggestions can be scheduled automatically. Skip to leave this slot out.','hint'));
   }
   const actions=el('div',null,'actions');
-  if(['empty','draft'].includes(x.status)){
+  if(canRetime(x)){
+    const edit=button('Change time',()=>changeGameTime(x));
+    edit.setAttribute('aria-haspopup','dialog');
+    actions.append(edit);
+  }
+  if(x.date>today()&&['empty','draft'].includes(x.status)){
     actions.append(button(x.status==='draft'?'Replace':'Suggest',()=>adjust(x,'swap')),
       button('Skip',()=>adjust(x,'skip')));
-  }else if(x.status==='skipped')actions.append(button('Restore',()=>adjust(x,'restore')));
+  }else if(x.date>today()&&x.status==='skipped')actions.append(button('Restore',()=>adjust(x,'restore')));
   if(actions.childElementCount)more.append(actions);
   more.append(planner(x.area));
   wrap.append(summary,more);
@@ -310,7 +349,10 @@ function render(focusKey){
   items.sort((a,b)=>a.date.localeCompare(b.date)||areas.indexOf(a.area)-areas.indexOf(b.area));
   $('week').replaceChildren(...weeks().map(w=>new Option((w<=now?'Rest of this week · ':'')+weekLabel.format(midday(w)),w)));
   $('week').value=week;
-  $('range').textContent=weekLabel.formatRange(midday(week<=now?add(now,1):week),midday(add(week,6)));
+  const includeToday=items.some(x=>x.date===now&&canRetime(x));
+  const first=week<=now?(includeToday?now:add(now,1)):week;
+  const last=add(week,6);
+  $('range').textContent=first>last?'Rest of this week':weekLabel.formatRange(midday(first),midday(last));
   $('areas').replaceChildren(...areas.map(areaCard));
   $('counts').replaceChildren();
   const count=drafts().length;
@@ -326,12 +368,13 @@ function render(focusKey){
     $(id).textContent=count?'Approve all ('+count+')':'No drafts to approve';
   }
   $('calendar').replaceChildren();
+  if(first>last)$('calendar').append(el('p','No editable games left this week. Choose next week to plan ahead.'));
   for(let i=0;i<7;i++){
     const date=add(week,i);
-    if(date<=now)continue;
+    if(date<first)continue;
     const day=el('section',null,'day'),slots=el('div',null,'slots');
     day.append(el('h3',dayLabel.format(midday(date))),slots);
-    for(const item of items.filter(x=>x.date===date)){
+    for(const item of items.filter(x=>x.date===date&&(date>now||canRetime(x)))){
       const row=slot(item);
       row.open=focusKey===row.id;
       slots.append(row);

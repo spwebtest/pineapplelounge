@@ -20,6 +20,7 @@ function rows(week,gameTime){
       area==='teasers'&&!i?'draft':area==='games'&&i===1?'draft':area==='games'&&i===2?'scheduled':'empty';
     const title=status==='empty'?'':area==='teasers'?'A private question':area+' '+i;
     return {area,date:date(week,i),status,title,revision:'r1',time:area==='games'?(status==='scheduled'?'19:15':gameTime):'07:00',
+      canRetime:area==='games',customTime:false,promoStatus:status==='scheduled'&&area==='games'?'pending':undefined,
       detail:area==='teasers'&&!i?'08:30 · Extra clue\n10:00 · Secret answer <img src=x>':'Details'};
   })).flat();
 }
@@ -69,12 +70,22 @@ async function check(browser,width){
           assert.equal(p.previous,gameTime);
           gameTime=p.time;
           for(const week of plans.values())for(const x of week){
-            if(x.area==='games'&&['draft','empty'].includes(x.status)){
+            if(x.area==='games'&&!x.customTime&&['draft','empty'].includes(x.status)){
               x.time=gameTime;
               x.revision='r'+(++rev);
             }
           }
           break;
+        case 'dayTime': {
+          const x=match(p);
+          assert.ok(x?.canRetime);
+          assert.equal(p.area,'games');
+          assert.ok(p.time==='default'||p.time>='12:00'&&p.time<='23:25');
+          x.customTime=p.time!=='default';
+          x.time=x.customTime?p.time:gameTime;
+          x.revision='r'+(++rev);
+          break;
+        }
         case 'prepare':
           for(const x of items)if(x.status==='empty'&&x.area===p.area)patch(x,'draft');
           break;
@@ -117,13 +128,23 @@ async function check(browser,width){
     await click(timing);
     assert.equal(await page.inputValue('#gameTime'),'20:30');
     assert.ok(await page.isDisabled('#confirm'));
-    for(const [time,valid] of [['10:04',false],['10:05',true],['23:25',true],['23:26',false],['',false],['21:15',true]]){
+    for(const [time,valid] of [['10:05',false],['11:59',false],['12:00',true],['23:25',true],['23:26',false],['',false],['21:15',true]]){
       await page.fill('#gameTime',time);
       assert.equal(await page.isDisabled('#confirm'),!valid,time);
     }
     await fits();
     await click('#cancel');
     assert.equal(requests('gameTime').length,0);
+    const friday=slot(4,'games');
+    await friday.locator('summary').click();
+    await action(friday,'Change time');
+    await page.fill('#gameTime','11:59');
+    assert.ok(await page.isDisabled('#confirm'));
+    await page.fill('#gameTime','12:00');
+    await click('#confirm');
+    assert.deepEqual(requests('dayTime')[0],{op:'dayTime',week:monday,date:date(monday,4),area:'games',revision:'r1',time:'12:00'});
+    assert.equal(await friday.getAttribute('data-state'),'empty');
+    assert.equal(await friday.locator('time').innerText(),'12:00');
     await click(timing);
     await page.fill('#gameTime','21:15');
     fail='conflict';
@@ -139,6 +160,30 @@ async function check(browser,width){
     assert.match(await page.innerText(timing),/21:15 UK/);
     assert.equal(await slot(1,'games').locator('time').innerText(),'21:15');
     assert.equal(await slot(2,'games').locator('time').innerText(),'19:15','Existing booking must keep its time');
+    assert.equal(await friday.locator('time').innerText(),'12:00','Individual times survive default changes');
+    const tuesday=slot(1,'games');
+    await tuesday.locator('summary').click();
+    await action(tuesday,'Change time');
+    await page.fill('#gameTime','23:25');
+    await click('#confirm');
+    assert.equal(await tuesday.getAttribute('data-state'),'draft');
+    assert.equal(await tuesday.locator('time').innerText(),'23:25');
+    await action(tuesday,'Change time');
+    await page.getByLabel('Use the default start').check();
+    assert.ok(await page.isDisabled('#gameTime'));
+    await click('#confirm');
+    assert.equal(requests('dayTime').at(-1).time,'default');
+    assert.equal(await tuesday.locator('time').innerText(),'21:15');
+    const wednesday=slot(2,'games');
+    await wednesday.locator('summary').click();
+    assert.match(await wednesday.innerText(),/Announcement due at 10:00/);
+    await action(wednesday,'Change time');
+    await page.fill('#gameTime','17:00');
+    fail='conflict';
+    await click('#confirm');
+    await status('This week changed');
+    assert.equal(calls.at(-1).op,'view');
+    assert.equal(await wednesday.locator('time').innerText(),'19:15');
     assert.equal(requests('approve').length,0);
     await fits();
     const themeMode='#areas [data-area=themes] .mode';
@@ -219,8 +264,30 @@ async function check(browser,width){
     assert.equal(await page.inputValue('#week'),'2027-03-29');
     assert.equal(await page.locator('#week option').last().getAttribute('value'),monday);
     await page.selectOption('#week',monday);await ready();
+    assert.equal(await page.locator('.day').count(),5);
+    const todayGame=slot(0,'games');
+    const existing=plans.get(monday).find(x=>x.area==='games'&&x.date===date(monday,2));
+    existing.promoStatus='sent';
+    await click('#refresh');
+    await todayGame.locator('summary').click();
+    assert.equal(await todayGame.locator('button').count(),1);
+    await action(todayGame,'Change time');
+    assert.match(await page.innerText('#content'),/updates the original announcement/);
+    await page.fill('#gameTime','17:30');
+    await click('#confirm');
+    assert.equal(await todayGame.getAttribute('data-state'),'scheduled');
+    assert.equal(await todayGame.locator('time').innerText(),'17:30');
+    assert.equal(requests('approve').length,2);
+    existing.canRetime=false;
+    await click('#refresh');
     assert.equal(await page.locator('.day').count(),4);
     assert.match(await page.locator('.day h3').first().innerText(),/Thursday 25 March/);
+    await page.clock.setFixedTime(new Date('2027-03-28T11:00:00Z'));
+    await click('#refresh');
+    assert.equal(await page.inputValue('#week'),monday);
+    assert.equal(await page.locator('.day').count(),1);
+    assert.equal(await page.locator('.slot').count(),1);
+    assert.match(await page.locator('.day h3').first().innerText(),/Sunday 28 March/);
     assert.deepEqual(errors,[]);
     console.log('Sunday review checks passed at '+width+'px');
   }finally{await ctx.close();}
