@@ -315,6 +315,10 @@ const server = http.createServer((req,res)=>{
   } finally {await browser.close();server.close();}
   await require('./admin-tasks-test.cjs');
   // Follow the Schedule & Bot links through to their isolated screen checks.
+  // Exercise every editable variant and the complete rolling month alongside the screen checks.
+  for(const suite of ['bot-messages-test.cjs','weekly-event-lists-test.cjs']){
+    require('node:child_process').execFileSync(process.execPath,[path.join(__dirname,suite)],{stdio:'inherit'});
+  }
   await require('./bot-attendance-test.cjs');
   await require('./bot-welcome-edition-test.cjs');
   await require('./bot-game-automation-test.cjs');
