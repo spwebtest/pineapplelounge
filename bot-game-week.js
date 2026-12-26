@@ -61,7 +61,7 @@ function booking(ms, name, detail) {
   return row;
 }
 function addFinish(row, start, end, poll, minutes) {
-  const action = poll ? 'Poll closes' : minutes === 120 ? 'All day · Reveal' : 'Reveal';
+  const action = poll ? 'Named vote · Poll closes' : minutes === 120 ? 'All day · Reveal' : 'Reveal';
   const time = ukDate(start) === ukDate(end) ? clock.format(end) : label(end);
   row.querySelector('strong').append(make('span',action + ' ' + time,'sub'));
 }
@@ -147,7 +147,7 @@ function fill(s) {
   const poll = game === 'showdown';
   find('summary strong').textContent = title(game);
   const style = card?.level ? capital(card.level) + ' · ' : '';
-  find('summary span').textContent = !card ? 'Unavailable' : poll ? 'View poll · 6 min' :
+  find('summary span').textContent = !card ? 'Unavailable' : poll ? 'Named poll · 6 min' :
     style + (s.minutes === 120 ? '08:00–20:00 · View clues' : 'View clues · 30 min');
   find('.private').hidden = !card;
   find('.include').disabled = !card;

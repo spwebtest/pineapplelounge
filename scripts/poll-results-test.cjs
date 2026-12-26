@@ -31,7 +31,13 @@ function history(){
 async function run(browser,width){
   const ctx=await browser.newContext({serviceWorkers:'block',timezoneId:'America/New_York',locale:'en-GB',
     viewport:{width,height:860},hasTouch:width<600,isMobile:width<600});
-  const errors=[],queue=[],actions=[],prompts=[],jobs=history();
+  const errors=[],queue=[],actions=[],prompts=[],jobs=history(),saves=[];
+  const legacyQuiz={id:'legacy-quiz',title:'Old quiz',question:'Which month comes first?',options:['May','June'],
+    anonymous:true,kind:'quiz',multiple_answers:false,correct_option:0,explanation:'May is the fifth month.'};
+  const legacySeries={id:'legacy-series',name:'Old collection',game:'custom',interval_seconds:30,
+    polls:[{question:'Pick your favourites',kind:'regular',options:['Sun','Rain'],multiple_answers:true,
+      anonymous:true,is_anonymous:true,correct_option:null,explanation:''}]};
+  const namedNotice=/Telegram shows each voter’s name and choices/;
   let historyReads=0,holdFinish,finishResponse;
   const votes=[['Alex',0],['Tessa',1],['Alex',1],['Sam',-1]].map(([name,answer],i)=>({
     voter_id:name,voter_name:name,option_ids:answer===-1?[]:[answer],update_id:i,
@@ -45,6 +51,11 @@ async function run(browser,width){
       return route.fulfill({path:root+p,contentType:(p.endsWith('.html')?'text/html':'text/css')+'; charset=utf-8'});
     const reply=json=>route.fulfill({json,headers});
     if(p==='/auth/v1/token'&&method==='POST')return reply({user:{id:owner},access_token:'local-fixture',refresh_token:'local-fixture'});
+    if(p==='/rest/v1/telegram_poll_library'||p==='/rest/v1/telegram_poll_series'){
+      if(method==='GET')return reply([p.endsWith('library')?legacyQuiz:legacySeries]);
+      saves.push({method,data:req.postDataJSON()});
+      return reply([{id:'new-copy'}]);
+    }
     if(p==='/functions/v1/pineapple-telegram-polls'&&method==='POST'){
       const data=req.postDataJSON();
       actions.push(data);
@@ -71,6 +82,7 @@ async function run(browser,width){
     }
     if(p==='/rest/v1/telegram_poll_jobs'&&method==='GET'){
       historyReads++;
+      if(url.searchParams.get('select')==='payload,updated_at')return reply([]);
       for(const field of ['game_mode','manual_end_at','result_seconds','result_due_at','result_status','result_summary','result_error']){
         if(!url.searchParams.get('select').split(',').includes(field))errors.push('Missing field '+field);
       }
@@ -104,6 +116,11 @@ async function run(browser,width){
     };
     await page.locator('#roundTools').waitFor();
     await fits('create');
+    assert.equal(await page.locator('#anonymous').count(),0);
+    assert.match(await page.innerText('#previewType'),/^Named poll/);
+    const votingNotes=page.locator('[data-voting-info]:visible');
+    assert.equal(await votingNotes.count(),2);
+    for(const notice of await votingNotes.allInnerTexts())assert.match(notice,namedNotice);
     const choose=mode=>page.locator('[data-mode="'+mode+'"]:visible').click();
     const selected=mode=>page.locator('[data-mode="'+mode+'"][aria-pressed=true]').count();
     assert.equal(await selected('manual'),3);
@@ -116,6 +133,7 @@ async function run(browser,width){
     await page.click('#send');
     await page.locator('#sendStatus').filter({hasText:'Sent to test group'}).waitFor();
     assert.equal(prompts.length,1);
+    assert.match(prompts[0],namedNotice);
     assert.ok(!('result_seconds' in actions[0]));
     assert.equal(actions[0].game_mode,'manual');
     await choose('auto');
@@ -137,6 +155,7 @@ async function run(browser,width){
     assert.equal(actions.at(-1).poll.correct_option,null);
     assert.equal(actions.at(-1).poll.explanation,'');
     await page.click('#goAddCollection');
+    assert.match(await votingNotes.innerText(),namedNotice);
     await page.selectOption('#resultsCollection','300');
     await page.click('#postSeries');
     await page.locator('#postProgress').filter({hasText:'Complete.'}).waitFor();
@@ -148,6 +167,7 @@ async function run(browser,width){
     await page.fill('#interval','30');
     await tab('schedule');
     await fits('schedule');
+    assert.match(await votingNotes.innerText(),namedNotice);
     assert.equal(await page.inputValue('#resultsSchedule'),'300');
     await page.fill('#scheduleTime','2027-03-28T01:30');
     await page.click('#schedulePoll');
@@ -195,7 +215,9 @@ async function run(browser,width){
       assert.equal(request.purpose,'game');
       assert.equal(request.game_mode,request.result_seconds?'auto':'manual');
       if(request.game_mode==='manual')assert.ok(!Object.hasOwn(request,'result_seconds'));
+      for(const poll of request.polls||[request.poll])assert.equal(poll.anonymous,false);
     }
+    for(const prompt of prompts)assert.match(prompt,namedNotice);
     await page.click('#goUpcoming');
     await page.locator('#historyStatus').filter({hasText:/6 matching/}).waitFor();
     assert.equal(await page.locator('.end-game').count(),0);
@@ -212,6 +234,9 @@ async function run(browser,width){
     const row=label=>page.locator('#historyRows > div').filter({has:page.getByText(label,{exact:true})});
     assert.equal(await row('Ordinary legacy').locator('.end-game').count(),0);
     assert.match(await row('Finished').innerText(),/Manual totals · 3 votes/);
+    assert.match(await row('Finished').innerText(),/Anonymous voting · Totals only/);
+    assert.doesNotMatch(await row('Finished').innerText(),/Fastest Finger|Alex|Tessa/);
+    assert.match(await row('Quiz 0').innerText(),/Named voting/);
     const status=await page.innerText('#historyRows');
     for(const fragment of ['Results posted','Waiting for voting to end','Closing voting','Totals ready','Posting the totals',
       'Results paused','Delivery unconfirmed','Results failed','12:05 UK','Winner <b>Blue</b>','<img src=test>'])assert.ok(status.includes(fragment),fragment);
@@ -257,13 +282,93 @@ async function run(browser,width){
     await lost.getByText(/Couldn’t confirm/).waitFor();
     assert.equal(await page.locator('.end-game').count(),0,'No automatic retry after an uncertain close');
     assert.equal(endCalls().length,2);
-    const sent=actions.length;
     await tab('create');
     await page.selectOption('#preset','showdown');
     assert.equal(await page.getAttribute('#showdownAdvice a','href'),'bot-game-week.html');
     assert.ok(await page.isVisible('#showdownAdvice'));
     await page.selectOption('#preset','custom');
     assert.ok(await page.isHidden('#showdownAdvice'));
+
+    // Saved anonymous records are reusable as named copies only. Reading never updates the originals.
+    await tab('library');
+    await page.click('#loadPolls');
+    await page.getByRole('button',{name:'Load question'}).click();
+    assert.match(await page.innerText('#previewType'),/^Named quiz/);
+    assert.match(await page.innerText('#savePoll'),/Save named copy/);
+    assert.equal(await page.inputValue('#correct'),'0');
+    assert.equal(saves.length,0);
+    await page.click('#savePoll');
+    await page.getByText('Poll saved.',{exact:true}).waitFor();
+    assert.equal(saves[0].method,'POST');
+    assert.equal(saves[0].data.anonymous,false);
+    assert.equal(saves[0].data.correct_option,0);
+    await choose('auto');
+    await page.click('#send');
+    await page.locator('#sendStatus').filter({hasText:'Sent to test group'}).waitFor();
+    assert.equal(actions.at(-1).poll.kind,'quiz');
+    assert.equal(actions.at(-1).poll.anonymous,false);
+    assert.equal(actions.at(-1).game_mode,'auto');
+    assert.match(prompts.at(-1),namedNotice);
+    await tab('collections');
+    await page.click('#loadSeries');
+    await page.getByRole('button',{name:/Old collection/}).click();
+    assert.match(await page.innerText('#saveSeries'),/Save named copy/);
+    assert.equal(saves.length,1);
+    await choose('manual');
+    await page.click('#postSeries');
+    await page.locator('#postProgress').filter({hasText:'Complete.'}).waitFor();
+    assert.equal(actions.at(-1).game_mode,'manual');
+    assert.equal(actions.at(-1).poll.anonymous,false);
+    assert.equal(actions.at(-1).poll.multiple_answers,true);
+    assert.ok(!('is_anonymous' in actions.at(-1).poll));
+    assert.match(prompts.at(-1),namedNotice);
+    await tab('library');
+    await page.getByRole('button',{name:'Add to game collection'}).click();
+    await tab('collections');
+    await page.click('#saveSeries');
+    await page.getByText('Collection saved.',{exact:true}).waitFor();
+    assert.equal(saves[1].method,'POST');
+    assert.deepEqual(saves[1].data.polls.map(p=>p.anonymous),[false,false]);
+    assert.equal(await page.evaluate(()=>libraryRows[0].anonymous),true);
+    await fits('loaded collection');
+    await tab('schedule');
+    await page.fill('#seriesTime','2027-07-03T15:00');
+    await page.click('#scheduleSeries');
+    await feedback('2 polls queued');
+    const scheduled=actions.at(-1);
+    assert.equal(scheduled.action,'schedule_series');
+    assert.deepEqual(scheduled.polls.map(p=>[p.kind,p.anonymous]),[['regular',false],['quiz',false]]);
+    assert.match(prompts.at(-1),namedNotice);
+    await page.fill('#scheduleTime','2027-07-03T12:00');
+    await page.click('#schedulePoll');
+    await feedback('Poll queued');
+    const single=actions.at(-1);
+    assert.equal(single.poll.kind,'quiz');
+    assert.equal(single.poll.anonymous,false);
+
+    // An earlier unresolved anonymous delivery must never be rewritten or sent under the old request ID.
+    const pending=({id,...body})=>{
+      const original=structuredClone(body);
+      (original.polls||[original.poll])[0].anonymous=true;
+      return JSON.stringify({id,fingerprint:JSON.stringify(original)});
+    };
+    const unresolved={
+      'pineapple.schedule.series.pending':pending(scheduled),
+      'pineapple.schedule.single.pending':pending(single),
+      'pineapple.poll.series.run.v1':JSON.stringify({polls:legacySeries.polls,next:0,ids:['old-run']})
+    };
+    const sent=actions.length;
+    await page.evaluate(values=>{for(const [k,v] of Object.entries(values))localStorage.setItem(k,v)},unresolved);
+    await page.click('#schedulePoll');
+    await feedback('Previous scheduling request unresolved');
+    await page.click('#scheduleSeries');
+    await page.locator('#scheduleSeries:not([disabled])').waitFor();
+    assert.match(await page.textContent('#collectionStatus'),/Previous scheduling request unresolved/);
+    await tab('collections');
+    await page.click('#postSeries');
+    assert.match(await page.innerText('#postProgress'),/Previous collection interrupted/);
+    for(const [key,value] of Object.entries(unresolved))assert.equal(await page.evaluate(k=>localStorage.getItem(k),key),value);
+    assert.equal(actions.length,sent);
     await page.goto(origin+'/telegram-poll-builder.html?view=results');
     await page.locator('[data-poll-panel="history"] .poll-result').first().waitFor();
     assert.equal(await page.getAttribute('[data-poll-tab="history"]','aria-pressed'),'true');
@@ -272,9 +377,14 @@ async function run(browser,width){
     assert.equal(await page.locator('.poll-tabs:visible,.game-mode:visible,.result-choice:visible,.game-only:visible').count(),0);
     assert.equal(await page.locator('#send:visible,#schedulePoll:visible,#postSeries:visible,#preset:visible').count(),0);
     assert.match(await page.innerText('header'),/Attendance polls stay open/);
+    assert.equal(await page.locator('#anonymous').count(),0);
+    assert.match(await page.innerText('header'),/turn off Anonymous Voting/);
     await page.locator('#attendanceEvents input').first().check();
     await page.click('#attendanceBuild');
     assert.match(await page.inputValue('#question'),/Sample event/);
+    assert.match(await page.innerText('#previewType'),/^Named poll/);
+    assert.match(await votingNotes.innerText(),namedNotice);
+    assert.equal(await page.evaluate(()=>currentPoll().anonymous),false);
     await page.fill('#question','Attendance draft');
     assert.equal(await page.innerText('#previewQuestion'),'Attendance draft');
     await page.evaluate(async()=>{
@@ -309,7 +419,7 @@ async function run(browser,width){
     assert.equal(historyReads,previousReads);
     assert.equal(actions.length,sent,'Attendance stays manual');
     assert.deepEqual(errors,[]);
-    console.log(width+'px poll tests passed. Open, timed, live collection, UK scheduling and clock changes, cancellation, results and manual attendance.');
+    console.log(width+'px poll tests passed. Named voting, saved copies, unresolved requests, Manual and Auto results, UK scheduling, cancellation and attendance.');
   }finally{await ctx.close()}
 }
 (async()=>{

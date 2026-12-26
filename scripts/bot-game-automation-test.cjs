@@ -65,7 +65,7 @@ async function check(browser,width) {
           if(calls(p.op).length===1)rounds[0].closesAt+=minute;
           return {ok:true,preferences,items:[],rounds,blocked:[]};
         }
-        case 'list': return {ok:true,rounds:[]};
+        case 'list': return {ok:true,rounds:[booking({date:'2027-03-27',time:'18:45',minutes:1,game:'showdown'})]};
         case 'bank': return {ok:true,items:[],preferences};
         case 'schedule': {
           const round=booking(p);
@@ -108,6 +108,7 @@ async function check(browser,width) {
     await click('#connect');
     await click('#generate');
     await page.waitForSelector('#days article');
+    assert.match(await page.innerText('#planner'),/Everyone in the group can see each voter’s name and choice/);
     assert.equal(await page.inputValue('#monday'),'2027-03-22');
     const sunday='#days [data-game="box"] .start';
     assert.equal(await page.inputValue(sunday),'18:45');
@@ -128,7 +129,7 @@ async function check(browser,width) {
     await click('#review');
     const summary=await page.innerText('#summary');
     assert.match(summary,/All day · Reveal 20:00/);
-    assert.match(summary,/Poll closes 18:51/);
+    assert.match(summary,/Named vote · Poll closes 18:51/);
     assert.equal(await page.locator('#summary .booking').filter({hasText:'10:00 UK'}).count(),1,'Only the short poll gets a morning announcement');
     assert.doesNotMatch(summary,/Hidden solution/);
     assert.equal(calls('approveWeek').length,0);
@@ -142,12 +143,14 @@ async function check(browser,width) {
     await status('7 games scheduled in Pineapple Games Test');
     assert.equal(calls('approveWeek').length,2);
     assert.equal(await page.locator('#rounds .booking .sub').count(),7);
-    assert.match(await page.innerText('#rounds'),/Poll closes 18:51/);
+    assert.match(await page.innerText('#rounds'),/Named vote · Poll closes 18:51/);
     assert.match(await page.locator('#rounds .booking').last().innerText(),/All day · Reveal 20:00/);
     assert.doesNotMatch(await page.innerText('#rounds'),/Hidden solution/);
     await fits();
 
     await page.goto(base+'bot-lock-in.html');
+    await page.locator('#rounds').filter({hasText:'Named poll · Closes 18:51'}).waitFor();
+    assert.doesNotMatch(await page.innerText('#rounds'),/anonymous poll/i);
     await page.fill('#date','2027-03-22');
     await page.selectOption('#minutes','5');
     await page.fill('#time','23:50');
@@ -170,6 +173,7 @@ async function check(browser,width) {
     await page.goto(base+'bot-host-console.html');
     const advance='#live [data-action="advance"]';
     await page.waitForSelector(advance);
+    assert.match(await page.innerText('body'),/Showdown polls show each voter’s name and choice in Telegram/);
     assert.equal(await page.locator(advance).count(),1,'Teasers are read-only');
     assert.equal(await page.innerText(advance),'Reveal early');
     await click(advance);

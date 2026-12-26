@@ -66,38 +66,44 @@ function fixture(){
     unexpected.push(endpoint);
     throw Error('Unexpected mock request');
   };
-  const scope={document:doc,navigator:{clipboard:{writeText:async value=>clipboard.push(value)}},URLSearchParams,api:'https://example.invalid',key:'test',sessionKey:'local',
-    access:'',fetch,localStorage:{getItem:()=>'{"refreshToken":"fixture"}',setItem(){}},
-    options:[],draw(){},confirm:text=>{prompts.push(text);return true}};
-  vm.runInNewContext(auth+'\n'+attendance,scope);
+  const scope={document:doc,navigator:{clipboard:{writeText:async value=>clipboard.push(value)}},URLSearchParams,
+    fetch,localStorage:{getItem:()=>'{"refreshToken":"fixture"}',setItem(){}},
+    confirm:text=>{prompts.push(text);return true}};
+  vm.runInNewContext(editor+'\n'+attendance,scope);
   const cards=()=>ids.attendanceWeeklyPreview.children.filter(el=>el.tag==='section').map(card=>{
-    const [heading,question,answers,note,privacy,approval,send,result]=card.children;
-    return {heading:heading.textContent,question,answers,note,anon:privacy.children[0],approve:approval.children[0],send,result};
+    const [heading,question,answers,note,approval,send,result]=card.children;
+    assert.equal(card.children.length,7,'The only voting control on a weekly card is approval');
+    return {heading:heading.textContent,question,answers,note,approve:approval.children[0],send,result};
   });
   const batch=()=>ids.attendanceWeeklyPreview.children.find(el=>el.tag==='button');
-  return {ids,calls,unexpected,prompts,state,doc,cards,batch,scope,clipboard};
+  return {ids,calls,unexpected,prompts,state,cards,batch,clipboard};
 }
 module.exports=(async()=>{
-  const {ids,calls,state,cards,batch,unexpected,doc,scope,clipboard}=fixture();
+  const {ids,calls,state,cards,batch,unexpected,prompts,clipboard}=fixture();
+  const visibility=/Anyone who can see the poll in Telegram can see each voter’s name and choices/;
   await tick();
   assert.equal(calls.length,0);
   assert.match(html,/<option value="main" disabled>/);
   assert.match(html,/<p id="attendanceTiming"><strong>Attendance polls stay open\.<\/strong>[^<]*automatic results post/);
   assert.match(html,/Attendance polls stay open and have no game points/);
+  assert.match(html,visibility);
+  assert.doesNotMatch(html,/id="anonymous"|anonymous voting|hide voter names/i);
+  assert.equal(ids.anonymous,undefined);
+  assert.equal(ids.previewType.textContent,'Named voting · One answer · Stays open');
   await ids.attendanceWeekly.click();
   const [cjs,club,ecclesia,social]=cards();
   assert.deepEqual(cards().map(x=>x.heading),['CJ’s · TEST','Afterdark · TEST','Ecclesia · TEST','Socials / Events · TEST']);
   assert.match(club.answers.value,/^Pre-drinks only\nClub only\nBoth/);
   assert.match(ecclesia.note.textContent,/Multiple answers/);
   assert.match(social.question.value,/Independent social/);
-  assert.equal(club.anon.checked,false);
-  assert.match(club.note.textContent,/Named voting/);
-  for(const card of cards())assert.match(card.note.textContent,/Stays open/);
+  for(const card of cards()){
+    assert.match(card.note.textContent,/Named voting.*Stays open/);
+    assert.match(card.note.textContent,visibility);
+  }
   club.approve.toggle();
-  club.anon.toggle();
+  club.question.edit(club.question.value+'?');
   assert.equal(club.approve.checked,false);
-  assert.match(club.note.textContent,/Anonymous voting/);
-  assert.match(club.note.textContent,/Stays open/);
+  assert.match(club.note.textContent,visibility);
   club.approve.toggle();ecclesia.approve.toggle();
   const original=ecclesia.answers.value;
   ecclesia.answers.edit('Yes\nyes');
@@ -110,12 +116,12 @@ module.exports=(async()=>{
   state.pending=new Promise(done=>resume=done);
   const sending=batch().click();
   for(const card of [club,ecclesia]){
-    for(const key of ['anon','approve','question','answers','send'])assert.ok(card[key].disabled);
+    for(const key of ['approve','question','answers','send'])assert.ok(card[key].disabled);
     card.send.click();
   }
   assert.equal(calls.length,0);
   resume();await sending;
-  assert.deepEqual(calls.map(x=>[x.topic,x.poll.anonymous,x.poll.multiple_answers]),[['afterdark',true,false],['ecclesia',false,true]]);
+  assert.deepEqual(calls.map(x=>[x.topic,x.poll.anonymous,x.poll.multiple_answers]),[['afterdark',false,false],['ecclesia',false,true]]);
   await batch().click();
   assert.equal(calls.length,2,'Same cards must not resubmit');
   state.duplicate=true;
@@ -125,6 +131,8 @@ module.exports=(async()=>{
   state.uncertain=true;
   await social.send.click();await social.send.click();
   assert.equal(calls.length,4);
+  assert.equal(prompts.length,3);
+  for(const prompt of prompts)assert.match(prompt,visibility);
   assert.match(social.result.textContent,/check Telegram/);
   state.uncertain=false;
   await ids.attendanceHistoryLoad.click();
@@ -143,11 +151,13 @@ module.exports=(async()=>{
   for(const request of calls.filter(x=>x.action==='send_attendance')){
     assert.deepEqual(Object.keys(request).sort(),['action','environment','poll','topic']);
     assert.deepEqual(Object.keys(request.poll).sort(),['anonymous','multiple_answers','options','question']);
+    assert.equal(request.poll.anonymous,false,'Attendance votes always have names');
   }
   const sample=fixture();
   await tick();
   await sample.ids.attendanceTestSend.click();
   assert.deepEqual(sample.calls,[{action:'send_test',environment:'test',topic:'cjs'}]);
+  assert.match(sample.prompts[0],visibility);
   assert.deepEqual(sample.unexpected,[]);
   ids.attendanceMode.value='multi';ids.attendanceMode.onchange();
   const choose=(...numbers)=>ids.attendanceEvents.children.forEach((l,i)=>l.children[0].checked=numbers.includes(i));
@@ -155,9 +165,15 @@ module.exports=(async()=>{
   assert.match(ids.attendanceStatus.textContent,/one supported Telegram topic/);
   ids.attendanceMode.value='combined';ids.attendanceMode.onchange();choose(0,4);ids.attendanceBuild.click();
   assert.equal(ids.attendanceDestination.value,'afterdark');
-  assert.equal(ids.anonymous.checked,false);
-  assert.equal(scope.options.length,5);
+  assert.equal(ids.previewAnswers.children.length,5);
   assert.equal(ids.manualDraft.open,true);
+  assert.equal(ids.previewType.textContent,'Named voting · One answer · Stays open');
+  ids.multiple.checked=true;
+  ids.multiple.oninput();
+  assert.equal(ids.previewType.textContent,'Named voting · Multiple answers · Stays open');
+  await ids.copyDraft.click();
+  assert.ok(clipboard[1].startsWith(ids.question.value+'\n'));
+  assert.match(ids.status.textContent,/choose named voting and leave the poll open/);
   assert.doesNotMatch(html,/pineapple-telegram-polls|telegram_poll_jobs|finish_game|result_seconds|game_mode|stopPoll|data-poll-tab/);
   for(const id of ['send','savePoll','addSeries','schedulePoll','scheduleSeries','postSeries','preset','goSchedule']){
     assert.equal(ids[id],undefined,'Attendance has no game control '+id);
@@ -170,7 +186,7 @@ module.exports=(async()=>{
   const poll=stale.cards()[0];
   await poll.send.click();
   assert.equal(stale.calls.length,0);
-  assert.equal(poll.anon.disabled,false,'Authentication failure must permit edits');
+  assert.equal(poll.question.disabled,false,'Authentication failure must permit edits');
   stale.state.id=owner;
   stale.state.pending=new Promise(done=>resume=done);
   const pending=poll.send.click();
@@ -187,5 +203,5 @@ module.exports=(async()=>{
   assert.equal(first.send.disabled,true);
   assert.equal(second.send.disabled,false);
   assert.deepEqual([...stale.unexpected,...stopped.unexpected],[]);
-  console.log('Attendance fixtures passed · test-only routing, manual drafts, privacy, approval, duplicate and interrupted sends.');
+  console.log('Attendance fixtures passed · test-only routing, named voting, manual drafts, approval, duplicate and interrupted sends.');
 })().catch(err=>{console.error(err);process.exitCode=1});

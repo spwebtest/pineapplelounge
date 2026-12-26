@@ -162,7 +162,7 @@ function renderQueue() {
     heading.append(make('time',timeLabel(round.opensAt)), state);
     const reveal = ukDate(round.opensAt) === ukDate(round.closesAt) ? clock.format(round.closesAt) : timeLabel(round.closesAt);
     const title = poll ? 'Showdown Saturday' : round.kind === 'box' ? 'Mystery Box' : lockGames[round.game]?.title || 'Lock In or Pass';
-    const details = poll ? 'Anonymous poll · Closes ' + reveal : 'Reveal ' + reveal + ' · ' + round.minutes + ' min per clue';
+    const details = poll ? 'Named poll · Closes ' + reveal : 'Reveal ' + reveal + ' · ' + round.minutes + ' min per clue';
     const voice = round.tone ? ' · ' + round.tone[0].toUpperCase() + round.tone.slice(1) : '';
     item.append(heading, make('strong',title), make('p', details + voice));
     if (!poll && round.phase === 'open') item.append(make('p', round.published + ' of 6 clues posted'));
