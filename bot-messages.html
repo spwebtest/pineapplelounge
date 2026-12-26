@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en-GB" data-pine-management="original">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Message Editor · Pineapple Lounge</title>
+  <link rel="stylesheet" href="bot-management.css?v=9">
+  <link rel="stylesheet" href="pineapple-management.css?v=20261221-1">
+  <link rel="stylesheet" href="bot-messages.css?v=1">
+</head>
+<body>
+  <header>
+    <div>
+      <a href="bot-management.html">← Bot Hub</a>
+      <span>Test group · Main group locked</span>
+    </div>
+    <h1><span aria-hidden="true">🍍</span> Message Editor</h1>
+  </header>
+  <main>
+    <div class="row account">
+      <p id="status" role="status">Checking owner access…</p>
+      <a id="signin" href="admin.html" hidden>Owner sign-in</a>
+      <button type="button" class="secondary" id="reload">Reload</button>
+    </div>
+    <noscript>Enable JavaScript to use the message editor.</noscript>
+    <div id="desk" hidden>
+      <section aria-labelledby="editTitle">
+        <div class="cardHeading">
+          <h2 id="editTitle">Edit message</h2>
+          <a id="more" hidden>More settings</a>
+        </div>
+        <div class="choices">
+          <div>
+            <label for="group">Feature</label>
+            <select id="group"></select>
+          </div>
+          <div id="toneRow" hidden>
+            <label for="tone">Tone</label>
+            <select id="tone">
+              <option value="friendly">Friendly</option>
+              <option value="cheeky">Cheeky</option>
+            </select>
+          </div>
+          <div id="messageRow">
+            <label for="message">Message</label>
+            <select id="message"></select>
+          </div>
+        </div>
+        <p id="hint"></p>
+        <div id="labelRow" hidden>
+          <label for="label">FAQ button text</label>
+          <input id="label" type="text" maxlength="32" autocomplete="off" aria-describedby="error">
+        </div>
+        <div class="wordHead">
+          <label id="wordLabel" for="wording">Wording</label>
+          <small id="count"></small>
+        </div>
+        <textarea id="wording" rows="6" aria-describedby="hint count error" spellcheck="true"></textarea>
+        <div id="chips" role="group" aria-label="Insert a field"></div>
+        <p id="error" role="alert"></p>
+        <div class="actions">
+          <button type="button" id="save" disabled>Save changes</button>
+          <button type="button" id="undo" class="secondary" disabled>Undo edits</button>
+          <button type="button" id="reset" class="quiet">Restore default</button>
+        </div>
+        <p id="notice" role="status"></p>
+      </section>
+      <section class="sampleCard" aria-labelledby="previewTitle">
+        <div class="cardHeading">
+          <h2 id="previewTitle">Preview</h2>
+          <button type="button" id="another" class="secondary" hidden>Next reply</button>
+        </div>
+        <div class="conversation">
+          <div id="preview" dir="auto"></div>
+        </div>
+        <p id="route"></p>
+        <button type="button" id="sample" class="secondary" aria-describedby="route" hidden>Send test</button>
+        <p id="receipt" role="status"></p>
+      </section>
+    </div>
+  </main>
+  <script type="module" src="bot-messages.js?v=1"></script>
+</body>
+</html>

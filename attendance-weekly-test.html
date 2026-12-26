@@ -204,7 +204,19 @@ el('attendanceWeekly').onclick=async()=>{
   if(generation!==request)return;
   if(!loaded){preview.textContent='Could not generate polls. Check the calendar and try again.';return}
   if(!events.length){preview.textContent='No upcoming events loaded for this week.';return}
-  renderWeekly(events,false);
+  let wording=null;
+  try{
+    await ensureAuth();
+    const res=await fetch(api+'/rest/v1/rpc/pine_hub_v1',{method:'POST',headers:{apikey:key,Authorization:'Bearer '+access,'Content-Type':'application/json'},body:JSON.stringify({action:'read'}),redirect:'error',signal:AbortSignal.timeout(5000)});
+    if(res.ok){
+      const prefs=(await res.json()).preferences;
+      const {formatLine}=await import('./bot-message-text.mjs?v=1');
+      wording=q=>formatLine(prefs?.messageText,'attendance',{question:q},290);
+    }
+  }catch{/* Offline previews keep the original question. */}
+  if(generation!==request)return;
+  renderWeekly(events,false,wording);
+  if(!wording)preview.prepend(document.createTextNode('Saved wording unavailable. Check the default questions.'));
 };
 function previewWeek(days){
   const start=new Date(thisMonday()+'T12:00:00Z');
@@ -368,7 +380,7 @@ async function refreshBatches(prefix=''){
   }
 }
 batchesLoad.onclick=()=>refreshBatches();
-function renderWeekly(events,demo){
+function renderWeekly(events,demo,formatQuestion){
 const weekStart=week.value;
 const preview=el('attendanceWeeklyPreview');preview.replaceChildren();const names={cjs:'CJ’s',afterdark:'Afterdark',ecclesia:'Ecclesia',socials:'Socials / Events'};let count=0;const batch=[];
 let updateApproved=()=>{};
@@ -377,7 +389,7 @@ function eventLabel(e,group){
   const duplicate=group.some(other=>other!==e&&labelKey(other)===labelKey(e));
   return [dateLabel(e.event_date),e.title,duplicate?String(e.event_time||'').replace(/^(\d\d:\d\d):00$/,'$1'):''].filter(Boolean).join(' · ');
 }
-for(const topic of Object.keys(names)){const group=events.filter(e=>route(e)===topic);for(let offset=0;offset<group.length;offset+=10){const chosen=group.slice(offset,offset+10),combined=chosen.length===2&&chosen.filter(e=>e.attendanceSource==='clubs').length===1&&chosen[0].event_date===chosen[1].event_date&&chosen.some(e=>e.attendanceSource==='socials'&&/pre[ -]?drinks/i.test(e.title));const question=combined?wording(chosen,'combined'):chosen.length===1?wording(chosen,false):'Who’s joining us at '+names[topic]+' this week? · '+dateLabel(week.value)+' – '+dateLabel(weekEnd(week.value));const answers=combined?['Pre-drinks only','Club only','Both','Still deciding','Can’t make it']:chosen.length===1?['I’m going!','We’re going!','Still deciding','Hoping to book','Can’t make it']:[...chosen.map(e=>eventLabel(e,group)),'Still deciding','None of these'];const card=document.createElement('section'),heading=document.createElement('h3'),q=document.createElement('textarea'),a=document.createElement('textarea'),note=document.createElement('p');heading.textContent=names[topic]+' · TEST';q.value=(demo?'DEMO — not a real event: ':'')+question;q.maxLength=290;q.setAttribute('aria-label','Poll question');a.value=answers.join('\n');a.rows=Math.min(18,answers.reduce((n,x)=>n+Math.max(1,Math.ceil(x.length/32)),0)+1);a.setAttribute('aria-label','One answer per line');
+for(const topic of Object.keys(names)){const group=events.filter(e=>route(e)===topic);for(let offset=0;offset<group.length;offset+=10){const chosen=group.slice(offset,offset+10),combined=chosen.length===2&&chosen.filter(e=>e.attendanceSource==='clubs').length===1&&chosen[0].event_date===chosen[1].event_date&&chosen.some(e=>e.attendanceSource==='socials'&&/pre[ -]?drinks/i.test(e.title));const question=combined?wording(chosen,'combined'):chosen.length===1?wording(chosen,false):'Who’s joining us at '+names[topic]+' this week? · '+dateLabel(week.value)+' – '+dateLabel(weekEnd(week.value));const answers=combined?['Pre-drinks only','Club only','Both','Still deciding','Can’t make it']:chosen.length===1?['I’m going!','We’re going!','Still deciding','Hoping to book','Can’t make it']:[...chosen.map(e=>eventLabel(e,group)),'Still deciding','None of these'];const card=document.createElement('section'),heading=document.createElement('h3'),q=document.createElement('textarea'),a=document.createElement('textarea'),note=document.createElement('p');heading.textContent=names[topic]+' · TEST';q.value=(demo?'DEMO — not a real event: ':'')+(formatQuestion?formatQuestion(question):question);q.maxLength=290;q.setAttribute('aria-label','Poll question');a.value=answers.join('\n');a.rows=Math.min(18,answers.reduce((n,x)=>n+Math.max(1,Math.ceil(x.length/32)),0)+1);a.setAttribute('aria-label','One answer per line');
 const references=chosen.map(reference);
 const ambiguous=chosen.some(e=>group.some(other=>other!==e&&labelKey(other)===labelKey(e)&&
     (!e.event_time||!other.event_time||eventLabel(e,group).toLowerCase()===eventLabel(other,group).toLowerCase())));

@@ -1,15 +1,53 @@
-const {chromium}=require('playwright');
-const fs=require('node:fs');
-(async()=>{const browser=await chromium.launch();try{const page=await browser.newPage({timezoneId:'Europe/London'});const snapshot=process.env.PINEAPPLE_SNAPSHOT_FILE?JSON.parse(fs.readFileSync(process.env.PINEAPPLE_SNAPSHOT_FILE,'utf8')):null;const output=await page.evaluate(async(snapshot)=>{const clubBookingDefaults={"CJ's":{requirement:'booking',payment:'Cash only'},Afterdark:{requirement:'unknown',payment:'Card accepted, cash preferred'},Ecclesia:{requirement:'ticket',payment:'Pay online'}};const bookingNames={unknown:'Not confirmed',door:'Pay on arrival',ticket:'Advance tickets required',booking:'Advance booking required',free:'Free entry'};
-const el=t=>document.createElement(t);
-const monthLabel=m=>new Date(m+'-01T12:00:00').toLocaleDateString('en-GB',{month:'long',year:'numeric'});
-function effectiveBooking(r){return r.bookingRequirement&&r.bookingRequirement!=='unknown'?r.bookingRequirement:clubBookingDefaults[r.club]?.requirement||'unknown'}function ticketMark(r){return effectiveBooking(r)==='ticket'?'🎟️ ':effectiveBooking(r)==='booking'?'📌 ':''}function bookingInfo(r){const req=effectiveBooking(r);return [req!=='unknown'?bookingNames[req]:'',r.ticketPrice].filter(Boolean).join(' · ')}
-function imageWrap(ctx,text,width){const lines=[];let line='';for(const word of String(text).split(/\s+/)){const candidate=line?line+' '+word:word;if(ctx.measureText(candidate).width>width&&line){lines.push(line);line=word}else line=candidate;while(ctx.measureText(line).width>width&&line.length>1){let n=line.length-1;while(n>1&&ctx.measureText(line.slice(0,n)).width>width)n--;lines.push(line.slice(0,n));line=line.slice(n)}}if(line)lines.push(line);return lines}
-async function imageMake(o){const rows=o.explicitRows??imageRows(o),pages=[];for(let i=0;i<rows.length;i+=10)pages.push(rows.slice(i,i+10));if(!pages.length)return [];const files=[];for(const [index,items] of pages.entries()){const c=el('canvas');c.width=1080;const ctx=c.getContext('2d');const color=({'Afterdark':'#a779df',"CJ's":'#ed83ae','Ecclesia':'#76a8ed'})[o.club]||'#e4bd63';const layout=[];let y=172,last='';for(const r of items){const month=o.weekly!==undefined?r.date:r.date.slice(0,7);if(month!==last){layout.push({month,y});y+=52;last=month}ctx.font='bold 36px system-ui';const title=imageWrap(ctx,ticketMark(r)+r.title,820);ctx.font='28px system-ui';const meta=imageWrap(ctx,[!o.club?r.club:'',r.time,o.detail==='full'&&r.organiser?'Organiser: '+r.organiser.replace(/@[\w]+/g,'[contact hidden]'):'',o.detail==='full'?r.venue:'',o.detail==='full'?socialContact(r):'',o.detail==='full'&&/^https?:\/\//i.test(r.booking||'')&&r.category!=='Club Events'&&!/t\.me|telegram/i.test(r.booking)?r.booking:'',r.eventType==='class'?'Class / workshop':'',r.availability&&r.availability!=='Unknown'?r.availability:''].filter(Boolean).join(' · '),820);ctx.font='bold 28px system-ui';const policy=imageWrap(ctx,r.category==='Club Events'?[bookingInfo(r),clubBookingDefaults[r.club]?.payment].filter(Boolean).join(' · '):'',820);const height=Math.max(110,24+title.length*43+(meta.length+policy.length)*35);layout.push({r,y,height,title,meta,policy});y+=height+12}c.height=y+76;ctx.fillStyle='#160e25';ctx.fillRect(0,0,c.width,c.height);ctx.fillStyle=color;ctx.fillRect(0,0,1080,12);ctx.textAlign='center';ctx.font='bold 26px system-ui';ctx.fillStyle='#f4cb55';ctx.fillText('PINEAPPLE LOUNGE',540,55);ctx.font='bold 48px system-ui';ctx.fillStyle='#fff';ctx.fillText(o.label.toUpperCase(),540,112,1000);ctx.font='27px system-ui';ctx.fillStyle='#ddc5eb';ctx.fillText((o.rangeLabel?o.rangeLabel:o.weekly!==undefined?weekBounds(o.weekly).map(d=>new Date(d+'T12:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'short'})).join(' – '):o.category==='Community Socials'?'Upcoming socials':'Upcoming events')+(pages.length>1?' · '+(index+1)+' / '+pages.length:''),540,150);ctx.textAlign='left';for(const item of layout){if(item.month){ctx.font='bold 30px system-ui';ctx.fillStyle='#f4cb55';ctx.fillText(o.weekly!==undefined?new Date(item.month+'T12:00:00').toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'}):monthLabel(item.month),32,item.y+35);continue}const {r,y,height,title,meta,policy}=item;const d=new Date(r.date+'T12:00:00');const accent=({'Afterdark':'#a779df',"CJ's":'#ed83ae','Ecclesia':'#76a8ed'})[r.club]||color;ctx.fillStyle='#2c1940';ctx.fillRect(26,y,1028,height);ctx.fillStyle=accent;ctx.fillRect(26,y,7,height);ctx.fillRect(46,y+12,118,86);ctx.fillStyle='#160e25';ctx.textAlign='center';ctx.font='bold 24px system-ui';ctx.fillText(d.toLocaleDateString('en-GB',{weekday:'short'}).toUpperCase(),105,y+40);ctx.font='bold 42px system-ui';ctx.fillText(String(d.getDate()),105,y+83);ctx.textAlign='left';ctx.fillStyle='#fff';ctx.font='bold 36px system-ui';title.forEach((t,i)=>ctx.fillText(t,190,y+42+i*43));ctx.fillStyle='#ddc5eb';ctx.font='28px system-ui';meta.forEach((t,i)=>ctx.fillText(t,190,y+42+title.length*43+i*35));ctx.fillStyle='#fff';ctx.font='bold 28px system-ui';policy.forEach((t,i)=>ctx.fillText(t,190,y+42+title.length*43+(meta.length+i)*35))}ctx.fillStyle='#ddc5eb';ctx.font='22px system-ui';ctx.textAlign='center';ctx.fillText('Check with the club for bookings and changes.',540,c.height-28);const blob=await new Promise((resolve,reject)=>c.toBlob(b=>b?resolve(b):reject(Error('PNG generation failed')),'image/png'));files.push(new File([blob],'pineapple-'+o.label.toLowerCase().replace(/[^a-z0-9]+/g,'-')+'-'+o.detail+'-'+(index+1)+'.png',{type:'image/png'}))}return files}
+// Render only. No live page, account or delivery requests are needed.
+const {chromium} = require('playwright');
+const fs = require('node:fs');
+const path = require('node:path');
 
-const groups=[["CJ's",'cjs'],['Afterdark','afterdark'],['Ecclesia','ecclesia'],['Independent socials','socials']];
-const output=[];const packs=[];
-const validDate=d=>typeof d==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(d);
-if(snapshot&&(!validDate(snapshot.range_start)||!validDate(snapshot.range_end)||!Array.isArray(snapshot.events)))throw Error('Invalid snapshot');
-const range=snapshot?'Month ahead · '+new Date(snapshot.range_start+'T12:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'short'})+' – '+new Date(Date.parse(snapshot.range_end+'T12:00:00Z')-86400000).toLocaleDateString('en-GB',{day:'numeric',month:'short'}):'TEST · Month ahead';
-for(const [label,key] of groups){const club=key==='socials'?undefined:label;const rows=snapshot?snapshot.events.filter(r=>validDate(r.event_date)&&r.event_date>=snapshot.range_start&&r.event_date<snapshot.range_end&&String(r.availability||'').toLowerCase()!=='cancelled'&&(club?(r.category==='Club Events'&&r.club===club)||(r.category==='Community Socials'&&r.associated_club===key):r.category==='Community Socials'&&!r.associated_club&&["CJ's",'Afterdark','Ecclesia','Pineapple & Independent','Pineapple','Independent'].includes(r.club))).map(r=>({title:r.title,date:r.event_date,time:r.event_time,club:r.club,category:r.category,availability:r.availability,bookingRequirement:r.booking_requirement,ticketPrice:r.ticket_price,eventType:r.event_type})).sort((a,b)=>a.date.localeCompare(b.date)||a.title.localeCompare(b.title)):[{title:'Synthetic browser test — not a real event',date:'2026-12-21',time:'7pm',club:club||'Independent',category:club?'Club Events':'Community Socials',availability:'Unknown'}];const files=await imageMake({explicitRows:rows,label,club,detail:'brief',rangeLabel:range});packs.push({topic:key,label,event_count:rows.length,images:files.map(f=>f.name),announcement:'🍍 '+label+' — MONTH AHEAD 🍍\n\nHere’s your refreshed month-ahead event list. '+rows.length+' upcoming event'+(rows.length===1?'':'s')+' in this update.\n\nFor further dates, booking information and the latest changes, visit the Pineapple Lounge website.\nhttps://thepineapplelounge.co.uk/schedule.html?tab='+(club?'clubs':'socials')});for(const f of files){const data=await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=reject;reader.readAsDataURL(f)});output.push({name:f.name,data});}}return {images:output,packs};},snapshot);fs.mkdirSync('browser-preview',{recursive:true});for(const f of output.images){if(!f.data.startsWith('data:image/png;base64,'))throw Error('Invalid PNG');fs.writeFileSync('browser-preview/'+f.name,Buffer.from(f.data.split(',')[1],'base64'));}fs.writeFileSync('browser-preview/manifest.json',JSON.stringify(output.packs,null,2));if(!snapshot&&output.images.length!==4)throw Error('Expected four previews');console.log(snapshot?'Snapshot previews generated: '+output.images.length:'Four synthetic event previews generated');}finally{await browser.close()}})().catch(e=>{console.error(e);process.exitCode=1});
+const synthetic = {
+  range_start:'2026-12-21',range_end:'2027-01-21',
+  events:[["CJ's",'cjs'],['Afterdark','afterdark'],['Ecclesia','ecclesia'],['Independent','socials']]
+    .map(([club,topic])=>({
+      category:topic==='socials'?'Community Socials':'Club Events',
+      title:'Synthetic browser test — not a real event',club,event_date:'2026-12-21',event_time:'7pm'
+    }))
+};
+
+(async()=>{
+  const file=process.env.PINEAPPLE_SNAPSHOT_FILE;
+  const snapshot=file ? JSON.parse(fs.readFileSync(file,'utf8')) : synthetic;
+  const executablePath=process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH;
+  const browser=await chromium.launch(executablePath?{executablePath}:{});
+  try{
+    const page=await browser.newPage({timezoneId:'Europe/London',offline:true});
+    await page.addScriptTag({path:path.join(__dirname,'..','weekly-event-lists.js')});
+    const output=await page.evaluate(async snapshot=>{
+      const {packs}=PineappleEventLists.fromSnapshot(snapshot);
+      const images=[],manifest=[];
+      for(const pack of packs){
+        const files=await PineappleEventLists.images(pack);
+        manifest.push({
+          topic:pack.topic,label:pack.label,event_count:pack.rows.length,
+          images:files.map(file=>file.name),announcement:pack.announcement
+        });
+        for(const f of files){
+          const data=await new Promise((resolve,reject)=>{
+            const reader=new FileReader();
+            reader.onload=()=>resolve(reader.result);
+            reader.onerror=reject;
+            reader.readAsDataURL(f);
+          });
+          images.push({name:f.name,data});
+        }
+      }
+      return {images,manifest};
+    },snapshot);
+    fs.mkdirSync('browser-preview',{recursive:true});
+    for(const f of output.images){
+      if(!f.data.startsWith('data:image/png;base64,'))throw Error('Invalid PNG');
+      fs.writeFileSync(path.join('browser-preview',f.name),Buffer.from(f.data.split(',')[1],'base64'));
+    }
+    fs.writeFileSync('browser-preview/manifest.json',JSON.stringify(output.manifest,null,2));
+    if(!file&&output.images.length!==4)throw Error('Expected four previews');
+    console.log(file?'Snapshot previews generated: '+output.images.length:'Four synthetic event previews generated');
+  }finally{await browser.close()}
+})().catch(error=>{console.error(error);process.exitCode=1});

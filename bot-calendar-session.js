@@ -335,3 +335,9 @@ export async function sundayRequest(request,{includeAttendance=false}={}) {
     throw Error(e===conflict?'conflict':['empty','invalid','conflict'].includes(e?.message)?e.message:'unavailable');
   }
 }
+
+// Explicit owner-confirmed plain-text samples only. Never retry an uncertain send.
+export function messageTest({area,text}){
+  return welcomeCall((base,headers)=>post(base+'/functions/v1/pineapple-message-preview-test',
+    JSON.stringify({area,text}),headers));
+}

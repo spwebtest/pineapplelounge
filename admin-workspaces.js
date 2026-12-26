@@ -56,7 +56,7 @@ groupsSchedule.append(
     ['bot-management.html#automation','Bot schedules','Check delivery and pause or resume test schedules'],
     ['attendance-weekly-test.html','Who’s Going?','Attendance polls stay open · Posting history'],
     ['telegram-poll-builder.html','Game Polls & Quiz Series','Manual or automatic results · Send now or schedule'],
-    ['community-planning.html?view=clubs&packs=1','Weekly Club Calendars','Month-ahead posters and test delivery'],
+    ['community-planning.html?view=clubs&packs=1','Weekly Event Lists','Next month’s club events and socials in date order'],
     ['bot-management.html#edition','The Daily Pineapple','Prepare scheduled editions']
   ]),
   section('schedule-live','Live Hosting',[
@@ -67,6 +67,7 @@ groupsSchedule.append(
   ]),
   section('schedule-settings','Bot Settings',[
     ['bot-posting-settings.html','Posting Times & Destinations','UK posting times and test topics'],
+    ['bot-messages.html','Message Editor','Edit, preview and test bot messages'],
     ['bot-welcome.html','Welcome & FAQ','Welcome messages and FAQ settings'],
     ['bot-management.html#activity','Posting & Game Activity','Review recent bot activity'],
     ['bot-management.html','Bot Status & Emergency Controls','Check bot health, schedules and pause controls']
