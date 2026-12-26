@@ -365,7 +365,7 @@ function render(focusKey){
   }
   for(const id of ['review','reviewEnd']){
     $(id).disabled=!count;
-    $(id).textContent=count?'Approve all ('+count+')':'No drafts to approve';
+    $(id).textContent=count?'Review & approve ('+count+')':'No drafts to approve';
   }
   $('calendar').replaceChildren();
   if(first>last)$('calendar').append(el('p','No editable games left this week. Choose next week to plan ahead.'));
@@ -423,6 +423,13 @@ function review(){
 $('week').onchange=()=>view($('week').value);
 $('refresh').onclick=()=>view(weeks().includes(plan?.week)?plan.week:weeks()[0]);
 $('review').onclick=$('reviewEnd').onclick=review;
+// Keep the same review step in reach when the first button scrolls out of sight.
+if('IntersectionObserver' in window){
+  const footer=$('reviewEnd').closest('.end');
+  new IntersectionObserver(([entry])=>{
+    footer.classList.toggle('docked',!entry.isIntersecting&&entry.boundingClientRect.bottom<=0);
+  }).observe($('review'));
+}
 $('cancel').onclick=clearDialog;
 $('dialog').oncancel=e=>{e.preventDefault();clearDialog();};
 window.addEventListener('pagehide',()=>lock(''));

@@ -7,7 +7,7 @@
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src https://gbmsovbnvokdqxvihyek.supabase.co https://iiykbpyfgqnzuhapvubp.supabase.co; object-src 'none'; base-uri 'none'; form-action 'none'">
 <title>Sunday Review · Pineapple Bot Hub</title>
-<link rel="stylesheet" href="bot-sunday.css?v=2">
+<link rel="stylesheet" href="bot-sunday.css?v=3">
 <link rel="stylesheet" href="pineapple-management.css?v=20261221-1">
 </head>
 <body>
@@ -35,7 +35,7 @@
     <section aria-label="Week and automation settings">
       <div class="bar">
         <label class="week">Week starting <select id="week"></select></label>
-        <button type="button" id="review" class="primary" disabled>Approve all</button>
+        <button type="button" id="review" class="primary" aria-haspopup="dialog" aria-controls="dialog" disabled>Review &amp; approve</button>
       </div>
       <div id="counts"></div>
       <h2>Sunday settings</h2>
@@ -51,8 +51,8 @@
     <p class="hint">Open a game and choose <strong>Change time</strong> to set its start between 12:00 and 23:25 UK. You can change a booking up to five minutes before it starts.</p>
     <p class="hint">At 10:00 UK, after Morning Glory, the bot announces approved weekly games in Pineapple Games Test with artwork, a description and the start time. Each game starts automatically at its saved time.</p>
     <div id="calendar" aria-labelledby="range"></div>
-    <div class="bar end"><a href="#desk">Back to settings ↑</a>
-      <button type="button" class="primary" id="reviewEnd" disabled>Approve all</button>
+    <div class="bar end"><a href="#desk" aria-label="Back to settings"><span>Back to settings</span><span>Top</span> ↑</a>
+      <button type="button" class="primary" id="reviewEnd" aria-haspopup="dialog" aria-controls="dialog" disabled>Review &amp; approve</button>
     </div>
   </div>
 </main>
@@ -68,6 +68,6 @@
     <button type="button" id="confirm" class="primary" disabled>Confirm</button>
   </div>
 </dialog>
-<script type="module" src="bot-sunday.js?v=day-time-2"></script>
+<script type="module" src="bot-sunday.js?v=day-time-3"></script>
 </body>
 </html>
