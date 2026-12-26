@@ -78,5 +78,20 @@ video,audio{display:block;width:100%;max-height:230px;border-radius:10px}
 #nextGreeting{font-size:.84rem}
 #desk .stats>div{overflow-wrap:anywhere}
 #desk .switch input,#desk .check input{flex-shrink:0}
+#joinInputs,#practice{scroll-margin-top:110px}
+#practice[hidden],#practiceControls[hidden],#sampleDelivery[hidden]{display:none}
+#showPractice{width:100%}
+#practice:has([aria-expanded=true]){padding:12px;border-radius:14px;background:#f5f3fc;border:1px solid #d9cfec}
+#practiceControls small{margin:10px 0}
+#practiceControls .trialNames>div{flex-basis:198px}
+#practiceControls select{display:block;width:100%;margin-top:5px;text-overflow:ellipsis}
+#practiceControls .row{margin-bottom:0;flex-wrap:nowrap}
+#practiceCount{color:#50248d;font-weight:650;font-size:.88rem}
+#practiceReset{flex:none}
+#welcomeCheck summary{font-size:.92rem}
+#welcomeCheck[data-issues=true] summary{color:#8c4500}
+#checkIssues button{display:block;width:100%;text-align:left;font-size:.88rem;margin-top:8px}
+#checkIssues button::after{content:' →'}
+#checkSummary{line-height:1.5}
 #previewPanel{position:static}
 @media(min-width:801px) and (min-height:1050px){#previewPanel{position:sticky}}

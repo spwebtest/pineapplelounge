@@ -7,7 +7,7 @@
 <meta name="referrer" content="no-referrer">
 <title>Welcome &amp; FAQ · Pineapple Lounge</title>
 <link rel="stylesheet" href="bot-management.css?v=6">
-<link rel="stylesheet" href="bot-welcome.css?v=join3">
+<link rel="stylesheet" href="bot-welcome.css?v=practice1">
 
 <link rel="stylesheet" href="pineapple-management.css?v=20261221-1">
 </head>
@@ -15,7 +15,7 @@
 <header>
 <div><a href="bot-management.html#community">← Bot Management Hub</a><span>Main group locked</span></div>
 <h1>🍍 Welcome &amp; FAQ</h1>
-<nav><a href="#editor">Edit welcome</a><a href="#previewPanel">Try a join</a><a href="#faq">FAQ</a><a href="#activity">Activity</a></nav>
+<nav><a href="#editor">Edit welcome</a><a href="#previewPanel">Try a join</a><a href="#practice">Try rules &amp; FAQ</a><a href="#faq">Edit FAQ</a><a href="#activity">Activity</a></nav>
 </header>
 <main>
 <div id="bar">
@@ -35,6 +35,11 @@
 <label class="switch"><span>Interactive FAQ<small>Show questions on welcomes and add the FAQ to /help in Pineapple Games. Members can also use /faq there.</small></span><input id="faqEnabled" type="checkbox" role="switch"></label>
 <label class="check"><input id="ack" type="checkbox"> Include “I’ve read the rules”</label>
 <small class="ackNote">New members have seven days to confirm. Sample taps don’t count.</small>
+<details id="welcomeCheck">
+<summary id="checkLabel">Check welcome text</summary>
+<small id="checkSummary"></small>
+<div id="checkIssues"></div>
+</details>
 <details open>
 <summary>Welcome messages</summary>
 <small>Use <b>{name}</b> once where the member’s first name belongs. Add up to five versions for variety.</small>
@@ -79,6 +84,20 @@
 <div id="secondInput" hidden><label for="secondName">Second name</label><input type="text" id="secondName" value="Jamie" maxlength="65" autocomplete="off"></div>
 </div>
 </div>
+<div id="practice" hidden>
+<button type="button" class="secondary" id="showPractice" aria-controls="practiceControls" aria-expanded="false">Try rules &amp; FAQ</button>
+<div id="practiceControls" hidden>
+<small>Try the rules and FAQ buttons below, even with both switches off. Ending practice clears the sample confirmations.</small>
+<div class="trialNames">
+<div><label for="practiceActor">Who taps?</label><select id="practiceActor"></select></div>
+<div><label for="practiceAge">Time since joining</label><select id="practiceAge">
+<option value="within">Within seven days</option>
+<option value="expired">After seven days</option>
+</select></div>
+</div>
+<div class="row"><span id="practiceCount" role="status"></span><button type="button" id="practiceReset" class="secondary">Reset</button></div>
+</div>
+</div>
 <div class="row previewStatus"><small id="number"></small><button type="button" class="secondary" id="nextGreeting">Next greeting</button></div>
 <p id="routeHint"></p>
 <article>
@@ -89,7 +108,7 @@
 <div id="response" role="status" hidden></div>
 <div id="songPreview"></div>
 </article>
-<div class="deliveryArea"><h3>Telegram test</h3>
+<div class="deliveryArea" id="sampleDelivery"><h3>Telegram test</h3>
 <div class="row"><button id="test">Send test welcome</button><a href="#editor">Back to editor ↑</a></div>
 <small id="testInfo">The test goes to 😈Main Chat😈 in the test group. It uses “New PinePal”, the selected saved version and the FAQ button, even if FAQ is off. It won’t turn on automatic welcomes.</small></div>
 </section>
@@ -101,5 +120,5 @@
 </section>
 </div>
 </main>
-<script type="module" src="bot-welcome.js?v=join3"></script>
+<script type="module" src="bot-welcome.js?v=practice1"></script>
 </body></html>
