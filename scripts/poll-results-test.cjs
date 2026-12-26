@@ -32,11 +32,19 @@ async function run(browser,width){
   const ctx=await browser.newContext({serviceWorkers:'block',timezoneId:'America/New_York',locale:'en-GB',
     viewport:{width,height:860},hasTouch:width<600,isMobile:width<600});
   const errors=[],queue=[],actions=[],prompts=[],jobs=history(),saves=[];
+  const covers=[{key:'film-quiz',title:'Film Quiz'},{key:'geography-quiz',title:'Geography Quiz'}];
+  const artworkReads=[];
+  let rejection;
+  const refuse=(code,error)=>{rejection={code,error}};
   const legacyQuiz={id:'legacy-quiz',title:'Old quiz',question:'Which month comes first?',options:['May','June'],
     anonymous:true,kind:'quiz',multiple_answers:false,correct_option:0,explanation:'May is the fifth month.'};
   const legacySeries={id:'legacy-series',name:'Old collection',game:'custom',interval_seconds:30,
     polls:[{question:'Pick your favourites',kind:'regular',options:['Sun','Rain'],multiple_answers:true,
       anonymous:true,is_anonymous:true,correct_option:null,explanation:''}]};
+  const crimeSeries={id:'crime-series',name:'Rate the crime',game:'crime',interval_seconds:5,
+    polls:['Eating the last biscuit','Skipping a queue'].map(question=>({
+      question,kind:'regular',options:['Mild','Severe'],multiple_answers:false,anonymous:false
+    }))};
   const namedNotice=/Telegram shows each voter’s name and choices/;
   let historyReads=0,holdFinish,finishResponse;
   const votes=[['Alex',0],['Tessa',1],['Alex',1],['Sam',-1]].map(([name,answer],i)=>({
@@ -52,13 +60,25 @@ async function run(browser,width){
     const reply=json=>route.fulfill({json,headers});
     if(p==='/auth/v1/token'&&method==='POST')return reply({user:{id:owner},access_token:'local-fixture',refresh_token:'local-fixture'});
     if(p==='/rest/v1/telegram_poll_library'||p==='/rest/v1/telegram_poll_series'){
-      if(method==='GET')return reply([p.endsWith('library')?legacyQuiz:legacySeries]);
+      if(method==='GET')return reply(p.endsWith('library')?[legacyQuiz]:[legacySeries,crimeSeries]);
       saves.push({method,data:req.postDataJSON()});
       return reply([{id:'new-copy'}]);
     }
     if(p==='/functions/v1/pineapple-telegram-polls'&&method==='POST'){
       const data=req.postDataJSON();
+      if(data.action==='game_artwork'){
+        artworkReads.push(data);
+        return reply({artwork:covers});
+      }
       actions.push(data);
+      const delivery=['send','schedule','schedule_series'].includes(data.action);
+      if(delivery!==Boolean(data.opening?.game))errors.push('Unexpected opening for '+data.action);
+      if(delivery&&(data.polls||[data.poll]).some(p=>'opening' in p))errors.push('Opening belongs at the top level');
+      if(delivery&&rejection){
+        const json=rejection;
+        rejection=null;
+        return route.fulfill({status:409,json,headers});
+      }
       if(data.action==='finish_game'){
         if(data.id==='Lost response')return route.abort();
         if(holdFinish)await holdFinish;
@@ -134,6 +154,12 @@ async function run(browser,width){
     await page.locator('#sendStatus').filter({hasText:'Sent to test group'}).waitFor();
     assert.equal(prompts.length,1);
     assert.match(prompts[0],namedNotice);
+    assert.match(prompts[0],/One post at launch. The poll includes the poster, instructions and voting time/);
+    assert.match(prompts[0],/Cover · Real or Ridiculous\?.*game’s own artwork/);
+    assert.doesNotMatch(prompts[0],/generic/i);
+    assert.match(await page.innerText('#deliveryModeNote'),/Manual close.*Results after voting closes/);
+    assert.deepEqual(actions[0].opening,{game:'ridiculous'});
+    assert.doesNotMatch(await page.innerText('#sendStatus'),/Message 99/);
     assert.ok(!('result_seconds' in actions[0]));
     assert.equal(actions[0].game_mode,'manual');
     await choose('auto');
@@ -161,10 +187,17 @@ async function run(browser,width){
     await page.locator('#postProgress').filter({hasText:'Complete.'}).waitFor();
     assert.equal(actions.at(-1).result_seconds,300);
     assert.equal(actions.at(-1).action,'send');
+    assert.equal(await page.inputValue('#seriesGame'),'custom','A collection must not inherit Showdown');
+    assert.deepEqual(actions.at(-1).opening,{game:'custom',count:1,index:0,first_id:actions.at(-1).id});
     await tab('create');
     await page.click('#nextPrompt');
     await page.click('#goAddCollection');
     await page.fill('#interval','30');
+    await page.selectOption('#seriesGame','flirt');
+    const plan=page.locator('[data-poll-panel=collections] [data-opening]');
+    assert.match(await plan.innerText(),/Rate the Flirt.*first poll.*every 30 seconds/);
+    assert.match(await plan.innerText(),/5 minutes per poll.*Results after each poll closes/);
+    await fits('collection opening');
     await tab('schedule');
     await fits('schedule');
     assert.match(await votingNotes.innerText(),namedNotice);
@@ -180,6 +213,7 @@ async function run(browser,width){
     await page.click('#schedulePoll');
     await feedback('Poll queued');
     assert.equal(actions.at(-1).scheduled_at,'2026-12-27T09:00:00.000Z');
+    assert.deepEqual(actions.at(-1).opening,{game:'ridiculous'});
     assert.equal(actions.at(-1).result_seconds,300);
     await page.selectOption('#resultsSchedule','1800');
     assert.equal(await page.inputValue('#resultsCreate'),'1800');
@@ -193,6 +227,8 @@ async function run(browser,width){
     await page.click('#scheduleSeries');
     await feedback('2 polls queued');
     assert.equal(actions.at(-1).action,'schedule_series');
+    assert.deepEqual(actions.at(-1).opening,{game:'flirt'});
+    assert.match(prompts.at(-2),/Rate the Flirt.*first poll.*every 30 seconds.*Cover · Flirt or Divert/);
     assert.equal(actions.at(-1).scheduled_at,'2027-06-19T11:30:00.000Z');
     assert.equal(actions.at(-1).polls.length,2);
     assert.equal(actions.at(-1).interval_seconds,30);
@@ -224,6 +260,7 @@ async function run(browser,width){
     await page.getByRole('button',{name:'Cancel scheduled poll'}).first().click();
     await page.locator('#historyStatus').filter({hasText:/5 matching/}).waitFor();
     assert.equal(actions.at(-1).action,'cancel');
+    assert.ok(!('opening' in actions.at(-1)));
     await page.selectOption('#historyFilter','sent');
     const show=page.getByRole('button',{name:/Fastest Finger/});
     await show.first().waitFor();
@@ -286,13 +323,31 @@ async function run(browser,width){
     await page.selectOption('#preset','showdown');
     assert.equal(await page.getAttribute('#showdownAdvice a','href'),'bot-game-week.html');
     assert.ok(await page.isVisible('#showdownAdvice'));
+    const picker=scope=>page.locator('[data-opening="'+scope+'"]:visible');
+    const openCovers=scope=>picker(scope).getByRole('button',{name:'Choose game artwork'}).click();
+    const selectCover=(scope,key)=>picker(scope).locator('select').selectOption(key);
+    for(const preset of ['showdown','divert','flirt','ridiculous']){
+      await page.selectOption('#preset',preset);
+      assert.equal(await picker('single').locator('button,select').count(),0);
+      if(['divert','flirt'].includes(preset))assert.match(await picker('single').innerText(),/Cover · Flirt or Divert/);
+    }
+    for(const preset of ['custom','quiz','stars','truefalse','crime','innocent']){
+      await page.selectOption('#preset',preset);
+      assert.equal(await picker('single').getByRole('button',{name:'Choose game artwork'}).count(),1);
+    }
+    assert.equal(artworkReads.length,0,'No artwork requests without the host asking');
+    await openCovers('single');
+    await selectCover('single','film-quiz');
+    assert.match(await picker('single').innerText(),/Cover · Film Quiz/);
     await page.selectOption('#preset','custom');
+    assert.equal(await picker('single').locator('select').count(),0,'Another template must clear prior artwork');
     assert.ok(await page.isHidden('#showdownAdvice'));
 
     // Saved anonymous records are reusable as named copies only. Reading never updates the originals.
     await tab('library');
     await page.click('#loadPolls');
     await page.getByRole('button',{name:'Load question'}).click();
+    assert.equal(await page.inputValue('#preset'),'quiz');
     assert.match(await page.innerText('#previewType'),/^Named quiz/);
     assert.match(await page.innerText('#savePoll'),/Save named copy/);
     assert.equal(await page.inputValue('#correct'),'0');
@@ -306,12 +361,14 @@ async function run(browser,width){
     await page.click('#send');
     await page.locator('#sendStatus').filter({hasText:'Sent to test group'}).waitFor();
     assert.equal(actions.at(-1).poll.kind,'quiz');
+    assert.deepEqual(actions.at(-1).opening,{game:'quiz'});
     assert.equal(actions.at(-1).poll.anonymous,false);
     assert.equal(actions.at(-1).game_mode,'auto');
     assert.match(prompts.at(-1),namedNotice);
     await tab('collections');
     await page.click('#loadSeries');
     await page.getByRole('button',{name:/Old collection/}).click();
+    assert.equal(await page.inputValue('#seriesGame'),'custom');
     assert.match(await page.innerText('#saveSeries'),/Save named copy/);
     assert.equal(saves.length,1);
     await choose('manual');
@@ -337,6 +394,7 @@ async function run(browser,width){
     await feedback('2 polls queued');
     const scheduled=actions.at(-1);
     assert.equal(scheduled.action,'schedule_series');
+    assert.deepEqual(scheduled.opening,{game:'custom'});
     assert.deepEqual(scheduled.polls.map(p=>[p.kind,p.anonymous]),[['regular',false],['quiz',false]]);
     assert.match(prompts.at(-1),namedNotice);
     await page.fill('#scheduleTime','2027-07-03T12:00');
@@ -345,6 +403,114 @@ async function run(browser,width){
     const single=actions.at(-1);
     assert.equal(single.poll.kind,'quiz');
     assert.equal(single.poll.anonymous,false);
+    assert.deepEqual(single.opening,{game:'quiz'});
+
+    // Nothing is auto-selected. A rejected preflight on a new request allows choosing a cover.
+    const missing='No dedicated poster is available for this game. Choose game artwork.';
+    const unavailable='Could not verify the game poster. Check the artwork.';
+    const slot=scope=>'pineapple.schedule.'+scope+'.pending';
+    const stored=key=>page.evaluate(k=>localStorage.getItem(k),key);
+    refuse('game_artwork_missing',missing);
+    await page.click('#schedulePoll');
+    await feedback(missing);
+    assert.equal(await stored(slot('single')),null);
+    await openCovers('single');
+    const choices=picker('single').locator('select');
+    await choices.waitFor();
+    assert.equal(await choices.inputValue(),'');
+    assert.deepEqual(await choices.locator('option').allInnerTexts(),['Use the matching game cover','Film Quiz','Geography Quiz']);
+    await selectCover('single','geography-quiz');
+    await page.click('#schedulePoll');
+    await feedback('Poll queued');
+    assert.deepEqual(actions.at(-1).opening,{game:'quiz',artwork:'geography-quiz'});
+    assert.match(prompts.at(-1),/Cover · Geography Quiz/);
+    assert.doesNotMatch(prompts.at(-1),/geography-quiz/);
+    refuse('game_artwork_unavailable',unavailable);
+    await page.click('#scheduleSeries');
+    await feedback(unavailable);
+    assert.equal(await stored(slot('series')),null);
+    assert.deepEqual(actions.at(-1).opening,{game:'custom'},'Single cover must not carry into a collection');
+    await openCovers('series');
+    await selectCover('series','film-quiz');
+    await page.click('#scheduleSeries');
+    await feedback('2 polls queued');
+    assert.deepEqual(actions.at(-1).opening,{game:'custom',artwork:'film-quiz'});
+    await fits('dedicated artwork');
+    await tab('create');
+    assert.equal(await choices.inputValue(),'geography-quiz');
+    refuse('game_artwork_missing',missing);
+    await page.click('#send');
+    await page.locator('#sendStatus').filter({hasText:missing}).waitFor();
+    const rejected=actions.at(-1);
+    assert.deepEqual(rejected.opening,{game:'quiz',artwork:'geography-quiz'});
+    await selectCover('single','film-quiz');
+    await page.click('#send');
+    await page.locator('#sendStatus').filter({hasText:'Sent to test group'}).waitFor();
+    assert.notEqual(actions.at(-1).id,rejected.id);
+    assert.deepEqual(actions.at(-1).opening,{game:'quiz',artwork:'film-quiz'});
+    await page.fill('#question','Which country?');
+    assert.equal(await choices.count(),0,'Editing a question clears the old selection');
+    await fits('single cover');
+
+    // A game change during the gap cannot give the second poll a different opening.
+    await tab('collections');
+    await page.getByRole('button',{name:/Rate the crime/}).click();
+    assert.equal(await picker('series').locator('select').count(),0);
+    assert.equal(await page.inputValue('#seriesGame'),'crime');
+    await page.getByRole('button',{name:'Edit question'}).first().click();
+    assert.equal(await page.inputValue('#preset'),'crime');
+    await tab('collections');
+    await page.click('#cancelSeriesEdit');
+    refuse('game_artwork_missing',missing);
+    await page.click('#postSeries');
+    await page.locator('#postProgress').filter({hasText:missing}).waitFor();
+    assert.equal(await stored('pineapple.poll.series.run.v1'),null);
+    await openCovers('series');
+    await selectCover('series','film-quiz');
+    const beforeSeries=actions.length;
+    await page.click('#postSeries');
+    await page.locator('#liveDetail').filter({hasText:'Next poll in'}).waitFor();
+    const first=actions.at(-1);
+    assert.deepEqual(first.opening,{game:'crime',artwork:'film-quiz',count:2,index:0,first_id:first.id});
+    assert.match(prompts.at(-1),/Crime Ratings.*first poll.*every 5 seconds/);
+    await page.selectOption('#seriesGame','showdown');
+    await page.clock.setFixedTime(new Date(Date.parse(now)+6000));
+    await page.locator('#postProgress').filter({hasText:'Complete. 2 of 2 sent.'}).waitFor();
+    assert.equal(actions.length,beforeSeries+2);
+    assert.deepEqual(actions.at(-1).opening,{game:'crime',artwork:'film-quiz',count:2,index:1,first_id:first.id});
+    assert.notEqual(actions.at(-1).id,first.id);
+    await tab('schedule');
+
+    // Never drop an earlier unresolved request, even if a later attempt fails preflight.
+    const conflict='Previous delivery not confirmed.';
+    refuse('other_conflict',conflict);
+    await page.click('#schedulePoll');
+    await feedback(conflict);
+    const lock=await stored(slot('single'));
+    assert.ok(lock);
+    refuse('game_artwork_missing',missing);
+    await page.click('#schedulePoll');
+    await feedback(missing);
+    assert.equal(actions.at(-1).id,JSON.parse(lock).id);
+    assert.equal(await stored(slot('single')),lock);
+    await tab('create');
+    refuse('other_conflict',conflict);
+    await page.click('#send');
+    await page.locator('#sendStatus').filter({hasText:conflict}).waitFor();
+    const request=actions.at(-1);
+    refuse('game_artwork_missing',missing);
+    await page.click('#send');
+    await page.locator('#sendStatus').filter({hasText:missing}).waitFor();
+    assert.equal(actions.at(-1).id,request.id);
+    await openCovers('single');
+    await selectCover('single','geography-quiz');
+    const attempts=actions.length;
+    await page.click('#send');
+    assert.match(await page.innerText('#sendStatus'),/Previous delivery unresolved/);
+    assert.equal(actions.length,attempts);
+    assert.ok(artworkReads.every(read=>JSON.stringify(read)==='{"action":"game_artwork"}'));
+    const reads=artworkReads.length;
+    await tab('schedule');
 
     // An earlier unresolved anonymous delivery must never be rewritten or sent under the old request ID.
     const pending=({id,...body})=>{
@@ -376,6 +542,7 @@ async function run(browser,width){
     const previousReads=historyReads;
     assert.equal(await page.locator('.poll-tabs:visible,.game-mode:visible,.result-choice:visible,.game-only:visible').count(),0);
     assert.equal(await page.locator('#send:visible,#schedulePoll:visible,#postSeries:visible,#preset:visible').count(),0);
+    assert.equal(await page.locator('[data-opening]:visible').count(),0);
     assert.match(await page.innerText('header'),/Attendance polls stay open/);
     assert.equal(await page.locator('#anonymous').count(),0);
     assert.match(await page.innerText('header'),/turn off Anonymous Voting/);
@@ -418,8 +585,9 @@ async function run(browser,width){
     await fits('weekly draft');
     assert.equal(historyReads,previousReads);
     assert.equal(actions.length,sent,'Attendance stays manual');
+    assert.equal(artworkReads.length,reads,'Attendance never requests game posters');
     assert.deepEqual(errors,[]);
-    console.log(width+'px poll tests passed. Named voting, saved copies, unresolved requests, Manual and Auto results, UK scheduling, cancellation and attendance.');
+    console.log(width+'px poll tests passed. Dedicated game artwork, safe rejections, single and collection openings, named voting, saved copies, unresolved requests, Manual and Auto results, UK scheduling, cancellation and attendance.');
   }finally{await ctx.close()}
 }
 (async()=>{
