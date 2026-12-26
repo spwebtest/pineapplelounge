@@ -206,17 +206,17 @@ el('attendanceWeekly').onclick=async()=>{
   if(!events.length){preview.textContent='No upcoming events loaded for this week.';return}
   let wording=null;
   try{
-    await ensureAuth();
-    const res=await fetch(api+'/rest/v1/rpc/pine_hub_v1',{method:'POST',headers:{apikey:key,Authorization:'Bearer '+access,'Content-Type':'application/json'},body:JSON.stringify({action:'read'}),redirect:'error',signal:AbortSignal.timeout(5000)});
-    if(res.ok){
-      const prefs=(await res.json()).preferences;
-      const {formatLine}=await import('./bot-message-text.mjs?v=1');
-      wording=q=>formatLine(prefs?.messageText,'attendance',{question:q},290);
-    }
+    // Read preferences separately. Previewing must never sign in the send controls.
+    const [{hubRequest},{formatLine}]=await Promise.all([
+      import('./bot-calendar-session.js?v=messages1'),import('./bot-message-text.mjs?v=1')
+    ]);
+    if(generation!==request)return;
+    const [saved]=await hubRequest('main',{action:'read'});
+    if(saved?.preferences)wording=q=>formatLine(saved.preferences.messageText,'attendance',{question:q},290);
   }catch{/* Offline previews keep the original question. */}
   if(generation!==request)return;
   renderWeekly(events,false,wording);
-  if(!wording)preview.prepend(document.createTextNode('Saved wording unavailable. Check the default questions.'));
+  if(!wording)status.textContent+=' Saved wording unavailable. Check the default questions.';
 };
 function previewWeek(days){
   const start=new Date(thisMonday()+'T12:00:00Z');
