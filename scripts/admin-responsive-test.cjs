@@ -12,7 +12,7 @@ for(const file of ["community-planning.html","daily-theme-picker.html","game-pro
   assert.ok(source.includes('admin-desktop.css?v=20261218-2'),file+' missing versioned stylesheet');
 }
 const fixtureId = admin.match(/scott=auth\.user\.id==='([^']+)'/)[1];
-const mime = {'.html':'text/html; charset=utf-8','.js':'text/javascript','.css':'text/css','.json':'application/json','.png':'image/png','.webp':'image/webp','.jpg':'image/jpeg'};
+const mime = {'.html':'text/html; charset=utf-8','.js':'text/javascript','.mjs':'text/javascript','.css':'text/css','.json':'application/json','.png':'image/png','.webp':'image/webp','.jpg':'image/jpeg'};
 const server = http.createServer((req,res)=>{
   const file=path.resolve(root,'.'+new URL(req.url,'http://localhost').pathname);
   if(!file.startsWith(root+path.sep)||!fs.existsSync(file)||!fs.statSync(file).isFile()){res.writeHead(404);return res.end();}
@@ -119,14 +119,16 @@ const server = http.createServer((req,res)=>{
                 'schedule-planning':['community-planning.html','community-planning.html?view=prepare','community-planning.html?view=games','daily-theme-picker.html?plan=week','schedule.html'],
                 'schedule-posts':['bot-sunday.html','bot-game-week.html','bot-teaser-week.html','bot-management.html#automation','attendance-weekly-test.html','telegram-poll-builder.html','community-planning.html?view=clubs&packs=1','bot-management.html#edition'],
                 'schedule-live':['bot-host-console.html','bot-lobby.html','bot-lock-in.html','bot-management.html#quickie'],
-                'schedule-settings':['bot-posting-settings.html','bot-welcome.html','bot-management.html#activity','bot-management.html']
+                'schedule-settings':['bot-posting-settings.html','bot-messages.html','bot-welcome.html','bot-management.html#activity','bot-management.html']
               };
               for(const [id,hrefs] of Object.entries(expected)){
                 const links=scope.locator('#'+id+' .schedule-tool-link');
                 assert.deepEqual(await links.evaluateAll(es=>es.map(e=>e.getAttribute('href'))),hrefs);
                 for(const href of hrefs)assert.equal(await scope.locator('a[href="'+href+'"]').count(),1,href+' must be unique');
               }
-              assert.equal(await scope.locator('.schedule-tool-link').count(),22);
+              assert.equal(await scope.locator('.schedule-tool-link').count(),23);
+              assert.ok(await scope.locator('#schedule-settings a[href="bot-messages.html"]').getByText('Message Editor',{exact:true}).isVisible());
+              assert.ok(await scope.locator('#schedule-posts a[href="community-planning.html?view=clubs&packs=1"]').getByText('Weekly Event Lists',{exact:true}).isVisible());
               const layout=await scope.locator('.schedule-workspace-grid').evaluate(e=>({columns:getComputedStyle(e).gridTemplateColumns.split(' ').length,minHeight:Math.min(...Array.from(e.querySelectorAll('a')).map(a=>a.getBoundingClientRect().height))}));
               assert.equal(layout.columns,mobile?1:2);
               assert.ok(layout.minHeight>=44,'Schedule links must have usable touch targets');
@@ -250,6 +252,31 @@ const server = http.createServer((req,res)=>{
       await page.getByRole('button',{name:'Download tasks'}).waitFor({state:'visible'});
       await page.goto(base+'/admin.html?workspace=PinePals#community-themes',{waitUntil:'load'});
       await page.locator('#community-themes a').first().waitFor({state:'visible'});
+      // Exercise the editor with local example messages at every layout width.
+      // Never load an owner session or pass test messages to the real transport.
+      await page.route(base+'/bot-calendar-session.js*', route=>route.fulfill({
+        contentType:'text/javascript',body:`
+          import {defaults} from './welcome-kit.mjs';
+          export const hubRequest=async()=>[{revision:0,preferences:{}}];
+          export const welcomeRequest=async()=>({revision:0,config:defaults()});
+          export const lockRequest=async()=>({revision:0,ok:true,lines:{}});
+          export const messageTest=async()=>{throw Error("Unexpected send")};
+        `
+      }));
+      await page.goto(base+'/bot-messages.html');
+      await page.locator('#desk').waitFor({state:'visible'});
+      assert.equal(await page.locator('#group option').count(),14);
+      assert.equal(await page.locator('#group').inputValue(),'events');
+      await page.locator('#wording').fill('Coming up at {group}');
+      assert.match(await page.locator('#preview').textContent(),/^Coming up at Afterdark\n\n• /);
+      assert.ok(await page.locator('#save').isEnabled());
+      await page.locator('#undo').click();
+      assert.ok(await page.locator('#save').isDisabled());
+      for(const feature of ['events','games','faq','quick']){
+        await page.selectOption('#group',feature);
+        assert.ok(await page.locator('#preview').isVisible());
+        assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'Message Editor overflow in '+feature);
+      }
       await context.close();
     }
     // Restricted guest retains their existing limited navigation; owner-only reorganisation never runs.
@@ -259,6 +286,9 @@ const server = http.createServer((req,res)=>{
     await landing.goto(base+'/admin.html?workspace=Admin#admin-tasks');
     assert.equal(await landing.locator('#pineTodo,#hubWorkspaceNav,#hubTodoWorkspace,#paPersonal').count(),0);
     assert.ok(await landing.locator('#accountLogin').isVisible());
+    await landing.goto(base+'/bot-messages.html');
+    await landing.locator('#signin').waitFor({state:'visible'});
+    assert.ok(await landing.locator('#desk').isHidden());
     await signedOut.close();
     const coralId=admin.match(/coral=auth\.user\.id==='([^']+)'/)[1];
     const guest=await browser.newContext({viewport:{width:390,height:900}});
