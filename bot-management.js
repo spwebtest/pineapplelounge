@@ -3,7 +3,7 @@ import {lockGames} from './bot-lock-in-games.mjs';
 import {pick,suggestion} from './quickie.mjs?v=3';
 import {createPaperEditor} from './daily-editor.js?v=mainchat1';
 import {digest,when} from './daily-pineapple.mjs?v=morning1';
-import {renderOverview} from './bot-overview.js?v=2';
+import {renderOverview} from './bot-overview.js?v=3';
 const $ = id => document.getElementById(id);
 let now=0, version=0;
 const editor=createPaperEditor(paperAction);

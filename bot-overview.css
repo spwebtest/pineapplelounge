@@ -72,6 +72,9 @@
 .bot-overview .bo-fallback{font-size:14px;margin:6px 0;padding:10px;border-radius:8px}
 .bot-overview .bo-others{gap:6px 20px;padding-top:12px}
 .bot-overview .bo-other-name{color:var(--bo-ink)}
+.bot-overview a.bo-other{color:inherit;font-weight:inherit;text-decoration:none;line-height:1.5;padding:4px 0;overflow-wrap:anywhere}
+.bot-overview a.bo-other .bo-other-name{color:var(--bo-purple);text-decoration:underline;text-underline-offset:3px}
+.bot-overview a.bo-other:is(:hover,:focus-visible){color:var(--bo-purple)}
 .bot-overview button.bo-refresh{width:auto;min-height:34px;padding:6px 12px;font-size:13px;background:var(--pine-secondary,#efe8fc);color:var(--pine-secondary-ink,#4d2287);border:0;border-radius:8px}
 @container (max-width:760px){
   .bot-overview .bo-text{grid-template-columns:minmax(0,1fr);gap:2px}

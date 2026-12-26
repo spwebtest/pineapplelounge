@@ -25,7 +25,7 @@ const reviewLinks={
  daily:['bot-management.html#edition','Daily Pineapple'],
  games:['bot-game-week.html#queue','Scheduled games'],
  announcements:['bot-sunday.html','Sunday Review'],
- polls:['telegram-poll-builder.html','Poll planner'],
+ polls:['telegram-poll-builder.html?view=results','Poll history'],
  quickie:['bot-management.html#quickie','Quickie settings'],
  sunday:['bot-sunday.html','Sunday Review']
 };
@@ -53,6 +53,21 @@ function scheduleState(running,item){
  if(item.phase==='held')return check;
  if(item.phase==='open')return 'Live';
  return on;
+}
+function pollResultStatus(result,now){
+ if(!result)return '';
+ const posted=result.phase==='posted';
+ const at=Date.parse(posted?result.at:result.due);
+ if(!valid(at))return '';
+ const when=day(at,now).replace(/^Today$/,'today')+' at '+time(at);
+ switch(result.phase){
+   case 'waiting':return 'Results due '+when;
+   case 'closing':return 'Closing poll';
+   case 'ready':return 'Results ready to post';
+   case 'posting':return 'Posting results';
+   case 'posted':return at<=now&&now-at<86400000?'Results posted '+when:'';
+   default:return '';
+ }
 }
 function reviewState(m,g){
  const names=['Photo themes','Morning Glory','Games'];
@@ -116,9 +131,10 @@ export function overviewData(main,games,now=Date.now()){
    .filter(x=>x&&Number.isSafeInteger(x.total)&&x.total>0&&valid(dateMs(x.week))&&['themes','teasers','games'].includes(x.area))
    .sort((a,b)=>a.week.localeCompare(b.week));
  const poll=Date.parse(m?.nextPoll);
+ const result=pollResultStatus(m?.pollResult,now);
  const polls=jobs.polls===false||main?.pollsEnabled===false?off:jobs.polls!==true||!m?check:
-   valid(poll)?day(poll,now)+' '+time(poll):'None queued';
- return {rows,drafts,...deliveryChecks(m,g,jobs.teasers),others:[['Polls',polls],['Welcome',states[main?.community?.enabled]||check],['FAQ',states[main?.community?.faqEnabled]||check]],partial:!m||!g};
+   valid(poll)?day(poll,now)+' '+time(poll):result?'':'None queued';
+ return {rows,drafts,...deliveryChecks(m,g,jobs.teasers),others:[['Polls',join(polls,result),result||valid(poll)?reviewLinks.polls[0]:'telegram-poll-builder.html'],['Welcome',states[main?.community?.enabled]||check],['FAQ',states[main?.community?.faqEnabled]||check]],partial:!m||!g};
 }
 function attention(alerts,localLink){
  const box=node('div','alerts');
@@ -193,8 +209,9 @@ export function renderOverview(root,main,games,opts={}){
    list.append(li);
  }
  const other=node('div','others');
- for(const [name,status] of others){
-  const label=node('span','other');
+ for(const [name,status,link] of others){
+  const label=node(link?'a':'span','other');
+  if(link)label.href=localLink(link);
   label.append(node('strong','other-name',name+' '),document.createTextNode(status));
   other.append(label);
  }
