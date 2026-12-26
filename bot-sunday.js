@@ -430,4 +430,5 @@ window.addEventListener('pageshow',event=>{if(event.persisted)view(weeks()[0]);}
 window.addEventListener('storage',event=>{
   if(event.key===null||event.key==='pineapple.community.auth.v1')lock('Your session changed. Check your login again.');
 });
-view(weeks()[0]);
+const requestedWeek=new URLSearchParams(location.search).get('week');
+view(weeks().includes(requestedWeek)?requestedWeek:weeks()[0]);

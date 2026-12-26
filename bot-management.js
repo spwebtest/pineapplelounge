@@ -3,6 +3,7 @@ import {lockGames} from './bot-lock-in-games.mjs';
 import {pick,suggestion} from './quickie.mjs?v=3';
 import {createPaperEditor} from './daily-editor.js?v=mainchat1';
 import {digest,when} from './daily-pineapple.mjs?v=morning1';
+import {renderOverview} from './bot-overview.js?v=1';
 const $ = id => document.getElementById(id);
 let now=0, version=0;
 const editor=createPaperEditor(paperAction);
@@ -238,6 +239,7 @@ $('saveQuickWindow').onclick=async()=>{
   controls();
 };
 function resetPanel(){
+  $('overview').replaceChildren();
   clearWeek();
   loadTiming(null);
   $('quickWindowNote').textContent='';
@@ -262,6 +264,7 @@ function controls(){
   $('timeline').replaceChildren();
   $('clocks').replaceChildren();
   const [main,games]=sources;
+  if(!working)renderOverview($('overview'),main,games);
   $('weekCheck').disabled=working||!!checkingWeek||!main?.jobs;
   const states={...main?.jobs,...games?.jobs};
   const community=main?.community;

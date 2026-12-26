@@ -1,0 +1,152 @@
+// Times are displayed in the group's timezone even when the host travels.
+const uk=opts=>new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/London',...opts});
+const clock=uk({hour:'2-digit',minute:'2-digit',hourCycle:'h23'});
+const stamp=uk({day:'numeric',month:'short',weekday:'short'});
+const calendar=uk({year:'numeric',month:'2-digit',day:'2-digit'});
+const dayKey=t=>calendar.format(t).split('/').reverse().join('-');
+const valid=t=>Number.isSafeInteger(t)&&t>0&&t<8640000000000000;
+const time=t=>valid(t)?clock.format(t):'';
+const hm=s=>typeof s==='string'&&/^([01]\d|2[0-3]):[0-5]\d$/.test(s)?s:'';
+const dateMs=s=>typeof s==='string'?Date.parse(s+'T12:00:00Z'):NaN;
+const join=(...items)=>items.filter(Boolean).join(' · ');
+const day=(t,now)=>valid(t)?(dayKey(t)===dayKey(now)?'Today':stamp.format(t)):'';
+const node=(tag,name,value='')=>{
+ const el=document.createElement(tag);
+ el.className='bo-'+name;
+ el.textContent=value;
+ return el;
+};
+const on='On',off='Off',check='Check',empty='No booking';
+const states={true:on,false:off};
+function scheduleState(running,item){
+ if(running!==true)return states[running]||check;
+ if(item===null)return empty;
+ if(!item||!valid(item.opensAt))return check;
+ if(item.phase==='paused')return 'Paused';
+ if(item.phase==='held')return check;
+ if(item.phase==='open')return 'Live';
+ return on;
+}
+function reviewState(m,g){
+ const names=['Photo themes','Morning Glory','Games'];
+ const modes=[m?.modes?.themes,g?.modes?.teasers,g?.modes?.games];
+ if(!m||!g||modes.some(x=>!['manual','review','auto'].includes(x)))return [check,'Open Sunday Review to check the plan'];
+ if(modes.every(x=>x==='manual'))return [off,'Weekly planning is manual'];
+ if(!m.reviewClock||!g.reviewClock)return [check,'Check the Sunday schedules'];
+ if(modes.every(x=>x==='review'))return [on,'Drafts the week for your approval'];
+ if(modes.every(x=>x==='auto'))return [on,'Schedules eligible drafts automatically'];
+ const modeText={auto:'automatic',review:'for approval',manual:'manual'};
+ return ['Mixed',modes.map((v,i)=>names[i]+' '+modeText[v]).join(' · ')];
+}
+export function overviewData(main,games,now=Date.now()){
+ const jobs=main?.jobs||{}, gameOn=games?.jobs?.games;
+ const m=main?.overview,g=games?.overview;
+ const rows=[];
+ function row(at,label,note,state,link){
+   rows.push({at:at||'—',label,note,state,link});
+ }
+ const photo=m?.photo,photoAt=hm(photo?.time)||hm(main?.themeTime);
+ const photoState=jobs.themes===false?off:jobs.themes!==true||!photoAt||!m?check:photo?on:empty;
+ row(photoAt,'Photo theme',photo?join(day(dateMs(photo.day),now),photo.title):
+   photoState===empty?'Nothing planned in the next seven days':'Check the weekly plan',photoState,'daily-theme-picker.html?plan=week');
+ const teaser=g?.teaser;
+ const hint=time(teaser?.hintAt),reveal=time(teaser?.closesAt);
+ let teaserState=scheduleState(jobs.teasers,teaser);
+ if(jobs.teasers&&g?.timer==='review')teaserState=check;
+ row(time(teaser?.opensAt),'Morning Glory',teaserState===check?'Check the teaser schedule':
+   teaser?join(day(teaser.opensAt,now),hint&&'Hint '+hint,reveal&&'Reveal '+reveal):'No upcoming teaser',teaserState,'bot-teaser-week.html');
+ const paper=main?.paper,next=Date.parse(paper?.next);
+ const issues=Array.isArray(paper?.issues)?paper.issues:[];
+ const once=issues.filter(x=>['approved','queued','preparing','sending'].includes(x.phase)&&valid(Date.parse(x.due))).map(x=>Date.parse(x.due)).sort((a,b)=>a-b)[0];
+ const nextSlot=valid(once)&&(!valid(next)||once<=next)?once:next;
+ const draft=valid(nextSlot)&&issues.some(x=>x.issue===dayKey(nextSlot)&&x.phase==='draft');
+ const paperState=jobs.daily===false?off:!paper||jobs.daily!==true?check:draft?'Draft':valid(next)?on:valid(once)?'Once':empty;
+ row(time(nextSlot)||hm(paper?.time),'Daily Pineapple',draft?'Saved draft blocks the automatic edition':
+   join(valid(next)?'Daily':valid(once)?day(once,now):'','Test Main Chat'),paperState,'bot-management.html#edition');
+ const game=g?.game,notice=game?.notice;
+ const title=game?join(day(game.opensAt,now),game.title):'No upcoming game';
+ const playing=scheduleState(gameOn,game);
+ const noticeState=gameOn===false||g?.noticeClock===false?off:
+   gameOn!==true||!g?.noticeClock?check:!notice?empty:
+   ({pending:on,sent:'Sent',updating:'Updating',sending:'Sending',missed:'Missed',held:check})[notice]||check;
+ row('10:00','Game announcement',notice?join(day(game.opensAt,now),'Artwork, description and time'):
+   noticeState===empty?'No weekly game awaiting a post':'Check the game schedule',noticeState,'bot-sunday.html');
+ row(time(game?.opensAt)||hm(g?.gameTime),'Game starts',game?title:
+   g?.gameTime?'Default time · No game booked':'Check the games planner',playing,'bot-sunday.html');
+ rows.sort((a,b)=>(a.at==='—'?'99':a.at).localeCompare(b.at==='—'?'99':b.at));
+ const q=main?.quickie,w=q?.window,due=Date.parse(q?.due);
+ const quickState=q?.phase==='held'?check:!q||typeof jobs.quickie!=='boolean'||jobs.quickie!==(q.mode==='auto'||q.mode==='once')?check:
+   q.mode==='off'?off:q.phase==='open'?'Live':q.mode==='once'?'Once':on;
+ const window=hm(w?.start)&&hm(w?.end)?w.start+'–'+w.end:'';
+ const quickInfo=q?.mode==='once'?'One test':w?.frequency==='daily'?'Daily':w?.frequency==='surprise'?'Every 2–5 days':'';
+ const nextInfo=valid(due)&&quickState!==off&&quickState!==check?
+   (q.phase==='open'?'Reveal ':'Next ')+day(due,now).replace(/^Today$/,'today')+' at '+time(due):'';
+ row(q?.mode==='once'?time(due):'Random','Scotty’s Quickie',
+   join(quickInfo,q?.mode==='once'?'':window,nextInfo),quickState,'bot-management.html#quickie');
+ const [review,explain]=reviewState(m,g);
+ row('Sun 06:00','Sunday Review',explain,review,'bot-sunday.html');
+ const drafts=[...(Array.isArray(m?.drafts)?m.drafts:[]),...(Array.isArray(g?.drafts)?g.drafts:[])]
+   .filter(x=>x&&Number.isSafeInteger(x.total)&&x.total>0&&valid(dateMs(x.week))&&['themes','teasers','games'].includes(x.area))
+   .sort((a,b)=>a.week.localeCompare(b.week));
+ const poll=Date.parse(m?.nextPoll);
+ const polls=jobs.polls===false||main?.pollsEnabled===false?off:jobs.polls!==true||!m?check:
+   valid(poll)?day(poll,now)+' '+time(poll):'None queued';
+ return {rows,drafts,others:[['Polls',polls],['Welcome',states[main?.community?.enabled]||check],['FAQ',states[main?.community?.faqEnabled]||check]],partial:!m||!g};
+}
+function approvals(drafts){
+ const byWeek=new Map();
+ for(const x of drafts){
+  const rows=byWeek.get(x.week)||[];
+  rows.push(x);
+  byWeek.set(x.week,rows);
+ }
+ const links=[];
+ for(const [week,items] of byWeek){
+  const count=items.reduce((s,x)=>s+x.total,0);
+  const labels={themes:'photo theme',games:'game',teasers:'teaser'};
+  const what=items.length===1?labels[items[0].area]:'draft';
+  const a=node('a','review');
+  a.href='bot-sunday.html?week='+week;
+  a.append(node('strong','action',count+' '+what+(count===1?' needs':'s need')+' approval'),
+    node('span','action-link','Review week of '+uk({day:'numeric',month:'short'}).format(dateMs(week))+' →'));
+  links.push(a);
+ }
+ return links;
+}
+export function renderOverview(root,main,games,opts={}){
+ if(!root)return;
+ root.replaceChildren();
+ if(!main&&!games){
+   root.append(node('p','fallback','Schedule unavailable. Refresh to check.'));
+   return;
+ }
+ const {rows,drafts,others,partial}=overviewData(main,games);
+ const top=node('div','head'),title=node('h2','title','Automation at a glance');
+ const meta=node('span','meta','Test group · UK time');
+ top.append(title,meta);
+ if(opts.refresh){
+   const btn=node('button','refresh','Refresh');
+   btn.type='button';btn.onclick=opts.refresh;
+   top.append(btn);
+ }
+ root.append(top,...approvals(drafts));
+ if(partial)root.append(node('p','fallback','Some schedules could not be checked. Refresh to try again.'));
+ const list=node('ul','list');
+ for(const {at,label,note,state,link} of rows){
+   const li=node('li','item'),body=node('div','text');
+   const a=node('a','name',label);
+   a.href=opts.refresh?link:link.replace(/^bot-management\.html#/,'#');
+   body.append(a,node('span','note',note));
+   const s=node('span','state',state);
+   s.dataset.tone=[on,'Live','Sent','Once'].includes(state)?'on':[check,'Missed','Draft','Mixed'].includes(state)?'warn':'neutral';
+   li.append(node('span','time',at),body,s);
+   list.append(li);
+ }
+ const other=node('div','others');
+ for(const [name,status] of others){
+  const label=node('span','other');
+  label.append(node('strong','other-name',name+' '),document.createTextNode(status));
+  other.append(label);
+ }
+ root.append(list,other);
+}

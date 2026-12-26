@@ -73,6 +73,61 @@ groupsSchedule.append(
   ])
 );
 botGrid.replaceWith(today,groupsSchedule);
+// The owner workspace already has an authenticated session. Reuse its
+// access token without requesting another sign-in or rotating credentials.
+const glance=document.createElement('div');
+glance.className='bot-overview';glance.hidden=true;
+glance.setAttribute('role','region');glance.setAttribute('aria-label','Automation at a glance');
+today.before(glance);
+let glanceId=0,sessionEnded=false;
+function hasSession(){
+  if(sessionEnded)return false;
+  try{return !!JSON.parse(localStorage.getItem('pineapple.community.auth.v1'))?.refreshToken;}
+  catch{return false;}
+}
+function hideGlance(){glanceId++;glance.replaceChildren();glance.hidden=true;}
+async function loadGlance(){
+  hideGlance();
+  const id=glanceId;
+  if(active!=='Schedule'||dash.hidden||!hasSession()||typeof auth==='undefined'||!auth?.access_token||
+     auth.user?.id!=='b5646017-ed08-4ee0-8979-bf80fa0b070e'||
+     !['https://thepineapplelounge.co.uk','https://www.thepineapplelounge.co.uk'].includes(location.origin))return;
+  const session=auth;
+  const current=()=>id===glanceId&&active==='Schedule'&&!dash.hidden&&session===auth&&hasSession();
+  const url='https://gbmsovbnvokdqxvihyek.supabase.co/rest/v1/rpc/pine_hub_v1';
+  const games='https://iiykbpyfgqnzuhapvubp.supabase.co/functions/v1/pineapple-hub-clock-owner';
+  const read=async endpoint=>{
+    const headers={'Content-Type':'application/json',Authorization:'Bearer '+session.access_token};
+    if(endpoint===url)headers.apikey=key;
+    const r=await fetch(endpoint,{method:'POST',body:JSON.stringify({action:'read'}),headers,
+      credentials:'omit',cache:'no-store',redirect:'error',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(12000)});
+    if(!r.ok)return null;
+    const data=await r.json();
+    return data?.jobs?data:null;
+  };
+  glance.hidden=false;
+  glance.textContent='Checking automatic posts…';
+  try{
+    const [ui,main,game]=await Promise.all([import('./bot-overview.js?v=1'),read(url).catch(()=>null),read(games).catch(()=>null)]);
+    if(!current())return;
+    if(!main&&!game)throw Error('Unavailable');
+    ui.renderOverview(glance,main,game,{refresh:loadGlance});
+  }catch{
+    if(!current())return;
+    const link=document.createElement('a');link.href='bot-management.html';
+    link.textContent='Open Bot Hub to check the schedule';
+    glance.replaceChildren(link);
+  }
+}
+window.addEventListener('pagehide',hideGlance);
+window.addEventListener('pageshow',e=>{if(e.persisted)loadGlance();});
+window.addEventListener('storage',e=>{
+  if((!e.key||e.key==='pineapple.community.auth.v1')&&!e.newValue){
+    sessionEnded=true;
+    hideGlance();
+  }
+});
+new MutationObserver(()=>{if(dash.hidden)hideGlance();}).observe(dash,{attributes:true,attributeFilter:['hidden']});
 
 document.getElementById('bot-hub-heading').textContent='Schedule & Bot';
 const approvalTile=existing.get('community-planning.html?view=approvals');
@@ -128,6 +183,7 @@ function show(name){
   if(hashWorkspace() && name!==hashWorkspace())u.hash='';
   history.replaceState(null,'',u);
   workspaces.activate(name);
+  if(name==='Schedule')loadGlance();else hideGlance();
 }
 for(const name of groups){
   const b=document.createElement('button');

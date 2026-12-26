@@ -1,0 +1,94 @@
+// Run against the real Bot Hub layout with local fixtures and no network access.
+const {chromium}=require('playwright');
+const assert=require('node:assert/strict');
+const path=require('node:path');
+const fs=require('node:fs');
+const root=path.resolve(__dirname,'..');
+const origin='https://thepineapplelounge.co.uk';
+const headers={'access-control-allow-origin':origin,'access-control-allow-headers':'authorization,apikey,content-type',
+ 'access-control-allow-methods':'POST,GET,OPTIONS'};
+const t=Date.parse;
+const main={
+  revision:1,preferences:{},themeTime:'07:00',pollsEnabled:true,
+  jobs:{daily:true,themes:true,teasers:true,quickie:true,polls:true},community:{enabled:false,faqEnabled:false},
+  paper:{enabled:true,time:'08:00',next:'2026-12-27T08:00:00Z',today:'2026-12-26',tomorrow:'2026-12-27',
+    now:t('2026-12-26T11:00Z'),tomorrowMs:t('2026-12-27T00:00Z'),hidden:[],issues:[],sources:[{},{}]},
+  quickie:{mode:'auto',phase:'scheduled',due:'2026-12-28T16:03:00Z',window:{revision:1,start:'10:05',end:'20:00',frequency:'surprise'}},
+  overview:{modes:{themes:'review'},reviewClock:true,drafts:[{area:'themes',week:'2026-12-28',total:4}],
+    photo:{day:'2026-12-27',time:'07:00',title:'Slow Mo Sunday'},nextPoll:null}
+};
+const games={jobs:{games:true},overview:{gameTime:'20:30',timer:'armed',noticeClock:true,reviewClock:true,
+  modes:{games:'review',teasers:'review'},drafts:[],
+  teaser:{phase:'draft',opensAt:t('2026-12-27T07:00Z'),hintAt:t('2026-12-27T08:30Z'),closesAt:t('2026-12-27T10:00Z')},
+  game:{phase:'draft',title:'Mystery Monday',notice:'pending',opensAt:t('2026-12-28T13:30Z')}}};
+async function run(browser,width){
+ const ctx=await browser.newContext({viewport:{width,height:920},isMobile:width<600,hasTouch:width<600,
+   serviceWorkers:'block',timezoneId:'America/New_York'});
+ const errors=[];
+ let offline=false;
+ const key='pineapple.community.auth.v1';
+ await ctx.addInitScript(k=>localStorage.setItem(k,JSON.stringify({refreshToken:'fixture'})),key);
+ await ctx.route('**/*',route=>{
+   const req=route.request(),url=new URL(req.url()),p=url.pathname;
+   if(req.method()==='OPTIONS')return route.fulfill({status:204,headers});
+   if(url.origin===origin && req.method()==='GET' && /^\/[a-z0-9-]+\.(html|css|m?js)$/i.test(p) && fs.existsSync(root+p)){
+      const type=p.endsWith('.html')?'text/html':p.endsWith('.css')?'text/css':'text/javascript';
+      return route.fulfill({path:root+p,contentType:type+'; charset=utf-8'});
+   }
+   if(req.method()!=='POST')return route.abort();
+   const reply=(json,status=200)=>route.fulfill({json,status,headers});
+   if(p==='/auth/v1/token')return reply({access_token:'fixture',refresh_token:'fixture'});
+   if(p==='/storage/v1/object/sign/game-media')return reply([]);
+   const {action,op}=req.postDataJSON();
+   if(p==='/functions/v1/pineapple-lock-in-owner'&&op==='dashboard')return reply({ok:true,rounds:[]});
+   if(p==='/rest/v1/rpc/pine_hub_v1'&&action==='read')return reply(main);
+   if(p==='/functions/v1/pineapple-hub-clock-owner'&&action==='read')return offline?reply({},503):reply(games);
+   errors.push('Unexpected request '+p);
+   return route.abort();
+ });
+ try{
+   const page=await ctx.newPage();
+   page.setDefaultTimeout(6000);
+   page.on('pageerror',e=>errors.push(e.message));
+   await page.clock.setFixedTime(new Date(main.paper.now));
+   await page.goto(origin+'/bot-management.html');
+   const panel=page.locator('#desk > #overview:first-child');
+   await panel.locator('.bo-title').waitFor();
+   assert.equal(await panel.locator('.bo-item').count(),7);
+   assert.equal(await panel.locator('.bo-item .bo-state').filter({hasText:/^On$/}).count(),7);
+   assert.equal(await panel.locator('.bo-review').getAttribute('href'),'bot-sunday.html?week=2026-12-28');
+   const body=await panel.innerText();
+   for(const value of ['UK time','4 photo themes need approval','Hint 08:30','Reveal 10:00','08:00','10:00',
+    '13:30','Mystery Monday','10:05–20:00','16:03','Sun 06:00','None queued'])assert.ok(body.includes(value),value);
+   assert.ok(!body.includes('20:30'),'Actual start takes priority over the default');
+   assert.ok(await panel.evaluate(el=>el.scrollWidth<=el.clientWidth+1 && el.getBoundingClientRect().right<=innerWidth+1));
+   if(process.env.OVERVIEW_SCREENSHOTS)await panel.screenshot({path:path.join(process.env.OVERVIEW_SCREENSHOTS,'bot-'+width+'.png')});
+   const changes=await page.evaluate(async({m,g})=>{
+     const {overviewData}=await import('./bot-overview.js?v=1');
+     const state=name=>overviewData(m,g).rows.find(x=>x.label===name);
+     m.jobs.themes=false;
+     m.paper.issues=[{phase:'draft',issue:'2026-12-27'}];
+     g.overview.game.phase='paused';
+     g.overview.game.notice='sent';
+     g.overview.teaser.opensAt=Date.parse('2027-06-18T06:00Z');
+     const result=[state('Photo theme').state,state('Daily Pineapple').state,state('Game starts').state,
+       state('Game announcement').state,state('Morning Glory').at];
+     g.overview.game=null;
+     g.overview.modes.games='manual';
+     return [...result,state('Game starts').state,state('Game announcement').state,state('Sunday Review').state];
+   },{m:main,g:games});
+   assert.deepEqual(changes,['Off','Draft','Paused','Sent','07:00','No booking','No booking','Mixed']);
+   offline=true;
+   await page.click('#refresh');
+   await panel.locator('.bo-fallback').waitFor();
+   assert.ok(!(await panel.innerText()).includes('Mystery Monday'));
+   await page.evaluate(k=>window.dispatchEvent(new StorageEvent('storage',{key:k,newValue:null})),key);
+   assert.equal(await panel.textContent(),'');
+   assert.deepEqual(errors,[]);
+   console.log('Bot overview checks passed at '+width+'px');
+ }finally{await ctx.close();}
+}
+(async()=>{
+ const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH});
+ try{for(const width of [390,1280,320])await run(browser,width);}finally{await browser.close();}
+})().catch(error=>{console.error(error);process.exitCode=1;});
