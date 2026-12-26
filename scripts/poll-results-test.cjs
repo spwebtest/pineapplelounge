@@ -41,7 +41,7 @@ async function run(browser,width){
   await ctx.route('**/*',async route=>{
     const req=route.request(),url=new URL(req.url()),p=url.pathname,method=req.method();
     if(method==='OPTIONS')return route.fulfill({status:204,headers});
-    if(url.origin===origin&&method==='GET'&&['/telegram-poll-builder.html','/pineapple-management.css'].includes(p))
+    if(url.origin===origin&&method==='GET'&&['/telegram-poll-builder.html','/attendance-weekly-test.html','/pineapple-management.css','/admin-desktop.css'].includes(p))
       return route.fulfill({path:root+p,contentType:(p.endsWith('.html')?'text/html':'text/css')+'; charset=utf-8'});
     const reply=json=>route.fulfill({json,headers});
     if(p==='/auth/v1/token'&&method==='POST')return reply({user:{id:owner},access_token:'local-fixture',refresh_token:'local-fixture'});
@@ -287,6 +287,26 @@ async function run(browser,width){
     await page.evaluate(()=>window.scrollTo(0,0));
     await shot('attendance');
     await fits('attendance');
+    await page.click('.poll-paths a:last-child');
+    await page.locator('#attendanceTiming').waitFor();
+    assert.equal(await page.locator('#send,#schedulePoll,#postSeries,#preset,.poll-tabs,.game-mode,.end-game').count(),0);
+    await fits('weekly attendance');
+    await shot('weekly');
+    await page.locator('details').filter({has:page.locator('#attendanceBuild')}).last().locator('summary').first().click();
+    await page.locator('#attendanceEvents input').first().check();
+    await page.click('#attendanceBuild');
+    assert.ok(await page.isVisible('#manualDraft #question'));
+    assert.match(await page.inputValue('#question'),/Sample event/);
+    assert.match(await page.innerText('#previewType'),/Stays open/);
+    await page.click('#validate');
+    assert.match(await page.innerText('#status'),/Ready to copy/);
+    await page.fill('#question','Weekly attendance draft');
+    assert.equal(await page.innerText('#previewQuestion'),'Weekly attendance draft');
+    await page.evaluate(()=>Object.defineProperty(navigator,'clipboard',{value:{writeText:text=>{window.testDraft=text}}}));
+    await page.click('#copyDraft');
+    assert.match(await page.evaluate(()=>window.testDraft),/^Weekly attendance draft\n/);
+    await fits('weekly draft');
+    assert.equal(historyReads,previousReads);
     assert.equal(actions.length,sent,'Attendance stays manual');
     assert.deepEqual(errors,[]);
     console.log(width+'px poll tests passed. Open, timed, live collection, UK scheduling and clock changes, cancellation, results and manual attendance.');

@@ -4,8 +4,8 @@ const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
 const html = fs.readFileSync(path.join(__dirname, '..', 'attendance-weekly-test.html'), 'utf8');
-const [game, attendance] = Array.from(html.matchAll(/<script>([\s\S]*?)<\/script>/g), m=>m[1]);
-const auth = game.slice(game.indexOf('async function authenticate('), game.indexOf("$('signin').onclick="));
+const [editor, attendance] = Array.from(html.matchAll(/<script>([\s\S]*?)<\/script>/g), m=>m[1]);
+const auth = editor.slice(editor.indexOf('async function authenticate('), editor.indexOf("$('signin').onclick="));
 const owner = auth.match(/user\?\.id!=='([^']+)'/)[1];
 const tick=()=>new Promise(resolve=>setImmediate(resolve));
 class Element {
@@ -41,7 +41,6 @@ function fixture(){
   ids.attendanceMode.value='single';
   ids.attendanceDestination.value='cjs';
   ids.attendanceTone.value='standard';
-  ids.preset.onchange=()=>{};
   const state={id:owner,duplicate:false,uncertain:false};
   const mock=data=>({ok:true,json:async()=>data});
   const fetch=async(url,opts)=>{
@@ -158,10 +157,10 @@ module.exports=(async()=>{
   assert.equal(ids.attendanceDestination.value,'afterdark');
   assert.equal(ids.anonymous.checked,false);
   assert.equal(scope.options.length,5);
-  for(const id of ['send','savePoll','addSeries','schedulePoll','scheduleSeries']){
-    let prevented=false;
-    doc.onclick({target:ids[id],preventDefault:()=>prevented=true,stopImmediatePropagation(){}});
-    assert.ok(prevented,'Manual draft must block '+id);
+  assert.equal(ids.manualDraft.open,true);
+  assert.doesNotMatch(html,/pineapple-telegram-polls|telegram_poll_jobs|finish_game|result_seconds|game_mode|stopPoll|data-poll-tab/);
+  for(const id of ['send','savePoll','addSeries','schedulePoll','scheduleSeries','postSeries','preset','goSchedule']){
+    assert.equal(ids[id],undefined,'Attendance has no game control '+id);
   }
   assert.equal(calls.length,5);
   assert.deepEqual(unexpected,[]);
