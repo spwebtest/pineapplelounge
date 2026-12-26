@@ -54,8 +54,8 @@ groupsSchedule.append(
     ['bot-game-week.html','Automated Weekly Games','Prepare and approve seven test games'],
     ['bot-teaser-week.html','Morning Glory','Generate, review and schedule questions for 07:00–10:00 UK'],
     ['bot-management.html#automation','Bot schedules','Check delivery and pause or resume test schedules'],
-    ['attendance-weekly-test.html','Who’s Going?','Attendance polls and posting history'],
-    ['telegram-poll-builder.html','Game Polls & Quiz Series','Prepare questions and scheduling options'],
+    ['attendance-weekly-test.html','Who’s Going?','Attendance polls stay open · Posting history'],
+    ['telegram-poll-builder.html','Game Polls & Quiz Series','Manual or automatic results · Send now or schedule'],
     ['community-planning.html?view=clubs&packs=1','Weekly Club Calendars','Month-ahead posters and test delivery'],
     ['bot-management.html#edition','The Daily Pineapple','Prepare scheduled editions']
   ]),
@@ -108,7 +108,7 @@ async function loadGlance(){
   glance.hidden=false;
   glance.textContent='Checking automatic posts…';
   try{
-    const [ui,main,game]=await Promise.all([import('./bot-overview.js?v=3'),read(url).catch(()=>null),read(games).catch(()=>null)]);
+    const [ui,main,game]=await Promise.all([import('./bot-overview.js?v=4'),read(url).catch(()=>null),read(games).catch(()=>null)]);
     if(!current())return;
     if(!main&&!game)throw Error('Unavailable');
     ui.renderOverview(glance,main,game,{refresh:loadGlance});

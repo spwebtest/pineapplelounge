@@ -132,9 +132,13 @@ export function overviewData(main,games,now=Date.now()){
    .sort((a,b)=>a.week.localeCompare(b.week));
  const poll=Date.parse(m?.nextPoll);
  const result=pollResultStatus(m?.pollResult,now);
+ const manual=Number.isSafeInteger(m?.manualPolls)&&m.manualPolls>0?m.manualPolls+' open · End manually':'';
  const polls=jobs.polls===false||main?.pollsEnabled===false?off:jobs.polls!==true||!m?check:
-   valid(poll)?day(poll,now)+' '+time(poll):result?'':'None queued';
- return {rows,drafts,...deliveryChecks(m,g,jobs.teasers),others:[['Polls',join(polls,result),result||valid(poll)?reviewLinks.polls[0]:'telegram-poll-builder.html'],['Welcome',states[main?.community?.enabled]||check],['FAQ',states[main?.community?.faqEnabled]||check]],partial:!m||!g};
+   valid(poll)?day(poll,now)+' '+time(poll):result||manual?'':'None queued';
+ return {rows,drafts,...deliveryChecks(m,g,jobs.teasers),others:[
+   ['Game polls',join(polls,manual,result),manual||result||valid(poll)?reviewLinks.polls[0]:'telegram-poll-builder.html'],
+   ['Attendance polls','Stay open','attendance-weekly-test.html'],
+   ['Welcome',states[main?.community?.enabled]||check],['FAQ',states[main?.community?.faqEnabled]||check]],partial:!m||!g};
 }
 function attention(alerts,localLink){
  const box=node('div','alerts');

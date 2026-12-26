@@ -83,6 +83,8 @@ module.exports=(async()=>{
   await tick();
   assert.equal(calls.length,0);
   assert.match(html,/<option value="main" disabled>/);
+  assert.match(html,/<p id="attendanceTiming"><strong>Attendance polls stay open\.<\/strong>[^<]*automatic results post/);
+  assert.match(html,/Attendance polls stay open and have no game points/);
   await ids.attendanceWeekly.click();
   const [cjs,club,ecclesia,social]=cards();
   assert.deepEqual(cards().map(x=>x.heading),['CJ’s · TEST','Afterdark · TEST','Ecclesia · TEST','Socials / Events · TEST']);
@@ -91,10 +93,12 @@ module.exports=(async()=>{
   assert.match(social.question.value,/Independent social/);
   assert.equal(club.anon.checked,false);
   assert.match(club.note.textContent,/Named voting/);
+  for(const card of cards())assert.match(card.note.textContent,/Stays open/);
   club.approve.toggle();
   club.anon.toggle();
   assert.equal(club.approve.checked,false);
   assert.match(club.note.textContent,/Anonymous voting/);
+  assert.match(club.note.textContent,/Stays open/);
   club.approve.toggle();ecclesia.approve.toggle();
   const original=ecclesia.answers.value;
   ecclesia.answers.edit('Yes\nyes');
@@ -137,6 +141,15 @@ module.exports=(async()=>{
   assert.match(feedback.textContent,/Nothing sent/);
   assert.equal(calls.length,5,'Copying the reminder must not send any request');
   assert.deepEqual(calls.map(b=>[b.environment,b.action]),Array(4).fill(['test','send_attendance']).concat([['test','history']]));
+  for(const request of calls.filter(x=>x.action==='send_attendance')){
+    assert.deepEqual(Object.keys(request).sort(),['action','environment','poll','topic']);
+    assert.deepEqual(Object.keys(request.poll).sort(),['anonymous','multiple_answers','options','question']);
+  }
+  const sample=fixture();
+  await tick();
+  await sample.ids.attendanceTestSend.click();
+  assert.deepEqual(sample.calls,[{action:'send_test',environment:'test',topic:'cjs'}]);
+  assert.deepEqual(sample.unexpected,[]);
   ids.attendanceMode.value='multi';ids.attendanceMode.onchange();
   const choose=(...numbers)=>ids.attendanceEvents.children.forEach((l,i)=>l.children[0].checked=numbers.includes(i));
   choose(0,1);ids.attendanceBuild.click();

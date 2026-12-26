@@ -66,7 +66,7 @@ async function run(browser,width){
    assert.ok(await panel.evaluate(el=>el.scrollWidth<=el.clientWidth+1 && el.getBoundingClientRect().right<=innerWidth+1));
    if(process.env.OVERVIEW_SCREENSHOTS)await panel.screenshot({path:path.join(process.env.OVERVIEW_SCREENSHOTS,'bot-'+width+'.png')});
    const changes=await page.evaluate(async({m,g})=>{
-     const {overviewData}=await import('./bot-overview.js?v=3');
+     const {overviewData}=await import('./bot-overview.js?v=4');
      const state=name=>overviewData(m,g).rows.find(x=>x.label===name);
      m.jobs.themes=false;
      m.paper.issues=[{phase:'draft',issue:'2026-12-27'}];
@@ -80,18 +80,27 @@ async function run(browser,width){
      return [...result,state('Game starts').state,state('Game announcement').state,state('Sunday Review').state];
    },{m:main,g:games});
    assert.deepEqual(changes,['Off','Draft','Paused','Sent','07:00','No booking','No booking','Mixed']);
-   const polls=panel.locator('.bo-others a.bo-other');
+   const polls=panel.locator('.bo-others a.bo-other').filter({hasText:'Game polls'});
+   const attendance=panel.locator('.bo-others a.bo-other').filter({hasText:'Attendance polls'});
+   assert.equal(await attendance.getAttribute('href'),'attendance-weekly-test.html');
+   assert.equal(await attendance.textContent(),'Attendance polls Stay open');
    assert.equal(await polls.getAttribute('href'),'telegram-poll-builder.html');
-   assert.equal(await polls.textContent(),'Polls None queued');
+   assert.equal(await polls.textContent(),'Game polls None queued');
+   site.overview.manualPolls=2;
+   await page.click('#refresh');
+   await polls.filter({hasText:'2 open · End manually'}).waitFor();
+   assert.equal(await polls.getAttribute('href'),'telegram-poll-builder.html?view=results');
+   assert.equal(await polls.textContent(),'Game polls 2 open · End manually');
+   site.overview.manualPolls=0;
    site.overview.pollResult={phase:'waiting',due:'2026-12-26T11:25:00+00:00',at:null};
    await page.click('#refresh');
    await polls.filter({hasText:'Results due today at 11:25'}).waitFor();
-   assert.equal(await polls.textContent(),'Polls Results due today at 11:25');
+   assert.equal(await polls.textContent(),'Game polls Results due today at 11:25');
    assert.equal(await polls.getAttribute('href'),'telegram-poll-builder.html?view=results');
    const resultStates=await page.evaluate(async({m,g})=>{
-     const {overviewData}=await import('./bot-overview.js?v=3');
+     const {overviewData}=await import('./bot-overview.js?v=4');
      const result=m.overview.pollResult;
-     const read=()=>overviewData(m,g).others.find(([label])=>label==='Polls')[1];
+     const read=()=>overviewData(m,g).others.find(([label])=>label==='Game polls')[1];
      const states=['closing','ready','posting','posted','invalid'].map(phase=>{
        result.phase=phase;
        return read();
@@ -122,7 +131,7 @@ async function run(browser,width){
    await page.click('#refresh');
    const alerts=panel.locator('.bo-alerts');
    await alerts.getByRole('heading',{name:'Needs attention'}).waitFor();
-   assert.equal(await polls.textContent(),'Polls Today 15:00 · Results posted Fri 25 Dec at 23:51');
+   assert.equal(await polls.textContent(),'Game polls Today 15:00 · Results posted Fri 25 Dec at 23:51');
    assert.ok(await polls.evaluate(a=>a.scrollWidth<=a.clientWidth+1&&a.getBoundingClientRect().right<=innerWidth+1),
      'Poll result and queued time fit together');
    assert.ok(await alerts.evaluate(el=>el.nextElementSibling.classList.contains('bo-review')));
@@ -142,7 +151,7 @@ async function run(browser,width){
    assert.deepEqual(await alerts.locator('.bo-alert').evaluateAll(links=>links.map(x=>x.getAttribute('href'))),
      ['bot-game-week.html#queue','bot-sunday.html','#edition','daily-theme-picker.html?posting=rules#postHistory']);
    const checks=await page.evaluate(async({m,g})=>{
-     const {renderOverview}=await import('./bot-overview.js?v=3');
+     const {renderOverview}=await import('./bot-overview.js?v=4');
      const root=document.createElement('div');
      const read=()=>{
        renderOverview(root,m,g,{refresh(){}});

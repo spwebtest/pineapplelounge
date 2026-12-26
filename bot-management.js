@@ -3,7 +3,7 @@ import {lockGames} from './bot-lock-in-games.mjs';
 import {pick,suggestion} from './quickie.mjs?v=3';
 import {createPaperEditor} from './daily-editor.js?v=mainchat1';
 import {digest,when} from './daily-pineapple.mjs?v=morning1';
-import {renderOverview} from './bot-overview.js?v=3';
+import {renderOverview} from './bot-overview.js?v=4';
 const $ = id => document.getElementById(id);
 let now=0, version=0;
 const editor=createPaperEditor(paperAction);
@@ -162,7 +162,7 @@ window.addEventListener('pageshow',e=>{if(e.persisted) refresh();});
 
 const original='bot-openers/scotts-quickie/original.webp';
 const jobKeys=['daily','quickie','themes','polls','teasers','games'];
-const labels = {welcome:'Welcome & FAQ',daily:'Daily Pineapple',quickie:'Scotty’s Quickie',themes:'Photo themes',polls:'Polls',teasers:'Morning Glory',games:'Scheduled games'};
+const labels = {welcome:'Welcome & FAQ',daily:'Daily Pineapple',quickie:'Scotty’s Quickie',themes:'Photo themes',polls:'Game polls',teasers:'Morning Glory',games:'Scheduled games'};
 const defaults = {quick:'First correct answer in the chat wins. You’ve got 60 seconds!',
   ...Object.fromEntries(Object.entries(lockGames).map(([key,g])=>[key,'Guess the '+g.answerLabel+' from up to six clues. Lock in your answer or pass.'])),
   teaser:'Post your guess in the test topic. Watch for hints!',hot:'Guess the location and follow the hot and cold clues.',
