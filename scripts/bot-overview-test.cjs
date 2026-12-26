@@ -14,10 +14,10 @@ const main={
   paper:{enabled:true,time:'08:00',next:'2026-12-27T08:00:00Z',today:'2026-12-26',tomorrow:'2026-12-27',
     now:t('2026-12-26T11:00Z'),tomorrowMs:t('2026-12-27T00:00Z'),hidden:[],issues:[],sources:[{},{}]},
   quickie:{mode:'auto',phase:'scheduled',due:'2026-12-28T16:03:00Z',window:{revision:1,start:'10:05',end:'20:00',frequency:'surprise'}},
-  overview:{modes:{themes:'review'},reviewClock:true,drafts:[{area:'themes',week:'2026-12-28',total:4}],
+  overview:{alerts:[],modes:{themes:'review'},reviewClock:true,drafts:[{area:'themes',week:'2026-12-28',total:4}],
     photo:{day:'2026-12-27',time:'07:00',title:'Slow Mo Sunday'},nextPoll:null}
 };
-const games={jobs:{games:true},overview:{gameTime:'20:30',timer:'armed',noticeClock:true,reviewClock:true,
+const games={jobs:{games:true},overview:{alerts:[],gameTime:'20:30',timer:'armed',noticeClock:true,reviewClock:true,
   modes:{games:'review',teasers:'review'},drafts:[],
   teaser:{phase:'draft',opensAt:t('2026-12-27T07:00Z'),hintAt:t('2026-12-27T08:30Z'),closesAt:t('2026-12-27T10:00Z')},
   game:{phase:'draft',title:'Mystery Monday',notice:'pending',opensAt:t('2026-12-28T13:30Z')}}};
@@ -26,6 +26,7 @@ async function run(browser,width){
    serviceWorkers:'block',timezoneId:'America/New_York'});
  const errors=[];
  let offline=false;
+ const site=structuredClone(main),game=structuredClone(games);
  const key='pineapple.community.auth.v1';
  await ctx.addInitScript(k=>localStorage.setItem(k,JSON.stringify({refreshToken:'fixture'})),key);
  await ctx.route('**/*',route=>{
@@ -41,8 +42,8 @@ async function run(browser,width){
    if(p==='/storage/v1/object/sign/game-media')return reply([]);
    const {action,op}=req.postDataJSON();
    if(p==='/functions/v1/pineapple-lock-in-owner'&&op==='dashboard')return reply({ok:true,rounds:[]});
-   if(p==='/rest/v1/rpc/pine_hub_v1'&&action==='read')return reply(main);
-   if(p==='/functions/v1/pineapple-hub-clock-owner'&&action==='read')return offline?reply({},503):reply(games);
+   if(p==='/rest/v1/rpc/pine_hub_v1'&&action==='read')return reply(site);
+   if(p==='/functions/v1/pineapple-hub-clock-owner'&&action==='read')return offline?reply({},503):reply(game);
    errors.push('Unexpected request '+p);
    return route.abort();
  });
@@ -54,6 +55,7 @@ async function run(browser,width){
    await page.goto(origin+'/bot-management.html');
    const panel=page.locator('#desk > #overview:first-child');
    await panel.locator('.bo-title').waitFor();
+   assert.equal(await panel.locator('.bo-alerts,.bo-unchecked').count(),0,'Healthy checks stay out of the way');
    assert.equal(await panel.locator('.bo-item').count(),7);
    assert.equal(await panel.locator('.bo-item .bo-state').filter({hasText:/^On$/}).count(),7);
    assert.equal(await panel.locator('.bo-review').getAttribute('href'),'bot-sunday.html?week=2026-12-28');
@@ -64,7 +66,7 @@ async function run(browser,width){
    assert.ok(await panel.evaluate(el=>el.scrollWidth<=el.clientWidth+1 && el.getBoundingClientRect().right<=innerWidth+1));
    if(process.env.OVERVIEW_SCREENSHOTS)await panel.screenshot({path:path.join(process.env.OVERVIEW_SCREENSHOTS,'bot-'+width+'.png')});
    const changes=await page.evaluate(async({m,g})=>{
-     const {overviewData}=await import('./bot-overview.js?v=1');
+     const {overviewData}=await import('./bot-overview.js?v=2');
      const state=name=>overviewData(m,g).rows.find(x=>x.label===name);
      m.jobs.themes=false;
      m.paper.issues=[{phase:'draft',issue:'2026-12-27'}];
@@ -78,6 +80,58 @@ async function run(browser,width){
      return [...result,state('Game starts').state,state('Game announcement').state,state('Sunday Review').state];
    },{m:main,g:games});
    assert.deepEqual(changes,['Off','Draft','Paused','Sent','07:00','No booking','No booking','Mixed']);
+   const alert=(area,due,label,reason)=>({area,due:t(due),label,reason});
+   site.overview.alerts=[
+     alert('themes','2026-12-26T07:00Z','Photo theme','Missing artwork'),
+     alert('daily','2026-12-26T08:00Z','Daily Pineapple','Delivery on hold')
+   ];
+   game.overview.alerts=[
+     alert('announcements','2026-12-26T10:00Z','Game announcement','Check the test topic'),
+     alert('games','2027-06-18T23:30Z','Game <img src=test>','Check <b>this</b> & the next booking')
+   ];
+   await page.click('#refresh');
+   const alerts=panel.locator('.bo-alerts');
+   await alerts.getByRole('heading',{name:'Needs attention'}).waitFor();
+   assert.ok(await alerts.evaluate(el=>el.nextElementSibling.classList.contains('bo-review')));
+   assert.equal(await alerts.locator('button,img,b').count(),0);
+   assert.equal(await alerts.locator('.bo-alert:visible').count(),2);
+   const newest=alerts.locator('.bo-alert').first();
+   assert.equal(await newest.locator('strong').textContent(),'Game <img src=test>');
+   assert.equal(await newest.locator('.bo-alert-reason').textContent(),'Check <b>this</b> & the next booking');
+   assert.match(await newest.locator('time').innerText(),/19 Jun · 00:30 UK/,'Use UK summer time across midnight');
+   const fits=()=>panel.evaluate(el=>el.scrollWidth<=el.clientWidth+1&&el.getBoundingClientRect().right<=innerWidth+1&&
+     [...el.querySelectorAll('.bo-alert>*')].every(x=>!x.offsetWidth||x.getBoundingClientRect().right<=innerWidth+1));
+   assert.ok(await fits(),'Collapsed alert list fits');
+   if(process.env.OVERVIEW_SCREENSHOTS)await panel.screenshot({path:path.join(process.env.OVERVIEW_SCREENSHOTS,'alerts-'+width+'.png')});
+   await alerts.getByText('2 more alerts').click();
+   assert.equal(await alerts.locator('.bo-alert:visible').count(),4);
+   assert.ok(await fits(),'Expanded alert list fits');
+   assert.deepEqual(await alerts.locator('.bo-alert').evaluateAll(links=>links.map(x=>x.getAttribute('href'))),
+     ['bot-game-week.html#queue','bot-sunday.html','#edition','daily-theme-picker.html?posting=rules#postHistory']);
+   const checks=await page.evaluate(async({m,g})=>{
+     const {renderOverview}=await import('./bot-overview.js?v=2');
+     const root=document.createElement('div');
+     const read=()=>{
+       renderOverview(root,m,g,{refresh(){}});
+       return [!!root.querySelector('.bo-unchecked'),[...root.querySelectorAll('.bo-alert')].map(x=>x.getAttribute('href'))];
+     };
+     delete m.overview.alerts;
+     g.overview.alerts=null;
+     const legacy=read();
+     const sample={label:'Review',reason:'Missed',due:Date.now()};
+     m.overview.alerts=['quickie','daily','polls','teasers','sunday'].map(area=>({...sample,area}));
+     const partial=read();
+     g.overview.alerts=[{...sample,area:'https://example.invalid'},{...sample,area:'toString'},null];
+     const invalid=read();
+     m.overview.alerts=[];g.overview.alerts=[];
+     return [legacy,partial,invalid,read()];
+   },{m:site,g:game});
+   const adminLinks=['bot-management.html#quickie','bot-management.html#edition','telegram-poll-builder.html','bot-teaser-week.html','bot-sunday.html'];
+   assert.deepEqual(checks,[[true,[]],[true,adminLinks],[true,adminLinks],[false,[]]]);
+   game.overview.alerts=null;
+   await page.click('#refresh');
+   await panel.getByText(/Delivery checks unavailable/).waitFor();
+   assert.equal(await alerts.locator('.bo-alert').count(),2,'Keep healthy source alerts visible');
    offline=true;
    await page.click('#refresh');
    await panel.locator('.bo-fallback').waitFor();

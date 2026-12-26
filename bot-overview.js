@@ -18,6 +18,33 @@ const node=(tag,name,value='')=>{
 };
 const on='On',off='Off',check='Check',empty='No booking';
 const states={true:on,false:off};
+// Use fixed destinations. Delivery records supply text, never a URL or markup.
+const reviewLinks={
+ themes:['daily-theme-picker.html?posting=rules#postHistory','Posting history'],
+ teasers:['bot-teaser-week.html','Morning Glory planner'],
+ daily:['bot-management.html#edition','Daily Pineapple'],
+ games:['bot-game-week.html#queue','Scheduled games'],
+ announcements:['bot-sunday.html','Sunday Review'],
+ polls:['telegram-poll-builder.html','Poll planner'],
+ quickie:['bot-management.html#quickie','Quickie settings'],
+ sunday:['bot-sunday.html','Sunday Review']
+};
+function deliveryChecks(m,g,teaserClock){
+ const alerts=[];
+ let unchecked=false;
+ for(const source of [m,g]){
+   if(!source)continue; // An offline schedule already has its own warning.
+   if(!Array.isArray(source.alerts)){unchecked=true;continue;}
+   for(const x of source.alerts){
+     if(x?.area==='teasers'&&teaserClock===false)continue;
+     if(x&&valid(x.due)&&typeof x.area==='string'&&Object.hasOwn(reviewLinks,x.area)&&
+        typeof x.label==='string'&&x.label.trim()&&typeof x.reason==='string'&&x.reason.trim())alerts.push(x);
+     else unchecked=true;
+   }
+ }
+ alerts.sort((a,b)=>b.due-a.due);
+ return {alerts,unchecked};
+}
 function scheduleState(running,item){
  if(running!==true)return states[running]||check;
  if(item===null)return empty;
@@ -91,7 +118,26 @@ export function overviewData(main,games,now=Date.now()){
  const poll=Date.parse(m?.nextPoll);
  const polls=jobs.polls===false||main?.pollsEnabled===false?off:jobs.polls!==true||!m?check:
    valid(poll)?day(poll,now)+' '+time(poll):'None queued';
- return {rows,drafts,others:[['Polls',polls],['Welcome',states[main?.community?.enabled]||check],['FAQ',states[main?.community?.faqEnabled]||check]],partial:!m||!g};
+ return {rows,drafts,...deliveryChecks(m,g,jobs.teasers),others:[['Polls',polls],['Welcome',states[main?.community?.enabled]||check],['FAQ',states[main?.community?.faqEnabled]||check]],partial:!m||!g};
+}
+function attention(alerts,localLink){
+ const box=node('div','alerts');
+ box.append(node('h3','alerts-title','Needs attention'));
+ const limit=2,more=node('details','alerts-more');
+ if(alerts.length>limit){
+   const count=alerts.length-limit;
+   more.append(node('summary','alerts-toggle',count+' more '+(count===1?'alert':'alerts')));
+ }
+ alerts.forEach(({area,label,due,reason},i)=>{
+   const [url,action]=reviewLinks[area],link=node('a','alert');
+   link.href=localLink(url);
+   const at=node('time','alert-due',join(stamp.format(due),time(due)+' UK'));
+   at.dateTime=new Date(due).toISOString();
+   link.append(node('strong','alert-label',label),at,node('span','alert-reason',reason),node('span','alert-link',action+' →'));
+   (i<limit?box:more).append(link);
+ });
+ if(alerts.length>limit)box.append(more);
+ return box;
 }
 function approvals(drafts){
  const byWeek=new Map();
@@ -120,7 +166,8 @@ export function renderOverview(root,main,games,opts={}){
    root.append(node('p','fallback','Schedule unavailable. Refresh to check.'));
    return;
  }
- const {rows,drafts,others,partial}=overviewData(main,games);
+ const {rows,drafts,alerts,unchecked,others,partial}=overviewData(main,games);
+ const localLink=link=>opts.refresh?link:link.replace(/^bot-management\.html#/,'#');
  const top=node('div','head'),title=node('h2','title','Automation at a glance');
  const meta=node('span','meta','Test group · UK time');
  top.append(title,meta);
@@ -129,13 +176,16 @@ export function renderOverview(root,main,games,opts={}){
    btn.type='button';btn.onclick=opts.refresh;
    top.append(btn);
  }
- root.append(top,...approvals(drafts));
+ root.append(top);
+ if(alerts.length)root.append(attention(alerts,localLink));
+ if(unchecked)root.append(node('div','unchecked','Delivery checks unavailable for some schedules.'));
+ root.append(...approvals(drafts));
  if(partial)root.append(node('p','fallback','Some schedules could not be checked. Refresh to try again.'));
  const list=node('ul','list');
  for(const {at,label,note,state,link} of rows){
    const li=node('li','item'),body=node('div','text');
    const a=node('a','name',label);
-   a.href=opts.refresh?link:link.replace(/^bot-management\.html#/,'#');
+   a.href=localLink(link);
    body.append(a,node('span','note',note));
    const s=node('span','state',state);
    s.dataset.tone=[on,'Live','Sent','Once'].includes(state)?'on':[check,'Missed','Draft','Mixed'].includes(state)?'warn':'neutral';
