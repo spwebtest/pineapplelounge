@@ -191,10 +191,10 @@
   }
 
   // Keep the mobile artwork as a single column of date cards, ten per page.
-  async function images(pack){
+  async function images(pack,makeCanvas=()=>document.createElement('canvas')){
     const files=[],pages=Math.ceil(pack.rows.length/10);
     for(let page=0;page<pages;page++){
-      const canvas=document.createElement('canvas');
+      const canvas=makeCanvas();
       canvas.width=1080;
       const ctx=canvas.getContext('2d'), blocks=[];
       let y=172, last='';

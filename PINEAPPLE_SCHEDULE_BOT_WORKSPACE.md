@@ -34,19 +34,30 @@ Saving the editor does not send a message, change an existing draft, approve any
 
 ## Weekly club posts · TEST
 
-Open [What’s On + Who’s Going?](attendance-weekly-test.html?clubs=1) from Weekly previews in the Message Editor or from the weekly event lists. The combined view opens next Monday. Choose another Monday to change the week. Review one club at a time.
+Open [What’s On + Who’s Going?](attendance-weekly-test.html?clubs=1) from Weekly previews in the Message Editor or from the weekly event lists. The combined view opens next Monday. Choose another Monday to change the week. Check **Weekly mode** for all three clubs. Each card shows the selected week.
+
+**Auto** prepares approved club events and linked socials at 06:00 UK on Sunday for 09:00 UK on Monday. There is no weekly approval step for a valid club. The bot uses the saved wording and links. Each club gets its poster pages, then the two links, then one named poll. Anyone who sees the poll can see the voters and their choices. Independent socials and reminders stay manual.
+
+The preparer checks for gaps every half hour through Monday at 08:30 UK. It skips an empty club and can pick it up if an event is added before the last check. A matching 09:00 poll can receive the poster and links without changing its wording, answers or time. Other times, completed bookings and cancellations take precedence. A change to the reviewed calendar or saved links can hold a booking for review. If you see **Needs review**, check the club preview, existing batches and posting history. No automatic delivery retries run.
+
+Select **Switch to Manual** to stop future preparation. To stop a pending batch as well, cancel it in **Upcoming & recent batches**. Cancelled weeks stay cancelled for that club. A manual replacement is still possible after review.
+
+### Manual bookings
 
 1. Check the poster pages for the month starting that Monday.
 2. Check the shared Pineapple link and the club’s website. [Edit the links](bot-messages.html#whats-on) and refresh the preview if needed.
 3. Check the named, open attendance poll for Monday to Sunday. If a poll is queued, its question, answers and delivery time are fixed.
 
-**Add poster and links only** attaches the first two steps to a matching queued poll after review and confirmation. **Schedule all three · TEST** books a new reviewed club week at the selected UK time. Opening a preview does neither. Review each new week separately. Use **Polls only** for independent socials or for weeks that need separate polls. A club with no events that week is skipped. More than ten poll entries require review, as do overlapping bookings or changed events. A poster with more than ten events spans several images.
+**Add poster and links only** attaches the first two steps to a matching queued poll after review and confirmation. **Schedule all three · TEST** books a new reviewed club week at the selected UK time. Opening a preview does neither. Use **Polls only** for independent socials or for weeks that need separate polls. A club with no events that week is skipped. More than ten poll entries require review, as do overlapping bookings or changed events. A poster with more than ten events spans several images.
 
 The attendance worker uses the existing clock. It checks the reviewed calendar and link settings before sending, records each poster page and checks both links before releasing the poll. Cancellation of a pending poll covers any attached posters and links. Separate parts of a post cannot be recalled by cancelling the remainder. If an acknowledgement is missing, check both posting histories and the test topic before considering a manual retry.
 
-The attendance function imports the shared weekly event list code from the repository root. Include it with the function when deploying. Run the isolated checks with Node 24 and Playwright.
+The separate test preparer uses a short-lived, single-use database ticket. The settings action checks the owner and the current revision. It shares the booking checks and event locks with the attendance worker. Only the attendance worker handles Telegram delivery. New installations start in Manual. Select Auto in the club preview to enable recurring preparation. The timer uses UK wall time, including summer time.
+
+Deploy the preparer with the shared root files weekly-event-lists.js, club-preview.mjs and bot-message-text.mjs, plus club-week.mjs and weekly.mjs from the attendance test function. The supplied font masks let it draw the same layout without a browser. Unsupported characters, ambiguous answers or a poster over six pages need manual review. Run the isolated checks with Node 24 and Playwright.
 
 ```sh
-node --test scripts/club-worker-test.mjs scripts/bot-attendance-test.cjs scripts/weekly-event-lists-test.cjs
+node --test scripts/club-preparation-test.mjs scripts/club-worker-test.mjs scripts/bot-attendance-test.cjs scripts/weekly-event-lists-test.cjs
 node scripts/club-preview-test.cjs
+node scripts/club-settings-test.cjs
 ```

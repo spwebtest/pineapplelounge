@@ -22,6 +22,14 @@
 #attendance .arrival small,#attendanceBatchesRows small{display:block;margin:6px 0}
 #attendance p:empty{margin:0}
 #attendance .stamp{display:block;color:var(--pine-secondary-ink,#4d2287);font-size:.81rem;letter-spacing:.04em;text-transform:uppercase;margin-bottom:4px}
+#clubAuto{margin:12px 0;padding:12px;border-radius:10px;background:var(--pine-panel,#fff);border:1px solid var(--pine-line)}
+#clubAuto strong{display:block}
+#clubAutoControls{display:flex;gap:8px;flex-wrap:wrap}
+#attendance #clubAutoControls button{margin:4px 0;min-height:44px;flex:1 1 120px;white-space:normal;padding:8px}
+#clubAutoLog{font-size:.92rem;margin:8px 0;line-height:1.5}
+#clubAutoLog div{display:grid;grid-template-columns:auto 1fr;gap:10px;padding:3px 0}
+#clubAutoLog div span:last-child{font-weight:600;text-align:right}
+#clubAutoLog div[data-review]{color:var(--pine-warning-ink);background:var(--pine-warning-bg)}
 #attendanceMonitor button{min-height:44px;white-space:normal}
 #attendanceMonitor article p{margin:6px 0}
 #attendanceMonitor .stop-queue{color:var(--pine-danger,#a02347)!important;border-color:#946878!important}
@@ -31,15 +39,25 @@
 <link rel="stylesheet" href="club-preview.css?v=1">
 <script src="weekly-event-lists.js?v=clubweek1"></script>
 <main class="compact-tool poll-tool"><nav class="poll-nav"><a href="telegram-poll-builder.html">← Game polls</a>
-<a id="attendanceReturn" href="bot-sunday.html">Sunday Review →</a></nav><header><h1>🍍 Who’s Going?</h1><p>Review each poll before sending. Anyone who can see the poll in Telegram can see each voter’s name and choices. Reminders are manual.</p><small>Test group only · Main group disabled.</small></header><details id="login"><summary>Sign in if required</summary><label>Email</label><input id="email" type="email" autocomplete="username"><label>Password</label><input id="password" type="password" autocomplete="current-password"><button id="signin">Sign in</button></details><p id="sendStatus" role="status"></p>
-<section><h2>Weekly attendance</h2><details id="attendance"><summary>🍍 Who's Going? · Club &amp; social attendance</summary><p id="attendanceTiming"><strong>Attendance polls stay open.</strong> There’s no countdown or automatic results post.</p><small>Choose a week to preview polls. Nothing is approved or sent.</small>
+<a id="attendanceReturn" href="bot-sunday.html">Sunday Review →</a></nav><header><h1>🍍 Who’s Going?</h1><p>Anyone who can see the poll in Telegram can see each voter’s name and choices. Reminders are manual.</p><small>Test group only · Main group disabled.</small></header><details id="login"><summary>Sign in if required</summary><label>Email</label><input id="email" type="email" autocomplete="username"><label>Password</label><input id="password" type="password" autocomplete="current-password"><button id="signin">Sign in</button></details><p id="sendStatus" role="status"></p>
+<section><h2>Weekly attendance</h2><details id="attendance"><summary>🍍 Who's Going? · Club &amp; social attendance</summary><p id="attendanceTiming"><strong>Attendance polls stay open.</strong> There’s no countdown or automatic results post.</p><small>Choosing a week opens a preview. It won’t book or send anything.</small>
 <div class="week-links">
   <button id="attendanceThisWeek" type="button" class="secondary">This week</button>
   <button id="attendanceNextWeek" type="button" class="secondary">Next week</button>
 </div>
 <label for="attendanceWeek">Week commencing (Monday)</label><input type="date" id="attendanceWeek"><p id="attendanceWeekLabel"></p><div class="arrival" id="clubWeek">
   <h3>What’s On + Who’s Going?</h3>
-  <small>Review each club’s monthly poster, two links and poll for the selected week. A booked poll keeps its time. Independent socials stay separate.</small>
+  <small>Each club gets its monthly poster, two useful links and an open, named poll for the week. Clubs with no events that week are skipped. Independent socials stay manual.</small>
+  <div id="clubAuto" hidden>
+    <strong id="clubAutoMode" role="status">Checking weekly mode…</strong>
+    <small>Auto prepares approved events on Sunday at 06:00. Posts go to the test group on Monday at 09:00 UK time.</small>
+    <div id="clubAutoLog"></div>
+    <div id="clubAutoControls">
+      <button type="button" class="secondary" id="clubAutoSwitch" disabled>Change mode</button>
+      <button type="button" class="secondary" id="clubAutoRefresh">Refresh mode</button>
+    </div>
+    <small>Manual stops future preparation. Cancel any queued posts separately in <a href="#attendanceMonitor">Upcoming &amp; recent batches</a>.</small>
+  </div>
   <a href="bot-messages.html#whats-on">Edit the links</a>
   <button type="button" id="clubPreview">Preview all three posts</button>
 </div>
@@ -135,7 +153,14 @@ $('copyDraft').onclick=async()=>{
   }
 };
 draw();
-const api='https://gbmsovbnvokdqxvihyek.supabase.co',key='sb_publishable_atO5ihbyjaeLXHfHbAIY0w_a3RNnMsl',sessionKey='pineapple.community.auth.v1';let access='';async function authenticate(body,grant){const r=await fetch(api+'/auth/v1/token?grant_type='+grant,{method:'POST',headers:{apikey:key,'Content-Type':'application/json'},body:JSON.stringify(body)});const d=await r.json();if(!r.ok||d.user?.id!=='b5646017-ed08-4ee0-8979-bf80fa0b070e')throw Error('Sign in with your authorised Pineapple account');access=d.access_token;localStorage.setItem(sessionKey,JSON.stringify({refreshToken:d.refresh_token}));}async function ensureAuth(){if(access)return;const saved=JSON.parse(localStorage.getItem(sessionKey)||'null');if(!saved?.refreshToken)throw Error('Please sign in below');await authenticate({refresh_token:saved.refreshToken},'refresh_token')}$('signin').onclick=async()=>{try{await authenticate({email:$('email').value,password:$('password').value},'password');$('password').value='';$('login').open=false;$('sendStatus').textContent='Signed in.'}catch(e){$('sendStatus').textContent=e.message}};
+const api='https://gbmsovbnvokdqxvihyek.supabase.co',key='sb_publishable_atO5ihbyjaeLXHfHbAIY0w_a3RNnMsl',sessionKey='pineapple.community.auth.v1';let access='';async function authenticate(body,grant){const r=await fetch(api+'/auth/v1/token?grant_type='+grant,{method:'POST',headers:{apikey:key,'Content-Type':'application/json'},body:JSON.stringify(body)});const d=await r.json();if(!r.ok||d.user?.id!=='b5646017-ed08-4ee0-8979-bf80fa0b070e')throw Error('Sign in with your authorised Pineapple account');access=d.access_token;localStorage.setItem(sessionKey,JSON.stringify({refreshToken:d.refresh_token}));}let refreshing;
+async function ensureAuth(){
+  if(access)return;
+  if(refreshing)return refreshing;
+  const saved=JSON.parse(localStorage.getItem(sessionKey)||'null');if(!saved?.refreshToken)throw Error('Please sign in below');refreshing=authenticate({refresh_token:saved.refreshToken},'refresh_token');
+  try{await refreshing}finally{refreshing=null}
+}
+$('signin').onclick=async()=>{try{await authenticate({email:$('email').value,password:$('password').value},'password');$('password').value='';$('login').open=false;$('sendStatus').textContent='Signed in.'}catch(e){$('sendStatus').textContent=e.message}};
 </script>
 <script>
 (()=>{
@@ -144,6 +169,7 @@ let events=[],request=0,attendanceDraft=false,lastChosen=[],lastMulti=false,word
 function showWeek(){
   el('attendanceWeekLabel').textContent=dateLabel(week.value)+' – '+dateLabel(weekEnd(week.value));
   el('attendanceReturn').href='bot-sunday.html?week='+week.value;
+  if(!reviewingClubs&&autoBox)autoBox.hidden=true;
 }
 const thisMonday=()=>monday(ukMinute(Date.now()).slice(0,10));
 week.onchange=()=>{
@@ -212,11 +238,73 @@ el('attendanceLoad').onclick=async()=>{
 const combinedMode=new URLSearchParams(globalThis.location?.search||'').get('clubs')==='1';
 let reviewingClubs=combinedMode;
 el('pollOnly').open=!combinedMode;
+// Owner settings are independent of the previews. Only a confirmed change submits a mode.
+const autoBox=el('clubAuto'),autoSwitch=el('clubAutoSwitch'),autoRefresh=el('clubAutoRefresh');
+const autoMode=el('clubAutoMode'),autoLog=el('clubAutoLog');
+let settingsRead=0,savingMode=false;
+async function clubSettings(change){
+  if(!autoBox||savingMode)return;
+  const stamp=++settingsRead,start=week.value;
+  const current=()=>stamp===settingsRead&&start===week.value&&!autoBox.hidden;
+  savingMode=!!change;
+  autoBox.hidden=false;
+  autoSwitch.disabled=autoRefresh.disabled=true;
+  autoSwitch.textContent='Change mode';
+  autoMode.textContent=change?'Saving weekly mode…':'Checking weekly mode…';
+  autoLog.replaceChildren();
+  try{
+    await ensureAuth();
+    if(!current())return;
+    const response=await fetch(api+'/functions/v1/pineapple-club-prep-test',{
+      method:'POST',redirect:'error',cache:'no-store',signal:AbortSignal.timeout(12000),
+      headers:{apikey:key,Authorization:'Bearer '+access,'Content-Type':'application/json'},
+      body:JSON.stringify({action:'settings',environment:'test',week:start,...change})
+    });
+    if(!current())return;
+    if(response.status===401||response.status===403)el('login').open=true;
+    const data=await response.json();
+    if(!current())return;
+    if(!response.ok||data.status!=='ok'||data.week!==start||!['auto','manual'].includes(data.mode)||
+       !Number.isSafeInteger(data.revision)||typeof data.clock_active!=='boolean'||
+       (change&&(data.mode!==change.mode||data.revision<=change.revision)))throw Error();
+    const auto=data.mode==='auto',next=auto?'Manual':'Auto';
+    autoMode.textContent='Weekly mode · '+(auto?'Auto':'Manual')+(data.clock_active?'':' · Schedule paused');
+    const outcomes={queued:'Queued',attached:'Poster and links added',existing:'Already booked',
+      skipped:'Skipped',review:'Needs review',cancelled:'Cancelled',manual:'Manual',preparing:'Preparing…'};
+    for(const [key,club] of Object.entries({cjs:'CJ’s',afterdark:'Afterdark',ecclesia:'Ecclesia'})){
+      const state=data.outcomes?.[key];
+      if(!Object.hasOwn(outcomes,state))continue;
+      if(!autoLog.children.length)autoLog.append(node('small','Preparation for '+dateLabel(start)));
+      const row=node('div');
+      if(state==='review')row.setAttribute('data-review','');
+      row.append(node('span',club),node('span',outcomes[state]));
+      autoLog.append(row);
+    }
+    autoSwitch.textContent='Switch to '+next;
+    autoSwitch.disabled=false;
+    autoSwitch.onclick=()=>{
+      if(!current()||autoSwitch.disabled)return;
+      const message=auto?'Stop automatic preparation for all three clubs? Existing test bookings stay queued.':
+        'Automatically schedule weekly posters, links and named polls for all three clubs in TEST? Everyone who sees a poll can see each voter’s name and choices.';
+      if(confirm(message))clubSettings({mode:next.toLowerCase(),revision:data.revision});
+    };
+  }catch{
+    if(!current())return;
+    if(!access)el('login').open=true;
+    autoMode.textContent=change?'Change unconfirmed. Refresh mode before trying again.':'Weekly mode unavailable. Check sign-in and refresh mode.';
+  }finally{
+    if(change)savingMode=false;
+    if(current())autoRefresh.disabled=false;
+    else if(change&&!autoBox.hidden)clubSettings();
+  }
+}
+if(autoRefresh)autoRefresh.onclick=()=>clubSettings();
 el('clubPreview').onclick=async()=>{
   const start=week.value,generation=++request,preview=el('attendanceWeeklyPreview');
   const root=node('div','','combinedClubCards');
   const current=()=>generation===request&&start===week.value&&root.isConnected;
   reviewingClubs=true;
+  clubSettings();
   events=[];render();preview.replaceChildren(root);
   status.textContent='Checking the calendar, links and existing test bookings…';
   try{
@@ -234,7 +322,7 @@ el('clubPreview').onclick=async()=>{
     };
     await showClubWeek({root,week:start,data,request:send,current,refresh:()=>refreshBatches(),
       formatQuestion:question=>formatLine({attendance:data.wording},'attendance',{question},290)});
-    if(current())status.textContent='Club previews · TEST only. Review each club separately. Nothing is selected by default.';
+    if(current())status.textContent='Club previews · TEST only. Use the controls below for manual bookings.';
   }catch{
     if(!current())return;
     root.replaceChildren();
@@ -244,6 +332,7 @@ el('clubPreview').onclick=async()=>{
 };
 el('attendanceWeekly').onclick=async()=>{
   reviewingClubs=false;
+  if(autoBox)autoBox.hidden=true;
   el('pollOnly').open=true;
   const preview=el('attendanceWeeklyPreview');
   preview.replaceChildren();
@@ -386,6 +475,7 @@ async function cancelBatch(item,row,button){
     const data=await batchRequest('cancel_attendance',{batch_id:item.batch_id});
     if(data.status!=='cancelled'||!Number.isInteger(data.count)||data.count<1)throw Error('Cancellation not confirmed.');
     await refreshBatches(data.count+' pending '+(data.count===1?'poll':'polls')+' cancelled. ');
+    if(reviewingClubs&&week.value===item.week&&autoBox&&!autoBox.hidden)await clubSettings();
   }catch(e){
     if(!submitted)el('login').open=true;
     batchesStatus.textContent=(submitted&&!e.rejected?'Cancellation not confirmed.':e.message)+' Refresh batches to check.';
@@ -569,7 +659,7 @@ if(batch.length){
   when.value=usualTime>=ukMinute(Date.now()+120000)?usualTime:'';
   label.setAttribute('for',when.id);
   when.setAttribute('aria-describedby','attendanceTimeHelp');
-  scheduleBox.append(node('h3','Schedule this week’s polls'),node('small','Choose a time 2 minutes to 8 weeks ahead, before the first event. Only ticked polls go out. Review each new week separately.','attendanceTimeHelp'),label,when,schedule);
+  scheduleBox.append(node('h3','Schedule this week’s polls'),node('small','Choose a time 2 minutes to 8 weeks ahead, before the first event. Only ticked polls go in this manual batch. Check existing club bookings first.','attendanceTimeHelp'),label,when,schedule);
   preview.append(approvedCount,bulk,scheduleBox,summary);
   updateApproved();
   async function submit(later){

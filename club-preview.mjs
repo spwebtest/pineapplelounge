@@ -46,7 +46,7 @@ function posterData(file){
     reader.readAsDataURL(file);
   });
 }
-function draft(rows,name,week,last,formatQuestion){
+export function draft(rows,name,week,last,formatQuestion){
   const first=rows[0],single=rows.length===1;
   const pair=rows.length===2&&rows[0].event_date===rows[1].event_date&&
     rows.some(r=>r.category==='Club Events')&&rows.some(r=>r.category==='Community Socials'&&/pre[ -]?drinks/i.test(r.title));
