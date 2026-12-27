@@ -66,7 +66,8 @@ const slow=/\b(too slow|so slow|too long|taking (?:your time|ages|forever)|hurry
 const bold=/\b(shut (?:it|up|yer face|your face)|sod off|bog off|get lost|do one|pipe down|away (?:and|ye)|do better|rubbish|crap|you suck|worst bot|youre terrible|raging|roast me)\b/;
 const praise=/\b(thank\w*|ta|cheers|love (?:ya|you|this|it|that|u)|wee star|wee legend|you rock|made my day|well done|you are (?:lovely|great|amazing|awesome|the best|a star)|youre (?:so |a |the )?(?:lovely|brilliant|best|amazing|star|legend|great|belter|awesome|adorable|funny|class|helpful|kind)|good (?:bot|job|game)|well (?:done|played)|great (?:bot|game|job)|brilliant|legend|fantastic|nicely done|best bot|well in|amazing|appreciate|beautiful|nice one)\b/;
 export function validateLines(lines) {
-  if(!Array.isArray(lines)||!lines.length||lines.length>5) return 'Use one to five replies.';
+  if(!Array.isArray(lines)||!lines.length) return 'Add at least one reply.';
+  if(new TextEncoder().encode(JSON.stringify(lines)).length+lines.length-1>65536) return 'Shorten this set of replies to fit the library.';
   if(lines.some(s=>typeof s!=='string'||!s.trim()||[...s].length>100||/[\p{Cc}\p{Zl}\p{Zp}\p{Cs}\u202a-\u202e\u2066-\u2069]/u.test(s))) return 'Use up to 100 characters per reply.';
   if(new Set(lines.map(s=>s.trim().toLowerCase())).size!==lines.length) return 'Give each reply different wording.';
   if(lines.some(s=>hostile.test(normalise(s))||/@|https?:|www\.|t\.me\/|\d{6,}/i.test(s))) return 'Leave out insults, tags, links and personal details.';
@@ -122,7 +123,7 @@ export function decide({text,via,options,custom,previous,now}={}) {
     if(late)return say('slow','A wee nudge','Joke about Pineapple’s timing, never about the person.');
     if((dig||play&&nudge)&&level>=6){
       const reply=say('bold','Give it back','A playful dig gets a comeback. The joke stays on the fruit.');
-      if(level>=9&&voice!=='friendly'&&!custom?.[voice]?.bold)reply.lines=[...neutral.sharper,...reply.lines];
+      if(level>=9&&voice!=='friendly'&&(!custom?.[voice]?.bold||JSON.stringify(custom[voice].bold)===JSON.stringify(voices[voice].bold)))reply.lines=[...neutral.sharper,...reply.lines];
       return reply;
     }
     return say('tease','Light banter','Keep the teasing friendly.');

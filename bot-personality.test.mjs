@@ -53,7 +53,8 @@ test('Banter dial, optional matching, variation and custom lines',()=>{
  assert.deepEqual(custom,{cheeky:{bold:['My crown stays on.']}});
  assert.deepEqual(chat(text,{custom}).lines,custom.cheeky.bold);
  assert.equal(chat('Sorry',{custom}).key,'apology');
- for(const bad of [[],[' '],['A','a'],['hello\nthere'],['a'.repeat(101)],['https://example.org'],['One','Two','Three','Four','Five','Six']])assert(validateLines(bad));
+ for(const bad of [[],[' '],['A','a'],['hello\nthere'],['a'.repeat(101)],['https://example.org'],Array.from({length:1000},(_,i)=>'a'.repeat(90)+i)])assert(validateLines(bad));
+ assert.equal(validateLines(['One','Two','Three','Four','Five','Six']),'');
  assert.deepEqual(settings({voice:'constructor',match:42,level:12,jokes:'true'}),defaults);
 });
 test('Daily uses UK time, all voices have valid lines, and only preset indices can transfer',()=>{

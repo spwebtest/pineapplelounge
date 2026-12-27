@@ -5,15 +5,15 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="robots" content="noindex,nofollow">
   <meta name="referrer" content="no-referrer">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src https://gbmsovbnvokdqxvihyek.supabase.co; object-src 'none'; base-uri 'none'; form-action 'none'">
   <title>Personality Studio · Pineapple Lounge</title>
   <link rel="stylesheet" href="bot-management.css?v=9">
   <link rel="stylesheet" href="pineapple-management.css?v=20261221-1">
-  <link rel="stylesheet" href="bot-personality.css?v=1">
+  <link rel="stylesheet" href="bot-personality.css?v=2">
 </head>
 <body>
   <header>
-    <div><a href="bot-management.html">← Bot Hub</a><span class="tag">Preview only · No sending</span></div>
+    <div><a href="bot-management.html">← Bot Hub</a><span class="tag">Website only · No sending</span></div>
     <div class="title">
       <svg viewBox="0 0 88 92" aria-hidden="true" width="68" height="71">
         <g stroke="#291e48" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" transform="rotate(9 44 46)">
@@ -36,6 +36,12 @@
   </header>
   <main>
     <noscript><p>Enable JavaScript to try Pineapple’s replies.</p></noscript>
+    <div class="libraryBar">
+      <a id="jump" href="#library">Reply library ↓</a>
+      <span id="status" role="status">Loading replies…</span>
+      <a id="login" href="admin.html#bot-hub-heading" hidden>Owner sign-in</a>
+      <button id="reload" class="link">Refresh</button>
+    </div>
     <div class="workbench">
       <section class="voice" aria-labelledby="voiceTitle">
         <h2 id="voiceTitle">Personality</h2>
@@ -68,7 +74,7 @@
         <div id="greetInfo" hidden><p>Everybody gets a friendly start. The editor uses the new PinePal’s first name.</p></div>
         <div class="foot">
           <button class="link" id="reset">Reset settings</button>
-          <small id="storage" role="status">Settings stay on this device</small>
+          <small id="storage" role="status">Preview controls stay on this device</small>
         </div>
       </section>
       <section class="trial" aria-labelledby="tryTitle">
@@ -101,22 +107,35 @@
     </div>
     <details id="library">
       <summary>Reply library <span id="name"></span></summary>
-      <div class="editor">
+      <p id="access"><span id="accessHint">Checking owner access…</span> <a id="ownerLink" href="admin.html#bot-hub-heading" hidden>Owner sign-in</a></p>
+      <div class="editor" hidden id="editor">
+        <div class="bar" id="sourceRow"><small id="source"></small><button class="link" id="localImport" hidden>Review device copy</button></div>
+        <label for="editVoice">Personality</label>
+        <select id="editVoice" autocomplete="off"></select>
         <label for="kind">Situation</label>
         <select id="kind"></select>
         <label for="lines">Pineapple’s replies</label>
-        <textarea id="lines" rows="5" maxlength="1004" autocomplete="off" aria-describedby="limit problem"></textarea>
-        <small id="limit">Up to five replies, one per line, 100 characters each. Leave out personal details. Only saved on this device.</small>
+        <textarea id="lines" rows="6" disabled autocomplete="off" aria-describedby="limit problem"></textarea>
+        <small id="limit">One reply per line, up to 100 characters each. Leave out personal details.</small>
         <p id="problem" role="alert"></p>
         <div class="bar">
-          <button id="save">Save replies</button>
+          <button id="save" disabled>Save replies</button>
           <button id="restore" class="secondary">Restore originals</button>
         </div>
         <p id="notice" role="status"></p>
+        <div id="reviewChanges" hidden>
+          <label for="latest">Latest website replies</label>
+          <textarea id="latest" rows="4" readonly></textarea>
+          <div class="bar">
+            <button id="acceptLatest" class="secondary">Use website replies</button>
+            <button id="keepDraft" class="link">Keep editing my draft</button>
+          </div>
+        </div>
+        <button id="retryRead" class="link" hidden>Check saved replies</button>
       </div>
     </details>
     <footer><a href="bot-messages.html">Message Editor</a><a href="bot-host-console.html">Banter Library</a><a href="bot-game-week.html">Weekly Game Planner</a></footer>
   </main>
-  <script type="module" src="bot-personality.js?v=1"></script>
+  <script type="module" src="bot-personality.js?v=2"></script>
 </body>
 </html>

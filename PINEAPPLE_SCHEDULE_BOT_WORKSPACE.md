@@ -12,10 +12,14 @@ Admin now contains To-Do & Approvals, Website User Guide and Forms & Responses; 
 
 ## Personality Studio
 
-Open Schedule & Bot → Bot Settings → Personality Studio, or follow the link in Bot Hub. The Chat tab is a local rehearsal. A short set of language rules chooses from the reply library for simulated mentions and direct replies. The bot stays out of ordinary conversation. Practice examples and the last few turns stay in memory. Only the voice, switches, cheekiness and custom reply lines are stored in this browser. Use fictional examples and keep identifying details out of saved lines.
+Open [Reply library](bot-personality.html#library) from Personality Studio under Schedule & Bot → Bot Settings. Sign in through Admin Hub as owner, select the personality and situation, edit one line per reply and press **Save replies**. **Saved and ready** means the website confirmed the saved text and its new version. No publish step is needed. Refresh the library to check changes made on another device. **Review device copy** brings older local wording into the editor as a draft without replacing the website copy automatically.
+
+The chat tab uses the shared lines for practice mentions and direct replies. It ignores general chat. Only preview controls and any legacy local edits stay in browser storage. Practice conversations remain in memory. A guest can try the built-in examples without accessing owner edits.
+
+The Lounge database stores one versioned reply set per voice and situation. The website calls `pine_reply_library_v1` through the owner session. A read returns all current sets. A save checks the previous revision for the selected set before updating it. If someone saved a newer version, compare the two drafts before continuing. An uncertain save requires a fresh read. No automatic write retries run.
+
+A future conversation handler can read the same library server-side using the read action. This page does not activate Telegram conversations, send messages or change any schedules.
 
 Games and Welcomes offer built-in suggestions. Follow **Review in Message Editor** to compare one against the owner’s saved wording. Adding it to a draft, saving and sending a sample are separate actions. A studio link contains only the name of a built-in preset, a stage, a line number and a game tone. The additional voices do not change the existing game scheduler’s three tone choices.
-
-The practice page cannot make network requests to a bot. It has no Telegram transport or access to message history. Deploying the website does not enable a conversation handler, change schedules or connect the main group.
 
 Run `node --test bot-personality.test.mjs scripts/bot-messages-test.cjs` and `node scripts/personality-studio-test.cjs` to exercise the rules and browser previews with local fixtures.

@@ -341,3 +341,9 @@ export function messageTest({area,text}){
   return welcomeCall((base,headers)=>post(base+'/functions/v1/pineapple-message-preview-test',
     JSON.stringify({area,text}),headers));
 }
+
+// Fixed owner endpoint for the shared conversation library. Never sends or schedules.
+export function personalityRequest(p){
+  return welcomeCall((base,headers)=>post(base+'/rest/v1/rpc/pine_reply_library_v1',
+    JSON.stringify({p}),headers));
+}

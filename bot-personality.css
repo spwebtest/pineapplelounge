@@ -115,3 +115,24 @@ header :focus-visible{outline-color:#ffdc85}
   #another{font-size:.85rem;padding-inline:10px}
   #address{margin-block:2px 10px}
 }
+.libraryBar{display:flex;flex-wrap:wrap;align-items:center;gap:0 14px;margin:-8px 0 10px}
+.libraryBar #status{flex:1 1 145px}
+.libraryBar a{font-size:.94rem;display:inline-flex;min-height:44px;align-items:center}
+.libraryBar #status[data-state=ready],#notice[data-state=ready]{color:var(--pine-ready);font-weight:650}
+.libraryBar #status[data-state=error],#notice[data-state=error]{color:var(--pine-danger)}
+#library{scroll-margin-top:12px}
+#access{color:var(--pine-muted);margin-top:0}
+#sourceRow{gap:0 10px}
+#sourceRow small{font-weight:600}
+#reviewChanges{background:var(--pine-card);padding:12px;border-radius:12px}
+#reviewChanges label{margin:0}
+#reviewChanges .bar{margin-top:10px}
+#notice{overflow-wrap:anywhere}
+#library summary{min-height:44px}
+@media(max-width:520px){
+ .libraryBar{gap:0 8px}
+ .libraryBar #status{font-size:.82rem;flex-basis:112px}
+ .libraryBar #login{order:2}
+ .libraryBar a{font-size:.87rem}
+ #library .bar button:not(.link){flex:1 1 auto}
+}

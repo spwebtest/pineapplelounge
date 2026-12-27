@@ -1,11 +1,13 @@
-import {voices,settings,pickVoice,decide,choose,validateLines,moods,library} from './bot-personality.mjs?v=1';
+import {personalityRequest} from './bot-calendar-session.js?v=personality1';
+import {voices,settings,pickVoice,decide,choose,validateLines,moods,library} from './bot-personality.mjs?v=2';
 import {studioDraft} from './personality-voices.mjs';
 const $=id=>document.getElementById(id);
 const localKey='pineapple.studio.v1';
 let saved;
 try{saved=JSON.parse(localStorage.getItem(localKey));}catch{$('storage').textContent='This visit only';}
-let prefs=settings(saved),custom=library(saved?.custom),voice=pickVoice(prefs);
+let prefs=settings(saved),custom={},voice=pickVoice(prefs);
 let mode='chat',draftIndex=0,history=[],recent=[],editorBase='';
+saved=null;
 let turn=null;
 const samples=[
   ['Compliment','You’re a wee star, Pineapple! 💛'],['Banter','Shut up, Pineapple 😂'],
@@ -13,35 +15,160 @@ const samples=[
   ['Concern','That wasn’t funny. I’m genuinely upset.'],['Apology','Sorry, I went too far.'],
   ['Stop','Please stop replying.']
 ];
+const rows=new Map();
+const keyFor=(v,k)=>v+'/'+k;
+let busy=false,generation=0,blocked=false,comparison=null;
+const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+const current=()=>rows.get(keyFor(voice,$('kind').value));
+function note(text,state=''){
+  $('notice').textContent=text;$('notice').dataset.state=state;
+}
+function status(text,state=''){
+  $('status').textContent=text;$('status').dataset.state=state;
+  $('accessHint').textContent=text;
+  $('ownerLink').hidden=$('login').hidden;
+}
+function legacy(){
+  try{return library(JSON.parse(localStorage.getItem(localKey))?.custom);}
+  catch{return {};}
+}
 function persist(){
   try{
-    localStorage.setItem(localKey,JSON.stringify({...prefs,custom}));
-    $('storage').textContent='Saved on this device';
-    return true;
-  }catch{
-    $('storage').textContent='This visit only';
-    return false;
-  }
+    // Never cache server lines or practice messages. Keep old, local-only edits
+    // available for explicit review until the owner chooses to transfer them.
+    const old=legacy();
+    localStorage.setItem(localKey,JSON.stringify({...prefs,custom:old}));
+    $('storage').textContent='Preview controls saved here';
+  }catch{$('storage').textContent='Preview controls for this visit';}
 }
-function editorDirty(){return $('lines').value!==editorBase;}
-function mayLeave(){return !editorDirty()||confirm('Discard your unsaved reply edits?');}
+function editorDirty(){return !!current()&&$('lines').value!==editorBase;}
+function mayLeave(){return !busy&&(!editorDirty()||confirm('Discard your unsaved reply edits?'));}
 function lineList(){return $('lines').value.split('\n').map(s=>s.trim()).filter(Boolean);}
 function validate(){
-  const err=validateLines(lineList());
+  const row=current(),lines=lineList();
+  const err=row?validateLines(lines):'';
   $('problem').textContent=err;
-  $('save').disabled=!!err||!editorDirty();
-  $('restore').disabled=$('lines').value===voices[voice][$('kind').value].join('\n');
+  $('save').disabled=busy||blocked||!row||!!err||same(lines,row.lines);
+  $('restore').disabled=busy||blocked||!row||same(lines,voices[voice][$('kind').value]);
   $('lines').setAttribute('aria-invalid',String(!!err));
+  $('lines').disabled=busy||!row;
+  $('lines').readOnly=blocked;
+  $('localImport').disabled=blocked||busy;
+  for(const id of ['kind','voice','editVoice','reset','reload','retryRead'])$(id).disabled=busy;
+  for(const btn of $('modes').children)btn.disabled=busy;
+  $('editor').hidden=!row;
+  $('access').hidden=!!row;
+  $('reviewChanges').hidden=!comparison;
+  $('retryRead').hidden=!blocked||!!comparison;
 }
 function updateEditor(){
-  const group=$('kind').value;
-  const defaults=voices[voice][group];
-  const lines=custom[voice]?.[group]||defaults;
+  const row=current();
+  editorBase=row?.lines.join('\n')||'';
+  $('lines').value=editorBase;
+  $('editVoice').value=prefs.voice;
   $('name').textContent=voices[voice].label;
-  $('lines').value=editorBase=lines.join('\n');
-  $('kind').dataset.loaded=group;
-  $('notice').textContent='';
-  validate();
+  $('kind').dataset.loaded=$('kind').value;
+  const old=legacy()[voice]?.[$('kind').value];
+  $('localImport').hidden=!row||!old||same(old,row.lines);
+  $('source').textContent=row?(row.lines.length===1?'1 saved reply':row.lines.length+' saved replies'):'';
+  $('latest').value='';comparison=null;blocked=false;
+  note('');validate();
+}
+function validRow(r){
+  return r&&Object.hasOwn(voices,r.voice)&&Object.hasOwn(moods,r.kind)&&
+    typeof r.voice==='string'&&typeof r.kind==='string'&&Number.isSafeInteger(r.revision)&&r.revision>=0&&
+    !validateLines(r.lines)&&r.lines.every(line=>line===line.trim());
+}
+function remember(row){
+  rows.set(keyFor(row.voice,row.kind),row);
+  (custom[row.voice]??={})[row.kind]=row.lines;
+}
+function scrub(){
+  generation++;busy=false;rows.clear();custom={};
+  turn=null;history=[];recent=[];$('input').value='';$('conversation').replaceChildren();
+  $('login').hidden=false;
+  status('Sign in as owner to manage replies.');
+  updateEditor();drawChat();
+}
+function noAccess(e){
+  if(!['denied','signin'].includes(e?.message))return false;
+  const sample=!current()&&turn&&!history.length;
+  scrub();
+  if(sample)start(samples[1][1]);
+  return true;
+}
+async function loadLibrary(){
+  if(busy)return;
+  const ticket=++generation,checking=blocked||editorDirty(),old=current();
+  const draft=lineList();
+  busy=true;validate();$('login').hidden=true;
+  status('Checking website replies…');
+  try{
+    const result=await personalityRequest({action:'read'});
+    if(ticket!==generation)return;
+    const incoming=result?.rows;
+    const size=Object.keys(voices).length*Object.keys(moods).length;
+    if(!result?.ok||!Array.isArray(incoming)||incoming.length!==size||
+       !incoming.every(validRow)||new Set(incoming.map(r=>keyFor(r.voice,r.kind))).size!==size)throw Error();
+    const next=incoming.find(r=>r.voice===voice&&r.kind===$('kind').value);
+    // Keep a stale draft intact until its author chooses how to reconcile it.
+    if(checking&&old&&!same(draft,next.lines)&&next.revision!==old.revision){
+      comparison=next;blocked=true;
+      $('latest').value=next.lines.join('\n');
+      status('Website replies changed.','error');
+      note('Your draft is above. Compare the saved version below before continuing.','error');
+      return;
+    }
+    const previousLines=turn?.result.lines;
+    const nextLines=incoming.find(r=>r.voice===voice&&r.kind===turn?.result.key)?.lines;
+    const changed=!!nextLines&&!same(previousLines,nextLines);
+    incoming.forEach(remember);
+    if(checking&&old&&!same(draft,next.lines)){
+      blocked=false;comparison=null;$('latest').value='';
+      note('The saved lines are unchanged. Your draft is still here to review.');
+    }else{
+      updateEditor();
+      if(checking)note('Saved and ready.','ready');
+    }
+    status('Reply library synced','ready');
+    if(changed&&turn&&mode==='chat')refresh();
+  }catch(e){
+    if(ticket!==generation||noAccess(e))return;
+    status('Couldn’t load replies. Refresh to check.','error');
+    if(current()){
+      blocked=true;
+      note('Website replies unavailable. Check again before saving.','error');
+    }
+  }finally{
+    if(ticket===generation){busy=false;validate();}
+  }
+}
+async function saveReplies(){
+  const row=current(),lines=lineList();
+  if(!row||busy||blocked||validateLines(lines)||same(lines,row.lines))return;
+  const ticket=++generation;
+  busy=true;validate();note('Saving…');status('Saving replies…');
+  try{
+    const result=await personalityRequest({action:'save',voice:row.voice,kind:row.kind,revision:row.revision,lines});
+    if(ticket!==generation)return;
+    if(result?.conflict){
+      blocked=true;status('Website replies changed.','error');
+      note('Another edit was saved. Check the latest replies before continuing. Your draft is still here.','error');return;
+    }
+    if(result?.invalid){status('Not saved','error');note('Check the wording and length of your replies.','error');return;}
+    const savedRow=result?.row;
+    if(result?.ok!==true||!validRow(savedRow)||savedRow.voice!==row.voice||savedRow.kind!==row.kind||
+       savedRow.revision!==row.revision+1||!same(savedRow.lines,lines))throw Error();
+    remember(savedRow);
+    updateEditor();note('Saved and ready.','ready');status('Reply library synced','ready');
+    if(turn?.result.key===row.kind)refresh();
+  }catch(e){
+    if(ticket!==generation||noAccess(e))return;
+    blocked=true;status('Check saved replies','error');
+    note('Save unconfirmed. Your draft is here. Check the website copy before trying again.','error');
+  }finally{
+    if(ticket===generation){busy=false;validate();}
+  }
 }
 function sync(){
   voice=pickVoice(prefs);
@@ -147,11 +274,13 @@ for(const [label,text] of samples){
   $('examples').append(b);
 }
 function changeVoice(next){
-  if(!mayLeave()){$('voice').value=prefs.voice;return;}
+  if(!mayLeave()){$('editVoice').value=$('voice').value=prefs.voice;return;}
   prefs=settings(next);sync();draftIndex=0;
   $('slot').value=['friendly','classic'].includes(voice)?'friendly':'cheeky';
   updateEditor();persist();refresh();
 }
+for(const option of $('voice').options)$('editVoice').add(new Option(option.text,option.value));
+$('editVoice').onchange=()=>changeVoice({...prefs,voice:$('editVoice').value});
 $('voice').onchange=()=>changeVoice({...prefs,voice:$('voice').value});
 $('reset').onclick=()=>changeVoice({});
 for(const id of ['match','jokes','level'])$(id).oninput=()=>{
@@ -177,28 +306,50 @@ $('kind').onchange=()=>{
   if(mayLeave())updateEditor();
   else $('kind').value=$('kind').dataset.loaded;
 };
-$('lines').oninput=()=>{$('notice').textContent='';validate();};
+$('lines').oninput=()=>{note('');validate();};
 $('restore').onclick=()=>{
   $('lines').value=voices[voice][$('kind').value].join('\n');
   validate();
-  $('notice').textContent=editorDirty()?'Review the original lines, then save to keep them.':'Already using the original lines.';
+  note(editorDirty()?'Review the original lines, then save to keep them.':'Already using the original lines.');
 };
-$('save').onclick=()=>{
-  const lines=lineList(),key=$('kind').value;
-  if(validateLines(lines))return;
-  if(JSON.stringify(lines)===JSON.stringify(voices[voice][key])) {
-    if(custom[voice])delete custom[voice][key];
-  }else (custom[voice]??={})[key]=lines;
-  updateEditor();
-  $('notice').textContent=persist()?'Saved for practice on this device.':'Storage unavailable. Using these lines for this visit.';
-  if(turn?.result.key===key)refresh();
+$('save').onclick=saveReplies;
+$('reload').onclick=$('retryRead').onclick=loadLibrary;
+$('localImport').onclick=()=>{
+  const old=legacy()[voice]?.[$('kind').value];
+  if(!old||!current()||blocked||!mayLeave())return;
+  $('lines').value=old.join('\n');validate();
+  note('Device copy loaded as a draft. Save replies to use it on the website.');
 };
+function resolve(useDraft){
+  if(!comparison||busy)return;
+  const draft=$('lines').value;
+  remember(comparison);updateEditor();
+  if(useDraft){$('lines').value=draft;validate();note('Review your draft and save when ready.');}
+  status('Reply library synced','ready');refresh();
+}
+$('acceptLatest').onclick=()=>resolve(false);
+$('keepDraft').onclick=()=>resolve(true);
+function openLibrary(){
+  if(mode!=='chat')setMode('chat');
+  $('library').open=true;
+  $('library').scrollIntoView({block:'start'});
+}
+$('jump').onclick=()=>openLibrary();
 window.addEventListener('beforeunload',e=>{if(editorDirty()){e.preventDefault();e.returnValue=true;}});
-window.addEventListener('pagehide',()=>{
-  turn=null;history=[];recent=[];$('input').value='';$('conversation').replaceChildren();
+window.addEventListener('pagehide',scrub);
+window.addEventListener('pageshow',e=>{if(e.persisted)loadLibrary();});
+window.addEventListener('storage',e=>{
+  if(e.key&&e.key!=='pineapple.community.auth.v1')return;
+  if(!e.newValue){scrub();return;}
+  // A login or token rotation in another tab requires owner revalidation.
+  if(!e.oldValue&&!busy&&!editorDirty()&&document.visibilityState==='visible')loadLibrary();
 });
-window.addEventListener('pageshow',e=>{if(e.persisted)refresh();});
+document.addEventListener('visibilitychange',()=>{
+  if(document.visibilityState==='visible'&&!busy&&!editorDirty()&&!blocked)loadLibrary();
+});
 sync();
 $('slot').value=['friendly','classic'].includes(voice)?'friendly':'cheeky';
 updateEditor();
 start(samples[1][1]);
+if(location.hash==='#library')openLibrary();
+loadLibrary();
