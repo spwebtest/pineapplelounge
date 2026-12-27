@@ -46,7 +46,7 @@ async function run(browser,width){
       question,kind:'regular',options:['Mild','Severe'],multiple_answers:false,anonymous:false
     }))};
   const namedNotice=/Telegram shows each voter’s name and choices/;
-  let historyReads=0,holdFinish,finishResponse;
+  let historyReads=0,holdFinish,finishResponse,holdSchedule,finishSchedule;
   const votes=[['Alex',0],['Tessa',1],['Alex',1],['Sam',-1]].map(([name,answer],i)=>({
     voter_id:name,voter_name:name,option_ids:answer===-1?[]:[answer],update_id:i,
     received_at:new Date(Date.parse('2027-06-19T11:02:00Z')+i*100).toISOString()
@@ -55,8 +55,9 @@ async function run(browser,width){
   await ctx.route('**/*',async route=>{
     const req=route.request(),url=new URL(req.url()),p=url.pathname,method=req.method();
     if(method==='OPTIONS')return route.fulfill({status:204,headers});
-    if(url.origin===origin&&method==='GET'&&['/telegram-poll-builder.html','/attendance-weekly-test.html','/pineapple-management.css','/admin-desktop.css'].includes(p))
-      return route.fulfill({path:root+p,contentType:(p.endsWith('.html')?'text/html':'text/css')+'; charset=utf-8'});
+    if(url.origin===origin&&method==='GET'&&['/telegram-poll-builder.html','/attendance-weekly-test.html',
+      '/pineapple-management.css','/admin-desktop.css','/club-preview.css','/weekly-event-lists.js'].includes(p))
+      return route.fulfill({path:root+p,contentType:(p.endsWith('.html')?'text/html':p.endsWith('.js')?'text/javascript':'text/css')+'; charset=utf-8'});
     const reply=json=>route.fulfill({json,headers});
     if(p==='/auth/v1/token'&&method==='POST')return reply({user:{id:owner},access_token:'local-fixture',refresh_token:'local-fixture'});
     if(p==='/rest/v1/telegram_poll_library'||p==='/rest/v1/telegram_poll_series'){
@@ -94,6 +95,7 @@ async function run(browser,width){
       }
       if(data.action==='send')return reply({status:'sent',telegram_message_id:99});
       if(['schedule','schedule_series'].includes(data.action)){
+        if(holdSchedule)await holdSchedule;
         const polls=data.polls||[data.poll];
         polls.forEach(poll=>queue.push({id:'queued-'+queue.length,status:'queued',scheduled_at:data.scheduled_at,
           payload:{question:poll.question,is_anonymous:poll.anonymous,options:poll.options},game_mode:data.game_mode,result_seconds:data.result_seconds}));
@@ -131,6 +133,11 @@ async function run(browser,width){
     const tab=name=>page.click('[data-poll-tab="'+name+'"]');
     const fits=async label=>assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'Overflow '+label);
     const feedback=text=>page.locator('#scheduleFeedback').filter({hasText:text}).waitFor();
+    const queued=async (message,count)=>{
+      await feedback(message);
+      assert.equal(await page.innerText('#scheduleFeedback'),message+' Check History & Results for delivery.');
+      assert.equal(queue.length,count);
+    };
     const shot=async name=>{
       if(process.env.POLL_SCREENSHOTS)await page.screenshot({path:path.join(process.env.POLL_SCREENSHOTS,name+'-'+width+'.png')});
     };
@@ -211,7 +218,7 @@ async function run(browser,width){
     assert.equal(actions.length,3);
     await page.fill('#scheduleTime','2026-12-27T09:00');
     await page.click('#schedulePoll');
-    await feedback('Poll queued');
+    await queued('Poll queued.',1);
     assert.equal(actions.at(-1).scheduled_at,'2026-12-27T09:00:00.000Z');
     assert.deepEqual(actions.at(-1).opening,{game:'ridiculous'});
     assert.equal(actions.at(-1).result_seconds,300);
@@ -221,11 +228,12 @@ async function run(browser,width){
     declineResults=true;
     await page.click('#scheduleSeries');
     assert.equal(actions.length,4);
+    assert.equal(await page.textContent('#scheduleFeedback'),'','Declining cannot leave a previous booking confirmation visible');
     assert.match(prompts.at(-2),/12:30 UK.*TEST.*\n\nEach poll closes after 30 minutes/);
     assert.match(prompts.at(-1),/2 results messages/);
     declineResults=false;
     await page.click('#scheduleSeries');
-    await feedback('2 polls queued');
+    await queued('2 polls queued.',3);
     assert.equal(actions.at(-1).action,'schedule_series');
     assert.deepEqual(actions.at(-1).opening,{game:'flirt'});
     assert.match(prompts.at(-2),/Rate the Flirt.*first poll.*every 30 seconds.*Cover · Flirt or Divert/);
@@ -239,12 +247,25 @@ async function run(browser,width){
     assert.ok(await page.isHidden('#resultsSchedule'));
     assert.equal(await selected('manual'),3);
     await page.fill('#scheduleTime','2026-12-27T15:00');
+    // The Create tab already holds the same success text. A new single booking
+    // must still replace the collection confirmation in the Schedule tab.
+    holdSchedule=new Promise(resolve=>finishSchedule=resolve);
     await page.click('#schedulePoll');
-    await feedback('Poll queued');
+    try{
+      assert.ok(await page.isDisabled('#schedulePoll'));
+      assert.ok(await page.isDisabled('#scheduleSeries'));
+      assert.doesNotMatch(await page.innerText('#scheduleFeedback'),/queued/i);
+    }finally{finishSchedule();holdSchedule=null}
+    await queued('Poll queued.',4);
+    assert.equal(actions.length,6);
+    assert.equal(actions.at(-1).action,'schedule');
     assert.ok(!('result_seconds' in actions.at(-1)));
     await page.fill('#seriesTime','2027-06-20T15:00');
     await page.click('#scheduleSeries');
-    await feedback('2 polls queued');
+    await queued('2 polls queued.',6);
+    assert.equal(actions.length,7);
+    assert.ok(await page.isEnabled('#schedulePoll'));
+    assert.ok(await page.isEnabled('#scheduleSeries'));
     assert.equal(actions.at(-1).action,'schedule_series');
     assert.equal(actions.at(-1).game_mode,'manual');
     for(const request of actions){
