@@ -252,7 +252,8 @@ function buildOwnerPages(dash, management, approval, nav) {
     function restore(){
       let value;
       try{value=localStorage.getItem(key())}catch{}
-      box.open=value?value==='open':!compact.matches||expanded;
+      const defaultOpen=root===admin ? expanded : !compact.matches||expanded;
+      box.open=value?value==='open':defaultOpen;
     }
     restore();
     box.addEventListener('toggle',()=>{
@@ -302,7 +303,10 @@ function buildOwnerPages(dash, management, approval, nav) {
     workflow.open=false;
     workflow.querySelector('a[href="daily-theme-picker.html"]')?.remove();
     const wrapper=make('div');wrapper.id='gamesWorkflow';
-    wrapper.append(workflow);gamesBody.prepend(wrapper);
+    wrapper.append(workflow);
+    const browse=gamesBody.querySelector('#gameBrowseTop');
+    if(browse)browse.after(wrapper);
+    else gamesBody.prepend(wrapper);
     // Replace overlapping game preparation links, retaining the unique prompt tool.
     const prep=Array.from(gamesBody.querySelectorAll('details')).find(d=>d.querySelector(':scope > summary')?.textContent.includes('Game preparation shortcuts'));
     if(prep){
@@ -343,6 +347,7 @@ function buildOwnerPages(dash, management, approval, nav) {
   fitness.remove();
   const attention=fold(admin,'admin-attention','Needs Attention',true);
   const todos=fold(admin,'admin-tasks','To-Do List',true);
+  const overview=fold(admin,'admin-overview','Website Overview');
   const forms=fold(admin,'admin-forms','Forms & Responses');
   const guides=fold(admin,'admin-guide','Website Guide');
   const maintenance=fold(admin,'admin-maintenance','Maintenance');
@@ -356,25 +361,26 @@ function buildOwnerPages(dash, management, approval, nav) {
   const checks=make('div');
   const personal=make('div');personal.id='paPersonal';
   const backup=make('div');
-  todos.body.append(personal,checks);
-  move(todos,people.body,'pinepal-development.html','PinePal development checklist','Effects, media and game integration');
+  todos.body.append(personal);
+  overview.body.append(checks);
+  move(overview,people.body,'pinepal-development.html','PinePal development checklist','Effects, media and game integration');
   mountGameChecks(checks);
   if(window.PineAdminTasks){
     PineAdminTasks.mount(personal,n=>setBadge(todos.badge,n?n+' open':''));
     PineAdminTasks.backup(backup);
   }else personal.textContent='Tasks could not load. Refresh this page to retry.';
 
-  const approvals=row(attention,approval,'Event approvals','Draft events and new social submissions');
-  const failed=row(attention,'bot-management.html#activity','Failed posts','Daily Themes and your polls · last 7 days');
-  const skipped=row(attention,'daily-theme-picker.html?posting=rules#postHistory','Skipped themes','Cancelled posts · last 7 days');
-  const missing=row(attention,'daily-theme-picker.html?artwork=missing','Themes missing artwork','Check Pineapple theme artwork');
-  const overview=make('div','pa-overview');
-  overview.innerHTML=`
-    <div class="pa-bar">
-      <h2>Website Overview</h2>
-      <div class="pa-update"><small role="status">Checking…</small>
-        <button type="button" class="secondary">Refresh</button></div>
-    </div>
+  const approvals=row(attention,approval,'Event approvals','');
+  const failed=row(attention,'bot-management.html#activity','Failed posts','Themes and polls · last 7 days');
+  const skipped=row(attention,'daily-theme-picker.html?posting=rules#postHistory','Skipped themes','Last 7 days');
+  const missing=row(attention,'daily-theme-picker.html?artwork=missing','Themes missing artwork','');
+  const updateBar=make('div','pa-update');
+  updateBar.innerHTML=`
+    <small role="status">Checking…</small>
+    <button type="button" class="secondary">Refresh</button>`;
+  admin.prepend(updateBar);
+  const refresh=updateBar.querySelector('button'),status=updateBar.querySelector('[role=status]');
+  overview.body.insertAdjacentHTML('afterbegin',`
     <div class="pa-metrics">
       <a href="game-media-lab.html?artwork=gallery&amp;readiness=Ready" id="paGames">
         <div><span>Games ready</span><strong>…</strong></div>
@@ -386,9 +392,7 @@ function buildOwnerPages(dash, management, approval, nav) {
         <progress aria-label="Pineapple photo themes ready"></progress>
         <small>Pineapple theme library</small>
       </a>
-    </div>`;
-  admin.prepend(overview);
-  const refresh=overview.querySelector('button'),status=overview.querySelector('[role=status]');
+    </div>`);
   const system=make('div','pa-check'),usage=make('div','pa-check');
   maintenance.body.append(system,usage,backup);
   const project=new URL(api).hostname.split('.')[0];
@@ -412,6 +416,11 @@ function buildOwnerPages(dash, management, approval, nav) {
     card.querySelector('strong').textContent=data?data.ready+' / '+data.total:'—';
     card.querySelector('small').textContent=data?details(data):'Unavailable · open to review';
   }
+  function categoryBadge(){
+    const issues=attention.body.querySelectorAll('.pa-value.pa-flag').length;
+    setBadge(attention.badge,!attention.box.open&&issues?issues+(issues===1?' category':' categories'):'');
+  }
+  attention.box.addEventListener('toggle',categoryBadge);
   let checked=0;
   async function update(){
     if(refresh.disabled)return;
@@ -431,8 +440,7 @@ function buildOwnerPages(dash, management, approval, nav) {
     }
     const open=[n,failures].filter(Number.isInteger).reduce((sum,x)=>sum+x,0);
     const countLabel=n=>n>99?'99+':String(n);
-    const issues=totals.filter(([,x])=>x>0).length;
-    setBadge(attention.badge,issues?issues+(issues===1?' category':' categories'):'');
+    categoryBadge();
     setBadge(themes.badge,photo?.notReady?photo.notReady+' to review':'');
     const adminButton=nav.querySelector('[data-workspace="Admin"]');
     let badge=adminButton.querySelector('.pa-badge');

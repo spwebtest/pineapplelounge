@@ -1,0 +1,92 @@
+/* Games workspace. Keep bot test status distinct from editorial status. */
+#dashboard #gameBrowseTop { display:flow-root; margin:0 0 6px }
+#dashboard #gameBrowseTop .game-search-label {display:block;margin:0;line-height:44px}
+#dashboard #gameBrowseTop #gameViewSwitch {float:right;margin:0 0 6px;gap:5px}
+#dashboard #gameBrowseTop #gameViewSwitch button {min-height:42px;padding:7px 12px;font-size:.92rem}
+#dashboard #gameBrowseTop #gameSearch {clear:both;display:block;width:100%;max-width:none;margin:0 0 10px!important}
+#dashboard #gameBrowseTop .game-view-trail {display:none}
+#dashboard #gameBrowseTop .simple-game-nav {margin:8px 0}
+#dashboard #gameExtraFilters {border:1px solid var(--pine-divider);border-radius:12px;background:var(--pine-card);margin:6px 0}
+#dashboard #gameExtraFilters>summary {padding:12px;color:var(--pine-link);cursor:pointer;font-weight:650;font-size:.93rem}
+#dashboard #gameExtraFilters[open] {padding:0 10px 10px}
+#dashboard #gameExtraFilters[open]>summary {padding-inline:2px}
+#dashboard #gameExtraFilters label:has(input[type=checkbox]) {display:flex;align-items:center;gap:8px}
+#dashboard #gameExtraFilters label input[type=checkbox] {width:auto;margin:0}
+#dashboard #gameExtraFilters .compact-game-filters {flex-wrap:wrap!important}
+#dashboard #gameExtraFilters .compact-game-filters>* {max-width:100%;flex:1 1 auto!important}
+#dashboard #gameExtraFilters #gameStatusColourFilter {min-width:160px}
+#dashboard #gameExtraFilters #adminArtworkFilter {margin-right:8px!important}
+#dashboard #gameRunFilter[hidden],#dashboard #gameBrowseTop:has(~ #unifiedGames[hidden]) #gameRunFilter,
+#dashboard #gameBrowseTop:has(~ #unifiedGames[hidden]) #gameViewSwitch {display:none!important}
+#gameRunFilter .run-options {display:flex;flex-wrap:wrap;gap:7px}
+#dashboard [data-run=bot] {--run-bg:#def5e9;--run-ink:#086448}
+#dashboard [data-run=test] {--run-bg:#fff0cd;--run-ink:#865000}
+#dashboard [data-run=host] {--run-bg:#e3eeff;--run-ink:#174d9a}
+#dashboard [data-run=build] {--run-bg:#eeedf3;--run-ink:#534f68}
+:root[data-pine-management="admin"] #dashboard #gameRunFilter button[data-run] {
+  flex:1 1 auto;display:flex;justify-content:center;align-items:center;
+  gap:6px;padding:7px 10px;min-height:46px;font-size:.96rem;line-height:1.3;
+  background:var(--pine-panel)!important;color:var(--pine-ink)!important;border:1px solid var(--pine-line)!important
+}
+:root[data-pine-management="admin"] #dashboard #gameRunFilter button[data-run][aria-pressed=true] {
+  background:#f5f0ff!important;color:var(--pine-secondary-ink)!important;
+  border-color:var(--pine-primary)!important;box-shadow:inset 0 0 0 1px var(--pine-primary)
+}
+#dashboard #gameRunFilter button:focus-visible,#dashboard #gameExtraFilters summary:focus-visible,
+#unifiedGames .run-format summary:focus-visible {outline:3px solid var(--pine-primary);outline-offset:2px}
+#gameRunFilter .run-hint {margin:10px 2px;font-size:.9rem;color:var(--pine-muted);line-height:1.45}
+#dashboard .run-badge {display:inline-flex;align-items:center;gap:7px;min-width:0;max-width:100%;line-height:1.3;font-weight:650}
+#dashboard .run-icon {display:inline-flex;align-items:center;justify-content:center;flex:none;width:27px;height:27px;background:var(--run-bg);color:var(--run-ink);border-radius:8px}
+#dashboard .run-icon svg {width:19px;height:19px;stroke:currentColor;stroke-width:1.9;fill:none;stroke-linecap:round;stroke-linejoin:round}
+#dashboard #unifiedGames .run-badge {
+  display:flex!important;flex-wrap:wrap;gap:4px 6px;margin:6px 0 1px;
+  font-size:.85rem!important;color:var(--run-ink)!important;white-space:normal;letter-spacing:normal
+}
+#dashboard #unifiedGames .run-badge .run-icon {width:23px;height:23px}
+#dashboard #unifiedGames .run-badge .run-icon svg {width:17px;height:17px}
+#dashboard #unifiedGames .run-variant {color:var(--pine-muted);font-weight:450;font-size:.83rem}
+#dashboard #unifiedGames .run-format {
+  padding:0;min-width:0;background:var(--pine-card);border:1px solid var(--pine-divider);
+  border-radius:var(--pine-card-radius);overflow-wrap:anywhere;text-align:left;margin:0
+}
+#dashboard #unifiedGames .run-format summary {display:block;cursor:pointer;padding:13px 15px;color:var(--pine-ink);line-height:1.3}
+#dashboard #unifiedGames .run-format summary::-webkit-details-marker {display:none}
+#dashboard #unifiedGames .run-format summary::before {
+  content:"";float:right;margin:4px 2px 4px 8px;border:solid var(--pine-link);border-width:0 2px 2px 0;
+  width:7px;height:7px;transform:rotate(45deg)
+}
+#dashboard #unifiedGames .run-format[open] summary::before {transform:rotate(225deg)}
+#dashboard #unifiedGames .run-format p {margin:0;padding:0 15px;font-size:.92rem;line-height:1.45}
+#dashboard #unifiedGames .run-format a {display:inline-block;margin:0 15px;padding:12px 0;color:var(--pine-link);font-weight:650}
+#dashboard #unifiedGames.card-view .run-format summary {min-height:122px}
+#dashboard #unifiedGames.card-view .run-format[open] summary {min-height:0}
+@media(max-width:720px) {
+  #gameRunFilter .run-options {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+  :root[data-pine-management="admin"] #dashboard #gameRunFilter button[data-run] {font-size:.9rem;justify-content:flex-start;padding:6px 8px}
+  :root[data-pine-management="admin"] #dashboard #gameRunFilter button[data-run=all] {grid-column:1/-1;justify-content:center;min-height:38px}
+  #dashboard #gameBrowseTop #gameViewSwitch button {padding:7px 9px}
+  #dashboard #unifiedGames.card-view .run-format[open] {grid-column:1/-1}
+}
+@media(max-width:370px) {
+  :root[data-pine-management="admin"] #dashboard #gameRunFilter button[data-run] {font-size:.83rem;padding:5px}
+  #dashboard #gameRunFilter .run-badge {gap:4px}
+  #dashboard #gameBrowseTop #gameViewSwitch button {padding:6px;font-size:.83rem}
+  #dashboard #gameBrowseTop .game-search-label {font-size:.9rem}
+}
+#dashboard #unifiedGames .run-badge .run-label {font-size:inherit;line-height:1.3}
+#dashboard #unifiedGames .run-format summary strong {font-size:1rem}
+#dashboard #gameBrowseTop .simple-game-nav {background:transparent}
+#dashboard #gameExtraFilters #resetGameFilters {margin:6px 0}
+#dashboard #gameFilterActive:empty,#dashboard .hub-body > .compact-game-filters:not(:has(> :not([hidden]))) {display:none!important}
+#dashboard .hub-body:has(> #gameBrowseTop) {display:flex;flex-direction:column}
+#dashboard .hub-body:has(> #gameBrowseTop) > #gamesWorkflow {margin:0 0 6px}
+#dashboard #gamesWorkflow .pine-workflow {margin:0;padding:0 12px;text-align:left}
+#dashboard #gamesWorkflow .pine-workflow>summary {padding:10px 0;text-align:left}
+#dashboard #gameBrowseTop #gameExtraFilters {margin-bottom:0}
+#dashboard #unifiedGames .admin-card-desc {line-height:1.4;max-height:2.8em}
+#dashboard .hub-body:has(> #gameBrowseTop) > #catalogueSync {order:3}
+#dashboard .hub-body:has(> #gameBrowseTop) > #gameCount {margin:4px 0 9px;font-size:.9rem;color:var(--pine-ink)}
+@media(max-width:720px){
+  #dashboard #gameBrowseTop .simple-game-nav {display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+  #dashboard #gameBrowseTop .simple-game-nav>button {white-space:normal;overflow-wrap:anywhere;line-height:1.22;padding:5px 3px;font-size:.78rem;min-height:42px}
+}

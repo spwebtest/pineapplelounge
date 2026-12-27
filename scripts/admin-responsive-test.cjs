@@ -100,6 +100,40 @@ const server = http.createServer((req,res)=>{
           }
         }
         if(url.includes('workspace=Games')){
+          const modes=page.locator('#gameRunFilter');
+          const choose=async mode=>modes.locator('button[data-run="'+mode+'"]').click();
+          const games=page.locator('#unifiedGames > :visible');
+          const search=page.locator('#gameSearch');
+          await choose('bot');
+          assert.ok(new URL(page.url()).searchParams.get('run')==='bot');
+          assert.equal(await games.count(),3);
+          const titles=(await games.allTextContents()).join(' ');
+          for(const title of ['Guess the Movie — Lock In or Pass','Scotty’s Quickie','Five-poll collection'])assert.ok(titles.includes(title));
+          assert.ok(!titles.includes('Weekly single poll'));
+          await page.locator('#gameViewSwitch button').nth(1).click();
+          assert.equal(await games.locator('.run-badge[data-run=bot]:visible').count(),3);
+          assert.ok(await games.locator('.run-label').evaluateAll(nodes=>nodes.every(node=>parseFloat(getComputedStyle(node).fontSize)<18)));
+          await search.fill('Quickie');
+          assert.equal(await games.count(),1);
+          await search.fill('Showdown');
+          await choose('test');
+          assert.equal(await games.count(),1);
+          assert.match(await games.first().innerText(),/Weekly single poll/);
+          await search.fill('');
+          assert.equal(await games.count(),12);
+          await choose('host');
+          await search.fill('Guess the Movie');
+          assert.equal(await games.count(),1);
+          assert.match(await games.first().innerText(),/Squares/);
+          await choose('build');
+          assert.ok(await page.locator('#gameEmpty').isVisible());
+          await expand('#gameExtraFilters');
+          await page.locator('#resetGameFilters').click();
+          assert.equal(await modes.locator('button[data-run=all]').getAttribute('aria-pressed'),'true');
+          assert.ok(!new URL(page.url()).searchParams.has('run'));
+          assert.ok(await games.count()>100);
+          await page.locator('#gameExtraFilters>summary').click();
+          await page.locator('#gameViewSwitch button').first().click();
           const hub=page.locator('#hubWorkspaceNav');
           for(const name of ['Creative','Schedule','Community','Admin','Games']){
             const b=hub.locator('[data-workspace="'+name+'"]');
@@ -144,11 +178,15 @@ const server = http.createServer((req,res)=>{
             if(name==='Admin'){
               assert.equal(await hub.locator('[data-workspace="To-Do"]').count(),0,'To-Do should be consolidated into Admin');
               assert.ok(await page.locator('#hubTodoWorkspace a[href="community-planning.html?view=approvals"]').isVisible());
+              assert.ok(await page.locator('#admin-tasks[open]').isVisible());
+              assert.ok(await page.locator('#admin-attention[open]').isVisible());
+              assert.equal(await page.locator('#admin-overview').getAttribute('open'),null);
+              await expand('#admin-overview');
               assert.ok(await page.locator('#hubTodoWorkspace #pineTodo').isVisible());
               await page.getByText('1 / 4',{exact:true}).waitFor();
               assert.equal(await page.locator('#paThemes strong').textContent(),'1 / 3');
               assert.deepEqual(await page.locator('#admin-attention .pa-value').allTextContents(),['4','2','6','1']);
-              await checkCards('#hubTodoWorkspace',5);
+              await checkCards('#hubTodoWorkspace',6);
               for(const [selector,expected] of [
                 ['#paGames','game-media-lab.html?artwork=gallery&readiness=Ready'],
                 ['#paThemes','daily-theme-picker.html?artwork=ready'],
@@ -165,8 +203,8 @@ const server = http.createServer((req,res)=>{
               assert.ok(await page.locator('#admin-guide a[href="website-guide.html"]').isVisible());
               assert.equal(await page.locator('#admin-forms a').count(),4);
               assert.ok(await page.getByRole('button',{name:'Download tasks'}).isVisible());
-              assert.ok(await page.locator('#admin-tasks a[href="pinepal-development.html"]').isVisible());
-              await checkCards('#hubTodoWorkspace',5);
+              assert.ok(await page.locator('#admin-overview a[href="pinepal-development.html"]').isVisible());
+              await checkCards('#hubTodoWorkspace',6);
               unavailable=true;
               await page.locator('.pa-update button').click();
               await page.getByText('Some checks unavailable',{exact:true}).waitFor();

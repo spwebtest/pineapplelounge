@@ -22,7 +22,7 @@
   border-radius:var(--pine-card-radius);
   scroll-margin-top:76px;
 }
-#dashboard .pa-heading, #dashboard .pa-bar,
+#dashboard .pa-heading,
 #dashboard .pa-metrics a>div, #dashboard .pa-update {
   display:flex;
   align-items:center;
@@ -95,15 +95,30 @@
 #dashboard .pa-page :is(a,button,input,summary,select):focus-visible {
   outline:3px solid var(--pine-primary);outline-offset:2px;
 }
-#dashboard .pa-overview {
-  margin:0 0 12px;padding:14px;
-  border:1px solid var(--pine-line);border-radius:var(--pine-panel-radius);
-  background:var(--pine-secondary);
-}
-#dashboard .pa-bar { justify-content:space-between;flex-wrap:wrap;margin-bottom:10px }
-#dashboard .pa-bar h2 { margin:0;color:var(--pine-ink);font-size:20px }
-#dashboard .pa-bar button { background:var(--pine-panel);border:1px solid var(--pine-line);min-height:36px;padding:6px 12px }
-#dashboard .pa-bar button:disabled { opacity:.65;cursor:progress }
+#hubTodoWorkspace > .pa-update {justify-content:flex-end; margin:0 0 12px; gap:12px}
+#hubTodoWorkspace > .pa-update button {width:auto; min-height:38px; padding:6px 14px; border:1px solid var(--pine-line); font-size:14px}
+#hubTodoWorkspace > .pa-update button:disabled {opacity:.65; cursor:progress}
+#dashboard #hubTodoWorkspace .pa-card {overflow:hidden;background:var(--pine-panel)}
+#dashboard #hubTodoWorkspace .pa-heading {padding:14px 16px;font-size:1.06rem}
+#dashboard #hubTodoWorkspace .pa-card[open]>.pa-heading {background:var(--pine-card);border-radius:0;border-bottom:1px solid var(--pine-divider)}
+#dashboard #hubTodoWorkspace .pa-card[open]>.pa-links {padding:10px 13px}
+#dashboard #hubTodoWorkspace .pa-card[open]:is(#admin-tasks,#admin-attention) {align-self:stretch}
+#dashboard #hubTodoWorkspace #admin-attention[open] .pa-links {gap:0; padding:0 14px}
+#dashboard #admin-attention .pa-link {padding:9px 4px;min-height:52px;border-radius:0;border:none}
+#dashboard #admin-attention .pa-link+.pa-link {border-top:1px solid var(--pine-divider)}
+#dashboard #admin-attention .pa-link strong {font-size:1rem; font-weight:620}
+#dashboard #admin-attention .pa-link small {font-size:.865rem}
+#dashboard #admin-attention .pa-value {font-size:.9375rem;font-variant-numeric:tabular-nums}
+#dashboard #admin-attention .pa-value:not(.pa-flag) {background:none;color:var(--pine-muted)}
+#dashboard #admin-tasks .pa-task-backup, #dashboard #admin-tasks .pa-tasks {padding:3px 0}
+#dashboard #admin-tasks .pa-tasks small {font-size:.835rem}
+#dashboard #admin-tasks .pa-tasks label {font-size:.97rem}
+#dashboard #admin-tasks input[type=checkbox] {margin-inline-start:3px}
+#dashboard #admin-tasks .pa-tasks button.pa-remove {background:transparent; color:var(--pine-danger);border:0}
+#dashboard #hubTodoWorkspace .pa-badge {font-size:.84rem}
+#dashboard #hubTodoWorkspace .pa-heading:focus-visible {outline-offset:-4px}
+#dashboard #hubTodoWorkspace .pa-metrics {grid-template-columns:1fr}
+#dashboard #admin-overview #pineTodoContent small {display:block;color:var(--pine-muted)}
 #dashboard .pa-metrics a {
   padding:10px 14px;
   text-decoration:none;
@@ -150,12 +165,12 @@ main:has(#hubWorkspaceNav) #message:empty { display:none }
   #dashboard .pa-heading { min-height:52px;font-size:16px;padding:12px }
   #dashboard .pa-links { padding:0 8px 8px }
   #dashboard .pa-link { min-height:52px }
-  #dashboard .pa-overview { padding:10px }
-  #dashboard .pa-bar h2 { font-size:18px }
-  #dashboard .pa-bar { gap:3px 8px }
-  #dashboard .pa-update { flex:1 1 145px;justify-content:space-between }
-  #dashboard .pa-update small { margin-left:auto }
-  #dashboard .pa-bar button { min-height:44px }
+  #dashboard #hubTodoWorkspace>.pa-update {justify-content:space-between; margin:0 0 8px}
+  #dashboard #hubTodoWorkspace>.pa-update button {min-height:44px}
+  #dashboard #hubTodoWorkspace .pa-heading {padding:11px 14px}
+  #dashboard #hubTodoWorkspace .pa-card[open]>.pa-links {padding:10px}
+  #dashboard #hubTodoWorkspace #admin-attention[open] .pa-links {padding:0 10px}
+  #dashboard #admin-attention .pa-link {min-height:48px;padding:7px 3px}
   #dashboard .pa-metrics a { padding:9px 11px }
   #dashboard .pa-metrics strong { font-size:17px }
   #dashboard .pa-metrics progress { margin:5px 0 }
@@ -167,3 +182,15 @@ main:has(#hubWorkspaceNav) #message:empty { display:none }
   main:has(#hubWorkspaceNav) > header h1 { font-size:22px }
   main:has(#hubWorkspaceNav) > header p { display:none }
 }
+
+/* Make the five existing tabs fit in two lines on small screens. */
+@media(max-width:720px){
+  #dashboard #hubWorkspaceNav:has(:is([data-workspace="Admin"],[data-workspace="Games"])[aria-pressed=true]){
+    display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px;position:static;padding:6px 0;
+  }
+  #dashboard #hubWorkspaceNav:has(:is([data-workspace="Admin"],[data-workspace="Games"])[aria-pressed=true]) button{
+    grid-column:span 2;white-space:normal;padding:5px 4px;min-height:44px;line-height:1.2;min-width:0;font-size:.88rem;
+  }
+  #dashboard #hubWorkspaceNav:has(:is([data-workspace="Admin"],[data-workspace="Games"])[aria-pressed=true]) button:nth-child(n+4){grid-column:span 3}
+}
+#dashboard #hubWorkspaceNav [data-workspace="Admin"][aria-pressed=true] .pa-badge{display:none}
