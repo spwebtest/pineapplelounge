@@ -11,6 +11,7 @@ const source = read('bot-messages.js')
   // Substitute a synthetic chat and topics in the receipt whitelist only.
   .replace(/\d{10,12}\\\/\(\d+(?:\|\d+)+\)/g, '1000000000\\/(101|102)');
 const approvedLink = 'https://t.me/c/1000000000/101/1';
+require('../weekly-event-lists.js');
 const pure = Promise.all(['personality-voices','welcome-kit','welcome-check','bot-game-voice','bot-lock-in-games','bot-message-text']
   .map(name => import('../'+name+'.mjs'))).then(parts => Object.assign({}, ...parts));
 const clone = structuredClone;
@@ -74,7 +75,7 @@ async function editor(hash='events', unavailable=[]){
     return clone(record);
   }
   const page={
-    ...helpers,Option,structuredClone,location:{hash:'#'+hash},
+    ...helpers,Option,structuredClone,PineappleEventLists:globalThis.PineappleEventLists,location:{hash:'#'+hash},
     document:{getElementById:id=>ui[id],createElement:tag=>new Element(tag)},
     window:{addEventListener:(name,fn)=>{events[name]=fn;}},
     confirm:question=>{prompts.push(question);return state.accept;},
@@ -100,8 +101,8 @@ async function editor(hash='events', unavailable=[]){
 test('All groups, every message and both tones save only the selected wording',async t=>{
   const {ui,db,select,type,save,writes,tests}=await editor();
   const groups=ui.group.children.map(o=>o.value);
-  assert.deepEqual(groups.sort(),['announce','attendance','events','faq','games','hot','lobby','manual','morning','paper','polls','quick','theme','welcome']);
-  for(const group of groups){
+  assert.deepEqual(groups.sort(),['announce','attendance','events','faq','games','hot','lobby','manual','morning','paper','polls','quick','theme','welcome','whats-on']);
+  for(const group of groups.filter(g=>g!=='whats-on')){
     select('group',group);
     assert.equal(ui.toneRow.hidden,group!=='games');
     assert.equal(ui.labelRow.hidden,group!=='faq');
@@ -210,4 +211,54 @@ test('Personality links only offer known drafts and never save, send or replace 
   assert.equal(w.tests.length+w.writes.length,0);
   const bad=await editor('studio/__proto__/welcome/0/friendly');
   assert(bad.ui.studioPanel.hidden);
+});
+
+test('What’s On shares the first link and retains separate edits across clubs, saves and reloads',async()=>{
+  const {ui,db,select,type,save,tests,fire}=await editor('whats-on');
+  const old=clone(db.hub.preferences);
+  assert.ok(!ui.clubEditor.hidden&&ui.textEditor.hidden&&ui.sample.hidden&&ui.sample.disabled);
+  assert.equal(ui.preview.children.length,2);
+  assert.equal(ui.preview.children[1].href,'https://cjsatthetownhouse.com/');
+  type('🍍 Find more events','pineLabel');
+  type('https://lounge.example/list','pineUrl');
+  for(const topic of ['cjs','afterdark','ecclesia']){
+    select('clubPicker',topic);
+    type('Visit '+topic,'clubLabel');
+    type('https://'+topic+'.example/book','clubUrl');
+    assert.equal(ui.preview.children[0].textContent,'🍍 Find more events');
+    assert.equal(ui.preview.children[1].href,'https://'+topic+'.example/book');
+  }
+  select('clubPicker','cjs');
+  assert.equal(ui.clubLabel.value,'Visit cjs');
+  await save();
+  await ui.reload.onclick();
+  assert.equal(ui.pineUrl.value,'https://lounge.example/list');
+  const snapshot=require('./weekly-event-lists-test.cjs');
+  const packs=globalThis.PineappleEventLists.fromSnapshot(snapshot,db.hub.preferences.whatsOn).packs;
+  for(const p of packs.slice(0,3)){
+    select('clubPicker',p.topic);
+    assert.equal(p.announcement,ui.preview.children.map(a=>a.textContent+'\n'+a.href).join('\n\n'));
+  }
+  ui.reset.onclick();
+  assert.equal(ui.clubUrl.value,'https://www.ecclesiaglasgow.com/');
+  ui.undo.onclick();
+  assert.equal(ui.clubLabel.value,'Visit ecclesia');
+  ui.reset.onclick();await save();
+  assert.deepEqual(db.hub.preferences,old);
+  fire('pagehide');assert.equal(ui.pineUrl.value,'');assert.equal(ui.clubLabel.value,'');
+  assert.equal(tests.length,0);
+});
+test('What’s On blocks invalid links, keeps drafts through failed saves and cannot send samples',async()=>{
+  const s=await editor('whats-on'),{ui,type,select,tests,writes}=s;
+  type('javascript:alert(1)','clubUrl');
+  assert(ui.save.disabled&&ui.sample.disabled);
+  assert.equal(ui.preview.children.length,0);
+  select('clubPicker','afterdark');assert.match(ui.error.textContent,/CJ’s/);
+  await ui.save.onclick();await ui.sample.onclick();assert.equal(writes.length+tests.length,0);
+  ui.undo.onclick();type('  ','pineLabel');assert(ui.save.disabled);
+  type('More events','pineLabel');
+  select('group','welcome');assert.equal(ui.group.value,'whats-on');
+  s.fail='mismatch';await ui.save.onclick();assert.match(ui.notice.textContent,/unconfirmed/i);
+  assert(ui.save.disabled&&ui.sample.disabled);
+  assert.equal(ui.pineLabel.value,'More events');assert.equal(tests.length,0);
 });

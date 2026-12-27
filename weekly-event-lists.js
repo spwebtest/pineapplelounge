@@ -65,28 +65,75 @@
     };
   }
 
-  function announcement(pack){
+  // The shared Pineapple line and one independent pair of fields per club.
+  // The editable draft also works as plain text when copied outside Telegram.
+  const clubNames = Object.freeze({cjs:'CJ’s',afterdark:'Afterdark',ecclesia:'Ecclesia'});
+  const standard = Object.freeze({
+    pineLabel:'🍍 See what else is happening at The Pineapple Lounge',
+    pineUrl:'https://thepineapplelounge.co.uk/schedule.html?tab=clubs',
+    cjsLabel:'🌐 Visit CJ’s website for bookings and information',
+    cjsUrl:'https://cjsatthetownhouse.com/',
+    afterdarkLabel:'🌐 Visit Afterdark’s website for bookings and information',
+    afterdarkUrl:'https://www.afterdarkedinburgh.co.uk/',
+    ecclesiaLabel:'🌐 Visit Ecclesia’s website for bookings and information',
+    ecclesiaUrl:'https://www.ecclesiaglasgow.com/'
+  });
+  function values(settings){
+    return Object.fromEntries(Object.entries(standard).map(([key,original])=>
+      [key,typeof settings?.[key]==='string'?settings[key].trim():original]));
+  }
+  function overrides(settings){
+    return Object.fromEntries(Object.entries(values(settings)).filter(([k,v])=>standard[k]!==v));
+  }
+  function issue(settings){
+    for(const [key,value] of Object.entries(values(settings))){
+      const topic = key.replace(/(Label|Url)$/,'');
+      const who = clubNames[topic]||'Pineapple';
+      const plain = value && !/[\u0000-\u001f\u007f\u2028-\u202e\u2066-\u2069]/u.test(value);
+      if(key.endsWith('Label')){
+        if(!plain || !/[^\p{Cf}\s]/u.test(value) || value.length>150)
+          return {key,topic,message:'Enter one line of link text for '+who+' (up to 150 characters).'};
+      }else{
+        let url;
+        try{url=new URL(value)}catch{}
+        if(!plain || !/^https:\/\/[^/]/i.test(value) || /[\s\\<>"]/.test(value) || value.length>512 ||
+           !url || url.username || url.password || !url.hostname.includes('.'))
+          return {key,topic,message:'Enter a full https:// website address for '+who+' without spaces or sign-in details.'};
+      }
+    }
+  }
+  function clubLinks(topic,settings){
+    if(!Object.hasOwn(clubNames,topic))throw Error('Choose a club.');
+    const invalid=issue(settings);
+    if(invalid)throw Error(invalid.message);
+    const v=values(settings);
+    return ['pine',topic].map(id=>({label:v[id+'Label'],url:v[id+'Url']}));
+  }
+  const whatsOn=Object.freeze({clubNames,standard,values,overrides,issue,clubLinks});
+
+  function announcement(pack,settings){
+    if(pack.topic!=='socials'){
+      return clubLinks(pack.topic,settings).map(({label,url})=>label+'\n'+url).join('\n\n');
+    }
     const header = '🍍 What’s on · '+pack.label+'\n'+pack.range+' · UK time\n\n';
-    const payment = pack.rows.some(r=>r.payment) ? '\n\nClub payments · '+pack.payment : '';
-    const link = '\n\nFull listings and updates\nhttps://thepineapplelounge.co.uk/schedule.html?tab='+
-      (pack.topic==='socials'?'socials':'clubs');
+    const link = '\n\nFull listings and updates\nhttps://thepineapplelounge.co.uk/schedule.html?tab=socials';
     let body = '';
     for(const [index,r] of pack.rows.entries()){
       const line = '• '+r.when+' · '+r.time+' · '+r.type+' — '+r.title+(r.booking?'\n  '+r.booking:'');
       const candidate = body ? body+'\n\n'+line : line;
       const remaining = pack.rows.length-index-1;
       const reserve = remaining ? '\n\n+'+remaining+' more on the website' : '';
-      if((header+candidate+reserve+payment+link).length>3750){
+      if((header+candidate+reserve+link).length>3750){
         if(!body)throw Error('First event exceeds the announcement limit. Shorten the event details.');
         body += '\n\n+'+(remaining+1)+' more on the website';
         break;
       }
       body = candidate;
     }
-    return header+body+payment+link;
+    return header+body+link;
   }
 
-  function build(records,{start,end}=monthAhead()){
+  function build(records,{start,end}=monthAhead(),settings){
     if(!Array.isArray(records)||!validDate(start)||!validDate(end)||start>=end)throw Error('Invalid event list dates');
     const range = fullDate(start)+' – '+fullDate(previous(end));
     const packs = groups.map(g=>({...g,range,rows:[]}));
@@ -109,19 +156,19 @@
     for(const pack of packs){
       pack.rows.sort((a,b)=>a.date.localeCompare(b.date)||a.minute-b.minute||
         a.title.localeCompare(b.title,'en-GB')||a.type.localeCompare(b.type,'en-GB'));
-      pack.announcement = pack.rows.length ? announcement(pack) : '';
+      pack.announcement = pack.rows.length ? announcement(pack,settings) : '';
     }
     return {packs,unassigned};
   }
 
-  function fromSnapshot(snapshot){
+  function fromSnapshot(snapshot,settings){
     if(!Array.isArray(snapshot?.events))throw Error('Invalid event snapshot');
     return build(snapshot.events.map(r=>({
       remote:true, archived:r.archived || ['archived','draft'].includes(clean(r.approval_status).toLowerCase()),
       date:r.event_date, time:r.event_time, category:r.category, club:r.club, associatedClub:r.associated_club,
       title:r.title, availability:r.availability, bookingRequirement:r.booking_requirement,
       ticketPrice:r.ticket_price, eventType:r.event_type
-    })),{start:snapshot.range_start,end:snapshot.range_end});
+    })),{start:snapshot.range_start,end:snapshot.range_end},settings);
   }
 
   function wrap(ctx,text,width){
@@ -200,5 +247,5 @@
     }
     return files;
   }
-  globalThis.PineappleEventLists=Object.freeze({build,monthAhead,fromSnapshot,images});
+  globalThis.PineappleEventLists=Object.freeze({build,monthAhead,fromSnapshot,images,whatsOn});
 })();

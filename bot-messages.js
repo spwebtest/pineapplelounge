@@ -5,6 +5,7 @@ import {defaultLines,validBanter} from './bot-game-voice.mjs?v=host1';
 import {lockGames} from './bot-lock-in-games.mjs';
 import {formats,lineError,formatLine} from './bot-message-text.mjs?v=1';
 
+import './weekly-event-lists.js?v=whatson1';
 import {studioDraft} from './personality-voices.mjs';
 const $=id=>document.getElementById(id);
 // The link carries a preset index only. Owner review, validation and saving
@@ -12,7 +13,8 @@ const $=id=>document.getElementById(id);
 let suggestion=studioDraft(location.hash);
 const standard=defaults();
 const groups={
- events:['Weekly event lists','community-planning.html?view=clubs&packs=1','Edit the first line. Dates, times, titles and the website link stay in the list.'],
+ 'whats-on':['What’s On','community-planning.html?view=clubs&packs=1','Edit the two links shown after the poster. You can switch clubs without losing your edits.'],
+ events:['Independent socials','community-planning.html?view=clubs&packs=1','Edit the first line for independent socials. Dates, times, titles and the website link stay in the list.'],
  welcome:['Welcome messages','bot-welcome.html#editor','Use {name} once. The preview uses a sample name.'],
  faq:['FAQ answers','bot-welcome.html#faq','Edit the question button and the private reply.'],
  quick:['Scotty’s Quickie','bot-management.html#quickie','For future rounds. Questions and answers come from the game bank.'],
@@ -29,7 +31,7 @@ const groups={
 };
 const stages={opening:'First clue',halfway:'Halfway',last:'Last clue',locked:'Guess locked',passed:'Pass',finalPass:'Last pass',reveal:'Reveal',winner:'One winner',joint:'Joint winners',none:'No guesses',missed:'No correct guesses',showdown:'Showdown poll'};
 const stagesByGroup={
-  events:{events:'List heading'},quick:{quick:'Introduction',replyOnly:'Reply-only round',quickAnswer:'Answer',quickWon:'Correct guess',quickMiss:'No winner'},
+  'whats-on':{whatsOn:'Club links'},events:{events:'List heading'},quick:{quick:'Introduction',replyOnly:'Reply-only round',quickAnswer:'Answer',quickWon:'Correct guess',quickMiss:'No winner'},
   games:stages,announce:{announce:'Start time'},morning:{morning:'Opening',hint:'Hint',notice:'Correct guess',reveal:'Reveal'},
   hot:{hot:'Opening',found:'Reveal'},theme:{theme:'Photo caption'},paper:{paper:'Headline'},polls:{results:'Results heading',quiz:'Quiz heading',emptyPoll:'No votes'},
   attendance:{attendance:'Weekly question'},lobby:{invite:'Invitation'},
@@ -38,13 +40,46 @@ const stagesByGroup={
 const intros={quick:'First correct answer in the chat wins. You’ve got 60 seconds!',teaser:'Post your guess in the test topic. Watch for hints!',hot:'Guess the location and follow the hot and cold clues.',showdown:'Choose your favourite in the poll.',box:'Use the clues to guess what’s in the mystery box.',
   ...Object.fromEntries(Object.entries(lockGames).map(([key,g])=>[key,'Guess the '+g.answerLabel+' from up to six clues. Lock in your answer or pass.']))};
 const routes={events:'Independent socials',attendance:'Independent socials',polls:'Game polls',theme:'Daily Themes',paper:'Main Chat',welcome:'Main Chat',faq:'Main Chat'};
-const examples={group:'Afterdark',time:'7:30 pm',answer:'Glasgow',places:'8 players',question:'Who’s coming along on Saturday?',caption:'Show us something gold in your photo today.'};
+const examples={group:'Independent socials',time:'7:30 pm',answer:'Glasgow',places:'8 players',question:'Who’s coming along on Saturday?',caption:'Show us something gold in your photo today.'};
 const fragments={morning:'What gets wetter as it dries?',hint:'Hint · You might use one after a shower.',notice:'Someone has it! Keep guessing.',reveal:'The answer was a towel.',hot:'Where’s Scotty? Send a place name to play.',found:'Scotty was in Stirling!'};
 const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
 const options=(id,items)=>$(id).replaceChildren(...Object.entries(items).map(([key,text])=>new Option(text,key)));
 const lines=s=>s.split('\n').map(v=>v.trim()).filter(Boolean);
 let records={},group='',key='',tone='friendly',row=null,version=0,busy=false,locked=false,sampleIndex=0,lastTest='';
 const scope=g=>g==='games'?'banter':['welcome','faq'].includes(g)?'community':'hub';
+const {whatsOn}=globalThis.PineappleEventLists;
+const isClub=()=>group==='whats-on';
+const linkFields=['pineLabel','pineUrl','clubLabel','clubUrl'];
+let club='cjs',linkDraft={};
+function showLinks(){
+ for(const id of linkFields)$(id).value=linkDraft[id.replace('club',club)];
+ $('clubPicker').value=club;
+}
+function drawLinks(error){
+ const issue=whatsOn.issue(linkDraft);
+ for(const id of linkFields)$(id).setAttribute('aria-invalid',String(issue?.key===id.replace('club',club)));
+ $('previewTitle').textContent='Preview · '+whatsOn.clubNames[club];
+ $('preview').replaceChildren();
+ if(error){
+   $('preview').textContent='Check the link details to see the preview.';
+   return;
+ }
+ for(const {label,url} of whatsOn.clubLinks(club,linkDraft)){
+   const a=document.createElement('a');
+   a.href=url;a.textContent=label;a.target='_blank';a.rel='noopener noreferrer';
+   $('preview').append(a);
+ }
+}
+for(const id of linkFields)$(id).oninput=()=>{
+ if(!isClub()||busy||!row)return;
+ linkDraft[id.replace('club',club)]=$(id).value;
+ change();
+};
+$('clubPicker').onchange=()=>{
+ if(!isClub()||!row||busy)return;
+ club=$('clubPicker').value;
+ showLinks();change();
+};
 const isIntro=()=>group==='manual'||key==='quick';
 function choices(){
   const c=records.community?.config;
@@ -55,6 +90,7 @@ function choices(){
 function fields(){
  const {config}=records.community||{};
  const prefs=records.hub?.preferences||{};
+ if(isClub())return {links:whatsOn.values(prefs.whatsOn),value:'',original:'',max:0};
  if(group==='welcome')return {value:config.messages[key],original:standard.messages[key]??standard.messages[0],max:650};
  if(group==='faq'){
    const q=config.faq[key],def=standard.faq.find(f=>f.id===q.id)||q;
@@ -69,6 +105,7 @@ function fields(){
  return {original,value:prefs.messageText?.[key]??original,max};
 }
 function dirty(){
+ if(isClub())return !!row&&!same(linkDraft,row.links);
  return !!row&&($('wording').value!==row.value||$('label').value!==(row.label||''));
 }
 function payload(){
@@ -88,6 +125,12 @@ function payload(){
    return {op:'saveBanter',revision,lines:saved};
  }
  const settings=structuredClone(state.preferences||{});
+ if(isClub()){
+   const edits=whatsOn.overrides(linkDraft);
+   if(Object.keys(edits).length)settings.whatsOn=edits;
+   else delete settings.whatsOn;
+   return {action:'save',settings,revision};
+ }
  const prop=isIntro()?'lines':'messageText';
  if(text===row.original){
    if(settings[prop]){delete settings[prop][key];if(!Object.keys(settings[prop]).length)delete settings[prop]}
@@ -96,6 +139,11 @@ function payload(){
 }
 function problem(){
  const text=$('wording').value;
+ if(isClub()){
+   const issue=whatsOn.issue(linkDraft);
+   if(issue)return issue.message;
+   return JSON.stringify(payload().settings).length>15500?'Shorten the wording or web addresses before saving.':'';
+ }
  if(!visibleText(text))return 'Type a message or restore the default.';
  if(text.length>row.max)return 'Shorten this message to '+row.max+' characters.';
  if(scope(group)==='community')return reviewText(payload().config).find(i=>!i.warning)?.text||'';
@@ -118,7 +166,7 @@ function preview(){
    if(['quick','replyOnly'].includes(key))return '⚡ Scotty’s Quickie · Word scramble\n\n'+v+'\n\nUnscramble this Scottish city · G L O W A S G';
    return fill('quickAnswer')+'\n'+fill(key==='quickMiss'?'quickMiss':'quickWon');
  }
- if(group==='events')return fill(key)+'\n\n• Sat 2 Jan · 6pm · Social — Meet for a chat\n\n• Sat 2 Jan · 9pm · Club night — Fancy dress\n\nFull listings and updates\nhttps://thepineapplelounge.co.uk/schedule.html?tab=clubs';
+ if(group==='events')return fill(key)+'\n\n• Sat 2 Jan · 6pm · Social — Meet for a chat\n\n• Sat 2 Jan · 9pm · Social — Fancy dress\n\nFull listings and updates\nhttps://thepineapplelounge.co.uk/schedule.html?tab=socials';
  if(group==='paper')return fill(key)+'\nSaturday, 2 January 2027\n\n📸 Photo theme\nColour hunt';
  if(group==='announce')return '🎯 Guess the Movie\n\n'+fill(key)+'\n\nHow many clues will you need?';
  if(group==='lobby')return '🍍 Sample game\n\n'+fill(key)+'\nTap Playing to join or take the next place on the waiting list.';
@@ -126,20 +174,21 @@ function preview(){
  return fill(key);
 }
 function draw(){
- for(const id of ['reload','group','message','tone','label','wording','another'])$(id).disabled=busy;
+ for(const id of ['reload','group','message','tone','label','wording','another','clubPicker',...linkFields])$(id).disabled=busy;
  if(!row)return;
  showSuggestion();
  const error=problem();
  $('error').textContent=error;
  $('wording').setAttribute('aria-invalid',String(!!error));
  $('count').textContent=group==='games'?lines($('wording').value).length+' / 5 replies':$('wording').value.length+' / '+row.max;
- $('preview').textContent=error?'Check the wording to see the preview.':preview();
+ if(isClub())drawLinks(error);
+ else $('preview').textContent=error?'Check the wording to see the preview.':preview();
  $('save').disabled=busy||locked||!!error||!dirty();
  $('undo').disabled=busy||!dirty();
- $('reset').disabled=busy||($('wording').value===row.original&&$('label').value===(row.defaultLabel??''));
+ $('reset').disabled=busy||(isClub()?same(linkDraft,whatsOn.standard):$('wording').value===row.original&&$('label').value===(row.defaultLabel??''));
  $('another').hidden=group!=='games'||!!error||lines($('wording').value).length<2;
- $('sample').hidden=false;
- $('sample').disabled=busy||locked||!!error||lastTest===group+'\n'+$('preview').textContent;
+ $('sample').hidden=isClub();
+ $('sample').disabled=isClub()||busy||locked||!!error||lastTest===group+'\n'+$('preview').textContent;
  for(const btn of $('chips').children)btn.disabled=busy;
 }
 function showSuggestion(){
@@ -178,6 +227,17 @@ function display(g,k,t){
  $('messageRow').hidden=Object.keys(items).length<=1;
  $('toneRow').hidden=g!=='games';$('labelRow').hidden=g!=='faq';
  row=fields();
+ $('clubEditor').hidden=!isClub();
+ $('textEditor').hidden=isClub();
+ $('more').textContent=isClub()?'Weekly previews':'More settings';
+ $('previewTitle').textContent='Preview';
+ $('reset').textContent=isClub()?'Restore all links':'Restore default';
+ $('save').textContent=isClub()?'Save links':'Save changes';
+ if(isClub()){
+   linkDraft={...row.links};
+   options('clubPicker',whatsOn.clubNames);
+   showLinks();
+ }
  $('more').hidden=false;$('more').href=groups[g][1];
  $('hint').textContent=groups[g][2];
  $('wordLabel').textContent=g==='faq'?'Private answer':g==='games'?'Replies':items[key];
@@ -193,23 +253,28 @@ function display(g,k,t){
      field.setRangeText(token,field.selectionStart,field.selectionEnd,'end');change()};
    $('chips').append(b);
  }
- $('route').textContent='Text sample only · '+(routes[g]||'Pineapple Games')+' in the test group. No live game, vote or sign-up.';
+ $('route').textContent=isClub()?'Open Weekly previews after saving to see the links with each poster.':'Text sample only · '+(routes[g]||'Pineapple Games')+' in the test group. No live game, vote or sign-up.';
  change();
 }
-function leave(){return !dirty()||confirm('Discard the unsaved wording?')}
+function leave(){return !dirty()||confirm(isClub()?'Discard unsaved links for all clubs?':'Discard the unsaved wording?')}
 for(const id of ['group','tone','message'])$(id).onchange=()=>{
  if(busy||!leave()){$('group').value=group;$('message').value=key;$('tone').value=tone;return}
  display($('group').value,id==='group'?'':$('message').value,$('tone').value);
 };
 $('label').oninput=$('wording').oninput=change;
 $('undo').onclick=()=>display(group,key,tone);
-$('reset').onclick=()=>{$('wording').value=row.original;$('label').value=row.defaultLabel||'';change()};
+$('reset').onclick=()=>{
+ if(isClub()){linkDraft={...whatsOn.standard};showLinks()}
+ else{$('wording').value=row.original;$('label').value=row.defaultLabel||''}
+ change();
+};
 $('another').onclick=()=>{sampleIndex++;$('receipt').replaceChildren();draw()};
 function scrub(){
  $('studioPanel').hidden=true;
  version++;records={};row=null;busy=false;locked=false;lastTest='';
  $('desk').hidden=true;
- for(const id of ['label','wording'])$(id).value='';
+ linkDraft={};
+ for(const id of ['label','wording',...linkFields])$(id).value='';
  for(const id of ['group','message','notice','receipt','preview','chips','error'])$(id).replaceChildren();
  $('signin').hidden=false;$('status').textContent='Sign in through Admin Hub as the owner, then reload.';
  $('reload').disabled=false;
@@ -263,8 +328,8 @@ $('save').onclick=async()=>{
    const before=records[type];records[type]=next;
    const saved=fields();
    const wanted=group==='games'?lines($('wording').value).join('\n'):$('wording').value.trim();
-   if(saved.value!==wanted||group==='faq'&&saved.label!==$('label').value.trim()){records[type]=before;throw Error()}
-   display(group,key,tone);$('notice').textContent='Saved. Nothing was sent.';
+   if((isClub()&&!same(saved.links,whatsOn.values(linkDraft)))||saved.value!==wanted||group==='faq'&&saved.label!==$('label').value.trim()){records[type]=before;throw Error()}
+   display(group,key,tone);$('notice').textContent=isClub()?'Saved. Generate fresh weekly previews to use these links. Nothing was sent.':'Saved. Nothing was sent.';
  }catch{
    if(id!==version)return;
    locked=true;$('notice').textContent='Save unconfirmed. Copy your edits, then reload to check the saved text.';

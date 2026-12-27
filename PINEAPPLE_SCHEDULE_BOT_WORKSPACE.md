@@ -23,3 +23,11 @@ A future conversation handler can read the same library server-side using the re
 Games and Welcomes offer built-in suggestions. Follow **Review in Message Editor** to compare one against the owner’s saved wording. Adding it to a draft, saving and sending a sample are separate actions. A studio link contains only the name of a built-in preset, a stage, a line number and a game tone. The additional voices do not change the existing game scheduler’s three tone choices.
 
 Run `node --test bot-personality.test.mjs scripts/bot-messages-test.cjs` and `node scripts/personality-studio-test.cjs` to exercise the rules and browser previews with local fixtures.
+
+## What’s On
+
+In [Message Editor → What’s On](bot-messages.html#whats-on), edit the shared Pineapple link text and website address. Choose CJ’s, Afterdark or Ecclesia for the second link. Switching clubs keeps your current draft. Check the preview and select **Save links** once for all clubs. **Undo edits** returns to the last saved version. **Restore all links** loads the original wording and websites for review. It only takes effect when saved.
+
+Generate new [Weekly previews](community-planning.html?view=clubs&packs=1) to use saved links. Club posters carry the event details. Each club announcement contains just the two labelled links. To edit one draft, keep its two text and URL pairs separated by a blank line. **Copy announcement** copies the plain text with the addresses. The test sender formats the links and suppresses link cards. Independent socials keep their own heading and event list. Attendance polls stay in their existing tool.
+
+Saving the editor does not send a message, change an existing draft, approve anything or start a schedule.

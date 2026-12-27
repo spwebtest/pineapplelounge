@@ -7,7 +7,7 @@
   <title>Message Editor · Pineapple Lounge</title>
   <link rel="stylesheet" href="bot-management.css?v=9">
   <link rel="stylesheet" href="pineapple-management.css?v=20261221-1">
-  <link rel="stylesheet" href="bot-messages.css?v=1">
+  <link rel="stylesheet" href="bot-messages.css?v=whatson1">
 </head>
 <body>
   <header>
@@ -62,12 +62,31 @@
             <button type="button" class="quiet" id="dismissDraft">Dismiss</button>
           </div>
         </article>
+        <div id="clubEditor" hidden>
+          <div class="linkSet">
+            <h3>Pineapple <small>All three clubs</small></h3>
+            <label for="pineLabel">Pineapple link text</label>
+            <textarea rows="2" id="pineLabel" maxlength="150" aria-describedby="error"></textarea>
+            <label for="pineUrl">Pineapple website</label>
+            <textarea rows="2" id="pineUrl" inputmode="url" maxlength="512" autocomplete="off" autocapitalize="none" spellcheck="false" aria-describedby="error"></textarea>
+          </div>
+          <div class="linkSet">
+            <label class="clubTitle" for="clubPicker">Club <small>Choose a club to edit and preview</small></label>
+            <select id="clubPicker"></select>
+            <label for="clubLabel">Club link text</label>
+            <textarea rows="2" id="clubLabel" maxlength="150" aria-describedby="error"></textarea>
+            <label for="clubUrl">Club website</label>
+            <textarea rows="2" id="clubUrl" inputmode="url" maxlength="512" autocomplete="off" autocapitalize="none" spellcheck="false" aria-describedby="error"></textarea>
+          </div>
+        </div>
+        <div id="textEditor">
         <div class="wordHead">
           <label id="wordLabel" for="wording">Wording</label>
           <small id="count"></small>
         </div>
         <textarea id="wording" rows="6" aria-describedby="hint count error" spellcheck="true"></textarea>
         <div id="chips" role="group" aria-label="Insert a field"></div>
+        </div>
         <p id="error" role="alert"></p>
         <div class="actions">
           <button type="button" id="save" disabled>Save changes</button>
@@ -82,7 +101,7 @@
           <button type="button" id="another" class="secondary" hidden>Next reply</button>
         </div>
         <div class="conversation">
-          <div id="preview" dir="auto"></div>
+          <div id="preview" dir="auto" aria-live="polite"></div>
         </div>
         <p id="route"></p>
         <button type="button" id="sample" class="secondary" aria-describedby="route" hidden>Send test</button>
@@ -90,6 +109,6 @@
       </section>
     </div>
   </main>
-  <script type="module" src="bot-messages.js?v=2"></script>
+  <script type="module" src="bot-messages.js?v=whatson1"></script>
 </body>
 </html>

@@ -22,7 +22,7 @@ button.quiet:hover {text-decoration:underline;text-underline-offset:4px}
 .choices {display:flex;flex-wrap:wrap;gap:12px}
 .choices>div {flex:1 1 13rem;min-width:0}
 #toneRow {flex-basis:8rem}
-select,#label,#wording {
+select,#label,#wording,#clubEditor textarea {
   display:block;
   width:100%;
   min-width:0;
@@ -83,3 +83,15 @@ select,#label,#wording {
   #wording {min-height:12rem}
   .sampleCard {position:sticky;top:14px}
 }
+
+.linkSet {border-top:1px solid var(--pine-divider);margin-top:16px;padding-top:16px}
+.linkSet label {display:block;font-size:.93rem;margin-top:12px;font-weight:650}
+.linkSet h3,.linkSet .clubTitle {margin:0;font-size:1.06rem;line-height:1.4;font-weight:750}
+.linkSet small {display:block;font-size:.86rem;font-weight:500;color:var(--pine-muted)}
+#clubEditor textarea {
+  height:auto;field-sizing:content;max-height:12rem;resize:vertical;
+  font-size:1rem;line-height:1.45;overflow-wrap:anywhere;
+}
+#clubPicker {font-weight:700;margin-top:10px}
+#preview a {display:block;text-underline-offset:3px;line-height:1.55}
+#preview a+a {margin-top:12px}

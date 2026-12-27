@@ -304,10 +304,18 @@ const server = http.createServer((req,res)=>{
       }));
       await page.goto(base+'/bot-messages.html');
       await page.locator('#desk').waitFor({state:'visible'});
-      assert.equal(await page.locator('#group option').count(),14);
-      assert.equal(await page.locator('#group').inputValue(),'events');
+      assert.equal(await page.locator('#group option').count(),15);
+      assert.equal(await page.locator('#group').inputValue(),'whats-on');
+      for(const club of ['cjs','afterdark','ecclesia']){
+        await page.selectOption('#clubPicker',club);
+        assert.equal(await page.locator('#preview a').count(),2);
+        assert.ok(await page.locator('#sample').isHidden());
+        assert.equal(await page.locator('#preview a').last().getAttribute('href'),await page.locator('#clubUrl').inputValue());
+        assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'What’s On overflow');
+      }
+      await page.selectOption('#group','events');
       await page.locator('#wording').fill('Coming up at {group}');
-      assert.match(await page.locator('#preview').textContent(),/^Coming up at Afterdark\n\n• /);
+      assert.match(await page.locator('#preview').textContent(),/^Coming up at Independent socials\n\n• /);
       assert.ok(await page.locator('#save').isEnabled());
       await page.locator('#undo').click();
       assert.ok(await page.locator('#save').isDisabled());

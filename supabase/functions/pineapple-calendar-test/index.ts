@@ -14,6 +14,34 @@ function complete(ids:unknown,expected?:number){
     (expected===undefined || ids.length===expected) &&
     ids.every(validMessage) && new Set(ids).size===ids.length;
 }
+// Club drafts contain two label / URL pairs. Keep the original text for
+// free-form edits and independent socials. Never parse owner text as markup.
+function announcementBody(topic:string, draft:string){
+  const body=new FormData();
+  const prefix="[TEST] ";
+  body.set("text",prefix+draft.trim());
+  if(topic==="socials")return body;
+  const parts=draft.trim().split(/\r?\n/);
+  if(parts.length!==5 || parts[2]!=="")return body;
+  let text=prefix;
+  const entities=[];
+  for(const i of [0,3]){
+    const label=parts[i].trim(), url=parts[i+1].trim();
+    if(!label || label.length>150 || url.length>512 || !/^https:\/\/[^/]/i.test(url) ||
+       /[\s\\<>"]/.test(url))return body;
+    try{
+      const link=new URL(url);
+      if(link.username || link.password || !link.hostname.includes("."))return body;
+    }catch{return body}
+    if(i)text+="\n";
+    entities.push({type:"text_link",offset:text.length,length:label.length,url});
+    text+=label;
+  }
+  body.set("text",text);
+  body.set("entities",JSON.stringify(entities));
+  body.set("link_preview_options",JSON.stringify({is_disabled:true}));
+  return body;
+}
 Deno.serve(async req=>{
 const cors={"Access-Control-Allow-Origin":"https://thepineapplelounge.co.uk","Access-Control-Allow-Headers":"authorization,apikey,content-type","Access-Control-Allow-Methods":"POST,OPTIONS"};
 const reply=(x:unknown,status=200)=>Response.json(x,{status,headers:cors});
@@ -64,7 +92,7 @@ ids.push(m.message_id);
 await record("sending");
 }
 for(const file of files){const body=new FormData();body.set("photo",file);body.set("caption","[TEST] Upcoming events — month ahead");await send("sendPhoto",body)}
-const body=new FormData();body.set("text","[TEST] "+announcement.trim());await send("sendMessage",body);
+await send("sendMessage",announcementBody(topic,announcement));
 if(!complete(ids,files.length+1))throw Error("Incomplete calendar receipts");
 await record("sent");return reply({status:"sent",message_ids:ids,thread_id:topics[topic]});
 }catch{if(fingerprint){try{await record("uncertain")}catch{}}return reply({status:"uncertain",message_ids:ids,error:"Delivery not confirmed; inspect test topic before retrying"},502)}
