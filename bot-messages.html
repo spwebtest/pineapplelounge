@@ -13,6 +13,7 @@
   <header>
     <div>
       <a href="bot-management.html">← Bot Hub</a>
+      <a href="bot-personality.html">Personality Studio</a>
       <span>Test group · Main group locked</span>
     </div>
     <h1><span aria-hidden="true">🍍</span> Message Editor</h1>
@@ -52,6 +53,15 @@
           <label for="label">FAQ button text</label>
           <input id="label" type="text" maxlength="32" autocomplete="off" aria-describedby="error">
         </div>
+        <article id="studioPanel" hidden>
+          <strong>Personality Studio suggestion</strong>
+          <p id="suggestion"></p>
+          <small id="studioHint"></small>
+          <div class="row">
+            <button type="button" class="secondary" id="useDraft">Use suggestion</button>
+            <button type="button" class="quiet" id="dismissDraft">Dismiss</button>
+          </div>
+        </article>
         <div class="wordHead">
           <label id="wordLabel" for="wording">Wording</label>
           <small id="count"></small>
@@ -80,6 +90,6 @@
       </section>
     </div>
   </main>
-  <script type="module" src="bot-messages.js?v=1"></script>
+  <script type="module" src="bot-messages.js?v=2"></script>
 </body>
 </html>

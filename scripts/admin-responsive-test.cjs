@@ -153,14 +153,15 @@ const server = http.createServer((req,res)=>{
                 'schedule-planning':['community-planning.html','community-planning.html?view=prepare','community-planning.html?view=games','daily-theme-picker.html?plan=week','schedule.html'],
                 'schedule-posts':['bot-sunday.html','bot-game-week.html','bot-teaser-week.html','bot-management.html#automation','attendance-weekly-test.html','telegram-poll-builder.html','community-planning.html?view=clubs&packs=1','bot-management.html#edition'],
                 'schedule-live':['bot-host-console.html','bot-lobby.html','bot-lock-in.html','bot-management.html#quickie'],
-                'schedule-settings':['bot-posting-settings.html','bot-messages.html','bot-welcome.html','bot-management.html#activity','bot-management.html']
+                'schedule-settings':['bot-posting-settings.html','bot-personality.html','bot-messages.html','bot-welcome.html','bot-management.html#activity','bot-management.html']
               };
               for(const [id,hrefs] of Object.entries(expected)){
                 const links=scope.locator('#'+id+' .schedule-tool-link');
                 assert.deepEqual(await links.evaluateAll(es=>es.map(e=>e.getAttribute('href'))),hrefs);
                 for(const href of hrefs)assert.equal(await scope.locator('a[href="'+href+'"]').count(),1,href+' must be unique');
               }
-              assert.equal(await scope.locator('.schedule-tool-link').count(),23);
+              assert.equal(await scope.locator('.schedule-tool-link').count(),24);
+              assert.ok(await scope.locator('#schedule-settings a[href="bot-personality.html"]').getByText('Personality Studio',{exact:true}).isVisible());
               assert.ok(await scope.locator('#schedule-settings a[href="bot-messages.html"]').getByText('Message Editor',{exact:true}).isVisible());
               assert.ok(await scope.locator('#schedule-posts a[href="community-planning.html?view=clubs&packs=1"]').getByText('Weekly Event Lists',{exact:true}).isVisible());
               const layout=await scope.locator('.schedule-workspace-grid').evaluate(e=>({columns:getComputedStyle(e).gridTemplateColumns.split(' ').length,minHeight:Math.min(...Array.from(e.querySelectorAll('a')).map(a=>a.getBoundingClientRect().height))}));

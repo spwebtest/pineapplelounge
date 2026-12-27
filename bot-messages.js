@@ -5,7 +5,11 @@ import {defaultLines,validBanter} from './bot-game-voice.mjs?v=host1';
 import {lockGames} from './bot-lock-in-games.mjs';
 import {formats,lineError,formatLine} from './bot-message-text.mjs?v=1';
 
+import {studioDraft} from './personality-voices.mjs';
 const $=id=>document.getElementById(id);
+// The link carries a preset index only. Owner review, validation and saving
+// still go through the usual editor. Never submit on entering from the studio.
+let suggestion=studioDraft(location.hash);
 const standard=defaults();
 const groups={
  events:['Weekly event lists','community-planning.html?view=clubs&packs=1','Edit the first line. Dates, times, titles and the website link stay in the list.'],
@@ -124,6 +128,7 @@ function preview(){
 function draw(){
  for(const id of ['reload','group','message','tone','label','wording','another'])$(id).disabled=busy;
  if(!row)return;
+ showSuggestion();
  const error=problem();
  $('error').textContent=error;
  $('wording').setAttribute('aria-invalid',String(!!error));
@@ -137,6 +142,28 @@ function draw(){
  $('sample').disabled=busy||locked||!!error||lastTest===group+'\n'+$('preview').textContent;
  for(const btn of $('chips').children)btn.disabled=busy;
 }
+function showSuggestion(){
+ const active=suggestion && suggestion.group===group &&
+   (group==='welcome'||suggestion.key===key&&suggestion.tone===tone);
+ $('studioPanel').hidden=!active;
+ if(!active)return;
+ const greeting=group==='welcome', list=lines($('wording').value);
+ const present=greeting?$('wording').value===suggestion.value:list.includes(suggestion.value);
+ const full=!greeting&&list.length>=5;
+ $('suggestion').textContent=suggestion.value;
+ $('useDraft').textContent=greeting?'Replace draft greeting':'Add to replies';
+ $('useDraft').disabled=busy||locked||present||full;
+ $('studioHint').textContent=present?'Already in this draft.':full?'Remove a reply to make space for this line.':
+   greeting?'Replaces the selected draft only. Review your group guidance before saving.':
+   'Adds a line to this draft. You can review it before saving.';
+}
+$('useDraft').onclick=()=>{
+ if(!suggestion||$('studioPanel').hidden||$('useDraft').disabled||busy||locked)return;
+ if(group==='welcome'&&dirty()&&!leave())return;
+ $('wording').value=group==='welcome'?suggestion.value:[...lines($('wording').value),suggestion.value].join('\n');
+ change();
+};
+$('dismissDraft').onclick=()=>{suggestion=null;showSuggestion()};
 function change(){
  sampleIndex=0;
  $('notice').textContent=locked?'Reload to confirm the saved version.':dirty()?'Unsaved changes.':'';
@@ -179,6 +206,7 @@ $('undo').onclick=()=>display(group,key,tone);
 $('reset').onclick=()=>{$('wording').value=row.original;$('label').value=row.defaultLabel||'';change()};
 $('another').onclick=()=>{sampleIndex++;$('receipt').replaceChildren();draw()};
 function scrub(){
+ $('studioPanel').hidden=true;
  version++;records={};row=null;busy=false;locked=false;lastTest='';
  $('desk').hidden=true;
  for(const id of ['label','wording'])$(id).value='';
@@ -216,11 +244,12 @@ async function load(){
  if(!list.length){scrub();$('status').textContent='Couldn’t load messages. Check the owner sign-in and reload.';return}
  records=available;busy=false;
  options('group',Object.fromEntries(list.map(([id,data])=>[id,data[0]])));
- const preferred=previous||location.hash.slice(1);
+ const preferred=previous||suggestion?.group||location.hash.slice(1);
  const start=list.some(([g])=>g===preferred)?preferred:list[0][0];
  $('desk').hidden=false;
  $('status').textContent=list.length===Object.keys(groups).length?'Save to update future wording. Sending a test is separate.':'Some messages are unavailable. Reload to check again.';
- display(start,choice,tone);
+ if(!previous&&suggestion&&start===suggestion.group)display(start,suggestion.key,suggestion.tone);
+ else display(start,choice,tone);
 }
 $('reload').onclick=load;
 $('save').onclick=async()=>{

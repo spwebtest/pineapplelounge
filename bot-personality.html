@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en-GB" data-pine-management="original">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Personality Studio · Pineapple Lounge</title>
+  <link rel="stylesheet" href="bot-management.css?v=9">
+  <link rel="stylesheet" href="pineapple-management.css?v=20261221-1">
+  <link rel="stylesheet" href="bot-personality.css?v=1">
+</head>
+<body>
+  <header>
+    <div><a href="bot-management.html">← Bot Hub</a><span class="tag">Preview only · No sending</span></div>
+    <div class="title">
+      <svg viewBox="0 0 88 92" aria-hidden="true" width="68" height="71">
+        <g stroke="#291e48" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" transform="rotate(9 44 46)">
+          <path fill="#b5db8d" d="M35 36Q33 23 18 14Q31 12 39 20Q35 9 47 1Q54 9 50 20Q58 10 73 12Q59 23 56 37Z"/>
+          <path fill="#ffcb55" d="M17 59Q19 26 45 26Q72 26 72 59Q72 87 45 87Q15 87 17 59Z"/>
+          <path fill="#ffe49e" stroke="none" d="M24 57Q25 33 45 33Q64 33 65 57Q65 78 45 78Q24 78 24 57Z"/>
+          <path fill="none" d="M15 42Q39 48 75 41M37 47Q44 43 52 47"/>
+          <path fill="#382963" d="M19 43l20 2q1 13-10 13q-10 0-10-15M50 45l21-2q0 15-11 15q-10 0-10-13Z"/>
+          <path stroke="#fff" stroke-width="2" d="M25 51l3-3m29 3 3-3"/>
+          <path fill="none" d="M39 65q7 7 15-2"/>
+        </g>
+      </svg>
+      <div><h1>Personality Studio</h1><p>Give Pineapple a voice, then try it out.</p></div>
+    </div>
+    <nav aria-label="Preview type" id="modes">
+      <button data-mode="chat" aria-pressed="true">Chat</button>
+      <button data-mode="games" aria-pressed="false">Games</button>
+      <button data-mode="welcome" aria-pressed="false">Welcomes</button>
+    </nav>
+  </header>
+  <main>
+    <noscript><p>Enable JavaScript to try Pineapple’s replies.</p></noscript>
+    <div class="workbench">
+      <section class="voice" aria-labelledby="voiceTitle">
+        <h2 id="voiceTitle">Personality</h2>
+        <label for="voice" class="sr">Choose a personality</label>
+        <select id="voice" autocomplete="off"></select>
+        <p class="muted" id="description"></p>
+        <div id="matching">
+          <div class="toggle">
+            <label for="match">Match their energy</label>
+            <input type="checkbox" id="match" role="switch" aria-describedby="guidance">
+          </div>
+          <p id="guidance" class="muted"></p>
+          <div id="cheek">
+            <button class="link" id="expand" aria-expanded="false" aria-controls="extras">Banter settings</button>
+            <div id="extras">
+            <div class="bar"><label for="level">Cheekiness</label><output for="level" id="amount"></output></div>
+            <input type="range" min="1" max="10" step="1" id="level">
+            <div class="scale"><span>Gentle</span><span>Playful</span><span>Bold</span></div>
+            <div class="toggle"><label for="jokes">Running jokes with Scott</label><input type="checkbox" id="jokes" role="switch"></div>
+            </div>
+          </div>
+        </div>
+        <div id="pickStage" hidden>
+          <label for="stage">Game moment</label>
+          <select id="stage"><option value="opening">First clue</option><option value="winner">Winner</option></select>
+          <label for="slot">Game tone to edit</label>
+          <select id="slot"><option value="cheeky">Cheeky</option><option value="friendly">Friendly</option></select>
+          <p class="muted">The bot uses those two sets of lines. Classic games skip the banter.</p>
+        </div>
+        <div id="greetInfo" hidden><p>Everybody gets a friendly start. The editor uses the new PinePal’s first name.</p></div>
+        <div class="foot">
+          <button class="link" id="reset">Reset settings</button>
+          <small id="storage" role="status">Settings stay on this device</small>
+        </div>
+      </section>
+      <section class="trial" aria-labelledby="tryTitle">
+        <div class="bar head"><h2 id="tryTitle">Practice chat</h2><button id="clear" class="link">Clear chat</button></div>
+        <div class="bar" id="address">
+          <label for="via">Message type</label>
+          <select id="via"><option value="reply">Direct reply</option><option value="mention">@mention</option><option value="other">General chat</option></select>
+        </div>
+        <div id="scene" tabindex="0" role="region" aria-label="Example conversation">
+          <div id="conversation" aria-live="polite"></div>
+        </div>
+        <div class="bar result">
+          <p id="reason" role="status"></p>
+          <button id="another" class="secondary">Another reply</button>
+        </div>
+        <div id="chatTools">
+          <form id="try" autocomplete="off">
+            <label for="input" class="sr">Your practice message</label>
+            <input type="text" placeholder="Try your own message…" id="input" maxlength="500" required>
+            <button>Try it</button>
+          </form>
+          <div id="examples" aria-label="Try an example"></div>
+          <small>Practice messages stay on this page. Nothing goes to Telegram.</small>
+        </div>
+        <div id="draftTools" hidden>
+          <a id="review" class="action" href="bot-messages.html">Review in Message Editor →</a>
+          <small id="reviewHint"></small>
+        </div>
+      </section>
+    </div>
+    <details id="library">
+      <summary>Reply library <span id="name"></span></summary>
+      <div class="editor">
+        <label for="kind">Situation</label>
+        <select id="kind"></select>
+        <label for="lines">Pineapple’s replies</label>
+        <textarea id="lines" rows="5" maxlength="1004" autocomplete="off" aria-describedby="limit problem"></textarea>
+        <small id="limit">Up to five replies, one per line, 100 characters each. Leave out personal details. Only saved on this device.</small>
+        <p id="problem" role="alert"></p>
+        <div class="bar">
+          <button id="save">Save replies</button>
+          <button id="restore" class="secondary">Restore originals</button>
+        </div>
+        <p id="notice" role="status"></p>
+      </div>
+    </details>
+    <footer><a href="bot-messages.html">Message Editor</a><a href="bot-host-console.html">Banter Library</a><a href="bot-game-week.html">Weekly Game Planner</a></footer>
+  </main>
+  <script type="module" src="bot-personality.js?v=1"></script>
+</body>
+</html>

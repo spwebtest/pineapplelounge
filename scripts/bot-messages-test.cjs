@@ -11,7 +11,7 @@ const source = read('bot-messages.js')
   // Substitute a synthetic chat and topics in the receipt whitelist only.
   .replace(/\d{10,12}\\\/\(\d+(?:\|\d+)+\)/g, '1000000000\\/(101|102)');
 const approvedLink = 'https://t.me/c/1000000000/101/1';
-const pure = Promise.all(['welcome-kit','welcome-check','bot-game-voice','bot-lock-in-games','bot-message-text']
+const pure = Promise.all(['personality-voices','welcome-kit','welcome-check','bot-game-voice','bot-lock-in-games','bot-message-text']
   .map(name => import('../'+name+'.mjs'))).then(parts => Object.assign({}, ...parts));
 const clone = structuredClone;
 class Element {
@@ -192,4 +192,22 @@ test('Logout clears drafts and ignores an in-flight save. Unavailable sources st
   const pending=s.ui.save.onclick();s.fire('pagehide');s.resume();await pending;
   assert(s.ui.desk.hidden&&!s.ui.signin.hidden);assert.equal(s.ui.preview.textContent,'');
   assert.equal(s.ui.notice.textContent,'');assert.equal(s.ui.group.children.length,0);
+});
+test('Personality links only offer known drafts and never save, send or replace existing game replies automatically', async()=>{
+  const s=await editor('studio/dad/winner/1/cheeky');
+  const {ui}=s;
+  assert.equal(ui.group.value,'games');assert.equal(ui.message.value,'winner');assert.equal(ui.tone.value,'cheeky');
+  assert(!ui.studioPanel.hidden);assert(ui.save.disabled);
+  const original=ui.wording.value;
+  ui.useDraft.onclick();assert.equal(ui.wording.value,original+'\n'+ui.suggestion.textContent);
+  assert(!ui.save.disabled);assert(ui.useDraft.disabled);
+  ui.undo.onclick();assert.equal(ui.wording.value,original);
+  s.type('1\n2\n3\n4\n5');assert(ui.useDraft.disabled);
+  assert.equal(s.tests.length+s.writes.length,0);
+  const w=await editor('studio/friendly/welcome/0/friendly');
+  assert.equal(w.ui.group.value,'welcome');assert(w.ui.save.disabled);
+  w.ui.useDraft.onclick();assert(!w.ui.save.disabled);assert.match(w.ui.wording.value,/\{name\}/);
+  assert.equal(w.tests.length+w.writes.length,0);
+  const bad=await editor('studio/__proto__/welcome/0/friendly');
+  assert(bad.ui.studioPanel.hidden);
 });

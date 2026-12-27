@@ -1,0 +1,117 @@
+header{padding-block:14px 0}
+header a,.link,footer a{display:inline-flex;align-items:center;min-height:44px}
+.tag{background:#443563;border:1px solid #645280;padding:5px 11px;border-radius:20px}
+header .title{justify-content:flex-start;flex-wrap:nowrap;gap:16px;margin:10px 0 24px}
+.title div{display:block}
+.title h1{margin:0}
+.title p{color:#e4dbf4;margin:5px 0 0}
+.title svg{flex:none}
+#modes{gap:4px}
+#modes button{border-radius:12px 12px 0 0;color:#e6ddf7;background:none;min-width:118px;min-height:48px}
+#modes button[aria-pressed=true]{color:var(--pine-ink);background:var(--pine-bg)}
+main{padding-top:20px}
+.workbench{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,6fr);align-items:start;gap:18px}
+section{min-width:0;margin:0}
+h2{font-size:1.25rem}
+.bar,.toggle,.scale,.foot,footer,#try,#examples{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.bar,.foot,footer,#examples{flex-wrap:wrap}
+.bar>*{min-width:0}
+#address{margin:6px 0 14px}
+#address select{width:auto;margin:0;font-size:.94rem}
+label{display:block}
+select,input[type=text],textarea{color:var(--pine-ink);font:inherit;min-width:0;width:100%;padding:9px 11px;border:1px solid var(--pine-line);border-radius:10px;background:white;min-height:44px}
+select,textarea{margin-top:7px}
+textarea{display:block;line-height:1.7}
+input[type=text]{flex:1}
+select{padding-right:6px}
+#voice{font-weight:650;margin-top:14px}
+#pickStage label,.editor label{margin-top:15px}
+.voice,.trial{padding-top:20px;padding-bottom:17px}
+.muted,small,#reason,.scale{font-size:.9rem;color:var(--pine-muted);line-height:1.45}
+.muted{margin:6px 0 0}
+#matching,#pickStage,#greetInfo,.foot{margin-top:18px;border-top:1px solid var(--pine-divider)}
+.toggle{margin-top:16px}
+.toggle label{cursor:pointer;flex:1}
+[role=switch]{appearance:none;flex:none;cursor:pointer;width:46px;height:27px;margin:0;padding:3px;border:0;border-radius:30px;background:#746d85}
+[role=switch]::before{content:"";display:block;width:21px;height:21px;background:white;border-radius:50%}
+[role=switch]:checked{background:var(--pine-primary)}
+[role=switch]:checked::before{transform:translateX(19px)}
+input[type=range]{width:100%;margin:4px 0 0;height:28px;cursor:pointer}
+#cheek{margin-top:16px}
+output,#name{font-weight:700;color:var(--pine-link);font-size:.91rem}
+.scale{font-size:.8rem}
+button,.action{min-height:44px}
+button:hover,.action:hover{filter:brightness(.94)}
+.link{background:none;color:var(--pine-link);padding:0;font-size:.9rem}
+.link:hover{text-decoration:underline}
+.foot{padding-top:6px}
+.foot small{font-size:.8rem}
+#scene{background:#f4f0fa;border-radius:14px;padding:16px;min-height:166px;max-height:340px;overflow:auto;background-image:radial-gradient(#ddd5eb .8px,transparent .8px);background-size:13px 13px}
+#conversation{display:grid;gap:12px}
+.bubble{min-width:0;width:fit-content;max-width:88%;padding:10px 15px;background:white;border-radius:16px 16px 16px 3px;white-space:pre-wrap;overflow-wrap:anywhere;box-shadow:0 2px 5px #291e4810}
+.bubble b{display:block;font-size:.8rem;color:var(--pine-link);margin:0 0 3px}
+.member{justify-self:end;border-radius:16px 16px 3px 16px;background:var(--pine-primary);color:white}
+.member b{color:#efe9ff}
+.aside{margin:auto;text-align:center;color:var(--pine-muted);font-size:.94rem;font-weight:650;background:#faf8ff;border-radius:12px;padding:8px 13px}
+.result{margin:14px 0;align-items:center}
+#reason{margin:0;flex:1 1 12rem}
+#reason strong{color:var(--pine-link);display:block}
+#another{font-size:.9rem}
+#examples{justify-content:flex-start;gap:7px;margin:12px 0}
+#examples button{color:var(--pine-secondary-ink);border:1px solid var(--pine-divider);background:var(--pine-card);padding:6px 11px;border-radius:22px;font-size:.87rem;min-height:40px}
+#examples button:hover{background:var(--pine-secondary)}
+#draftTools{margin-top:14px}
+.action{background:var(--pine-primary);color:white;border-radius:10px;padding:11px 16px;text-decoration:none;display:inline-block;margin-bottom:10px}
+details{margin-top:18px;border-radius:18px;background:white;box-shadow:var(--pine-shadow);padding:8px var(--pine-section-padding)}
+summary{font-size:1.04rem}
+#name{margin-left:8px}
+.editor{max-width:740px;margin-bottom:14px}
+#problem{font-size:.92rem;color:var(--pine-danger)}
+#limit{margin-top:10px}
+#notice{color:var(--pine-link);font-size:.93rem;font-weight:600}
+footer{justify-content:center;gap:22px;margin:14px 0 0;font-size:.92rem}
+:focus-visible{outline:3px solid #7e56c7;outline-offset:3px}
+header :focus-visible{outline-color:#ffdc85}
+.sr{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+@media(max-width:800px){
+  main{max-width:600px;padding-top:14px}
+  .workbench{grid-template-columns:minmax(0,1fr);gap:12px}
+  .title svg{width:54px;height:auto}
+  .title p{font-size:.88rem}
+  header .title{margin:8px 0 16px;gap:9px}
+  #modes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+  #modes button{min-width:0;padding:10px 4px}
+  .voice,.trial{padding-block:14px}
+  .voice h2{font-size:1rem}
+  #voice{margin-top:6px}
+  #matching,#pickStage,#greetInfo,.toggle,#cheek,.foot{margin-top:10px}
+  .foot{padding-top:0;gap:0}
+  .muted{font-size:.85rem}
+  .title h1{font-size:clamp(1.26rem,6vw,1.78rem)}
+  footer{gap:4px 14px}
+  #scene{padding:12px;max-height:292px}
+  #address select{max-width:100%}
+}
+@media(max-width:380px){.tag{font-size:.72rem;padding:5px 8px}.title svg{width:44px}.title p{font-size:.8rem}.bubble{max-width:96%}.foot small{font-size:.76rem}#examples button{font-size:.81rem}#address label{font-size:.86rem}}
+#expand{display:none}
+#examples button{padding-inline:9px}
+.toggle:has(input:disabled){opacity:.6}
+@media(max-width:800px){
+  #expand{display:flex;justify-content:space-between;width:100%}
+  #expand::after{content:'＋'}
+  #expand[aria-expanded=true]::after{content:'−'}
+  #expand[aria-expanded=false]+#extras{display:none}
+  .voice:has(#matching:not([hidden])):has(#cheek:not([hidden])):has(#expand[aria-expanded=false]) .foot{display:none}
+  .voice:has(#matching:not([hidden])):has(#cheek:not([hidden])):has(#expand[aria-expanded=false]){padding-bottom:6px}
+  #cheek{margin-top:3px}
+  .title p{display:none}
+  header .title{margin-block:4px 10px}
+  header{padding-top:7px}
+  #scene{min-height:144px}
+  .bubble{font-size:.94rem;padding:8px 12px}
+  .trial{padding-top:8px}
+  .result{margin-block:10px}
+  #reason{flex-basis:10rem}
+  #another{font-size:.85rem;padding-inline:10px}
+  #address{margin-block:2px 10px}
+}

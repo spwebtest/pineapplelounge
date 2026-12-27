@@ -67,6 +67,7 @@ groupsSchedule.append(
   ]),
   section('schedule-settings','Bot Settings',[
     ['bot-posting-settings.html','Posting Times & Destinations','UK posting times and test topics'],
+    ['bot-personality.html','Personality Studio','Try matching the mood in chat, games and welcomes'],
     ['bot-messages.html','Message Editor','Edit, preview and test bot messages'],
     ['bot-welcome.html','Welcome & FAQ','Welcome messages and FAQ settings'],
     ['bot-management.html#activity','Posting & Game Activity','Review recent bot activity'],
