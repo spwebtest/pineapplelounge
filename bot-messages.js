@@ -13,7 +13,7 @@ const $=id=>document.getElementById(id);
 let suggestion=studioDraft(location.hash);
 const standard=defaults();
 const groups={
- 'whats-on':['What’s On','community-planning.html?view=clubs&packs=1','Edit the two links shown after the poster. You can switch clubs without losing your edits.'],
+ 'whats-on':['What’s On','attendance-weekly-test.html?clubs=1','Edit the two links shown after the poster. You can switch clubs without losing your edits.'],
  events:['Independent socials','community-planning.html?view=clubs&packs=1','Edit the first line for independent socials. Dates, times, titles and the website link stay in the list.'],
  welcome:['Welcome messages','bot-welcome.html#editor','Use {name} once. The preview uses a sample name.'],
  faq:['FAQ answers','bot-welcome.html#faq','Edit the question button and the private reply.'],
@@ -253,7 +253,7 @@ function display(g,k,t){
      field.setRangeText(token,field.selectionStart,field.selectionEnd,'end');change()};
    $('chips').append(b);
  }
- $('route').textContent=isClub()?'Open Weekly previews after saving to see the links with each poster.':'Text sample only · '+(routes[g]||'Pineapple Games')+' in the test group. No live game, vote or sign-up.';
+ $('route').textContent=isClub()?'Open Weekly previews after saving to review each poster, both links and the poll.':'Text sample only · '+(routes[g]||'Pineapple Games')+' in the test group. No live game, vote or sign-up.';
  change();
 }
 function leave(){return !dirty()||confirm(isClub()?'Discard unsaved links for all clubs?':'Discard the unsaved wording?')}

@@ -1,0 +1,20 @@
+.cw-week {font-weight:700;margin:14px 0 6px}
+.cw-card {margin:14px 0;padding:clamp(10px,3vw,20px);border:1px solid var(--pine-divider);border-radius:var(--pine-card-radius);min-width:0;overflow-wrap:anywhere}
+.cw-card h3 {font-size:1.22rem;margin:0}
+.cw-card h4 {font-size:1rem;margin:16px 0 6px;line-height:1.3}
+.cw-card small {display:block;line-height:1.45;margin:4px 0 8px}
+.cw-posters {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:10px;align-items:start}
+.cw-posters img {display:block;width:100%;max-width:480px;height:auto;margin:auto;border-radius:10px}
+.cw-links {padding:12px 14px;display:grid;gap:12px;border-radius:12px;background:var(--pine-panel);border:1px solid var(--pine-divider)}
+.cw-links a {font-weight:650;line-height:1.5}
+#attendanceWeeklyPreview .cw-card label:not(.cw-consent) {display:block}
+.cw-card label {font-weight:650;line-height:1.4}
+.cw-card textarea,.cw-card input.cw-time {width:100%;display:block;margin:5px 0 0;min-width:0;max-width:100%;padding:10px;font-size:1rem;font-weight:400;line-height:1.45}
+.cw-card textarea {resize:vertical;field-sizing:content;min-height:4.4rem;max-height:24rem}
+.cw-card .cw-controls {margin:14px 0 0;border-top:1px solid var(--pine-line);padding-top:12px}
+.cw-controls label:first-child {margin-top:0}
+.cw-card label.cw-consent {display:flex;align-items:center;gap:10px;cursor:pointer;min-height:44px}
+.cw-card input.cw-approve {width:20px;height:20px;flex:none;margin:0}
+.cw-card .cw-book {min-height:46px;white-space:normal;line-height:1.35}
+.cw-card .cw-result:not(:empty),.cw-card .cw-skipped {padding:10px 12px;border-radius:10px;background:var(--pine-panel);margin:8px 0 0;font-size:.94rem;font-weight:600}
+.cw-card .cw-result.cw-warning:not(:empty) {background:var(--pine-warning-bg);color:var(--pine-warning-ink)!important}

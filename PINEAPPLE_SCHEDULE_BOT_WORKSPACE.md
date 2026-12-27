@@ -31,3 +31,22 @@ In [Message Editor → What’s On](bot-messages.html#whats-on), edit the shared
 Generate new [Weekly previews](community-planning.html?view=clubs&packs=1) to use saved links. Club posters carry the event details. Each club announcement contains just the two labelled links. To edit one draft, keep its two text and URL pairs separated by a blank line. **Copy announcement** copies the plain text with the addresses. The test sender formats the links and suppresses link cards. Independent socials keep their own heading and event list. Attendance polls stay in their existing tool.
 
 Saving the editor does not send a message, change an existing draft, approve anything or start a schedule.
+
+## Weekly club posts · TEST
+
+Open [What’s On + Who’s Going?](attendance-weekly-test.html?clubs=1) from Weekly previews in the Message Editor or from the weekly event lists. The combined view opens next Monday. Choose another Monday to change the week. Review one club at a time.
+
+1. Check the poster pages for the month starting that Monday.
+2. Check the shared Pineapple link and the club’s website. [Edit the links](bot-messages.html#whats-on) and refresh the preview if needed.
+3. Check the named, open attendance poll for Monday to Sunday. If a poll is queued, its question, answers and delivery time are fixed.
+
+**Add poster and links only** attaches the first two steps to a matching queued poll after review and confirmation. **Schedule all three · TEST** books a new reviewed club week at the selected UK time. Opening a preview does neither. Review each new week separately. Use **Polls only** for independent socials or for weeks that need separate polls. A club with no events that week is skipped. More than ten poll entries require review, as do overlapping bookings or changed events. A poster with more than ten events spans several images.
+
+The attendance worker uses the existing clock. It checks the reviewed calendar and link settings before sending, records each poster page and checks both links before releasing the poll. Cancellation of a pending poll covers any attached posters and links. Separate parts of a post cannot be recalled by cancelling the remainder. If an acknowledgement is missing, check both posting histories and the test topic before considering a manual retry.
+
+The attendance function imports the shared weekly event list code from the repository root. Include it with the function when deploying. Run the isolated checks with Node 24 and Playwright.
+
+```sh
+node --test scripts/club-worker-test.mjs scripts/bot-attendance-test.cjs scripts/weekly-event-lists-test.cjs
+node scripts/club-preview-test.cjs
+```

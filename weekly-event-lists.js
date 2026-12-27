@@ -145,7 +145,8 @@
       if(e.category==='Club Events')topic = clubs.find(g=>g.label===e.club)?.topic;
       else if(e.category==='Community Socials'){
         if(e.associatedClub){
-          topic = clubs.find(g=>g.topic===e.associatedClub)?.topic;
+          const code=clean(e.associatedClub).toLowerCase().replace(/['’]/g,'');
+          topic = clubs.find(g=>g.topic===code)?.topic;
           if(!topic)unassigned++;
         }else if(independent.has(e.club))topic = 'socials';
       }

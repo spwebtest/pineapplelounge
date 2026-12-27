@@ -27,17 +27,27 @@
 #attendanceMonitor .stop-queue{color:var(--pine-danger,#a02347)!important;border-color:#946878!important}
 #attendance #attendanceWeeklyPreview section:has(input:checked){border-color:var(--pine-primary,#5c33a8)!important}
 @media(max-width:480px){#attendance .arrival,#attendanceBatchesRows article{padding:10px}}
-</style><main class="compact-tool poll-tool"><nav class="poll-nav"><a href="telegram-poll-builder.html">← Game polls</a>
+</style>
+<link rel="stylesheet" href="club-preview.css?v=1">
+<script src="weekly-event-lists.js?v=clubweek1"></script>
+<main class="compact-tool poll-tool"><nav class="poll-nav"><a href="telegram-poll-builder.html">← Game polls</a>
 <a id="attendanceReturn" href="bot-sunday.html">Sunday Review →</a></nav><header><h1>🍍 Who’s Going?</h1><p>Review each poll before sending. Anyone who can see the poll in Telegram can see each voter’s name and choices. Reminders are manual.</p><small>Test group only · Main group disabled.</small></header><details id="login"><summary>Sign in if required</summary><label>Email</label><input id="email" type="email" autocomplete="username"><label>Password</label><input id="password" type="password" autocomplete="current-password"><button id="signin">Sign in</button></details><p id="sendStatus" role="status"></p>
 <section><h2>Weekly attendance</h2><details id="attendance"><summary>🍍 Who's Going? · Club &amp; social attendance</summary><p id="attendanceTiming"><strong>Attendance polls stay open.</strong> There’s no countdown or automatic results post.</p><small>Choose a week to preview polls. Nothing is approved or sent.</small>
 <div class="week-links">
   <button id="attendanceThisWeek" type="button" class="secondary">This week</button>
   <button id="attendanceNextWeek" type="button" class="secondary">Next week</button>
 </div>
-<label for="attendanceWeek">Week commencing (Monday)</label><input type="date" id="attendanceWeek"><p id="attendanceWeekLabel"></p><label for="attendanceTone">Wording style</label><select id="attendanceTone"><option value="standard">Standard</option><option value="playful">Playful</option><option value="pun">Pineapple puns</option><option value="seasonal">Festive</option></select><button type="button" id="attendanceWeekly">Generate weekly polls</button><p id="attendanceStatus" role="status"></p><div id="attendanceWeeklyPreview"></div>
+<label for="attendanceWeek">Week commencing (Monday)</label><input type="date" id="attendanceWeek"><p id="attendanceWeekLabel"></p><div class="arrival" id="clubWeek">
+  <h3>What’s On + Who’s Going?</h3>
+  <small>Review each club’s monthly poster, two links and poll for the selected week. A booked poll keeps its time. Independent socials stay separate.</small>
+  <a href="bot-messages.html#whats-on">Edit the links</a>
+  <button type="button" id="clubPreview">Preview all three posts</button>
+</div>
+<details id="pollOnly"><summary>Polls only · Clubs and independent socials</summary>
+<label for="attendanceTone">Wording style</label><select id="attendanceTone"><option value="standard">Standard</option><option value="playful">Playful</option><option value="pun">Pineapple puns</option><option value="seasonal">Festive</option></select><button type="button" id="attendanceWeekly">Generate weekly polls</button></details><p id="attendanceStatus" role="status"></p><div id="attendanceWeeklyPreview"></div>
 <div class="attendance-advanced" id="attendanceMonitor">
   <h3>Upcoming &amp; recent batches</h3>
-  <small>UK time · Test group only. You can cancel queued or held polls. If the calendar changes or a poll is over 10 minutes late, it will be held for review.</small>
+  <small>UK time · Test group only. Cancelling queued or held polls also cancels their attached club posts. If the calendar changes or a poll is over 10 minutes late, it will be held for review.</small>
   <button type="button" id="attendanceBatchesLoad" class="secondary">Refresh batches</button>
   <p id="attendanceClock" role="status"></p>
   <p id="attendanceBatchesStatus" role="status"></p>
@@ -140,6 +150,7 @@ week.onchange=()=>{
   week.value=week.value?monday(week.value):thisMonday();
   showWeek();
   el('attendanceWeeklyPreview').replaceChildren();
+  if(reviewingClubs)return el('clubPreview').onclick();
   el('attendanceLoad').click();
 };
 const dateLabel=d=>new Date(d+'T12:00:00Z').toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'Europe/London'});
@@ -159,7 +170,11 @@ async function readCalendar(start,source){
     if(!res.ok)throw Error('Calendar unavailable. Check club events and socials.');
     return (await res.json()).map(e=>({...e,attendanceSource:t==='weekly_public_events'?'clubs':'socials'}));
   }));
-  return new Map(rows.flat().map(e=>[eventKey(e),e]));
+  // One event can be present in both public feeds. The social record owns
+  // its club association, even if the venue itself is a different club.
+  const socialKeys=new Set((rows.at(-1)||[]).map(e=>JSON.stringify([e.id,e.event_date,e.title])));
+  return new Map(rows.flat().filter(e=>e.attendanceSource==='socials'||
+    !socialKeys.has(JSON.stringify([e.id,e.event_date,e.title]))).map(e=>[eventKey(e),e]));
 }
 // Immediate delivery uses one request per poll. Check the whole selection
 // against fresh calendar rows before releasing the first one.
@@ -194,7 +209,42 @@ el('attendanceLoad').onclick=async()=>{
     return false;
   }
 };
+const combinedMode=new URLSearchParams(globalThis.location?.search||'').get('clubs')==='1';
+let reviewingClubs=combinedMode;
+el('pollOnly').open=!combinedMode;
+el('clubPreview').onclick=async()=>{
+  const start=week.value,generation=++request,preview=el('attendanceWeeklyPreview');
+  const root=node('div','','combinedClubCards');
+  const current=()=>generation===request&&start===week.value&&root.isConnected;
+  reviewingClubs=true;
+  events=[];render();preview.replaceChildren(root);
+  status.textContent='Checking the calendar, links and existing test bookings…';
+  try{
+    await ensureAuth();
+    if(!current())return;
+    const [data,{showClubWeek},{formatLine}]=await Promise.all([
+      batchRequest('club_preview',{week:start}),
+      import('./club-preview.mjs?v=1'),import('./bot-message-text.mjs?v=1')
+    ]);
+    if(!current())return;
+    if(data.status!=='ok')throw Error('Check the selected Monday and reload.');
+    const send=async (action,body)=>{
+      if(action!=='book_club_week'||!current())throw Error('Stale preview');
+      return batchRequest(action,body);
+    };
+    await showClubWeek({root,week:start,data,request:send,current,refresh:()=>refreshBatches(),
+      formatQuestion:question=>formatLine({attendance:data.wording},'attendance',{question},290)});
+    if(current())status.textContent='Club previews · TEST only. Review each club separately. Nothing is selected by default.';
+  }catch{
+    if(!current())return;
+    root.replaceChildren();
+    if(!access)el('login').open=true;
+    status.textContent=access?'Could not load club posts. Check the selected week and owner sign-in.':'Sign in as the owner, then open the club previews again.';
+  }
+};
 el('attendanceWeekly').onclick=async()=>{
+  reviewingClubs=false;
+  el('pollOnly').open=true;
   const preview=el('attendanceWeeklyPreview');
   preview.replaceChildren();
   el('attendanceSource').value='both';
@@ -223,7 +273,7 @@ function previewWeek(days){
   start.setUTCDate(start.getUTCDate()+days);
   week.value=start.toISOString().slice(0,10);
   showWeek();
-  return el('attendanceWeekly').onclick();
+  return el(reviewingClubs?'clubPreview':'attendanceWeekly').onclick();
 }
 el('attendanceThisWeek').onclick=()=>previewWeek(0);
 el('attendanceNextWeek').onclick=()=>previewWeek(7);
@@ -597,7 +647,8 @@ const previewLinked=linkedWeeks.length===1&&/^\d{4}-\d\d-\d\d$/.test(linkedWeek)
   requested>=firstMs&&requested<=firstMs+56*86400000&&monday(linkedWeek)===linkedWeek;
 week.value=previewLinked?linkedWeek:first;
 showWeek();
-if(previewLinked)el('attendanceWeekly').click();
+if(combinedMode&&!linkedWeeks.length)previewWeek(7);
+else if(previewLinked)el(combinedMode?'clubPreview':'attendanceWeekly').click();
 else if(linkedWeeks.length)status.textContent='This week link is invalid or out of date. Choose a week to preview.';
 else el('attendanceLoad').click();
 })();
