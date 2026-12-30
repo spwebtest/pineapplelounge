@@ -110,7 +110,7 @@ async function loadGlance(){
   glance.hidden=false;
   glance.textContent='Checking automatic posts…';
   try{
-    const [ui,main,game]=await Promise.all([import('./bot-overview.js?v=4'),read(url).catch(()=>null),read(games).catch(()=>null)]);
+    const [ui,main,game]=await Promise.all([import('./bot-overview.js?v=5'),read(url).catch(()=>null),read(games).catch(()=>null)]);
     if(!current())return;
     if(!main&&!game)throw Error('Unavailable');
     ui.renderOverview(glance,main,game,{refresh:loadGlance});
