@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow,noarchive">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Join the group · The Pineapple Lounge</title>
+  <link rel="stylesheet" href="join.css">
+  <script defer src="join.js"></script>
+</head>
+<body>
+<header>
+  <a class="brand" href="./"><span aria-hidden="true">🍍</span> The Pineapple Lounge</a>
+  <a class="rules" href="game-rules.html#group" target="_blank" rel="noopener">Group rules <span aria-hidden="true">↗︎</span></a>
+</header>
+<main>
+  <h1>Join the <em>Lounge</em></h1>
+  <section id="invalid" hidden>
+    <h2>This partner link is incomplete</h2>
+    <p>Ask your partner to send the whole link again so your requests have the same reference.</p>
+    <p><a href="join.html">Start a new request</a></p>
+  </section>
+  <form id="join" autocomplete="off">
+    <fieldset>
+      <legend>How are you joining our Telegram group?</legend>
+      <div class="choices">
+        <label class="choice">
+          <input type="radio" name="mode" value="individual" checked>
+          <span class="card">
+            <img width="512" height="512" src="assets/avatars/default-pineapple.jpg" alt="">
+            <strong>Individual</strong>
+            <span>Just me</span>
+          </span>
+        </label>
+        <label class="choice">
+          <input type="radio" name="mode" value="couple">
+          <span class="card">
+            <img width="512" height="512" src="assets/join-couple.webp" alt="">
+            <strong>Couple</strong>
+            <span>Two separate accounts</span>
+          </span>
+        </label>
+      </div>
+    </fieldset>
+    <div id="instructions" aria-live="polite">
+      <section id="individual">
+        <h2>Joining on your own</h2>
+        <p>We’ll prepare a message for you to send to a Pineapple admin from your own Telegram account.</p>
+      </section>
+      <section id="couple" hidden>
+        <h2>Two people, two accounts</h2>
+        <p>You each need a separate Telegram account so you can both choose to join. Neither of you can say yes for the other.</p>
+        <p id="partnerNote"></p>
+      </section>
+    </div>
+    <div id="review" hidden>
+      <label class="accept">
+        <input id="agree" type="checkbox" required>
+        <span>I’ve read the <a href="game-rules.html#group" target="_blank" rel="noopener">group rules</a>, agree to follow them and want to join.</span>
+      </label>
+      <button class="primary" type="submit">
+        <span id="action">Prepare my request</span>
+        <svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+      </button>
+    </div>
+    <noscript>Please enable JavaScript to prepare your request. Couples must each contact an admin from a separate Telegram account.</noscript>
+  </form>
+  <section id="ready" hidden aria-labelledby="readyTitle">
+    <h2 id="readyTitle" tabindex="-1">Your request is ready</h2>
+    <div id="share" hidden>
+      <h3>1. Send your partner their link</h3>
+      <p>Share it privately. Your partner can then prepare their own request with the same reference.</p>
+      <input id="link" type="text" aria-label="Private partner link" readonly>
+      <div class="actions">
+        <button type="button" class="secondary" data-copy="link">Copy partner link</button>
+        <button type="button" class="secondary" hidden data-share="link">Share link…</button>
+      </div>
+      <p id="linkStatus" role="status"></p>
+    </div>
+    <h3 id="messageTitle">Your message to the admin</h3>
+    <p id="next"></p>
+    <textarea id="message" rows="5" readonly aria-labelledby="messageTitle"></textarea>
+    <div class="actions">
+      <button type="button" class="primary" data-copy="message">Copy my request</button>
+      <button type="button" class="secondary" hidden data-share="message">Share…</button>
+    </div>
+    <p id="messageStatus" role="status"></p>
+    <button id="back" type="button" class="back">Back to my choices</button>
+  </section>
+  <footer>
+    <p id="privacy">An admin reviews each request on Telegram.</p>
+    <p>You can change your mind at any time.</p>
+  </footer>
+</main>
+</body>
+</html>
