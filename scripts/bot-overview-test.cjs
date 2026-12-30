@@ -57,7 +57,15 @@ async function run(browser,width){
    await panel.locator('.bo-title').waitFor();
    assert.equal(await panel.locator('.bo-alerts,.bo-unchecked').count(),0,'Healthy checks stay out of the way');
    assert.equal(await panel.locator('.bo-item').count(),7);
+
    assert.equal(await panel.locator('.bo-item .bo-state').filter({hasText:/^On$/}).count(),7);
+   assert.equal(await panel.locator('.bo-item .bo-release-state').count(),7);
+   assert.equal(await panel.locator('.bo-item .bo-release-state').filter({hasText:/^Off$/}).count(),6);
+   assert.equal(await panel.locator('.bo-item .bo-release-state').filter({hasText:/^—$/}).count(),1);
+   assert.equal(await panel.locator('.bo-other-row .bo-release-state').filter({hasText:/^Off$/}).count(),4);
+   assert.equal(await panel.locator('.bo-item[data-feature="games"] .bo-state').textContent(),'On');
+   assert.equal(await panel.locator('.bo-item[data-feature="games"] .bo-release-state').textContent(),'Off');
+   assert.equal(await panel.locator('.bo-rollout-live').textContent(),'Live group · Locked');
    assert.equal(await panel.locator('.bo-review').getAttribute('href'),'bot-sunday.html?week=2026-12-28');
    const body=await panel.innerText();
    for(const value of ['UK time','4 photo themes need approval','Hint 08:30','Reveal 10:00','08:00','10:00',
@@ -66,11 +74,13 @@ async function run(browser,width){
    assert.ok(await panel.evaluate(el=>el.scrollWidth<=el.clientWidth+1 && el.getBoundingClientRect().right<=innerWidth+1));
    if(process.env.OVERVIEW_SCREENSHOTS)await panel.screenshot({path:path.join(process.env.OVERVIEW_SCREENSHOTS,'bot-'+width+'.png')});
    const changes=await page.evaluate(async({m,g})=>{
-     const {overviewData}=await import('./bot-overview.js?v=4');
+     const {overviewData}=await import('./bot-overview.js?v=5');
      const state=name=>overviewData(m,g).rows.find(x=>x.label===name);
      m.jobs.themes=false;
      m.paper.issues=[{phase:'draft',issue:'2026-12-27'}];
      g.overview.game.phase='paused';
+     const current=state('Game starts');
+     if(current.state!=='Paused'||current.live!=='Off')throw Error('Test status changed live rollout');
      g.overview.game.notice='sent';
      g.overview.teaser.opensAt=Date.parse('2027-06-18T06:00Z');
      const result=[state('Photo theme').state,state('Daily Pineapple').state,state('Game starts').state,
@@ -98,7 +108,7 @@ async function run(browser,width){
    assert.equal(await polls.textContent(),'Game polls Results due today at 11:25');
    assert.equal(await polls.getAttribute('href'),'telegram-poll-builder.html?view=results');
    const resultStates=await page.evaluate(async({m,g})=>{
-     const {overviewData}=await import('./bot-overview.js?v=4');
+     const {overviewData}=await import('./bot-overview.js?v=5');
      const result=m.overview.pollResult;
      const read=()=>overviewData(m,g).others.find(([label])=>label==='Game polls')[1];
      const states=['closing','ready','posting','posted','invalid'].map(phase=>{
@@ -151,7 +161,7 @@ async function run(browser,width){
    assert.deepEqual(await alerts.locator('.bo-alert').evaluateAll(links=>links.map(x=>x.getAttribute('href'))),
      ['bot-game-week.html#queue','bot-sunday.html','#edition','daily-theme-picker.html?posting=rules#postHistory']);
    const checks=await page.evaluate(async({m,g})=>{
-     const {renderOverview}=await import('./bot-overview.js?v=4');
+     const {renderOverview}=await import('./bot-overview.js?v=5');
      const root=document.createElement('div');
      const read=()=>{
        renderOverview(root,m,g,{refresh(){}});
