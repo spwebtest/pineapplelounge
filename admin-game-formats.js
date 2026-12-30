@@ -20,7 +20,8 @@ window.PineGameFormats = (() => {
   register('test', ['Where’s Scotty? – Hot and Cold','Where’s Scotty? — Hot & Cold'],'Hot & Cold');
   // 30 December: all six clues and the reveal confirmed in Games Test.
   register('bot', ['Where’s Scotty Lock-In','Where’s Scotty? — Lock In'],'Lock In');
-  register('test', ['Guess the Song','Mystery Member','Mystery Monday · Lock-In','Who Am I? — Celebrity Lock In'],'Lock In');
+  register('bot', ['Mystery Monday · Lock-In','Who Am I? — Celebrity Lock In'],'Lock In');
+  register('test', ['Guess the Song','Mystery Member'],'Lock In');
   register('test', ['Custom Lock-In'],'Your own clues');
   register('test', ['Daily Teaser','Morning Glory'],'Daily teaser');
   register('host', ['Catchphrase','Pineapple Catchphrase','Celebrity Guess by Squares','Code Cracker',
@@ -40,10 +41,10 @@ window.PineGameFormats = (() => {
     ['bot','Scotty’s Quickie','60-second round','The bot gives everyone one minute to answer, then reveals the answer.','bot-management.html#quickie','Quickie settings'],
     ['bot','Showdown Saturday','Five-poll collection','The bot posted all five polls and their results in testing. The weekly single poll is tested separately.','telegram-poll-builder.html','Poll Builder'],
     ['test','Crime Ratings','Poll collection','Players rate fictional offences. Automatic results for the full set still need checking.','telegram-poll-builder.html','Poll Builder'],
-    ['test','Guess the Celebrity','Lock In','Six clues lead to a famous name. The final reveal needs confirming.','bot-lock-in.html','Lock In'],
+    ['bot','Guess the Celebrity','Lock In','All six clues, a correct private lock and the answer reveal were confirmed in Games Test.','bot-lock-in.html','Lock In'],
     ['test','Morning Glory','Daily teaser','A morning puzzle with hints and a reveal. A complete round still needs confirming.','bot-teaser-week.html','Morning Glory'],
     ['test','Mystery Box','Weekly six-clue round','Guess the item from six clues. The points and penalties game is separate.','bot-game-week.html','Weekly games'],
-    ['test','Mystery Monday','Lock In','A six-clue round for Monday. A complete test still needs confirming.','bot-lock-in.html','Lock In'],
+    ['bot','Mystery Monday','Lock In','All six clues and the final reveal were confirmed in Games Test. Private answer registration is shared with the tested Celebrity version.','bot-lock-in.html','Lock In'],
     ['test','Rate the Flirt','Poll collection','Players rate chat-up lines. The full set still needs a complete test.','telegram-poll-builder.html','Poll Builder'],
     ['test','Showdown Saturday','Weekly single poll','One six-minute vote. Names and choices are visible in the group.','bot-game-week.html','Weekly games']
   ];
