@@ -18,7 +18,9 @@ window.PineGameFormats = (() => {
   }
   register('bot', ['Guess the Movie — Lock In or Pass','Guess the Movie — Movie Lock In'],'Lock In');
   register('test', ['Where’s Scotty? – Hot and Cold','Where’s Scotty? — Hot & Cold'],'Hot & Cold');
-  register('test', ['Where’s Scotty Lock-In','Guess the Song','Mystery Member','Mystery Monday · Lock-In','Who Am I? — Celebrity Lock In'],'Lock In');
+  // 30 December: all six clues and the reveal confirmed in Games Test.
+  register('bot', ['Where’s Scotty Lock-In','Where’s Scotty? — Lock In'],'Lock In');
+  register('test', ['Guess the Song','Mystery Member','Mystery Monday · Lock-In','Who Am I? — Celebrity Lock In'],'Lock In');
   register('test', ['Custom Lock-In'],'Your own clues');
   register('test', ['Daily Teaser','Morning Glory'],'Daily teaser');
   register('host', ['Catchphrase','Pineapple Catchphrase','Celebrity Guess by Squares','Code Cracker',
