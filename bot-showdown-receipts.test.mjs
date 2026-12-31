@@ -30,3 +30,56 @@ test('only scheduled webhook intake can confirm closure and only the poll ID is 
  for(const b of [{...body,roundId:'any'},{...body,op:'submit'},{...body,params:{pollId:id,options:[]}},
    {...body,params:{pollId:1}},{...body,params:null},null])assert.equal(closeArgs(b,true,true),null);
 });
+
+import {confirmOverdueShowdown} from './bot-showdown-receipts.mjs';
+test('only an overdue server-selected Test poll and a matching final state can confirm closure',async()=>{
+ const target={pollId:id,messageId:101};
+ async function check(body,status,claim=target){
+  const calls=[];
+  const result=await confirmOverdueShowdown({
+   rpc:async params=>{calls.push(params);return calls.length===1?claim:true;},
+   stop:async mid=>{assert.equal(mid,target.messageId);return Response.json(body,{status});}
+  });
+  return {calls,result};
+ }
+ const ok=await check({ok:true,result:poll},200);
+ assert.deepEqual(ok.calls,[{},{pollId:id,result:'stopped'}]);
+ const closed=await check({ok:false,error_code:400,description:'Bad Request: poll has already been closed'},400);
+ assert.deepEqual(closed.calls,[{},{pollId:id,result:'already_closed'}]);
+ for(const value of [{...poll,id:'other'},{...poll,is_closed:false},{...poll,is_anonymous:true}]){
+  const r=await check({ok:true,result:value},200);
+  assert.equal(r.result.ok,false);assert.equal(r.calls.length,1);
+ }
+ const missing=await check({ok:false,error_code:400,description:'Bad Request: message not found'},400);
+ assert.equal(missing.result.ok,false);assert.equal(missing.calls.length,1);
+ assert.equal((await check({},200,null)).result.status,'idle');
+ await assert.rejects(()=>check({},200,{...target,chat_id:2}));
+ await assert.rejects(()=>check({},200,{...target,messageId:0}));
+});
+
+test('menu check confirms the original poll, restores its controls, and never guesses on a mismatched poll',async()=>{
+ const target={pollId:id,messageId:222,inspect:true};
+ const check=async (original,failed=false)=>{
+   const calls=[],edits=[];
+   const response=await confirmOverdueShowdown({
+    rpc:async p=>{calls.push(p);return calls.length===1?target:true;},
+    stop:async()=>assert.fail('unwanted stop'),
+    menu:async(mid,adding)=>{
+     edits.push([mid,adding]);
+     if(failed&&adding)throw Error('Unconfirmed edit');
+     return {message_id:mid,poll:original};
+    }
+   });
+   assert.deepEqual(edits,[[222,true],[222,false]]);
+   return {response,calls};
+ };
+ for(const failed of [true,false]){
+  const r=await check(poll,failed);
+  assert.deepEqual(r.calls,[{},{pollId:id,result:'telegram_message'}]);
+  assert.equal(r.response.restored,true);
+ }
+ for(const item of [{...poll,id:'other'},{...poll,is_closed:false},null]){
+  const r=await check(item);
+  assert.equal(r.response.ok,false);assert.equal(r.calls.length,1);
+ }
+});
