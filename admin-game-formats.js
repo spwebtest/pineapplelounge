@@ -17,7 +17,9 @@ window.PineGameFormats = (() => {
     for (const name of aliases) labels.set(key(name), {mode, variant});
   }
   register('bot', ['Guess the Movie — Lock In or Pass','Guess the Movie — Movie Lock In'],'Lock In');
-  register('test', ['Where’s Scotty? – Hot and Cold','Where’s Scotty? — Hot & Cold'],'Hot & Cold');
+  // 20 December: live guesses, temperature replies and a found result confirmed; 31 December: artwork and live replies reconfirmed.
+  // Hot & Cold is Bot Ready; recurring scheduling is a separate setting.
+  register('bot', ['Where’s Scotty? – Hot and Cold','Where’s Scotty? — Hot & Cold'],'Hot & Cold');
   // 30 December: all six clues and the reveal confirmed in Games Test.
   register('bot', ['Where’s Scotty Lock-In','Where’s Scotty? — Lock In'],'Lock In');
   register('bot', ['Mystery Monday · Lock-In','Who Am I? — Celebrity Lock In'],'Lock In');
