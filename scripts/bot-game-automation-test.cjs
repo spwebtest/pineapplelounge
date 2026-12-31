@@ -50,6 +50,8 @@ async function check(browser,width) {
       nextAt:Date.parse('2027-03-22T20:00Z')};
     let deny=true,teaserError='',badReceipt=false;
     const teasers=new Map();
+    let hotRounds=[];
+    const hotId='hot-cold-auto-11111111-1111-4111-8111-111111111111';
     function teaserDate(d){
       const offset=d.date==='2027-03-28'?'+01:00':'Z';
       return {date:d.date,revision:d.revision,locked:d.enabled,
@@ -59,6 +61,17 @@ async function check(browser,width) {
       requests.push(p);
       switch(p.op){
         case 'week': return deny ? {error:'denied'} : {ok:true,preferences,gameTime:'18:45',items:cards,rounds:[],blocked:[]};
+        case 'hotColdList': return {ok:true,rounds:hotRounds};
+        case 'hotColdSchedule': {
+          const opensAt=Date.parse(p.date+'T'+p.time+':00Z');
+          hotRounds=[{id:hotId,phase:'draft',enabled:true,opensAt,deadline:opensAt+p.minutes*minute}];
+          return {ok:true,rounds:hotRounds};
+        }
+        case 'hotColdCancel': {
+          if(p.roundId!==hotId)return {error:'conflict'};
+          hotRounds=hotRounds.map(r=>({...r,enabled:false}));
+          return {ok:true,rounds:hotRounds};
+        }
         case 'weekCards': return {ok:true,cards};
         case 'approveWeek': {
           const rounds=p.days.map(d=>booking(d,p.tone));
@@ -106,6 +119,21 @@ async function check(browser,width) {
     assert.ok(await page.isHidden('#planner'));
     deny=false;
     await click('#connect');
+    // The owner overview now reads the existing Hot & Cold schedule. Model
+    // its test-only API instead of treating that authorized read as a denial.
+    await page.locator('#hotBook:enabled').waitFor();
+    assert.match(await page.innerText('#hotColdRounds'),/No Hot & Cold games booked/);
+    // Use a pre-clock-change date to keep the independent fixture UTC simple.
+    await page.fill('#hotDate','2027-03-22');
+    await page.fill('#hotTime','21:00');
+    await page.selectOption('#hotMinutes','45');
+    await click('#hotBook');
+    await page.locator('#hotColdRounds .booking').filter({hasText:'Scheduled'}).waitFor();
+    assert.equal(calls('hotColdSchedule').length,1);
+    await page.locator('#hotColdRounds button:enabled').click();
+    await page.locator('#hotColdRounds .booking').filter({hasText:'Cancelled'}).waitFor();
+    assert.equal(calls('hotColdCancel').length,1);
+    await page.locator('#hotBook:enabled').waitFor();
     await click('#generate');
     await page.waitForSelector('#days article');
     assert.match(await page.innerText('#planner'),/Everyone in the group can see each voter’s name and choice/);
