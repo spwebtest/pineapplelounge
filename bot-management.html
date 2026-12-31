@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <title>Bot Management Hub · Pineapple Lounge</title>
-<link rel="stylesheet" href="bot-management.css?v=9">
+<link rel="stylesheet" href="bot-management.css?v=10">
 
 <link rel="stylesheet" href="pineapple-management.css?v=20261221-1">
 <link rel="stylesheet" href="bot-overview.css?v=6">
@@ -13,11 +13,16 @@
 <body>
 <header><div><a href="admin.html?workspace=Schedule#bot-hub-heading">← Schedule &amp; Bot</a><a href="website-guide.html#schedule">Help with schedules →</a></div>
 <h1>🍍 Bot Status &amp; Controls</h1>
-<nav><a href="bot-messages.html">💬 Message Editor</a><a href="bot-commands.html">Command Manager</a><a href="bot-personality.html">Personality Studio</a><a href="#community">Chat, welcome &amp; FAQ</a><a href="#automation">Schedules</a><a href="#quickie">Quickie</a><a href="#edition">Daily Pineapple</a><a href="#activity">Game activity</a><a href="admin.html?workspace=Schedule#bot-hub-heading">All tools</a></nav></header>
+<nav aria-label="Bot shortcuts"><a href="bot-messages.html">💬 Message Editor</a><a href="bot-commands.html">Command Manager</a><a href="bot-personality.html">Personality Studio</a><a href="#community">Chat, welcome &amp; FAQ</a><a href="#automation">Schedules</a><a href="#quickie">Quickie</a><a href="#edition">Daily Pineapple</a><a href="#activity">Game activity</a><a href="admin.html?workspace=Schedule#bot-hub-heading">All tools</a></nav></header>
 <main>
 <div class="row"><p role="status" id="status">Checking owner access…</p><button id="refresh">Refresh</button></div>
 <div id="desk" hidden>
 <div class="bot-overview" id="overview" role="region" aria-label="Automation at a glance"></div>
+<nav class="bot-owner-tools" aria-label="Release and recovery">
+  <a href="bot-release.html#health">System health<small>Check connections and deliveries</small></a>
+  <a href="bot-release.html#release">Release Centre<small>Review Test and Live settings</small></a>
+  <a href="bot-release.html#backup">Backup &amp; recovery<small>Save or restore bot settings</small></a>
+</nav>
 <div class="stats" id="stats"></div>
 <section id="automation">
 <div class="row"><h2>Schedule controls</h2><button id="emergency" class="stop">Pause all six schedules</button></div>
@@ -138,5 +143,5 @@
 </div>
 <section id="tools"><h2>More tools</h2><p>Open Schedule &amp; Bot for planning, automated posting, live hosting and settings.</p><a href="admin.html?workspace=Schedule#bot-hub-heading">Back to Schedule &amp; Bot →</a></section>
 </main>
-<script type="module" src="bot-management.js?v=22"></script>
+<script type="module" src="bot-management.js?v=23"></script>
 </body></html>

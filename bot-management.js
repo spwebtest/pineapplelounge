@@ -44,7 +44,7 @@ function clear() {
 let openedSection='';
 function scrollToRequestedSection(){
   const id=location.hash.slice(1);
-  if(!['automation','themeWeek','community','quickie','edition','activity','tools','postingHistory'].includes(id)||id===openedSection)return;
+  if(!['overview','automation','themeWeek','community','quickie','edition','activity','tools','postingHistory'].includes(id)||id===openedSection)return;
   const section=$(id);
   if(section&&!section.hidden&&(!$('desk').hidden||id==='tools')){
     if(id==='postingHistory')section.open=true;

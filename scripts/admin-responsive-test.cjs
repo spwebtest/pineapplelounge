@@ -81,6 +81,34 @@ const server = http.createServer((req,res)=>{
         assert.ok(result.width<=result.viewport+2);
         assert.deepEqual(result.clipped,[]);
       }
+      async function checkJump(root,id,count){
+        const jump=page.locator(root+' .pa-jump');
+        assert.equal(await jump.locator('option').count(),count+1);
+        assert.ok(await jump.locator('button').isDisabled());
+        await jump.locator('select').selectOption(id);
+        await jump.locator('button').click();
+        assert.equal(new URL(page.url()).hash,'#'+id);
+        assert.ok(await page.locator('#'+id+'[open] > summary:focus').isVisible());
+        assert.ok(await jump.evaluate(el=>[...el.children].every(item=>{
+          const r=item.getBoundingClientRect();
+          return r.height>=44 && r.left>=-1 && r.right<=innerWidth+1;
+        })));
+        if(id==='admin-maintenance'){
+          for(const part of ['health','release','backup']){
+            assert.ok(await page.locator('#admin-maintenance a[href="bot-release.html#'+part+'"]').isVisible());
+          }
+        }
+      }
+      async function checkOwnerSearch(){
+        const input=page.locator('#hubToolSearch');
+        const first=page.locator('#hubToolResults a').first();
+        for(const [term,href] of [['system health','bot-release.html#health'],['release centre','bot-release.html#release'],
+          ['bot backup','bot-release.html#backup'],['command manager','bot-commands.html']]){
+          await input.fill(term);
+          assert.equal(await first.getAttribute('href'),href,term);
+        }
+        await input.press('Escape');
+      }
       if(process.env.ADMIN_HUBS_ONLY){
         await page.goto(base+'/admin.html?workspace=Admin');
         const attention=page.locator('#admin-attention');
@@ -89,6 +117,8 @@ const server = http.createServer((req,res)=>{
         await alert.filter({hasText:/^2$/}).waitFor();
         assert.equal(await attention.locator('a:has-text("Automation alerts")').getAttribute('href'),'bot-management.html');
         await checkCards('#hubTodoWorkspace',6);
+        await checkOwnerSearch();
+        await checkJump('#hubTodoWorkspace','admin-maintenance',6);
         const themeFailuresShown=attention.locator('a:has-text("Failed theme posts") .pa-value');
         const pollFailuresShown=attention.locator('a:has-text("Failed poll posts") .pa-value');
         assert.equal(await themeFailuresShown.textContent(),'1');
@@ -108,6 +138,7 @@ const server = http.createServer((req,res)=>{
         await alert.filter({hasText:/^2$/}).waitFor();
         await page.locator('#hubWorkspaceNav [data-workspace="Community"]').click();
         await page.locator('#hubCommunityWorkspace').waitFor();
+        await checkJump('#hubCommunityWorkspace','community-pinepals',7);
         for(const id of ['community-pinepals','community-clubs','community-themes','community-toolkit','community-news-history','community-achievements','health-fitness'])await expand('#'+id);
         for(const [section,href] of [['community-pinepals','join.html'],['community-pinepals','bot-welcome.html'],['community-clubs','attendance-weekly-test.html'],['community-clubs','community-planning.html?view=clubs&packs=1'],['community-themes','daily-theme-picker.html?posting=rules']])
           assert.ok(await page.locator('#'+section+' a[href="'+href+'"]').isVisible(),href);
@@ -190,6 +221,7 @@ const server = http.createServer((req,res)=>{
           const hub=page.locator('#hubWorkspaceNav');
           const findTool=page.locator('#hubToolSearch');
           const firstResult=page.locator('#hubToolResults a').first();
+          await checkOwnerSearch();
           await findTool.fill('mono monday');
           assert.equal(await firstResult.getAttribute('href'),'daily-theme-picker.html?posting=rules');
           await findTool.fill('daily teaser');
@@ -274,7 +306,7 @@ const server = http.createServer((req,res)=>{
               assert.equal(await page.locator('#admin-tasks .pa-badge').textContent(),'1 open');
               await expand('#admin-guide');
               await expand('#admin-forms');
-              await expand('#admin-maintenance');
+              await checkJump('#hubTodoWorkspace','admin-maintenance',6);
               assert.ok(await page.locator('#admin-guide a[href="website-guide.html"]').isVisible());
               assert.equal(await page.locator('#admin-forms a').count(),4);
               assert.ok(await page.getByRole('button',{name:'Download tasks'}).isVisible());
@@ -301,6 +333,7 @@ const server = http.createServer((req,res)=>{
               assert.equal(await hub.locator('[data-workspace="Games"]').getAttribute('aria-pressed'),'true','task link must open the Games workspace');
             }
             if(name==='Community'){
+              await checkJump('#hubCommunityWorkspace','community-pinepals',7);
               await checkCards('#hubCommunityWorkspace',7);
               assert.ok(!(await page.locator('#community-workflow').isVisible()));
               for(const id of ['community-news-history','community-achievements','community-pinepals','community-toolkit','health-fitness'])await expand('#'+id);

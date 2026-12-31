@@ -95,9 +95,23 @@
 #dashboard .pa-page :is(a,button,input,summary,select):focus-visible {
   outline:3px solid var(--pine-primary);outline-offset:2px;
 }
-#hubTodoWorkspace > .pa-update {justify-content:flex-end; margin:0 0 12px; gap:12px}
-#hubTodoWorkspace > .pa-update button {width:auto; min-height:38px; padding:6px 14px; border:1px solid var(--pine-line); font-size:14px}
-#hubTodoWorkspace > .pa-update button:disabled {opacity:.65; cursor:progress}
+#dashboard .pa-toolbar {display:flex;align-items:center;flex-wrap:wrap;margin:0 0 12px;gap:12px}
+#dashboard .pa-update {min-width:0;gap:12px}
+#dashboard .pa-jump {display:flex;gap:8px;min-width:0;width:min(100%,330px);margin-right:auto}
+#hubCommunityWorkspace > .pa-jump {margin-bottom:12px}
+#dashboard .pa-jump select {
+  flex:1;min-width:0;width:0;min-height:44px;padding:8px 10px;font-size:16px;
+  border:1px solid var(--pine-line);border-radius:9px;background:var(--pine-card);color:var(--pine-ink)
+}
+#dashboard .pa-jump button {width:auto;min-width:48px;min-height:44px;padding:6px 14px;font-size:15px}
+#dashboard .pa-jump button:disabled {opacity:.6;cursor:default}
+#dashboard .pa-update small {min-width:0;flex-shrink:1}
+@media (max-width:720px) {
+  #dashboard .pa-jump {width:100%}
+  #dashboard .pa-toolbar {row-gap:6px;margin-bottom:8px}
+}
+#hubTodoWorkspace .pa-update button {width:auto; min-height:38px; padding:6px 14px; border:1px solid var(--pine-line); font-size:14px}
+#hubTodoWorkspace .pa-update button:disabled {opacity:.65; cursor:progress}
 #dashboard #hubTodoWorkspace .pa-card {overflow:hidden;background:var(--pine-panel)}
 #dashboard #hubTodoWorkspace .pa-heading {padding:14px 16px;font-size:1.06rem}
 #dashboard #hubTodoWorkspace .pa-card[open]>.pa-heading {background:var(--pine-card);border-radius:0;border-bottom:1px solid var(--pine-divider)}
@@ -165,8 +179,8 @@ main:has(#hubWorkspaceNav) #message:empty { display:none }
   #dashboard .pa-heading { min-height:52px;font-size:16px;padding:12px }
   #dashboard .pa-links { padding:0 8px 8px }
   #dashboard .pa-link { min-height:52px }
-  #dashboard #hubTodoWorkspace>.pa-update {justify-content:space-between; margin:0 0 8px}
-  #dashboard #hubTodoWorkspace>.pa-update button {min-height:44px}
+  #dashboard #hubTodoWorkspace .pa-update {width:100%;justify-content:space-between}
+  #dashboard #hubTodoWorkspace .pa-update button {min-height:44px}
   #dashboard #hubTodoWorkspace .pa-heading {padding:11px 14px}
   #dashboard #hubTodoWorkspace .pa-card[open]>.pa-links {padding:10px}
   #dashboard #hubTodoWorkspace #admin-attention[open] .pa-links {padding:0 10px}

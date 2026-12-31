@@ -1,7 +1,24 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {routeCommand,commandScope,memberCommands,listCommands,commandStore} from './bot-custom-commands.mjs';
+import {routeCommand,commandScope,memberCommands,listCommands,commandStore,allowTestMenu} from './bot-custom-commands.mjs';
 import {reserved,builtins,identifyCommandFile} from './bot-command-kit.mjs';
+
+test('Test menus follow the release switch without intercepting unrelated chat, FAQ or games',async()=>{
+ const calls=[];
+ const store=enabled=>()=>({rpc:async(op,args)=>{calls.push([op,args]);return {enabled};}});
+ for(const cmd of ['Hello','/close','/lock','/faq','/pass','/other','/themetest','/topicid']){
+   assert.equal(await allowTestMenu(cmd,store(false)),true);
+ }
+ assert.equal(calls.length,0);
+ for(const cmd of ['/start','/menu','/events','/commands','/topics','/rules','/links','/help','/schedule','/nextweekend','club:x','page:1','list:0','detail:2']){
+   assert.equal(await allowTestMenu(cmd,store(true)),true);
+   assert.equal(await allowTestMenu(cmd,store(false)),false);
+   assert.equal(await allowTestMenu(cmd,store('true')),false);
+   assert.equal(await allowTestMenu(cmd,()=>{throw Error('offline');}),false);
+ }
+ assert.ok(calls.length>0);
+ for(const call of calls)assert.deepEqual(call,['menu',{}]);
+});
 
 const rooms={test:{chat:-100,topics:{main:51,games:55}},live:{chat:-200,topics:{main:1}}};
 const message={text:'/helLo_1@PineappleLoungeBot',chat:{id:-100,type:'supergroup'},

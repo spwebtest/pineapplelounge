@@ -1,4 +1,12 @@
-import {commandMediaPattern, identifyCommandFile, mediaTypes, reserved} from './bot-command-kit.mjs';
+import {builtins, commandMediaPattern, identifyCommandFile, mediaTypes, reserved} from './bot-command-kit.mjs';
+
+const menus=new Set(builtins.filter(([key])=>!['faq','lock','pass'].includes(key)).map(([key])=>'/'+key));
+// Called only in the verified Test group, after independent handlers and Close.
+export async function allowTestMenu(cmd,store){
+  if(!menus.has(cmd)&&!/^(?:club|page|list|detail):/.test(cmd))return true;
+  try{return (await store().rpc('menu',{}))?.enabled===true;}
+  catch{return false;}
+}
 
 const positive=n=>Number.isSafeInteger(n)&&n>0;
 const validName=s=>typeof s==='string'&&/^[a-z][a-z0-9_]{0,31}$/.test(s)&&!reserved.includes(s);

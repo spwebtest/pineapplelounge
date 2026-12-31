@@ -44,3 +44,16 @@ if(await routeCommand(u,{verified:!admin,rooms:commandRooms,api,token,store:cust
 The existing Test help handler appends `await listCommands(m,commandRooms,customStore)` for /commands and /help. A live member list is available only in Main Chat when it contains at least one enabled member entry. Admin-only commands check membership through Telegram and stay out of the member list. Their replies are visible in the topic.
 
 A saved command is a fixed reply with an optional link button and one optional image or MP4. Uploads stay in the private command-media bucket. A command can be copied between groups, so deleting a command does not delete the uploaded file. Settings for the copy are independent. Check command routing with `node --test bot-custom-commands.test.mjs` and the editor with `node scripts/bot-commands-test.cjs`.
+
+
+## Release Centre
+
+Owners can open `bot-release.html` from Bot Hub to check service health, review each feature in Test and Live and manage backups. A review never changes delivery. The game clock also controls game announcements. Where there is no Live route the feature remains Test only.
+
+The private Telegram entry point imports `allowTestMenu` from `bot-custom-commands.mjs`. For the verified Test group only, call it with the normalised command and command store after the callback acknowledgement and Close branch, before menu dispatch. Return OK without sending when the check returns false. The service-only worker reads the menu switch. An unavailable switch suppresses built-in menus. Other messages and independent handlers do not require a menu lookup.
+
+Apply the health and recovery migrations before deploying `pineapple-health-check` and updating the webhook. The health handler verifies the owner via the site RPC before checking Telegram. It makes no sends. Keep webhook credentials, group routes and tokens outside this repository.
+
+Daily snapshots run at 03:00 UTC. Site recovery previews differences and takes an additional safety copy before changing selected records. It preserves newer additions and does not replay deliveries. Backups cover site content and settings, with references to media. They exclude media files, the separate game service, messages, members, votes and delivery history. Local owner tasks and guide progress have a separate per-device export.
+
+The browser tests use synthetic data and intercept network requests. Run the checks in `bot-release-check.yml` to exercise narrow and wide screens, denied access, pause controls and stale restores.

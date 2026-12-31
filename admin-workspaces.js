@@ -358,6 +358,7 @@ function buildOwnerPages(dash, management, approval, nav) {
   move(achievements,pine,'scoreboard.html','Scoreboards','Winners, scores and previous results');
   remaining(people,pine);
   row(people,'join.html','Joining guide','Membership information · invitations remain manual');
+  row(people,'bot-commands.html','Command Manager','Manage member commands separately in Test and Live');
   row(people,'bot-welcome.html','Welcome & FAQ','Review welcome messages and FAQs · Test settings');
   remaining(toolkit,tools);
   move(news,dash,'community-planning.html?view=history','Game history & favourites','Review previous games and saved favourites');
@@ -404,7 +405,33 @@ function buildOwnerPages(dash, management, approval, nav) {
   updateBar.innerHTML=`
     <small role="status">Checking…</small>
     <button type="button" class="secondary">Refresh</button>`;
-  admin.prepend(updateBar);
+  // Build shortcuts from the visible section titles, preserving per-device fold choices.
+  function sectionJump(root){
+    const bar=make('div','pa-jump');
+    const select=make('select');
+    select.setAttribute('aria-label','Jump to a section in '+root.getAttribute('aria-label'));
+    select.append(new Option('Jump to section…',''));
+    const cards=Array.from(root.querySelectorAll('.pa-columns > .pa-card'));
+    for(const card of cards)select.append(new Option(card.querySelector('summary > span').textContent,card.id));
+    const go=make('button','secondary','Go');
+    go.type='button';
+    go.disabled=true;
+    select.onchange=()=>{go.disabled=!select.value;};
+    go.onclick=()=>{
+      const card=cards.find(item=>item.id===select.value);
+      if(!card)return;
+      card.open=true;
+      card.querySelector('summary').focus({preventScroll:true});
+      card.scrollIntoView({block:'start'});
+      history.replaceState(history.state,'','#'+card.id);
+    };
+    bar.append(select,go);
+    return bar;
+  }
+  const toolbar=make('div','pa-toolbar');
+  toolbar.append(sectionJump(admin),updateBar);
+  admin.prepend(toolbar);
+  community.prepend(sectionJump(community));
   const refresh=updateBar.querySelector('button'),status=updateBar.querySelector('[role=status]');
   overview.body.insertAdjacentHTML('afterbegin',`
     <div class="pa-metrics">
@@ -436,6 +463,9 @@ function buildOwnerPages(dash, management, approval, nav) {
   };
   startLabel.append(start);
   maintenance.body.append(startLabel,startNote);
+  row(maintenance,'bot-release.html#health','System health','Check Telegram, schedules, artwork and recent deliveries');
+  row(maintenance,'bot-release.html#release','Release Centre','Compare Test and Live settings and record feature reviews');
+  row(maintenance,'bot-release.html#backup','Bot backup & recovery','Save settings and content or preview a restore');
   row(maintenance,'website-guide.html#site-access','Website access & recovery','Check who can use the hub and where backups are kept');
   row(maintenance,'bot-management.html#postingHistory','Posting calendar & recent activity','Check schedule changes and recent deliveries');
   row(guides,'website-guide.html#site-updates','What’s changed','Recent website updates');

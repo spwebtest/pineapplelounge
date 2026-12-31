@@ -15,6 +15,10 @@ window.PineToolSearch = (() => {
     'bot-teaser-week.html': 'daily teaser hints questions change times',
     'bot-game-week.html': 'automatic schedule hot and cold wheres scotty',
     'bot-sunday.html': 'automatic approvals approve drafts weekly plan',
+    'bot-release.html#health':'bot connection checks errors alerts webhook database',
+    'bot-release.html#release':'bot rollout sign off release center checklist ready tested approvals',
+    'bot-release.html#backup':'bot back up backups recovery restore download JSON',
+    'bot-commands.html':'custom replies member commands menu topics permissions',
     'bot-welcome.html':'greetings rules video new members faq',
     'attendance-weekly-test.html': 'attendance club poll votes who is going',
     'admin.html?workspace=Admin#admin-tasks':'todo to do list reminders tasks',
@@ -177,7 +181,7 @@ window.PineToolSearch = (() => {
         }
         if(!last.length && !fav.length){
           status.textContent='Common tools';
-          ['daily-theme-picker.html?plan=week','bot-sunday.html','bot-management.html','website-guide.html'].forEach(k=>{if(index.has(k))result(index.get(k));});
+          ['daily-theme-picker.html?plan=week','bot-sunday.html','bot-management.html','bot-release.html#health','website-guide.html'].forEach(k=>{if(index.has(k))result(index.get(k));});
         }
       }else{
         const terms=query.split(' ');

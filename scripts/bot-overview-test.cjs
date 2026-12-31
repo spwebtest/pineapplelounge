@@ -63,6 +63,13 @@ async function run(browser,width){
    await page.goto(origin+'/bot-management.html');
    const panel=page.locator('#desk > #overview:first-child');
    await panel.locator('.bo-title').waitFor();
+   const tools=page.locator('#desk .bot-owner-tools a');
+   assert.deepEqual(await tools.evaluateAll(items=>items.map(item=>item.getAttribute('href'))),
+     ['bot-release.html#health','bot-release.html#release','bot-release.html#backup']);
+   assert.ok(await tools.evaluateAll(items=>items.every(item=>{
+     const r=item.getBoundingClientRect();
+     return r.height>=44 && r.left>=-1 && r.right<=innerWidth+1;
+   })),'All owner shortcuts must fit and have a comfortable touch target');
    assert.equal(await panel.locator('.bo-alerts,.bo-unchecked').count(),0,'Healthy checks stay out of the way');
    assert.equal(await panel.locator('.bo-item').count(),7);
 

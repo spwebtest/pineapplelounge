@@ -1,0 +1,35 @@
+#backup{overflow-wrap:anywhere;font-size:.95rem}
+#backup h2{font-size:1.32rem}
+#backup h3{font-size:1.05rem}
+#backup p{margin:7px 0}
+#backup button,#backup summary{min-height:44px}
+#backup .bk-head,#backup .bk-buttons,#backup .bk-actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+#backup .bk-head{justify-content:space-between}
+#backup .bk-note:empty{display:none}
+#backup .bk-notice,#backup .bk-note{background:var(--pine-card);color:var(--pine-secondary-ink);font-weight:650;border-radius:12px;padding:12px 14px;margin:14px 0}
+#backup [data-state=ok]{color:var(--pine-ready);background:#e5f5f1}
+#backup [data-state=error]{color:var(--pine-danger);background:#fdebf1}
+#backup .bk-choice{display:flex;align-items:flex-end;gap:12px;flex-wrap:wrap}
+#backup .bk-choice label{min-width:0;flex:1 1 18rem}
+#backup .bk-select{display:block;width:100%;max-width:100%;margin-top:5px;padding:8px;min-height:44px;border:1px solid var(--pine-line);border-radius:10px;background:var(--pine-panel);color:var(--pine-ink);font:400 16px system-ui}
+#backup .bk-contents{margin:10px 0}
+#backup .bk-actions{margin:12px 0;align-items:start;gap:6px 20px}
+#backup .bk-coverage{flex:1 1 11rem}
+#backup .bk-coverage p,#backup .bk-personal p{font-size:.9rem}
+#backup .bk-personal,#backup .bk-review{border-top:1px solid var(--pine-divider);padding-top:12px}
+#backup .bk-personal .bk-buttons{margin-top:14px}
+#backup .bk-sections{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:8px;margin:12px 0}
+#backup .bk-section{display:flex;gap:10px;align-items:center;padding:12px;background:var(--pine-card);border-radius:12px;border:1px solid var(--pine-divider);cursor:pointer}
+#backup .bk-unchanged{color:var(--pine-muted);background:var(--pine-panel);cursor:auto}
+#backup .bk-section:has(:checked){border-color:var(--pine-primary)}
+#backup .bk-section input{width:20px;height:20px;margin:2px;flex:none}
+#backup .bk-section small{margin-top:2px}
+#backup label .bk-diff{font-weight:650;color:var(--pine-secondary-ink)}
+#backup .bk-warning{background:var(--pine-warning-bg);color:var(--pine-warning-ink);padding:12px;border-radius:12px;font-size:.9rem;margin:12px 0}
+#backup .bk-restore{background:var(--pine-danger)}
+@media(max-width:520px){
+ #backup .bk-buttons,#backup .bk-head button{width:100%}
+ #backup .bk-buttons button{flex:1 1 8.5rem;font-size:.92rem;padding-inline:8px}
+ #backup .bk-actions{display:block}
+ #backup .bk-select{font-size:16px}
+}

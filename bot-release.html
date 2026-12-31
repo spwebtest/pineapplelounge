@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en-GB" data-pine-management="original">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src https://gbmsovbnvokdqxvihyek.supabase.co https://iiykbpyfgqnzuhapvubp.supabase.co; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Release Centre · Pineapple Lounge</title>
+  <link rel="stylesheet" href="bot-management.css?v=10">
+  <link rel="stylesheet" href="pineapple-management.css?v=20261221-1">
+  <link rel="stylesheet" href="bot-release.css?v=1">
+  <link rel="stylesheet" href="bot-backups.css?v=1">
+</head>
+<body>
+<header>
+  <div><a href="bot-management.html">← Bot Hub</a><span>Owner only</span></div>
+  <h1>Release Centre</h1>
+  <nav aria-label="Release Centre">
+    <a href="#health">Health</a>
+    <a href="#release">Features</a>
+    <a href="#backup">Backups</a>
+  </nav>
+</header>
+<main>
+  <noscript>Enable JavaScript to check the bot.</noscript>
+  <div id="accessBar" class="row">
+    <p id="status" role="status">Checking owner access…</p>
+    <a id="login" href="admin.html?workspace=Schedule#bot-hub-heading" hidden>Owner sign-in</a>
+    <button type="button" id="retry" class="secondary" hidden>Try again</button>
+    <a href="bot-management.html#automation" id="emergency">Emergency controls →</a>
+  </div>
+  <section id="health" hidden aria-labelledby="healthTitle">
+    <div class="row">
+      <h2 id="healthTitle">System health</h2>
+      <button type="button" id="run">Run checks</button>
+    </div>
+    <p class="hint">Checks do not send messages or change settings. Times are UK local.</p>
+    <div id="summary" role="status"></div>
+    <div id="alerts"></div>
+    <div id="checks"></div>
+    <div class="row tail">
+      <a href="#release">Review features →</a>
+      <a href="#backup" id="lastBackup">Check backups →</a>
+    </div>
+  </section>
+  <section id="release" hidden aria-labelledby="releaseTitle">
+    <div class="row">
+      <h2 id="releaseTitle">Feature rollout</h2>
+      <button type="button" id="reloadFeatures" class="secondary">Refresh</button>
+    </div>
+    <p class="hint">Test and Live show actual settings. Recording a review never starts or releases anything.</p>
+    <div id="progress"></div>
+    <div class="row controls">
+      <label for="filter">Show</label>
+      <select id="filter">
+        <option value="all">All features</option>
+        <option value="untested">Not tested</option>
+        <option value="work">Needs work</option>
+        <option value="tested">Tested</option>
+        <option value="ready">Ready</option>
+        <option value="live">Enabled in Live</option>
+      </select>
+    </div>
+    <p class="hint">“Test only” has no Live route. Posts in progress may finish after a pause.</p>
+    <div id="features"></div>
+  </section>
+  <section id="backup" aria-label="Backup and recovery" hidden></section>
+</main>
+<dialog id="review" aria-labelledby="reviewTitle">
+  <form id="reviewForm" autocomplete="off">
+    <h2 id="reviewTitle"></h2>
+    <p class="hint">Record what you checked. This leaves both groups unchanged.</p>
+    <label for="stage">Review status</label>
+    <select id="stage">
+      <option value="untested">Not tested</option>
+      <option value="work">Needs work</option>
+      <option value="tested">Tested</option>
+      <option value="ready">Ready</option>
+    </select>
+    <label for="reviewNote">Note <small>Optional · up to 240 characters</small></label>
+    <textarea id="reviewNote" maxlength="240" rows="3" placeholder="What worked or needs fixing?"></textarea>
+    <p id="problem" role="alert"></p>
+    <div class="row">
+      <button type="button" class="secondary" id="cancel">Cancel</button>
+      <button type="submit" id="save">Save review</button>
+    </div>
+  </form>
+</dialog>
+<script type="module" src="bot-release.js?v=1"></script>
+</body>
+</html>

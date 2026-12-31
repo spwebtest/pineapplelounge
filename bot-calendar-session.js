@@ -393,3 +393,22 @@ export async function commandMedia(path){
   if(!r.signedURL?.startsWith('/object/sign/command-media/'+path+'?'))throw Error('unavailable');
   return new URL(authEndpoint).origin+'/storage/v1'+r.signedURL;
 }
+
+// The Release Centre shares one session queue across all three panels, even
+// when a health refresh and a backup operation start in the same tab.
+export function releaseHubRequest(...args){
+  const run=welcomeQueue.then(()=>hubRequest(...args));
+  welcomeQueue=run.catch(()=>{});
+  return run;
+}
+export function releaseRequest(p){
+  return welcomeCall((base,headers)=>post(base+'/rest/v1/rpc/pine_release_owner_v1',
+    JSON.stringify({p}),headers));
+}
+export function backupRequest(p){
+  return welcomeCall((base,headers)=>post(base+'/rest/v1/rpc/pine_backups_owner_v1',
+    JSON.stringify({p}),headers));
+}
+export function healthRequest(){
+  return welcomeCall((base,headers)=>post(base+'/functions/v1/pineapple-health-check','{}',headers));
+}

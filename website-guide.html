@@ -185,7 +185,7 @@ footer{margin:18px 4px;color:var(--pine-muted);font-size:13px}
 <section class="faq-group" id="getting-started">
 <h2>Getting started</h2>
 <details><summary>Where do I start, and what are the five sections for?</summary><div class="answer">
-<p>Sign in to the <a href="admin.html">Admin Hub</a> with your own account. Use the five tabs to switch between Games, Creative, Schedule &amp; Bot, Community and Admin. Tap <strong>Search all tools</strong> in the owner hub to see recent tools. Use the star beside a result to save it as a favourite in this browser. Help opens the guide for the current section.</p>
+<p>Sign in to the <a href="admin.html">Admin Hub</a> with your own account. Use the five tabs to switch between Games, Creative, Schedule &amp; Bot, Community and Admin. In Admin and Community, choose a section from <strong>Jump to section</strong> and tap <strong>Go</strong> to open it directly. Tap <strong>Search all tools</strong> in the owner hub to see recent tools. Use the star beside a result to save it as a favourite in this browser. Help opens the guide for the current section.</p>
 <p>To run a game, choose the format, prepare the content, assign artwork and media, then preview it before hosting or scheduling it. Check results afterwards.</p>
 <p>Owners, administrators and guest hosts may have different access. If a tool says Owner access, ask the owner to carry out that task. Do not share administrator credentials.</p>
 </div></details>
@@ -194,6 +194,7 @@ footer{margin:18px 4px;color:var(--pine-muted);font-size:13px}
 <a href="bot-management.html">Check Bot Status &amp; Controls ›</a>
 </div></details>
 <details><summary>How do we release features gradually?</summary><div class="answer">
+<p>In <a href="bot-release.html#release">Release Centre → Feature rollout</a>, compare the Test and Live settings for each of the 16 features. Record a review and mark it Ready once you’re satisfied. This sign-off leaves posting switches unchanged. “Test only” means there is no Live route for that feature.</p>
 <p>Review each feature in the test group, check the actual posts, timing and results, and fix any issues. Start with Daily Themes, then Morning Glory, Daily Pineapple, Scotty’s Quickie, attendance and finally individual automated games.</p>
 <p>Do not assume every feature already has a main-group switch. Some need separate destination setup before release. The owner should confirm the target group and topic and any permissions, then approve each release separately.</p>
 <p>After a release, monitor delivery and duplicates; keep a rollback plan. A pause is not a deletion of messages already sent.</p>
@@ -260,6 +261,10 @@ footer{margin:18px 4px;color:var(--pine-muted);font-size:13px}
 <section class="faq-group" id="schedule">
 <h2>Schedule &amp; Bot</h2>
 <p>Manage the week, automated posts, delivery checks and live rounds.</p>
+<details id="bot-health"><summary>How do I check whether the bot is working?</summary><div class="answer">
+<p>Open <a href="bot-release.html#health">System health</a> from Bot Status &amp; Controls or Admin → Maintenance. Choose <strong>Run checks</strong> to check Telegram, the database, schedules, artwork and deliveries without sending anything or changing settings.</p>
+<p>Review any issues first. If a reading is unavailable, run the checks again and inspect the affected tool before retrying a post.</p>
+</div></details>
 <details><summary>Where do I see what is automated, when it runs and where it posts?</summary><div class="answer">
 <p>Open Schedule &amp; Bot and check Automation at a glance. The photo theme row uses the saved group and scheduler status. Test only means that feature currently has a test destination only. Check means that a setting or delivery needs verifying. Bot Status &amp; Controls shows the schedules, next seven days of photo themes, recent activity, delivery alerts and the destination labels. Refresh to check current status rather than relying on a time written in this guide.</p>
 <p>Use the Master Calendar to plan ahead. The <a href="bot-posting-settings.html">Draft posting planner</a> saves ideas on this device only. To start, pause or change an actual schedule, open the controls for that feature.</p>
@@ -370,6 +375,11 @@ footer{margin:18px 4px;color:var(--pine-muted);font-size:13px}
 <li>Open Help in any section. You can choose Needs work or Revisit in your walkthrough and add a note to your To-Do List.</li>
 <li>Failed theme and poll posts now open their own seven-day histories. Bot schedules &amp; controls shows the actual settings. Draft posting planner saves ideas in your browser.</li></ul>
 <a href="#walkthrough">Review the site ›</a>
+</div></details>
+<details id="bot-recovery"><summary>How do I back up or restore the bot?</summary><div class="answer">
+<p>In Admin → Maintenance, open <a href="bot-release.html#backup">Bot backup &amp; recovery</a>. Choose <strong>Back up now</strong> before changing settings. The saved copies include bot settings, content and media references. Keep the original media files. Member details, logins, message history and scheduled rounds are excluded.</p>
+<p>Choose a saved copy, select <strong>Preview restore</strong> and check which items will be added or replaced. Select only the sections you need and confirm <strong>Restore selected</strong>. A safety copy is saved first. Recovered commands start disabled and recovered themes and games return as drafts. Destinations and schedule switches stay as they were.</p>
+<p>Keep downloaded JSON files private. Use the saved list for bot recovery. For browser tasks and walkthrough notes, use the separate <strong>Personal To-Do List &amp; walkthrough</strong> file on the same page.</p>
 </div></details>
 <details id="site-access"><summary>Who has access and how can I recover my work?</summary><div class="answer">
 <p>The owner has all five workspaces. The limited host view covers selected games, the Ecclesia library and viewing Pineapple themes and events. A guest game link opens that game. Telegram admin status alone does not give someone owner access to the website.</p>
