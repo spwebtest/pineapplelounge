@@ -22,11 +22,11 @@ const server = http.createServer((req,res)=>{
 (async()=>{
   await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
   const base='http://127.0.0.1:'+server.address().port;
-  const browser=await chromium.launch();
+  const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH});
   try {
     for (const width of [390,1024,1440]) {
       const mobile=width===390;
-      let unavailable=false;
+      let unavailable=false,alertsUnavailable=false;
       const context=await browser.newContext({viewport:{width,height:900},isMobile:mobile,hasTouch:mobile});
       await context.route('**/*', async route=>{
         const url=route.request().url();
@@ -36,6 +36,12 @@ const server = http.createServer((req,res)=>{
         if(url.includes('/auth/v1/token'))return route.fulfill({json:{user:{id:fixtureId},refresh_token:'local-fixture',access_token:'local-fixture'},headers});
         const u=new URL(url);
         const fixture=(data)=>route.fulfill({json:data,headers:{...headers,'content-range':'0-'+(data.length-1)+'/'+data.length}});
+        if(u.pathname.endsWith('/rpc/pine_hub_v1')||u.pathname.endsWith('/functions/v1/pineapple-hub-clock-owner')){
+          const isGame=u.pathname.endsWith('/pineapple-hub-clock-owner');
+          if(isGame&&alertsUnavailable)return route.fulfill({status:503,headers});
+          const a={area:'attendance',label:'CJs attendance poll',due:1798448400000,reason:'Delivery unconfirmed'};
+          return route.fulfill({json:{overview:{alerts:isGame?[a,{...a,area:'teasers',label:'Morning Glory'}]:[a]}},headers});
+        }
         if(u.pathname.endsWith('/game_catalogue')&&u.searchParams.get('select')==='readiness'){
           return fixture(['Ready','Testing','Development','Planned'].map(readiness=>({readiness})));
         }
@@ -72,6 +78,36 @@ const server = http.createServer((req,res)=>{
         assert.equal(result.count,count);
         assert.ok(result.width<=result.viewport+2);
         assert.deepEqual(result.clipped,[]);
+      }
+      if(process.env.ADMIN_HUBS_ONLY){
+        await page.goto(base+'/admin.html?workspace=Admin');
+        const attention=page.locator('#admin-attention');
+        await attention.waitFor();
+        const alert=attention.locator('a:has-text("Automation alerts") .pa-value');
+        await alert.filter({hasText:/^2$/}).waitFor();
+        assert.equal(await attention.locator('a:has-text("Automation alerts")').getAttribute('href'),'bot-management.html');
+        await checkCards('#hubTodoWorkspace',6);
+        alertsUnavailable=true;
+        await page.locator('.pa-update button').click();
+        await alert.filter({hasText:/^1\+$/}).waitFor();
+        await page.getByText('Some checks unavailable',{exact:true}).waitFor();
+        alertsUnavailable=false;
+        await page.locator('.pa-update button').click();
+        await alert.filter({hasText:/^2$/}).waitFor();
+        await page.locator('#hubWorkspaceNav [data-workspace="Community"]').click();
+        await page.locator('#hubCommunityWorkspace').waitFor();
+        for(const id of ['community-pinepals','community-clubs','community-themes','community-toolkit','community-news-history','community-achievements','health-fitness'])await expand('#'+id);
+        for(const [section,href] of [['community-pinepals','join.html'],['community-pinepals','bot-welcome.html'],['community-clubs','attendance-weekly-test.html'],['community-clubs','community-planning.html?view=clubs&packs=1'],['community-themes','daily-theme-picker.html?posting=rules']])
+          assert.ok(await page.locator('#'+section+' a[href="'+href+'"]').isVisible(),href);
+        const links=await page.locator('#hubCommunityWorkspace a').evaluateAll(a=>a.map(x=>x.href));
+        assert.equal(new Set(links).size,links.length);
+        await checkCards('#hubCommunityWorkspace',7);
+        await page.goto(base+'/admin.html?workspace=Community#community-pinepals');
+        await page.locator('#community-pinepals a[href="join.html"]').waitFor();
+        assert.equal(await page.locator('#hubWorkspaceNav [data-workspace="Community"]').getAttribute('aria-pressed'),'true');
+        console.log('Admin and Community hub checks passed at '+width+'px');
+        await context.close();
+        continue;
       }
       for(const [url,nav,ready] of [
         ['admin.html?workspace=Creative&organiser=1','#creative-studio > .hub-body > .manager-tabs','#centralGameOrganiser'],
@@ -186,13 +222,14 @@ const server = http.createServer((req,res)=>{
               assert.ok(await page.locator('#hubTodoWorkspace #pineTodo').isVisible());
               await page.getByText('1 / 4',{exact:true}).waitFor();
               assert.equal(await page.locator('#paThemes strong').textContent(),'1 / 3');
-              assert.deepEqual(await page.locator('#admin-attention .pa-value').allTextContents(),['4','2','6','1']);
+              assert.deepEqual(await page.locator('#admin-attention .pa-value').allTextContents(),['4','2','2','6','1']);
               await checkCards('#hubTodoWorkspace',6);
               for(const [selector,expected] of [
                 ['#paGames','game-media-lab.html?artwork=gallery&readiness=Ready'],
                 ['#paThemes','daily-theme-picker.html?artwork=ready'],
                 ['#admin-attention a:has-text("Themes missing artwork")','daily-theme-picker.html?artwork=missing'],
                 ['#admin-attention a:has-text("Failed posts")','bot-management.html#activity'],
+                ['#admin-attention a:has-text("Automation alerts")','bot-management.html'],
                 ['#admin-attention a:has-text("Skipped themes")','daily-theme-picker.html?posting=rules#postHistory']
               ])assert.equal(await page.locator(selector).getAttribute('href'),expected);
               await page.getByRole('textbox',{name:'Task',exact:true}).fill('Check a poster');
@@ -206,6 +243,11 @@ const server = http.createServer((req,res)=>{
               assert.ok(await page.getByRole('button',{name:'Download tasks'}).isVisible());
               assert.ok(await page.locator('#admin-overview a[href="pinepal-development.html"]').isVisible());
               await checkCards('#hubTodoWorkspace',6);
+              alertsUnavailable=true;
+              await page.locator('.pa-update button').click();
+              await page.getByText('Some checks unavailable',{exact:true}).waitFor();
+              assert.equal(await page.locator('#admin-attention a:has-text("Automation alerts") .pa-value').textContent(),'1+');
+              alertsUnavailable=false;
               unavailable=true;
               await page.locator('.pa-update button').click();
               await page.getByText('Some checks unavailable',{exact:true}).waitFor();
@@ -232,6 +274,8 @@ const server = http.createServer((req,res)=>{
               assert.ok(await page.locator('#community-themes a[href="daily-theme-picker.html?plan=week"]').getByText('Daily Theme Hub',{exact:true}).isVisible());
               assert.ok(await page.locator('#community-themes a[href="daily-theme-picker.html?ecclesia=themes"]').isVisible());
               assert.equal(await page.locator('#hubCommunityWorkspace a[href*="pinepal-development"]').count(),0);
+              for(const [section,href] of [['community-pinepals','join.html'],['community-pinepals','bot-welcome.html'],['community-clubs','attendance-weekly-test.html'],['community-clubs','community-planning.html?view=clubs&packs=1'],['community-themes','daily-theme-picker.html?posting=rules']])
+                assert.ok(await page.locator('#'+section+' a[href="'+href+'"]').isVisible(),href+' missing in Community');
               const links=await page.locator('#hubCommunityWorkspace a').evaluateAll(a=>a.map(x=>x.href));
               assert.equal(new Set(links).size,links.length);
               await checkCards('#hubCommunityWorkspace',7);
@@ -360,6 +404,7 @@ const server = http.createServer((req,res)=>{
     assert.ok(await gp.getByText('Ecclesia Artwork Gallery',{exact:true}).isVisible());
     await guest.close();
   } finally {await browser.close();server.close();}
+  if(process.env.ADMIN_HUBS_ONLY)return;
   await require('./admin-tasks-test.cjs');
   // Follow the Schedule & Bot links through to their isolated screen checks.
   // Exercise every editable variant and the complete rolling month alongside the screen checks.

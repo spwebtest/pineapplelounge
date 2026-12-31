@@ -110,7 +110,7 @@ async function loadGlance(){
   glance.hidden=false;
   glance.textContent='Checking automatic posts…';
   try{
-    const [ui,main,game]=await Promise.all([import('./bot-overview.js?v=5'),read(url).catch(()=>null),read(games).catch(()=>null)]);
+    const [ui,main,game]=await Promise.all([import('./bot-overview.js?v=6'),read(url).catch(()=>null),read(games).catch(()=>null)]);
     if(!current())return;
     if(!main&&!game)throw Error('Unavailable');
     ui.renderOverview(glance,main,game,{refresh:loadGlance});
@@ -329,7 +329,7 @@ function buildOwnerPages(dash, management, approval, nav) {
   }
   const clubs=fold(community,'community-clubs','Clubs & Socials',true);
   const themes=fold(community,'community-themes','Daily Themes',true);
-  const people=fold(community,'community-pinepals','PinePals');
+  const people=fold(community,'community-pinepals','PinePals & Membership');
   const toolkit=fold(community,'community-toolkit','Community Toolkit');
   const news=fold(community,'community-news-history','News & History');
   const achievements=fold(community,'community-achievements','Achievements');
@@ -338,12 +338,17 @@ function buildOwnerPages(dash, management, approval, nav) {
   move(clubs,management,'community-planning.html?view=socials','Scottish socials','Manage upcoming social events');
   move(clubs,management,'community-planning.html?view=organisers','Scottish organisers','Contacts and linked events');
   move(clubs,management,'community-planning.html?abroad=1','Clubs abroad','Trips, travellers and posts');
+  row(clubs,'community-planning.html?view=clubs&packs=1','Weekly event lists','Review club and social announcements');
+  row(clubs,'attendance-weekly-test.html','Who’s Going?','Attendance polls, upcoming batches and posting history · Test group');
   const picker=management.querySelector('a[href="daily-theme-picker.html"]');
   if(picker)picker.href=themeHub[0];
   row(themes,picker||themeHub[0],themeHub[1],themeHub[2]);
+  row(themes,'daily-theme-picker.html?posting=rules','Weekday rules & history','Edit rotation durations and see previous posts');
   row(themes,'daily-theme-picker.html?ecclesia=themes','Ecclesia themes','Open the Ecclesia theme library');
   move(achievements,pine,'scoreboard.html','Scoreboards','Winners, scores and previous results');
   remaining(people,pine);
+  row(people,'join.html','Joining guide','Membership information · invitations remain manual');
+  row(people,'bot-welcome.html','Welcome & FAQ','Review welcome messages and FAQs · Test settings');
   remaining(toolkit,tools);
   move(news,dash,'community-planning.html?view=history','Game history & favourites','Review previous games and saved favourites');
   move(news,dash,'daily-pineapple.html','The Daily Pineapple','Read the sample edition');
@@ -380,6 +385,7 @@ function buildOwnerPages(dash, management, approval, nav) {
   }else personal.textContent='Tasks could not load. Refresh this page to retry.';
 
   const approvals=row(attention,approval,'Event approvals','');
+  const warnings=row(attention,'bot-management.html','Automation alerts','Unconfirmed, held and overdue deliveries · Test group');
   const failed=row(attention,'bot-management.html#activity','Failed posts','Themes and polls · last 7 days');
   const skipped=row(attention,'daily-theme-picker.html?posting=rules#postHistory','Skipped themes','Last 7 days');
   const missing=row(attention,'daily-theme-picker.html?artwork=missing','Themes missing artwork','');
@@ -438,7 +444,7 @@ function buildOwnerPages(dash, management, approval, nav) {
     storage();
     let data;
     try{data=await window.PineAdminOverview.load()}catch{}
-    const {games,themes:photo,approvals:n,failures,skippedThemes}=data||{};
+    const {games,themes:photo,approvals:n,failures,skippedThemes,automationWarnings:bot}=data||{};
     metric('paGames',games,d=>d.testing+' testing · '+d.development+' in development · '+d.planned+' planned');
     metric('paThemes',photo,d=>d.missingArtwork+' missing artwork · '+(d.notReady-d.missingArtwork)+' need details or review');
     const totals=[[approvals,n],[failed,failures],[skipped,skippedThemes],[missing,photo?.missingArtwork]];
@@ -447,7 +453,12 @@ function buildOwnerPages(dash, management, approval, nav) {
       el.textContent=count??'—';
       el.classList.toggle('pa-flag',count>0);
     }
-    const open=[n,failures].filter(Number.isInteger).reduce((sum,x)=>sum+x,0);
+    if(warnings){
+      warnings.textContent=bot?(bot.partial?(bot.total?bot.total+'+':'Check'):String(bot.total)):'—';
+      warnings.classList.toggle('pa-flag',!!bot&&(bot.total>0||bot.partial));
+    }
+    // Show categories, not a sum of possibly overlapping failed-post and alert counts.
+    const open=[n,failures,skippedThemes,photo?.missingArtwork,bot?.total].filter(value=>Number.isInteger(value)&&value>0).length+(bot?.partial&&!bot.total?1:0);
     const countLabel=n=>n>99?'99+':String(n);
     categoryBadge();
     setBadge(themes.badge,photo?.notReady?photo.notReady+' to review':'');
@@ -455,13 +466,13 @@ function buildOwnerPages(dash, management, approval, nav) {
     let badge=adminButton.querySelector('.pa-badge');
     if(!badge){badge=make('span','pa-badge');adminButton.append(badge)}
     setBadge(badge,open?countLabel(open):'');
-    adminButton.title='Pending approvals and failed posts';
-    const unavailable=[[games,'games'],[photo,'themes'],[n,'approvals'],[failures,'failed posts'],[skippedThemes,'skipped themes']]
+    adminButton.title='Categories needing attention (not a total of individual issues)';
+    const unavailable=[[games,'games'],[photo,'themes'],[n,'approvals'],[failures,'failed posts'],[skippedThemes,'skipped themes'],[bot&&!bot.partial?bot:null,'automation alerts']]
       .filter(([x])=>x==null).map(([,name])=>name);
     checked=Date.now();
     const time=new Date(checked).toLocaleTimeString('en-GB',{timeZone:'Europe/London',hour:'2-digit',minute:'2-digit'});
     status.textContent=unavailable.length?'Some checks unavailable':'Updated '+time+' UK';
-    system.textContent=unavailable.length?'Unavailable · '+unavailable.join(', ')+'. Refresh or sign in again.':'All five data checks responded at '+time+' UK.';
+    system.textContent=unavailable.length?'Unavailable · '+unavailable.join(', ')+'. Refresh or sign in again.':'All six data checks responded at '+time+' UK.';
     refresh.disabled=false;
   }
   refresh.onclick=update;

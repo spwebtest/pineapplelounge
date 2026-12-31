@@ -4,7 +4,7 @@ window.PineAdminOverview = (() => {
   'use strict';
   const owner = 'b5646017-ed08-4ee0-8979-bf80fa0b070e';
   const unavailable = () => ({
-    games: null, themes: null, approvals: null, failures: null, skippedThemes: null
+    games: null, themes: null, approvals: null, failures: null, skippedThemes: null, automationWarnings: null
   });
 
   function gameSummary(rows) {
@@ -74,9 +74,37 @@ window.PineAdminOverview = (() => {
       return summarise(rows);
     }
 
+    // Both existing owner-only read endpoints contain delivery alerts. Reuse
+    // the current session and count distinct warnings, without collecting
+    // chat messages, votes, member names or private credentials.
+    async function automationWarnings() {
+      const sources = [
+        {url: 'https://gbmsovbnvokdqxvihyek.supabase.co/rest/v1/rpc/pine_hub_v1', apikey: key},
+        {url: 'https://iiykbpyfgqnzuhapvubp.supabase.co/functions/v1/pineapple-hub-clock-owner'}
+      ];
+      const results = await Promise.all(sources.map(async ({url, apikey}) => {
+        try {
+          const headers = {Authorization: 'Bearer ' + session.access_token, 'Content-Type': 'application/json'};
+          if (apikey) headers.apikey = apikey;
+          const r = await fetch(url, {method: 'POST', headers, body: JSON.stringify({action: 'read'}),
+            cache: 'no-store', credentials: 'omit', redirect: 'error', referrerPolicy: 'no-referrer', signal: controller.signal});
+          if (!r.ok) return null;
+          const data = await r.json();
+          const alerts = data?.overview?.alerts;
+          if (!Array.isArray(alerts)) return null;
+          const valid = alerts.filter(a => a && typeof a.area === 'string' && typeof a.label === 'string' &&
+            typeof a.reason === 'string' && Number.isSafeInteger(a.due) && a.due > 0);
+          return {alerts: valid, complete: valid.length === alerts.length};
+        } catch { return null; }
+      }));
+      if (results.every(r => r === null)) return null;
+      const ids = new Set(results.flatMap(r => (r?.alerts || []).map(a => JSON.stringify([a.area, a.label, a.due]))));
+      return {total: ids.size, partial: results.some(r => !r?.complete)};
+    }
+
     try {
       const recent = {updated_at: 'gte.' + since};
-      const [games, themes, drafts, submissions, themeErrors, pollErrors, skippedThemes] =
+      const [games, themes, drafts, submissions, themeErrors, pollErrors, skippedThemes, warnings] =
         await Promise.all([
           summary('game_catalogue', {
             select: 'readiness', or: '(description.is.null,description.not.like.Artwork classification:*)', order: 'game_id.asc'
@@ -89,11 +117,12 @@ window.PineAdminOverview = (() => {
           count('scottish_event_submissions', {status: 'eq.Pending'}),
           count('daily_theme_post_history', {...recent, status: 'eq.failed'}),
           count('telegram_poll_jobs', {...recent, status: 'eq.failed', owner_id: 'eq.' + owner}),
-          count('daily_theme_post_history', {...recent, status: 'eq.cancelled'})
+          count('daily_theme_post_history', {...recent, status: 'eq.cancelled'}),
+          automationWarnings()
         ].map(promise => promise.catch(() => null)));
       if (auth !== session || auth?.user?.id !== owner) return unavailable();
       return {
-        games, themes, skippedThemes,
+        games, themes, skippedThemes, automationWarnings: warnings,
         approvals: drafts === null || submissions === null ? null : drafts + submissions,
         failures: themeErrors === null || pollErrors === null ? null : themeErrors + pollErrors
       };
