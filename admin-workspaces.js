@@ -53,7 +53,7 @@ groupsSchedule.append(
     ['bot-sunday.html','Sunday Review','Review the week and choose how themes, Morning Glory and games run'],
     ['bot-game-week.html','Automated Weekly Games','Prepare and approve seven test games'],
     ['bot-teaser-week.html','Morning Glory','Generate, review and schedule questions for 07:00–10:00 UK'],
-    ['bot-management.html#automation','Bot schedules','Check delivery and pause or resume test schedules'],
+    ['bot-management.html#automation','Bot schedules & controls','Check destinations, pause or resume actual schedules'],
     ['attendance-weekly-test.html','Who’s Going?','Attendance polls stay open · Posting history'],
     ['telegram-poll-builder.html','Game Polls & Quiz Series','Manual or automatic results · Send now or schedule'],
     ['community-planning.html?view=clubs&packs=1','Weekly Event Lists','Next month’s club events and socials in date order'],
@@ -66,11 +66,11 @@ groupsSchedule.append(
     ['bot-management.html#quickie','Scotty’s Quickie','Manual rounds and automatic surprises']
   ]),
   section('schedule-settings','Bot Settings',[
-    ['bot-posting-settings.html','Posting Times & Destinations','UK posting times and test topics'],
+    ['bot-posting-settings.html','Draft posting planner','Try out times on this device. Bot schedules stay unchanged.'],
     ['bot-personality.html','Personality Studio','Try matching the mood in chat, games and welcomes'],
     ['bot-messages.html','Message Editor','Edit, preview and test bot messages'],
     ['bot-welcome.html','Welcome & FAQ','Welcome messages and FAQ settings'],
-    ['bot-management.html#activity','Posting & Game Activity','Review recent bot activity'],
+    ['bot-management.html#activity','Game activity','Review live, held and recently finished games'],
     ['bot-management.html','Bot Status & Emergency Controls','Check bot health, schedules and pause controls']
   ])
 );
@@ -110,10 +110,15 @@ async function loadGlance(){
   glance.hidden=false;
   glance.textContent='Checking automatic posts…';
   try{
-    const [ui,main,game]=await Promise.all([import('./bot-overview.js?v=6'),read(url).catch(()=>null),read(games).catch(()=>null)]);
+    const [ui,main,game,themeSettings]=await Promise.all([
+      import('./bot-overview.js?v=7'),read(url).catch(()=>null),read(games).catch(()=>null),
+      import('./bot-calendar-session.js?v=hub6').then(m=>m.readThemeSettings({
+        Authorization:'Bearer '+session.access_token, apikey:key
+      })).catch(()=>null)
+    ]);
     if(!current())return;
     if(!main&&!game)throw Error('Unavailable');
-    ui.renderOverview(glance,main,game,{refresh:loadGlance});
+    ui.renderOverview(glance,main,game,{refresh:loadGlance,themeSettings});
   }catch{
     if(!current())return;
     const link=document.createElement('a');link.href='bot-management.html';
@@ -160,8 +165,11 @@ const contentPane=panes[groupsUI.findIndex(([name])=>name==='Content')];
 contentPane.prepend(take(...themeHub));
 let active='Games';
 try {
-  const q=new URLSearchParams(location.search);
-  active=q.get('organiser')==='1'?'Creative':q.get('workspace')||(q.has('games')?'Games':localStorage.getItem('pineapple.admin.workspace')||'Games');
+  // The catalogue adds ?games=Individual during startup, even on a plain
+  // Admin Hub visit. Honour explicit deep links from the original navigation.
+  const q=new URL(performance.getEntriesByType('navigation')[0]?.name||location.href).searchParams;
+  active=q.get('organiser')==='1'?'Creative':q.get('workspace')||
+    (q.has('games')||q.has('run')?'Games':localStorage.getItem('pineapple.admin.start')||localStorage.getItem('pineapple.admin.workspace')||'Games');
 } catch {}
 const hashTarget=()=>document.getElementById(location.hash.slice(1));
 function hashWorkspace(){
@@ -177,8 +185,10 @@ if(active==='PinePals')active='Community';
 if(active==='Schedule & Bot')active='Schedule';
 active=hashWorkspace()||active;
 if(!groups.includes(active))active='Games';
+const finder=window.PineToolSearch?.mount(dash,nav,entries);
 function show(name){
   active=name;
+  finder?.select(name);
   for(const [e,g] of entries){
     e.classList.toggle('hub-tab-off',g!==name);
     if(g===name&&e.tagName==='DETAILS')e.open=true;
@@ -368,7 +378,7 @@ function buildOwnerPages(dash, management, approval, nav) {
   forms.head.classList.add('forms');
   forms.body.append(make('small','pa-note','Opens Google Sheets with your existing access.'));
   remaining(forms,formLinks);
-  move(guides,dash,'website-guide.html','Website user guide','Search instructions for admins and guest hosts');
+  move(guides,dash,'website-guide.html','Website Guide & FAQ','Find instructions and review each section');
   move(guides,management,'socials-admin-guide.html','Socials & events guide','Submissions, approvals and weekly updates');
   row(guides,'game-rules.html','Game rules & guides');
   remaining(clubs,management);
@@ -385,9 +395,10 @@ function buildOwnerPages(dash, management, approval, nav) {
   }else personal.textContent='Tasks could not load. Refresh this page to retry.';
 
   const approvals=row(attention,approval,'Event approvals','');
-  const warnings=row(attention,'bot-management.html','Automation alerts','Unconfirmed, held and overdue deliveries · Test group');
-  const failed=row(attention,'bot-management.html#activity','Failed posts','Themes and polls · last 7 days');
-  const skipped=row(attention,'daily-theme-picker.html?posting=rules#postHistory','Skipped themes','Last 7 days');
+  const warnings=row(attention,'bot-management.html','Automation alerts','Unconfirmed, held and overdue deliveries');
+  const failedThemes=row(attention,'daily-theme-picker.html?posting=rules&history=failed7#postHistory','Failed theme posts','Last 7 days');
+  const failedPolls=row(attention,'telegram-poll-builder.html?view=results&history=failed7','Failed poll posts','Last 7 days');
+  const skipped=row(attention,'daily-theme-picker.html?posting=rules&history=skipped7#postHistory','Skipped themes','Last 7 days');
   const missing=row(attention,'daily-theme-picker.html?artwork=missing','Themes missing artwork','');
   const updateBar=make('div','pa-update');
   updateBar.innerHTML=`
@@ -409,6 +420,25 @@ function buildOwnerPages(dash, management, approval, nav) {
       </a>
     </div>`);
   const system=make('div','pa-check'),usage=make('div','pa-check');
+  const startLabel=make('label','pa-start','Open Admin Hub on');
+  const start=make('select');
+  start.append(new Option('Last section used',''));
+  for(const area of ['Games','Creative','Schedule','Community','Admin'])start.append(new Option(area==='Schedule'?'Schedule & Bot':area,area));
+  const startNote=make('small','pa-note','Applies in this browser when opening the hub directly.');
+  startNote.setAttribute('role','status');
+  try{start.value=localStorage.getItem('pineapple.admin.start')||'';}catch{}
+  start.onchange=()=>{
+    try{
+      if(start.value)localStorage.setItem('pineapple.admin.start',start.value);
+      else localStorage.removeItem('pineapple.admin.start');
+      startNote.textContent='Saved for this browser. Direct links still open their own section.';
+    }catch{ startNote.textContent='Could not save your start section in this browser.'; }
+  };
+  startLabel.append(start);
+  maintenance.body.append(startLabel,startNote);
+  row(maintenance,'website-guide.html#site-access','Website access & recovery','Check who can use the hub and where backups are kept');
+  row(maintenance,'bot-management.html#postingHistory','Posting calendar & recent activity','Check schedule changes and recent deliveries');
+  row(guides,'website-guide.html#site-updates','What’s changed','Recent website updates');
   maintenance.body.append(system,usage,backup);
   const project=new URL(api).hostname.split('.')[0];
   const projectLink=row(maintenance,'https://supabase.com/dashboard/project/'+project,'Supabase dashboard','Check project usage and database backups');
@@ -444,10 +474,10 @@ function buildOwnerPages(dash, management, approval, nav) {
     storage();
     let data;
     try{data=await window.PineAdminOverview.load()}catch{}
-    const {games,themes:photo,approvals:n,failures,skippedThemes,automationWarnings:bot}=data||{};
+    const {games,themes:photo,approvals:n,themeErrors,pollErrors,skippedThemes,automationWarnings:bot}=data||{};
     metric('paGames',games,d=>d.testing+' testing · '+d.development+' in development · '+d.planned+' planned');
     metric('paThemes',photo,d=>d.missingArtwork+' missing artwork · '+(d.notReady-d.missingArtwork)+' need details or review');
-    const totals=[[approvals,n],[failed,failures],[skipped,skippedThemes],[missing,photo?.missingArtwork]];
+    const totals=[[approvals,n],[failedThemes,themeErrors],[failedPolls,pollErrors],[skipped,skippedThemes],[missing,photo?.missingArtwork]];
     for(const [el,count] of totals){
       if(!el)continue;
       el.textContent=count??'—';
@@ -458,7 +488,7 @@ function buildOwnerPages(dash, management, approval, nav) {
       warnings.classList.toggle('pa-flag',!!bot&&(bot.total>0||bot.partial));
     }
     // Show categories, not a sum of possibly overlapping failed-post and alert counts.
-    const open=[n,failures,skippedThemes,photo?.missingArtwork,bot?.total].filter(value=>Number.isInteger(value)&&value>0).length+(bot?.partial&&!bot.total?1:0);
+    const open=[n,themeErrors,pollErrors,skippedThemes,photo?.missingArtwork,bot?.total].filter(value=>Number.isInteger(value)&&value>0).length+(bot?.partial&&!bot.total?1:0);
     const countLabel=n=>n>99?'99+':String(n);
     categoryBadge();
     setBadge(themes.badge,photo?.notReady?photo.notReady+' to review':'');
@@ -467,12 +497,12 @@ function buildOwnerPages(dash, management, approval, nav) {
     if(!badge){badge=make('span','pa-badge');adminButton.append(badge)}
     setBadge(badge,open?countLabel(open):'');
     adminButton.title='Categories needing attention (not a total of individual issues)';
-    const unavailable=[[games,'games'],[photo,'themes'],[n,'approvals'],[failures,'failed posts'],[skippedThemes,'skipped themes'],[bot&&!bot.partial?bot:null,'automation alerts']]
+    const unavailable=[[games,'games'],[photo,'themes'],[n,'approvals'],[themeErrors,'failed theme posts'],[pollErrors,'failed poll posts'],[skippedThemes,'skipped themes'],[bot&&!bot.partial?bot:null,'automation alerts']]
       .filter(([x])=>x==null).map(([,name])=>name);
     checked=Date.now();
     const time=new Date(checked).toLocaleTimeString('en-GB',{timeZone:'Europe/London',hour:'2-digit',minute:'2-digit'});
     status.textContent=unavailable.length?'Some checks unavailable':'Updated '+time+' UK';
-    system.textContent=unavailable.length?'Unavailable · '+unavailable.join(', ')+'. Refresh or sign in again.':'All six data checks responded at '+time+' UK.';
+    system.textContent=unavailable.length?'Unavailable · '+unavailable.join(', ')+'. Refresh or sign in again.':'All data checks responded at '+time+' UK.';
     refresh.disabled=false;
   }
   refresh.onclick=update;

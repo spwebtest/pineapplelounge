@@ -738,7 +738,18 @@ if(mode==='approve'){setView('browse');applyThemeFilter('review');approvalPanel.
 
 async function postDb(table,query='',method='GET',body){const h=await mediaHeaders();const res=await fetch(api+'/rest/v1/'+table+query,{method,headers:{...h,'Content-Type':'application/json',Prefer:'return=representation'},body:body===undefined?undefined:JSON.stringify(body)});if(!res.ok)throw Error('Posting controls HTTP '+res.status);return res.json()}
 const ruleThemes=()=>postDb('daily_themes','?select=id,name,day,register,type,owner_id,season_start,season_end,description,telegram_caption,artwork,variations,is_ready&order=name');
-$('postLoad').onclick=async()=>{const status=$('postStatus');try{status.textContent='Loading…';const [{cycleEditor},settings,rules,themes,history]=await Promise.all([import('./daily-theme-cycle-editor.mjs?v=2'),postDb('daily_theme_post_settings','?id=eq.true'),postDb('daily_theme_post_rules','?order=weekday'),ruleThemes(),postDb('daily_theme_post_history','?order=post_date.desc,updated_at.desc&limit=90')]);if(settings.length!==1||rules.length!==7)throw Error('Posting configuration unavailable');const root=$('postRules');root.replaceChildren();const info=document.createElement('p');info.textContent='Posting time · '+settings[0].posting_time.slice(0,5)+' UK · '+settings[0].destination+' · '+(settings[0].enabled?'Enabled':'Paused');root.append(info);const main=document.createElement('details');const mainTitle=document.createElement('summary');mainTitle.textContent='Main Pineapple group setup';main.append(mainTitle);const notice=document.createElement('p');notice.textContent='Save details, check permissions and activate only after testing.';main.append(notice);const mainField=(label,value)=>{const l=document.createElement('label'),input=document.createElement('input');l.textContent=label;input.type='text';input.inputMode='numeric';input.value=value==null?'':String(value);l.append(input);main.append(l);return input};const mainChat=mainField('Telegram group ID',settings[0].main_chat_id),mainTopic=mainField('Daily themes topic ID',settings[0].main_topic_id);const mainSave=document.createElement('button');mainSave.textContent='Save main group details (keep disabled)';main.append(mainSave);mainSave.onclick=async()=>{mainSave.disabled=true;try{const c=mainChat.value.trim(),t=mainTopic.value.trim();if(!/^-100\d+$/.test(c)||!/^\d+$/.test(t)||Number(t)<=0||!Number.isSafeInteger(Number(t))||!Number.isSafeInteger(Number(c)))throw Error('Enter valid group and topic IDs');if(c===String(settings[0].test_chat_id))throw Error('Main group must differ from test group');const saved=await postDb('daily_theme_post_settings','?id=eq.true','PATCH',{main_chat_id:c,main_topic_id:t,main_enabled:false,destination:'test'});if(saved.length!==1)throw Error('Configuration not saved');notice.textContent='Main group details saved. Posting remains disabled.'}catch(e){notice.textContent=e.message}finally{mainSave.disabled=false}};const controls=document.createElement('div');main.append(controls);const control=(label,fn)=>{const b=document.createElement('button');b.textContent=label;controls.append(b);b.onclick=async()=>{b.disabled=true;try{await fn()}catch(e){notice.textContent=e.message}finally{b.disabled=false}};return b};const permission=async()=>{const res=await fetch(api+'/functions/v1/pineapple-daily-theme-post',{method:'POST',headers:{...await mediaHeaders(),'Content-Type':'application/json'},body:JSON.stringify({action:'permissions',destination:'main'})});const d=await res.json();if(!res.ok)throw Error(d.error||'Permission check failed');if(!['administrator','creator'].includes(d.status)||!d.can_pin_messages)throw Error('Bot must be an administrator with pin permission');return d};control('Check main group permissions',async()=>{await permission();notice.textContent='Bot administrator and pin permissions confirmed. Topic delivery still needs testing.'});control('Activate main group',async()=>{const [fresh]=await postDb('daily_theme_post_settings','?id=eq.true');if(String(fresh.main_chat_id)!==mainChat.value.trim()||String(fresh.main_topic_id)!==mainTopic.value.trim())throw Error('Save group details first');await permission();if(!confirm('Activate automatic posting to the MAIN Pineapple group?'))return;const saved=await postDb('daily_theme_post_settings','?id=eq.true&main_chat_id=eq.'+fresh.main_chat_id+'&main_topic_id=eq.'+fresh.main_topic_id,'PATCH',{destination:'main',main_enabled:true,enabled:true});if(saved.length!==1)throw Error('Activation not saved');themeHub?.invalidate();await $('postLoad').onclick()});control('Return to test group',async()=>{const saved=await postDb('daily_theme_post_settings','?id=eq.true','PATCH',{destination:'test',main_enabled:false});if(saved.length!==1)throw Error('Switch not saved');themeHub?.invalidate();await $('postLoad').onclick()});control('Emergency pause all posting',async()=>{const saved=await postDb('daily_theme_post_settings','?id=eq.true','PATCH',{enabled:false,destination:'test',main_enabled:false});if(saved.length!==1)throw Error('Pause not saved');themeHub?.invalidate();await $('postLoad').onclick()});control('Resume test posting',async()=>{const saved=await postDb('daily_theme_post_settings','?id=eq.true','PATCH',{enabled:true,destination:'test',main_enabled:false});if(saved.length!==1)throw Error('Resume not saved');themeHub?.invalidate();await $('postLoad').onclick()});
+// Admin opens the same seven-day window and status that its count uses.
+// Fetch these separately from the unfiltered 90 most recent posting dates.
+const weeklyHistoryStatus=value=>value==='failed7'?'failed':value==='skipped7'?'cancelled':null;
+function themeHistoryQuery(value){
+  const status=weeklyHistoryStatus(value);
+  if(!status)return '?order=post_date.desc,updated_at.desc&limit=90';
+  return '?'+new URLSearchParams({status:'eq.'+status,updated_at:'gte.'+new Date(Date.now()-7*86400000).toISOString(),order:'updated_at.desc'});
+}
+$('postLoad').onclick=async()=>{
+const requested=new URLSearchParams(location.search).get('history');
+const initialFilter=weeklyHistoryStatus(requested)?requested:'all';
+const status=$('postStatus');try{status.textContent='Loading…';const [{cycleEditor},settings,rules,themes,history]=await Promise.all([import('./daily-theme-cycle-editor.mjs?v=2'),postDb('daily_theme_post_settings','?id=eq.true'),postDb('daily_theme_post_rules','?order=weekday'),ruleThemes(),postDb('daily_theme_post_history',themeHistoryQuery(initialFilter))]);if(settings.length!==1||rules.length!==7)throw Error('Posting configuration unavailable');const root=$('postRules');root.replaceChildren();const info=document.createElement('p');info.textContent='Posting time · '+settings[0].posting_time.slice(0,5)+' UK · '+settings[0].destination+' · '+(settings[0].enabled?'Enabled':'Paused');root.append(info);const main=document.createElement('details');const mainTitle=document.createElement('summary');mainTitle.textContent='Main Pineapple group setup';main.append(mainTitle);const notice=document.createElement('p');notice.textContent='Save details, check permissions and activate only after testing.';main.append(notice);const mainField=(label,value)=>{const l=document.createElement('label'),input=document.createElement('input');l.textContent=label;input.type='text';input.inputMode='numeric';input.value=value==null?'':String(value);l.append(input);main.append(l);return input};const mainChat=mainField('Telegram group ID',settings[0].main_chat_id),mainTopic=mainField('Daily themes topic ID',settings[0].main_topic_id);const mainSave=document.createElement('button');mainSave.textContent='Save main group details (keep disabled)';main.append(mainSave);mainSave.onclick=async()=>{mainSave.disabled=true;try{const c=mainChat.value.trim(),t=mainTopic.value.trim();if(!/^-100\d+$/.test(c)||!/^\d+$/.test(t)||Number(t)<=0||!Number.isSafeInteger(Number(t))||!Number.isSafeInteger(Number(c)))throw Error('Enter valid group and topic IDs');if(c===String(settings[0].test_chat_id))throw Error('Main group must differ from test group');const saved=await postDb('daily_theme_post_settings','?id=eq.true','PATCH',{main_chat_id:c,main_topic_id:t,main_enabled:false,destination:'test'});if(saved.length!==1)throw Error('Configuration not saved');notice.textContent='Main group details saved. Posting remains disabled.'}catch(e){notice.textContent=e.message}finally{mainSave.disabled=false}};const controls=document.createElement('div');main.append(controls);const control=(label,fn)=>{const b=document.createElement('button');b.textContent=label;controls.append(b);b.onclick=async()=>{b.disabled=true;try{await fn()}catch(e){notice.textContent=e.message}finally{b.disabled=false}};return b};const permission=async()=>{const res=await fetch(api+'/functions/v1/pineapple-daily-theme-post',{method:'POST',headers:{...await mediaHeaders(),'Content-Type':'application/json'},body:JSON.stringify({action:'permissions',destination:'main'})});const d=await res.json();if(!res.ok)throw Error(d.error||'Permission check failed');if(!['administrator','creator'].includes(d.status)||!d.can_pin_messages)throw Error('Bot must be an administrator with pin permission');return d};control('Check main group permissions',async()=>{await permission();notice.textContent='Bot administrator and pin permissions confirmed. Topic delivery still needs testing.'});control('Activate main group',async()=>{const [fresh]=await postDb('daily_theme_post_settings','?id=eq.true');if(String(fresh.main_chat_id)!==mainChat.value.trim()||String(fresh.main_topic_id)!==mainTopic.value.trim())throw Error('Save group details first');await permission();if(!confirm('Activate automatic posting to the MAIN Pineapple group?'))return;const saved=await postDb('daily_theme_post_settings','?id=eq.true&main_chat_id=eq.'+fresh.main_chat_id+'&main_topic_id=eq.'+fresh.main_topic_id,'PATCH',{destination:'main',main_enabled:true,enabled:true});if(saved.length!==1)throw Error('Activation not saved');themeHub?.invalidate();await $('postLoad').onclick()});control('Return to test group',async()=>{const saved=await postDb('daily_theme_post_settings','?id=eq.true','PATCH',{destination:'test',main_enabled:false});if(saved.length!==1)throw Error('Switch not saved');themeHub?.invalidate();await $('postLoad').onclick()});control('Emergency pause all posting',async()=>{const saved=await postDb('daily_theme_post_settings','?id=eq.true','PATCH',{enabled:false,destination:'test',main_enabled:false});if(saved.length!==1)throw Error('Pause not saved');themeHub?.invalidate();await $('postLoad').onclick()});control('Resume test posting',async()=>{const saved=await postDb('daily_theme_post_settings','?id=eq.true','PATCH',{enabled:true,destination:'test',main_enabled:false});if(saved.length!==1)throw Error('Resume not saved');themeHub?.invalidate();await $('postLoad').onclick()});
 const names={manual:'Manual',fixed:'Fixed',cycle:'Repeat & Rotate',random:'Random',rotate:'Rotate',weighted:'Weighted',off:'Off'};
 for(const rule of rules){
  const panel=node('details');
@@ -857,7 +868,72 @@ save.onclick=async()=>{
 };
 root.append(panel);
 }
-root.append(main);const hist=$('postHistory');hist.replaceChildren();const h=document.createElement('h3');h.textContent='Posting history';hist.append(h);const filter=document.createElement('select');filter.setAttribute('aria-label','Filter posting history');for(const [v,n] of [['all','All results'],['posted','Posted'],['attention','Needs attention'],['skipped','Skipped']])filter.add(new Option(n,v));const refresh=document.createElement('button');refresh.textContent='Refresh posting history';const list=document.createElement('div');hist.append(filter,refresh,list);let records=history;const draw=()=>{list.replaceChildren();const posted=r=>!!r.telegram_message_id;const skipped=r=>r.status==='cancelled'||String(r.status).startsWith('skip');const attention=r=>!skipped(r)&&(!posted(r)||!r.pinned||!!r.error_message);const counts=document.createElement('p');counts.textContent=records.length+' recorded · '+records.filter(posted).length+' sent · '+records.filter(r=>r.pinned).length+' pinned · '+records.filter(attention).length+' need attention';list.append(counts);const filtered=records.filter(r=>filter.value==='all'||(filter.value==='posted'&&posted(r))||(filter.value==='attention'&&attention(r))||(filter.value==='skipped'&&skipped(r)));for(const row of filtered){const item=document.createElement('article'),title=document.createElement('strong'),detail=document.createElement('p');title.textContent=row.post_date+' · '+(themes.find(t=>t.id===row.theme_id)?.name||'Theme not recorded');detail.textContent=(row.destination||'Unknown destination')+' · '+row.status+' · '+(row.pinned?'Pinned':posted(row)?'Not pinned':'Not sent');item.append(title,detail);if(row.updated_at){const time=document.createElement('small');time.textContent='Updated '+new Date(row.updated_at).toLocaleString('en-GB',{timeZone:'Europe/London'});item.append(time)}if(row.error_message){const error=document.createElement('p');error.textContent='Reason: '+String(row.error_message).replace(/bot\d+:[A-Za-z0-9_-]+/g,'[redacted]');item.append(error)}list.append(item)}if(!filtered.length)list.append('No matching posting records.');};filter.onchange=draw;refresh.onclick=async()=>{refresh.disabled=true;try{records=await postDb('daily_theme_post_history','?order=post_date.desc,updated_at.desc&limit=90');draw()}catch(e){status.textContent=e.message}finally{refresh.disabled=false}};draw();status.textContent='Posting controls loaded. Check scheduling status above.'}catch(e){status.textContent=e.message}};
+root.append(main);
+const hist=$('postHistory');
+hist.replaceChildren();
+const h=document.createElement('h3');
+h.textContent='Posting history';
+const filter=document.createElement('select');
+filter.setAttribute('aria-label','Filter posting history');
+for(const [value,label] of [
+ ['all','All results'],['posted','Posted'],['attention','Needs attention'],['skipped','Skipped'],
+ ['failed7','Failed · last 7 days'],['skipped7','Skipped · last 7 days']
+])filter.add(new Option(label,value));
+filter.value=initialFilter;
+const refresh=document.createElement('button');
+refresh.textContent='Refresh posting history';
+const list=document.createElement('div');
+list.setAttribute('role','status');
+hist.append(h,filter,refresh,list);
+let records=history, loadedStatus=weeklyHistoryStatus(initialFilter);
+const draw=()=>{
+ list.replaceChildren();
+ const posted=r=>!!r.telegram_message_id;
+ const skipped=r=>r.status==='cancelled'||String(r.status).startsWith('skip');
+ const attention=r=>!skipped(r)&&(!posted(r)||!r.pinned||!!r.error_message);
+ const counts=document.createElement('p');
+ counts.textContent=loadedStatus
+   ?records.length+' '+(loadedStatus==='failed'?'failed':'skipped')+' in the last 7 days'
+   :records.length+' recorded · '+records.filter(posted).length+' sent · '+records.filter(r=>r.pinned).length+' pinned · '+records.filter(attention).length+' need attention';
+ list.append(counts);
+ const filtered=records.filter(r=>loadedStatus?r.status===loadedStatus:
+   filter.value==='all'||(filter.value==='posted'&&posted(r))||(filter.value==='attention'&&attention(r))||(filter.value==='skipped'&&skipped(r)));
+ for(const row of filtered){
+  const item=document.createElement('article'),title=document.createElement('strong'),detail=document.createElement('p');
+  title.textContent=row.post_date+' · '+(themes.find(t=>t.id===row.theme_id)?.name||'Theme not recorded');
+  detail.textContent=(row.destination||'Unknown destination')+' · '+row.status+' · '+(row.pinned?'Pinned':posted(row)?'Not pinned':'Not sent');
+  item.append(title,detail);
+  if(row.updated_at){
+   const time=document.createElement('small');
+   time.textContent='Updated '+new Date(row.updated_at).toLocaleString('en-GB',{timeZone:'Europe/London'});
+   item.append(time);
+  }
+  if(row.error_message){
+   const error=document.createElement('p');
+   error.textContent='Reason: '+String(row.error_message).replace(/bot\d+:[A-Za-z0-9_-]+/g,'[redacted]');
+   item.append(error);
+  }
+  list.append(item);
+ }
+ if(!filtered.length)list.append('No matching posting records.');
+};
+async function loadHistory(){
+ refresh.disabled=filter.disabled=true;
+ list.textContent='Loading posting history…';
+ try{
+  records=await postDb('daily_theme_post_history',themeHistoryQuery(filter.value));
+  loadedStatus=weeklyHistoryStatus(filter.value);
+  draw();
+ }catch(e){
+  records=null;
+  list.textContent='Posting history unavailable. Refresh to try again.';
+ }finally{refresh.disabled=filter.disabled=false;}
+}
+filter.onchange=()=>records&&loadedStatus===weeklyHistoryStatus(filter.value)?draw():loadHistory();
+refresh.onclick=loadHistory;
+draw();
+status.textContent='Posting controls loaded. Check scheduling status above.';
+}catch(e){status.textContent=e.message}};
 </script>
 <link rel="stylesheet" href="admin-desktop.css?v=20261218-2">
 <style>

@@ -25,7 +25,8 @@ async function run(browser,width){
  const ctx=await browser.newContext({viewport:{width,height:920},isMobile:width<600,hasTouch:width<600,
    serviceWorkers:'block',timezoneId:'America/New_York'});
  const errors=[];
- let offline=false;
+ let offline=false,settingsOffline=false;
+ const themeSettings={destination:'test',main_enabled:false,enabled:true,posting_time:'07:00:00',timezone:'Europe/London'};
  const site=structuredClone(main),game=structuredClone(games);
  const key='pineapple.community.auth.v1';
  await ctx.addInitScript(k=>localStorage.setItem(k,JSON.stringify({refreshToken:'fixture'})),key);
@@ -35,6 +36,13 @@ async function run(browser,width){
    if(url.origin===origin && req.method()==='GET' && /^\/[a-z0-9-]+\.(html|css|m?js)$/i.test(p) && fs.existsSync(root+p)){
       const type=p.endsWith('.html')?'text/html':p.endsWith('.css')?'text/css':'text/javascript';
       return route.fulfill({path:root+p,contentType:type+'; charset=utf-8'});
+   }
+   if(req.method()==='GET'&&p==='/rest/v1/daily_theme_post_settings'){
+     if(req.headers().authorization!=='Bearer fixture'||!req.headers().apikey||
+        url.searchParams.get('id')!=='eq.true'||url.searchParams.get('select')!=='destination,main_enabled,enabled,posting_time,timezone'){
+       errors.push('Unexpected theme routing read');
+     }
+     return route.fulfill({json:settingsOffline?{}:[themeSettings],status:settingsOffline?503:200,headers});
    }
    if(req.method()!=='POST')return route.abort();
    const reply=(json,status=200)=>route.fulfill({json,status,headers});
@@ -60,12 +68,13 @@ async function run(browser,width){
 
    assert.equal(await panel.locator('.bo-item .bo-state').filter({hasText:/^On$/}).count(),7);
    assert.equal(await panel.locator('.bo-item .bo-release-state').count(),7);
-   assert.equal(await panel.locator('.bo-item .bo-release-state').filter({hasText:/^Off$/}).count(),6);
+   assert.equal(await panel.locator('.bo-item .bo-release-state').filter({hasText:/^Off$/}).count(),1);
+   assert.equal(await panel.locator('.bo-item .bo-release-state').filter({hasText:/^Test only$/}).count(),5);
    assert.equal(await panel.locator('.bo-item .bo-release-state').filter({hasText:/^—$/}).count(),1);
-   assert.equal(await panel.locator('.bo-other-row .bo-release-state').filter({hasText:/^Off$/}).count(),4);
+   assert.equal(await panel.locator('.bo-other-row .bo-release-state').filter({hasText:/^Test only$/}).count(),4);
    assert.equal(await panel.locator('.bo-item[data-feature="games"] .bo-state').textContent(),'On');
-   assert.equal(await panel.locator('.bo-item[data-feature="games"] .bo-release-state').textContent(),'Off');
-   assert.equal(await panel.locator('.bo-rollout-live').textContent(),'Live group · Locked');
+   assert.equal(await panel.locator('.bo-item[data-feature="games"] .bo-release-state').textContent(),'Test only');
+   assert.equal(await panel.locator('.bo-rollout-live').textContent(),'Live group · Photo themes off');
    assert.equal(await panel.locator('.bo-review').getAttribute('href'),'bot-sunday.html?week=2026-12-28');
    const body=await panel.innerText();
    for(const value of ['UK time','4 photo themes need approval','Hint 08:30','Reveal 10:00','08:00','10:00',
@@ -73,14 +82,54 @@ async function run(browser,width){
    assert.ok(!body.includes('20:30'),'Actual start takes priority over the default');
    assert.ok(await panel.evaluate(el=>el.scrollWidth<=el.clientWidth+1 && el.getBoundingClientRect().right<=innerWidth+1));
    if(process.env.OVERVIEW_SCREENSHOTS)await panel.screenshot({path:path.join(process.env.OVERVIEW_SCREENSHOTS,'bot-'+width+'.png')});
+   const theme=panel.locator('[data-feature="photo"]');
+   const themeStates=async(test,live)=>{
+     await theme.locator('.bo-state').filter({hasText:new RegExp('^'+test+'$')}).waitFor();
+     await theme.locator('.bo-release-state').filter({hasText:new RegExp('^'+live+'$')}).waitFor();
+   };
+   await themeStates('On','Off');
+   themeSettings.destination='main';
+   themeSettings.main_enabled=true;
+   themeSettings.posting_time='08:15:00';
+   await page.click('#refresh');
+   await themeStates('Off','On');
+   assert.equal(await panel.locator('.bo-rollout-live').textContent(),'Live group · Photo themes on');
+   assert.equal(await theme.locator('.bo-time').textContent(),'08:15');
+   assert.ok(!(await theme.innerText()).includes('Slow Mo Sunday'),'A test booking should not appear in Live');
+   assert.ok(await page.locator('#weekCheck').isHidden());
+   assert.equal(await theme.locator('a').getAttribute('href'),'daily-theme-picker.html?posting=rules#postControls');
+   assert.equal(await page.locator('#clocks .item').filter({hasText:'Photo themes'}).locator('button').count(),0);
+   assert.match(await page.locator('#automation p').first().textContent(),/includes live photo themes/);
+   site.jobs.themes=false;
+   await page.click('#refresh');
+   await themeStates('Off','Off');
+   assert.match(await theme.innerText(),/Posting paused/);
+   site.jobs.themes=true;
+   themeSettings.main_enabled=false;
+   await page.click('#refresh');
+   await themeStates('Check','Check');
+   assert.equal(await panel.locator('.bo-rollout-live').textContent(),'Live group · Check photo themes');
+   themeSettings.destination='test';
+   themeSettings.enabled=false;
+   await page.click('#refresh');
+   await themeStates('Off','Off');
+   settingsOffline=true;
+   await page.click('#refresh');
+   await themeStates('Check','Check');
+   assert.equal(await panel.locator('.bo-item[data-feature="games"] .bo-state').textContent(),'On');
+   settingsOffline=false;
+   themeSettings.enabled=true;
+   themeSettings.posting_time='07:00:00';
+   await page.click('#refresh');
+   await themeStates('On','Off');
    const changes=await page.evaluate(async({m,g})=>{
-     const {overviewData}=await import('./bot-overview.js?v=6');
+     const {overviewData}=await import('./bot-overview.js?v=7');
      const state=name=>overviewData(m,g).rows.find(x=>x.label===name);
      m.jobs.themes=false;
      m.paper.issues=[{phase:'draft',issue:'2026-12-27'}];
      g.overview.game.phase='paused';
      const current=state('Game starts');
-     if(current.state!=='Paused'||current.live!=='Off')throw Error('Test status changed live rollout');
+     if(current.state!=='Paused'||current.live!=='Test only')throw Error('Test status changed live rollout');
      g.overview.game.notice='sent';
      g.overview.teaser.opensAt=Date.parse('2027-06-18T06:00Z');
      const result=[state('Photo theme').state,state('Daily Pineapple').state,state('Game starts').state,
@@ -88,7 +137,7 @@ async function run(browser,width){
      g.overview.game=null;
      g.overview.modes.games='manual';
      return [...result,state('Game starts').state,state('Game announcement').state,state('Sunday Review').state];
-   },{m:main,g:games});
+   },{m:{...main,themeSettings},g:games});
    assert.deepEqual(changes,['Off','Draft','Paused','Sent','07:00','No booking','No booking','Mixed']);
    const polls=panel.locator('.bo-others a.bo-other').filter({hasText:'Game polls'});
    const attendance=panel.locator('.bo-others a.bo-other').filter({hasText:'Attendance polls'});
@@ -108,7 +157,7 @@ async function run(browser,width){
    assert.equal(await polls.textContent(),'Game polls Results due today at 11:25');
    assert.equal(await polls.getAttribute('href'),'telegram-poll-builder.html?view=results');
    const resultStates=await page.evaluate(async({m,g})=>{
-     const {overviewData}=await import('./bot-overview.js?v=5');
+     const {overviewData}=await import('./bot-overview.js?v=7');
      const result=m.overview.pollResult;
      const read=()=>overviewData(m,g).others.find(([label])=>label==='Game polls')[1];
      const states=['closing','ready','posting','posted','invalid'].map(phase=>{
@@ -161,7 +210,7 @@ async function run(browser,width){
    assert.deepEqual(await alerts.locator('.bo-alert').evaluateAll(links=>links.map(x=>x.getAttribute('href'))),
      ['bot-game-week.html#queue','bot-sunday.html','#edition','daily-theme-picker.html?posting=rules#postHistory']);
    const checks=await page.evaluate(async({m,g})=>{
-     const {renderOverview}=await import('./bot-overview.js?v=5');
+     const {renderOverview}=await import('./bot-overview.js?v=7');
      const root=document.createElement('div');
      const read=()=>{
        renderOverview(root,m,g,{refresh(){}});

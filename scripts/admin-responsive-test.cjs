@@ -26,7 +26,7 @@ const server = http.createServer((req,res)=>{
   try {
     for (const width of [390,1024,1440]) {
       const mobile=width===390;
-      let unavailable=false,alertsUnavailable=false;
+      let unavailable=false,alertsUnavailable=false,pollUnavailable=false,themeFailures=1;
       const context=await browser.newContext({viewport:{width,height:900},isMobile:mobile,hasTouch:mobile});
       await context.route('**/*', async route=>{
         const url=route.request().url();
@@ -52,7 +52,9 @@ const server = http.createServer((req,res)=>{
         }
         if(route.request().method()==='HEAD'){
           const selected=u.searchParams.get('status');
-          const n=selected==='eq.cancelled'?6:selected==='eq.failed'?1:2;
+          const polls=u.pathname.endsWith('/telegram_poll_jobs');
+          if(polls&&pollUnavailable)return route.fulfill({status:503,headers});
+          const n=selected==='eq.cancelled'?6:selected==='eq.failed'?(polls?3:themeFailures):2;
           return route.fulfill({status:200,headers:{...headers,'content-range':'0-0/'+n}});
         }
         if(url.includes('/rest/v1/')||url.includes('/storage/v1/'))return route.fulfill({json:[],headers});
@@ -87,6 +89,16 @@ const server = http.createServer((req,res)=>{
         await alert.filter({hasText:/^2$/}).waitFor();
         assert.equal(await attention.locator('a:has-text("Automation alerts")').getAttribute('href'),'bot-management.html');
         await checkCards('#hubTodoWorkspace',6);
+        const themeFailuresShown=attention.locator('a:has-text("Failed theme posts") .pa-value');
+        const pollFailuresShown=attention.locator('a:has-text("Failed poll posts") .pa-value');
+        assert.equal(await themeFailuresShown.textContent(),'1');
+        assert.equal(await pollFailuresShown.textContent(),'3');
+        pollUnavailable=true;themeFailures=0;
+        await page.locator('.pa-update button').click();
+        await pollFailuresShown.filter({hasText:'—'}).waitFor();
+        assert.equal(await themeFailuresShown.textContent(),'0');
+        await page.getByText('Some checks unavailable',{exact:true}).waitFor();
+        pollUnavailable=false;themeFailures=1;
         alertsUnavailable=true;
         await page.locator('.pa-update button').click();
         await alert.filter({hasText:/^1\+$/}).waitFor();
@@ -176,10 +188,29 @@ const server = http.createServer((req,res)=>{
           await page.locator('#gameExtraFilters>summary').click();
           await page.locator('#gameViewSwitch button').first().click();
           const hub=page.locator('#hubWorkspaceNav');
+          const findTool=page.locator('#hubToolSearch');
+          const firstResult=page.locator('#hubToolResults a').first();
+          await findTool.fill('mono monday');
+          assert.equal(await firstResult.getAttribute('href'),'daily-theme-picker.html?posting=rules');
+          await findTool.fill('daily teaser');
+          assert.equal(await firstResult.getAttribute('href'),'bot-teaser-week.html');
+          await page.locator('#hubToolResults .pa-star').first().click();
+          await findTool.press('Escape');
+          assert.ok(await firstResult.isHidden());
+          await findTool.click();
+          assert.equal(await firstResult.getAttribute('href'),'bot-teaser-week.html');
+          await findTool.fill('hot & cold');
+          assert.equal(await firstResult.getAttribute('href'),'wheres-scotty-hot-cold.html');
+          assert.ok(!(await firstResult.textContent()).includes('Bot Ready'));
+          await findTool.fill('totally-unmatched-admin-tool');
+          assert.ok(await page.locator('#hubFinder').getByText('No tools found.',{exact:false}).isVisible());
+          await findTool.press('Escape');
           for(const name of ['Creative','Schedule','Community','Admin','Games']){
             const b=hub.locator('[data-workspace="'+name+'"]');
             await b.click();
             assert.equal(await b.getAttribute('aria-pressed'),'true');
+            assert.equal(await page.locator('#hubSectionHelp').getAttribute('href'),'website-guide.html#'+name.toLowerCase());
+            assert.ok(await hub.evaluate(n=>n.scrollWidth<=n.clientWidth+1),'All five tabs should fit without sideways scrolling');
             if(name==='Schedule'){
               assert.equal(await b.textContent(),'Schedule & Bot');
               const scope=page.locator('#bot-hub-heading').locator('..');
@@ -214,7 +245,7 @@ const server = http.createServer((req,res)=>{
                 assert.ok(await link.isVisible(),href+' missing in Schedule & Bot');
               }
               assert.ok(!(await page.locator('a[href="community-planning.html?view=clubs"]').first().isVisible()));
-              assert.ok(await scope.getByText('Main group posting on hold.',{exact:true}).isVisible());
+              assert.ok(await scope.getByText('Check the group and topic before posting.',{exact:true}).isVisible());
               assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2));
             }
             if(name==='Admin'){
@@ -227,15 +258,16 @@ const server = http.createServer((req,res)=>{
               assert.ok(await page.locator('#hubTodoWorkspace #pineTodo').isVisible());
               await page.getByText('1 / 4',{exact:true}).waitFor();
               assert.equal(await page.locator('#paThemes strong').textContent(),'1 / 3');
-              assert.deepEqual(await page.locator('#admin-attention .pa-value').allTextContents(),['4','2','2','6','1']);
+              assert.deepEqual(await page.locator('#admin-attention .pa-value').allTextContents(),['4','2','1','3','6','1']);
               await checkCards('#hubTodoWorkspace',6);
               for(const [selector,expected] of [
                 ['#paGames','game-media-lab.html?artwork=gallery&readiness=Ready'],
                 ['#paThemes','daily-theme-picker.html?artwork=ready'],
                 ['#admin-attention a:has-text("Themes missing artwork")','daily-theme-picker.html?artwork=missing'],
-                ['#admin-attention a:has-text("Failed posts")','bot-management.html#activity'],
+                ['#admin-attention a:has-text("Failed theme posts")','daily-theme-picker.html?posting=rules&history=failed7#postHistory'],
+                ['#admin-attention a:has-text("Failed poll posts")','telegram-poll-builder.html?view=results&history=failed7'],
                 ['#admin-attention a:has-text("Automation alerts")','bot-management.html'],
-                ['#admin-attention a:has-text("Skipped themes")','daily-theme-picker.html?posting=rules#postHistory']
+                ['#admin-attention a:has-text("Skipped themes")','daily-theme-picker.html?posting=rules&history=skipped7#postHistory']
               ])assert.equal(await page.locator(selector).getAttribute('href'),expected);
               await page.getByRole('textbox',{name:'Task',exact:true}).fill('Check a poster');
               await page.locator('#paPersonal button[type=submit]').click();
@@ -329,6 +361,17 @@ const server = http.createServer((req,res)=>{
           await page.getByRole('button',{name:'Single clip',exact:true}).click();
         }
       }
+      await page.goto(base+'/website-guide.html#review-creative');
+      await page.locator('#review-creative select').selectOption('work');
+      await page.locator('#note-creative').fill('Check the illustration');
+      await page.locator('#review-creative button').click();
+      await page.locator('#admin-tasks .pa-feedback').filter({hasText:'Walkthrough note added'}).waitFor();
+      assert.ok(!page.url().includes('reviewTask'));
+      await page.getByText('Back to walkthrough',{exact:true}).click();
+      assert.equal(await page.locator('#note-creative').inputValue(),'Check the illustration');
+      await page.locator('#review-creative button').click();
+      await page.locator('#admin-tasks .pa-feedback').filter({hasText:'already on your'}).waitFor();
+      assert.equal(await page.locator('#admin-tasks li').count(),2);
       await page.goto(base+'/admin.html#bot-hub-heading',{waitUntil:'load'});
       await page.locator('#schedule-planning').waitFor({state:'visible'});
       assert.equal(await page.locator('#hubWorkspaceNav [data-workspace="Schedule"]').getAttribute('aria-pressed'),'true','legacy Bot Hub backlink should select Schedule');
@@ -338,6 +381,9 @@ const server = http.createServer((req,res)=>{
       assert.ok(await page.locator('#paPersonal').getByText('Check a poster',{exact:true}).isVisible());
       await page.goto(base+'/admin.html?workspace=Admin#admin-maintenance',{waitUntil:'load'});
       await page.getByRole('button',{name:'Download tasks'}).waitFor({state:'visible'});
+      await page.locator('.pa-start select').selectOption('Creative');
+      await page.goto(base+'/admin.html');
+      await page.locator('#hubWorkspaceNav [data-workspace="Creative"][aria-pressed=true]').waitFor();
       await page.goto(base+'/admin.html?workspace=PinePals#community-themes',{waitUntil:'load'});
       await page.locator('#community-themes a').first().waitFor({state:'visible'});
       // Exercise the editor with local example messages at every layout width.
@@ -380,7 +426,7 @@ const server = http.createServer((req,res)=>{
     await signedOut.route('**/*',route=>route.request().url().startsWith(base+'/')?route.continue():route.abort());
     const landing=await signedOut.newPage();
     await landing.goto(base+'/admin.html?workspace=Admin#admin-tasks');
-    assert.equal(await landing.locator('#pineTodo,#hubWorkspaceNav,#hubTodoWorkspace,#paPersonal').count(),0);
+    assert.equal(await landing.locator('#pineTodo,#hubFinder,#hubWorkspaceNav,#hubTodoWorkspace,#paPersonal').count(),0);
     assert.ok(await landing.locator('#accountLogin').isVisible());
     await landing.goto(base+'/bot-messages.html');
     await landing.locator('#signin').waitFor({state:'visible'});
@@ -402,7 +448,7 @@ const server = http.createServer((req,res)=>{
     await gp.goto(base+'/admin.html#bot-hub-heading',{waitUntil:'load'});
     await gp.locator('#dashboard').waitFor({state:'visible'});
     assert.equal(await gp.locator('#schedule-planning').count(),0);
-    assert.equal(await gp.locator('#pineTodo,#hubWorkspaceNav,#hubTodoWorkspace,#paPersonal,#hubCommunityWorkspace').count(),0);
+    assert.equal(await gp.locator('#pineTodo,#hubFinder,#hubWorkspaceNav,#hubTodoWorkspace,#paPersonal,#hubCommunityWorkspace').count(),0);
     assert.ok(!(await gp.locator('#bot-hub-heading').isVisible()));
     assert.equal(await gp.locator('a[href="daily-theme-picker.html?plan=week"]:visible').count(),0);
     assert.ok(await gp.locator('a[href*="daily-theme-picker.html?ecclesia=artwork"]').isVisible());

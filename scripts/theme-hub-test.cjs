@@ -61,6 +61,11 @@ async function scenario(browser,width,user){
         const tables={daily_themes:library,daily_theme_post_history:history,daily_theme_post_settings:[settings],
           daily_theme_post_rules:currentRules,daily_theme_post_overrides:[],community_events:calendar};
         const table=p.slice('/rest/v1/'.length);
+        if(table==='daily_theme_post_history'&&url.searchParams.has('status')){
+          const status=url.searchParams.get('status');
+          if(!['eq.failed','eq.cancelled'].includes(status)||url.searchParams.get('updated_at')!=='gte.2026-12-16T10:00:00.000Z')errors.push('Unmatched theme history filter');
+          return reply([{post_date:day(22),status:status.slice(3),theme_id:wed.id,pinned:false,destination:'test',updated_at:'2026-12-22T07:02:00Z'}]);
+        }
         if(Object.hasOwn(tables,table))return reply(tables[table]);
       }
       if(method==='PATCH'&&p==='/rest/v1/daily_theme_post_rules'&&url.searchParams.get('weekday')==='eq.1'){
@@ -279,6 +284,17 @@ async function scenario(browser,width,user){
     await exerciseMonday();
     await page.locator('#postControls[open] #postRules summary').first().waitFor();
     assert.equal(calendar.length,2);
+    // Each needs-attention link opens just its matching seven-day history.
+    for(const [filter,status] of [['failed7','failed'],['skipped7','cancelled']]){
+      await page.goto(origin+'/daily-theme-picker.html?posting=rules&history='+filter+'#postHistory');
+      const menu=page.locator('#postHistory select');
+      await page.locator('#postHistory article').filter({hasText:status}).waitFor();
+      assert.equal(await menu.inputValue(),filter);
+      assert.equal(await page.locator('#postHistory article').count(),1);
+      await checkWidth();
+      await menu.selectOption('all');
+      await page.locator('#postHistory article').filter({hasText:'posted'}).waitFor();
+    }
     await page.click('#themeWeekTab');
     await planned(24,thu);
     await page.evaluate(()=>{const key='pineapple.community.auth.v1';localStorage.removeItem(key);window.dispatchEvent(new StorageEvent('storage',{key}));});

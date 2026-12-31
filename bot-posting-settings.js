@@ -32,7 +32,7 @@
   for(const w of api.workflows){const row=plan.rows[w.id],card=el('article',undefined,'card'),heading=el('div',undefined,'card-heading'),fields=el('div',undefined,'fields');
    const games=w.id==='games';
    heading.append(el('h2',w.title),el('span',games?'Test tools':w.state,'status'));
-   card.append(heading,el('p',games?'Host Hot & Cold manually or schedule a game from the weekly planner.':w.description),el('div','Destination · '+w.destination,'destination'));
+   card.append(heading,el('p',games?'Host Hot & Cold manually or schedule a game from the weekly planner.':w.description),el('div','Draft destination · '+w.destination,'destination'));
    const enabled=el('input');enabled.type='checkbox';enabled.checked=row.enabled;const check=el('label',undefined,'check');check.append(enabled,el('span','Include in draft plan'));card.append(check);
    const f=select([['daily','Daily'],['weekly','Weekly'],['manual','Manual']]);f.value=row.frequency;label(fields,'Repeat',f);
    const day=select(days.map((d,i)=>[String(i),d]));day.value=String(row.day);const dayLabel=label(fields,'Day',day);

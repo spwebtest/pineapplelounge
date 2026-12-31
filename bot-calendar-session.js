@@ -100,8 +100,25 @@ async function ownerRequest(payload, endpoint) {
   }
 }
 
-// Use the same owner sign-in and rotation lock for both test clocks.
-export async function hubRequest(target, payload) {
+// Read only the routing flags and default posting time. Group and topic IDs
+// stay in the owner setup page. An unavailable read must never imply "Off".
+export async function readThemeSettings(headers) {
+  if (!allowedOrigins.has(location.origin) || !headers?.Authorization) return null;
+  try {
+    const path='/rest/v1/daily_theme_post_settings?id=eq.true&select=destination,main_enabled,enabled,posting_time,timezone';
+    const r=await fetch(new URL(authEndpoint).origin+path,{
+      headers:{Authorization:headers.Authorization,apikey:publishableKey},
+      credentials:'omit',cache:'no-store',redirect:'error',referrerPolicy:'no-referrer',
+      signal:AbortSignal.timeout(4500)
+    });
+    if(!r.ok)return null;
+    const rows=await r.json();
+    return Array.isArray(rows)&&rows.length===1?rows[0]:null;
+  }catch{return null;}
+}
+
+// Use the same owner sign-in and rotation lock for both clocks.
+export async function hubRequest(target, payload, {includeThemeSettings=false}={}) {
   if (!allowedOrigins.has(location.origin)) throw Error('denied');
   const {token,rotated} = await refresh(readRefresh());
   requireCurrent(rotated);
@@ -113,6 +130,10 @@ export async function hubRequest(target, payload) {
     if(!r.ok) throw Error('unavailable');
     const result = await r.json();
     if(!result.jobs) throw Error('invalid');
+    if(!games && includeThemeSettings){
+      requireCurrent(rotated);
+      result.themeSettings=await readThemeSettings(headers);
+    }
     return result;
   };
   if (target==='art') {

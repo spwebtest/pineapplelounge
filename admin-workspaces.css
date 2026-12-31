@@ -185,12 +185,47 @@ main:has(#hubWorkspaceNav) #message:empty { display:none }
 
 /* Make the five existing tabs fit in two lines on small screens. */
 @media(max-width:720px){
-  #dashboard #hubWorkspaceNav:has(:is([data-workspace="Admin"],[data-workspace="Games"])[aria-pressed=true]){
+  #dashboard #hubWorkspaceNav{
     display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px;position:static;padding:6px 0;
   }
-  #dashboard #hubWorkspaceNav:has(:is([data-workspace="Admin"],[data-workspace="Games"])[aria-pressed=true]) button{
+  #dashboard #hubWorkspaceNav button{
     grid-column:span 2;white-space:normal;padding:5px 4px;min-height:44px;line-height:1.2;min-width:0;font-size:.88rem;
   }
-  #dashboard #hubWorkspaceNav:has(:is([data-workspace="Admin"],[data-workspace="Games"])[aria-pressed=true]) button:nth-child(n+4){grid-column:span 3}
+  #dashboard #hubWorkspaceNav button:nth-child(n+4){grid-column:span 3}
 }
 #dashboard #hubWorkspaceNav [data-workspace="Admin"][aria-pressed=true] .pa-badge{display:none}
+
+/* Tool finder lives outside the five tab panels. */
+#dashboard #hubFinder{margin:4px 0 10px;min-width:0;text-align:left;color:var(--pine-ink)}
+#hubFinder .pa-finder-bar,#hubFinder .pa-finder-head,#hubFinder .pa-tool-row{
+  display:flex;align-items:center;gap:8px;justify-content:space-between
+}
+#dashboard #hubFinder #hubToolSearch{
+  flex:1;min-width:0;width:100%;height:44px;border-radius:10px;border:1px solid var(--pine-line);
+  padding:9px 12px;margin:0;background:var(--pine-panel);font:16px/1.3 system-ui,sans-serif;color:var(--pine-ink);
+  letter-spacing:normal;text-align:left
+}
+#dashboard #hubFinder #hubSectionHelp{
+  display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;font-size:14px;
+  border:1px solid var(--pine-line);border-radius:10px;color:var(--pine-link);font-weight:700;
+  background:var(--pine-panel);text-decoration:none
+}
+#dashboard #hubFinder #hubSectionHelp:hover,#hubFinder .pa-tool-row:hover{background:var(--pine-card)}
+#hubFinder .pa-finder-box{background:var(--pine-panel);border:1px solid var(--pine-line);border-radius:12px;margin-top:6px;padding:8px 12px}
+#hubFinder .pa-finder-head{font-size:14px;font-weight:660;min-height:42px}
+#dashboard #hubFinder button{min-width:44px;min-height:44px;width:auto;padding:8px 12px;font-size:14px;line-height:1.3;border-radius:9px}
+#dashboard #hubFinder button.pa-star{font-size:24px;line-height:1;padding:6px;flex:none}
+#hubFinder #hubToolResults{max-height:min(46vh,440px);max-height:min(46dvh,440px);overflow-y:auto;overscroll-behavior:contain}
+#dashboard #hubFinder h3{font-size:14px;margin:8px 0}
+#hubFinder .pa-tool-row{border-top:1px solid var(--pine-divider);padding:4px}
+#hubFinder .pa-tool-link{display:flex;min-width:0;min-height:44px;justify-content:center;flex:1;flex-direction:column;text-decoration:none;overflow-wrap:anywhere;line-height:1.4}
+#dashboard #hubFinder .pa-tool-link strong{font-size:15px;color:var(--pine-link)}
+#dashboard #hubFinder small{font-size:13px;color:var(--pine-muted)}
+#hubFinder .pa-finder-note{display:block;padding:8px 0 3px;line-height:1.35}
+#hubFinder [hidden]{display:none!important}
+@media(min-width:960px){
+  #hubFinder .pa-finder-bar,#hubFinder .pa-finder-box{max-width:800px}
+  #dashboard #hubFinder #hubToolSearch,#dashboard #hubFinder #hubSectionHelp{height:40px;min-height:40px}
+}
+#dashboard .pa-start{display:grid;gap:6px;color:var(--pine-ink);font-size:14px;font-weight:650}
+#dashboard .pa-start select{width:100%;min-width:0;min-height:44px;padding:8px;font-size:16px;border-radius:9px}

@@ -23,18 +23,37 @@ h3{font-size:16px;margin:0 0 5px}
 p{margin:8px 0 12px}
 header p{margin:0;color:#ebe6f6}
 .panel,.faq-group{margin-top:16px;background:var(--pine-panel);border:1px solid var(--pine-divider);border-radius:var(--pine-panel-radius);padding:clamp(14px,2.5vw,22px);box-shadow:var(--pine-shadow)}
-.note{background:var(--pine-warning-bg);border:1px solid var(--pine-line);color:var(--pine-warning-ink);padding:12px 14px;border-radius:var(--pine-card-radius);margin:0 0 14px}
-.note a{color:inherit}
-.review-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px;margin:13px 0}
-.review-item{min-width:0;background:var(--pine-card);border:1px solid var(--pine-divider);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:6px}
-.review-item a{font-weight:750;line-height:1.3}
-.review-item p{font-size:13px;line-height:1.4;color:var(--pine-muted);margin:0;flex:1}
-.review-item label{display:flex;align-items:center;gap:7px;font-size:13px;min-height:32px;cursor:pointer}
-input[type=checkbox]{width:19px;height:19px;flex:none;accent-color:var(--pine-primary)}
-.progress-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-progress{height:12px;flex:1;min-width:100px;accent-color:var(--pine-primary)}
-.small{font-size:13px;color:var(--pine-muted)}
+#walkthrough{scroll-margin-top:12px}
+#walkthrough h2{margin:0}
+.review-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px;align-items:start}
+.review-item{min-width:0;background:var(--pine-card);border:1px solid var(--pine-divider);border-radius:12px;padding:12px;scroll-margin-top:12px}
+.review-item:target{outline:2px solid var(--pine-primary);outline-offset:1px}
+.review-row{display:grid;grid-template-columns:1fr auto;align-items:center;gap:8px}
+.review-row a{font-weight:750;line-height:1.3;min-width:0;overflow-wrap:anywhere}
+.review-row select{max-width:100%;min-width:0;min-height:44px;padding:7px;border:1px solid var(--pine-line);border-radius:9px;font:inherit;font-weight:600;color:var(--pine-ink);background:var(--pine-panel)}
+.review-row select[data-value=done]{background:var(--pine-secondary);color:var(--pine-secondary-ink)}
+.review-row select[data-value=work]{background:var(--pine-warning-bg);color:var(--pine-warning-ink)}
+.review-item details{margin:0;border:0;background:none}
+.review-item summary,.review-item details[open] summary{color:var(--pine-link);font-size:14px;font-weight:650;padding:10px 0 6px;line-height:1.45;border:0;display:list-item}
+.review-item textarea{display:block;width:100%;min-height:82px;resize:vertical;box-sizing:border-box;border-radius:8px;border:1px solid var(--pine-line);background:var(--pine-panel);font:inherit;padding:8px;color:var(--pine-ink)}
+.review-item label{display:block;font-size:14px;font-weight:650;margin:6px 0}
+.review-item .message{font-size:14px;color:var(--pine-warning-ink)}
+.review-item .message:not(:empty){margin-top:8px}
+.note-actions{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;margin-top:8px}
+.note-actions button{font-size:14px}
+.notes-preview{margin:3px 0 0;overflow-wrap:anywhere;color:var(--pine-muted);font-size:14px;line-height:1.4}
+.progress-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:8px 0}
+progress{height:12px;flex:1;min-width:80px;accent-color:var(--pine-primary)}
+.small{font-size:14px;color:var(--pine-muted)}
 #reviewStatus{font-size:14px;font-weight:650}
+#resetReview{font-size:14px}
+.review-footer{display:flex;gap:10px;align-items:center;justify-content:space-between;margin-top:10px}
+.review-footer p{margin:0}
+.review-footer button{flex-shrink:0}
+#reviewInfo{margin:8px 0}
+#reviewWarn:not(:empty){padding:10px;background:var(--pine-warning-bg);color:var(--pine-warning-ink);border-radius:8px}
+header h1{margin-bottom:0}
+.topic-actions{display:flex;align-items:center;gap:8px 18px;flex-wrap:wrap;font-size:14px;margin-top:14px}
 .searchbar{display:flex;gap:8px;align-items:center;margin:8px 0}
 #search{width:100%;min-width:0;padding:12px;border-radius:10px;border:1px solid var(--pine-line);background:#fff;color:var(--pine-ink);font:inherit}
 button{cursor:pointer;font:inherit;font-weight:650;border-radius:10px;border:1px solid var(--pine-line);background:var(--pine-secondary);color:var(--pine-secondary-ink);padding:10px 12px;min-height:44px}
@@ -54,47 +73,121 @@ details[open] summary{border-bottom:1px solid var(--pine-divider)}
 .answer a:last-child{margin-right:0}
 [hidden]{display:none!important}
 footer{margin:18px 4px;color:var(--pine-muted);font-size:13px}
-@media(max-width:820px){.review-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(max-width:520px){.review-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.review-item:last-child{grid-column:1/-1}.searchbar{align-items:stretch}summary{padding:14px}.jump a{padding:8px 10px}}
-@media print{body{background:white;color:black}header{background:white;color:black;padding:0}header p,header a{color:black}.panel,.faq-group{box-shadow:none;break-inside:auto}.searchbar,.jump,.review-grid,.progress-row,#reviewInfo,#searchStatus,#resetReview{display:none}details{break-inside:avoid}}
+@media(max-width:780px){.review-grid{grid-template-columns:1fr}}
+@media(max-width:520px){.searchbar{align-items:stretch}summary{padding:14px}.jump a{padding:9px 10px}.review-footer{align-items:flex-start;flex-wrap:wrap}.review-footer button{padding:6px 10px}}
+@media(max-width:355px){.review-row{grid-template-columns:1fr}.review-row select{width:100%}}
+@media print{body{background:white;color:black}header{background:white;color:black;padding:0}header a{color:black}.panel,.faq-group{box-shadow:none;break-inside:auto}#walkthrough,#findAnswer,.topic-actions{display:none}details{break-inside:avoid}}
 </style>
 </head>
 <body><main>
 <header>
-<a href="admin.html?workspace=Admin#admin-guide">‹ Admin Hub</a>
+<a id="backHub" href="admin.html?workspace=Admin#admin-guide">‹ Admin Hub</a>
 <h1>Website Guide &amp; FAQ</h1>
-<p>Find the right tool, learn how to use it, and review the site at your own pace.</p>
 </header>
-<section class="panel" aria-labelledby="reviewHeading">
-<h2 id="reviewHeading">Your website walkthrough</h2>
-<p>Open each section and check that the tools, layout and information work the way you expect. You can look around without switching on any automation.</p>
-<div class="note"><strong>Testing and live are separate.</strong> Publishing website changes does not turn on Telegram automation for the main group. Before approving, sending or enabling anything, confirm the destination in that tool.</div>
-<div class="review-grid" id="reviewList">
-<div class="review-item"><a href="admin.html?workspace=Games">Games ›</a><p>Catalogue, hosting and game rules.</p><label><input type="checkbox" value="games"> Reviewed</label></div>
-<div class="review-item"><a href="admin.html?workspace=Creative">Creative ›</a><p>Artwork, engines and media.</p><label><input type="checkbox" value="creative"> Reviewed</label></div>
-<div class="review-item"><a href="admin.html?workspace=Schedule">Schedule &amp; Bot ›</a><p>Week plans, posting and controls.</p><label><input type="checkbox" value="schedule"> Reviewed</label></div>
-<div class="review-item"><a href="admin.html?workspace=Community">Community ›</a><p>Themes, members and events.</p><label><input type="checkbox" value="community"> Reviewed</label></div>
-<div class="review-item"><a href="admin.html?workspace=Admin">Admin ›</a><p>Alerts, tasks, forms and guides.</p><label><input type="checkbox" value="admin"> Reviewed</label></div>
-</div>
-<div class="progress-row"><strong id="reviewStatus" role="status">0 of 5 reviewed</strong><progress id="reviewProgress" aria-label="Sections reviewed" max="5" value="0"></progress><button type="button" id="resetReview" disabled>Reset checklist</button></div>
-<p class="small" id="reviewInfo">Your ticks are personal to this browser and are not approval to release a feature.</p>
-</section>
-<section class="panel" aria-labelledby="searchHeading">
-<h2 id="searchHeading">Find an answer</h2>
-<label for="search">Search by question, feature or task</label>
-<div class="searchbar"><input type="search" id="search" placeholder="e.g. Mono Monday, artwork, pause, Hot &amp; Cold" autocomplete="off"><button type="button" id="clearSearch" disabled>Clear</button></div>
+<section class="panel" id="findAnswer" aria-labelledby="searchHeading">
+<h2 id="searchHeading"><label for="search">Find an answer</label></h2>
+<div class="searchbar"><input type="search" id="search" placeholder="Search the FAQ" autocomplete="off"><button type="button" id="clearSearch" disabled>Clear</button></div>
 <p id="searchStatus" class="small" role="status" aria-live="polite"></p>
 <nav class="jump" aria-label="FAQ topics">
-<a href="#getting-started">Getting started</a><a href="#games">Games</a><a href="#creative">Creative</a><a href="#schedule">Schedule &amp; Bot</a><a href="#community">Community</a><a href="#admin">Admin</a><a href="#troubleshooting">Troubleshooting</a>
+<a href="#walkthrough">Walkthrough</a><a href="#getting-started">Getting started</a><a href="#games">Games</a><a href="#creative">Creative</a><a href="#schedule">Schedule &amp; Bot</a><a href="#community">Community</a><a href="#admin">Admin</a><a href="#troubleshooting">Troubleshooting</a>
 </nav>
+</section>
+<section class="panel" id="walkthrough" aria-labelledby="reviewHeading">
+<h2 id="reviewHeading">Your website walkthrough</h2>
+<div class="progress-row"><strong id="reviewStatus" role="status">0 of 5 reviewed</strong><progress id="reviewProgress" aria-label="Sections reviewed" max="5" value="0"></progress></div>
+<p class="small" id="reviewInfo">Open a section, then return here to mark your progress. Anyone using this browser profile can see your notes. Keep private member details out of them.</p>
+<div id="reviewWarn" role="status"></div>
+<div class="review-grid" id="reviewList">
+<div class="review-item" id="review-games" data-section="games">
+<div class="review-row">
+<a href="admin.html?workspace=Games">Games ›</a>
+<select aria-label="Games review status">
+<option value="">To review</option><option value="done">Reviewed</option><option value="work">Needs work</option><option value="revisit">Revisit</option>
+</select>
+</div>
+<p class="notes-preview">Catalogue, hosting and game rules.</p>
+<details>
+<summary aria-label="Notes for Games">Add a note</summary>
+<label for="note-games">Games note</label>
+<textarea rows="2" id="note-games" maxlength="172" placeholder="What needs attention?" autocomplete="off"></textarea>
+<div class="note-actions"><span class="small"></span><button type="button" disabled>Add to To-Do</button></div>
+</details>
+<div class="message" role="status"></div>
+</div>
+<div class="review-item" id="review-creative" data-section="creative">
+<div class="review-row">
+<a href="admin.html?workspace=Creative">Creative ›</a>
+<select aria-label="Creative review status">
+<option value="">To review</option><option value="done">Reviewed</option><option value="work">Needs work</option><option value="revisit">Revisit</option>
+</select>
+</div>
+<p class="notes-preview">Artwork, engines and media.</p>
+<details>
+<summary aria-label="Notes for Creative">Add a note</summary>
+<label for="note-creative">Creative note</label>
+<textarea rows="2" id="note-creative" maxlength="169" placeholder="What needs attention?" autocomplete="off"></textarea>
+<div class="note-actions"><span class="small"></span><button type="button" disabled>Add to To-Do</button></div>
+</details>
+<div class="message" role="status"></div>
+</div>
+<div class="review-item" id="review-schedule" data-section="schedule">
+<div class="review-row">
+<a href="admin.html?workspace=Schedule">Schedule &amp; Bot ›</a>
+<select aria-label="Schedule &amp; Bot review status">
+<option value="">To review</option><option value="done">Reviewed</option><option value="work">Needs work</option><option value="revisit">Revisit</option>
+</select>
+</div>
+<p class="notes-preview">Week plans, posting and controls.</p>
+<details>
+<summary aria-label="Notes for Schedule &amp; Bot">Add a note</summary>
+<label for="note-schedule">Schedule &amp; Bot note</label>
+<textarea rows="2" id="note-schedule" maxlength="163" placeholder="What needs attention?" autocomplete="off"></textarea>
+<div class="note-actions"><span class="small"></span><button type="button" disabled>Add to To-Do</button></div>
+</details>
+<div class="message" role="status"></div>
+</div>
+<div class="review-item" id="review-community" data-section="community">
+<div class="review-row">
+<a href="admin.html?workspace=Community">Community ›</a>
+<select aria-label="Community review status">
+<option value="">To review</option><option value="done">Reviewed</option><option value="work">Needs work</option><option value="revisit">Revisit</option>
+</select>
+</div>
+<p class="notes-preview">Themes, members and events.</p>
+<details>
+<summary aria-label="Notes for Community">Add a note</summary>
+<label for="note-community">Community note</label>
+<textarea rows="2" id="note-community" maxlength="168" placeholder="What needs attention?" autocomplete="off"></textarea>
+<div class="note-actions"><span class="small"></span><button type="button" disabled>Add to To-Do</button></div>
+</details>
+<div class="message" role="status"></div>
+</div>
+<div class="review-item" id="review-admin" data-section="admin">
+<div class="review-row">
+<a href="admin.html?workspace=Admin">Admin ›</a>
+<select aria-label="Admin review status">
+<option value="">To review</option><option value="done">Reviewed</option><option value="work">Needs work</option><option value="revisit">Revisit</option>
+</select>
+</div>
+<p class="notes-preview">Alerts, tasks, forms and guides.</p>
+<details>
+<summary aria-label="Notes for Admin">Add a note</summary>
+<label for="note-admin">Admin note</label>
+<textarea rows="2" id="note-admin" maxlength="172" placeholder="What needs attention?" autocomplete="off"></textarea>
+<div class="note-actions"><span class="small"></span><button type="button" disabled>Add to To-Do</button></div>
+</details>
+<div class="message" role="status"></div>
+</div>
+</div>
+<div class="review-footer"><p class="small">This checklist leaves all bot settings untouched. Only the owner can add notes to the <a href="admin.html?workspace=Admin#admin-tasks">Admin To-Do List</a>.</p><button type="button" id="resetReview" disabled>Reset progress</button></div>
 </section>
 
 <section class="faq-group" id="getting-started">
 <h2>Getting started</h2>
 <details><summary>Where do I start, and what are the five sections for?</summary><div class="answer">
-<p>Sign in to the <a href="admin.html">Admin Hub</a> with your own account. The Games, Creative, Schedule, Community and Admin tabs organise the same website tools by what you want to do.</p>
-<p>For a game, the usual workflow is: choose a game → prepare content → assign artwork and media → preview → host or schedule → review results.</p>
-<p>Owners, administrators and guest hosts may have different access. If a tool says Owner access, use the owner account or ask the owner to carry out that task. Do not share administrator credentials.</p>
+<p>Sign in to the <a href="admin.html">Admin Hub</a> with your own account. Use the five tabs to switch between Games, Creative, Schedule &amp; Bot, Community and Admin. Tap <strong>Search all tools</strong> in the owner hub to see recent tools. Use the star beside a result to save it as a favourite in this browser. Help opens the guide for the current section.</p>
+<p>To run a game, choose the format, prepare the content, assign artwork and media, then preview it before hosting or scheduling it. Check results afterwards.</p>
+<p>Owners, administrators and guest hosts may have different access. If a tool says Owner access, ask the owner to carry out that task. Do not share administrator credentials.</p>
 </div></details>
 <details><summary>What does Test, Main, Ready, Draft and Approved mean?</summary><div class="answer">
 <ul><li><strong>Test:</strong> the bot sends to the designated test group/topic, not the main community.</li><li><strong>Main:</strong> a feature has a separately configured and enabled main-group destination. Check the real destination, not just whether the website is live.</li><li><strong>Ready:</strong> the item is ready to select. <strong>Bot Ready</strong> identifies supported automatic game formats; it does not switch on their schedule.</li><li><strong>Draft:</strong> prepared material awaiting review. It is not a confirmed posting.</li><li><strong>Approved / scheduled:</strong> the reviewed content can go out at its scheduled time if its automation and destination are enabled.</li><li><strong>Posted:</strong> look for a successful delivery in the relevant history; check Telegram if unsure.</li></ul>
@@ -126,7 +219,7 @@ footer{margin:18px 4px;color:var(--pine-muted);font-size:13px}
 <a href="game-rules.html">Game rules ›</a><a href="the-missing-notes-guest.html">Missing Notes guest hosting ›</a>
 </div></details>
 <details><summary>How do I run Where’s Scotty? and Hot &amp; Cold?</summary><div class="answer">
-<p>The manual Where’s Scotty? tools can be opened directly. Hot &amp; Cold uses location guesses and distance estimates as clues. For an automated test round, use Weekly game planner → Where’s Scotty? · Hot &amp; Cold, set the timing and review the booking before scheduling. Check Scheduled games and use the available cancellation control if the round must not run.</p>
+<p>The manual Where’s Scotty? tools can be opened directly. Hot &amp; Cold uses location guesses and distance estimates as clues. For an automated test round, use Weekly game planner → Where’s Scotty? · Hot &amp; Cold, set the timing and review the booking before scheduling. To cancel a future round, find its booking in that same Hot &amp; Cold panel. Use Cancel beside the booking before its start time.</p>
 <p>Check the game's scheduled destination and the game clock. Bot Ready does not mean a recurring game is enabled.</p>
 <a href="wheres-scotty.html">Where’s Scotty? ›</a><a href="wheres-scotty-hot-cold.html">Hot &amp; Cold ›</a><a href="bot-game-week.html">Automated weekly planner ›</a>
 </div></details>
@@ -168,8 +261,8 @@ footer{margin:18px 4px;color:var(--pine-muted);font-size:13px}
 <h2>Schedule &amp; Bot</h2>
 <p>Manage the week, automated posts, delivery checks and live rounds.</p>
 <details><summary>Where do I see what is automated, when it runs and where it posts?</summary><div class="answer">
-<p>Open Schedule &amp; Bot and check Automation at a glance. Bot Status &amp; Controls shows the schedules, next seven days of photo themes, recent activity, delivery alerts and the destination labels. Refresh to check current status rather than relying on a time written in this guide.</p>
-<p>The Master Calendar provides a planning view. Posting Times &amp; Destinations is a draft planner: changes made there are stored on this device and do not themselves start, stop or reroute the bot. Use the real controls in each linked feature.</p>
+<p>Open Schedule &amp; Bot and check Automation at a glance. The photo theme row uses the saved group and scheduler status. Test only means that feature currently has a test destination only. Check means that a setting or delivery needs verifying. Bot Status &amp; Controls shows the schedules, next seven days of photo themes, recent activity, delivery alerts and the destination labels. Refresh to check current status rather than relying on a time written in this guide.</p>
+<p>Use the Master Calendar to plan ahead. The <a href="bot-posting-settings.html">Draft posting planner</a> saves ideas on this device only. To start, pause or change an actual schedule, open the controls for that feature.</p>
 <a href="admin.html?workspace=Schedule">Schedule &amp; Bot ›</a><a href="bot-management.html">Bot Status &amp; Controls ›</a><a href="community-planning.html">Master Calendar ›</a>
 </div></details>
 <details><summary>Do I need to approve themes and games every week?</summary><div class="answer">
@@ -190,7 +283,7 @@ footer{margin:18px 4px;color:var(--pine-muted);font-size:13px}
 </div></details>
 <details><summary>How do I edit the Daily Pineapple newspaper?</summary><div class="answer">
 <p>Open The Daily Pineapple in Bot Hub. Choose today or tomorrow, select the sections and review the preview. Save draft keeps edits private; a saved draft blocks the automatic edition for that date until resolved.</p>
-<p>Approve &amp; schedule sends that exact reviewed edition once at its chosen time. Copy for Telegram is clipboard-only. Automatic morning delivery builds fresh editions from selected sections at the saved time (default 08:00 UK). Keep personal details and private conversations out of editions.</p>
+<p>Approve &amp; schedule books that exact reviewed edition once at its chosen time. Copy for Telegram is clipboard-only. Automatic morning delivery builds fresh editions from selected sections at the saved time (default 08:00 UK). Keep personal details and private conversations out of editions.</p>
 <a href="bot-management.html#edition">Daily Pineapple editor ›</a>
 </div></details>
 <details><summary>How do I schedule an automated evening game or change its start?</summary><div class="answer">
@@ -209,9 +302,10 @@ footer{margin:18px 4px;color:var(--pine-muted);font-size:13px}
 <a href="bot-messages.html">Message Editor ›</a><a href="bot-personality.html">Personality Studio ›</a><a href="bot-welcome.html">Welcome &amp; FAQ ›</a>
 </div></details>
 <details><summary>How do I pause the bot or stop a particular feature?</summary><div class="answer">
-<p>Use the relevant schedule’s pause or stop option in Bot Status &amp; Controls to stop that test feature. For an emergency, Pause all test schedules pauses the six test schedules, automatic welcomes and the FAQ. It does not delete already-sent messages, and posts in progress, manual sends and instant replies can still go through.</p>
-<p>Check the status afterward. Individual live game controls are in Live Host Dashboard. The draft-plan pause in Posting Settings does not stop actual bot activity. For a separately enabled main-group theme feed use its own Emergency pause or Return to test group control.</p>
-<a href="bot-management.html#automation">Test schedule controls ›</a><a href="bot-host-console.html">Live game controls ›</a>
+<p>Open Bot Status &amp; Controls → Schedule controls. Use Pause on a single schedule to stop just that feature. <strong>Pause all six schedules</strong> also pauses welcomes and the FAQ. The photo theme clock is shared by Test and Live, so the emergency button pauses live photo themes too.</p>
+<p>Check attendance separately. Messages in progress, manual sends and instant replies can still go through. For a game already under way, open the Live Host Dashboard. Pausing a draft in the Draft posting planner affects that draft only.</p>
+<p>To restart the photo theme clock, first make sure Test is selected and posting is enabled in Daily Theme Hub. If necessary, use Return to test group or Resume test posting. Check upcoming and overdue posts before pressing Resume in Schedule controls. Overdue posts may go out immediately. Check the destination and schedule again before reactivating main-group themes.</p>
+<a href="bot-management.html#automation">Schedule controls ›</a><a href="bot-host-console.html">Live game controls ›</a>
 </div></details>
 </section>
 
@@ -236,8 +330,8 @@ footer{margin:18px 4px;color:var(--pine-muted);font-size:13px}
 <a href="daily-theme-picker.html?posting=rules">Rules &amp; posting history ›</a><a href="daily-theme-picker.html?plan=week">Seven-day plan ›</a>
 </div></details>
 <details id="daily-theme-release"><summary>How do I move Daily Themes from testing to the main group?</summary><div class="answer">
-<p>Owner only: open Weekday rules &amp; posting history, expand Main Pineapple group setup and enter the verified main Telegram group and topic details. Use Save main group details; this keeps main delivery disabled. Check main group permissions, including the bot’s permission to post and pin.</p>
-<p>Only use Activate main group when the group owner has approved the release and the upcoming themes, destination and posting time are correct. Return to test group or Emergency pause can be used if a problem occurs. Merely reading these instructions changes nothing.</p>
+<p>As the owner, first check that the photo theme clock is running in Test under Bot Status &amp; Controls → Schedule controls. Open Daily Theme Hub → Weekday rules &amp; posting history. Expand Main Pineapple group setup and enter the verified main Telegram group and topic details. Use Save main group details (keep disabled) to keep the destination on Test. Check main group permissions, including the bot’s permission to post and pin.</p>
+<p>Only use Activate main group when the group owner has approved the release and the upcoming themes, destination and posting time are correct. Use Return to test group or Emergency pause all posting if a problem occurs. These buttons in the theme hub affect Daily Themes only. Merely reading these instructions changes nothing.</p>
 <a href="daily-theme-picker.html?posting=rules#postControls">Daily Theme posting controls ›</a>
 </div></details>
 <details><summary>How do I add club events and Scottish socials?</summary><div class="answer">
@@ -260,12 +354,27 @@ footer{margin:18px 4px;color:var(--pine-muted);font-size:13px}
 <section class="faq-group" id="admin">
 <h2>Admin</h2>
 <p>Review outstanding work, tasks, forms, guides and maintenance.</p>
+<details id="site-updates"><summary>What’s changed in the Admin Hub?</summary><div class="answer">
+<p><strong>31 December 2026</strong></p>
+<ul><li>Search across all five sections and star tools to keep them close. Admin → Maintenance lets you choose which section opens first on this browser.</li>
+<li>Open Help in any section. You can choose Needs work or Revisit in your walkthrough and add a note to your To-Do List.</li>
+<li>Failed theme and poll posts now open their own seven-day histories. Bot schedules &amp; controls shows the actual settings. Draft posting planner saves ideas in your browser.</li></ul>
+<a href="#walkthrough">Review the site ›</a>
+</div></details>
+<details id="site-access"><summary>Who has access and how can I recover my work?</summary><div class="answer">
+<p>The owner has all five workspaces. The limited host view covers selected games, the Ecclesia library and viewing Pineapple themes and events. A guest game link opens that game. Telegram admin status alone does not give someone owner access to the website.</p>
+<p>Under Admin → Maintenance, use Download tasks to keep a copy of your personal To-Do List. Choose Restore tasks on the new device. Add any important walkthrough notes to your list first. Stars, recent tools and draft planner settings remain in the original browser.</p>
+<p>For a website problem, the site owner can check the deployed version in GitHub. Database recovery is separate. Check the available backups in the Supabase dashboard before attempting a restore, and keep copies of the original artwork and media.</p>
+<p>Posting calendar &amp; recent activity shows bot events and times. Those records do not identify which person made a change.</p>
+<a href="admin.html?workspace=Admin#admin-maintenance">Maintenance ›</a><a href="bot-management.html#postingHistory">Posting calendar &amp; recent activity ›</a>
+</div></details>
 <details><summary>What should I check under Needs Attention and Website Overview?</summary><div class="answer">
-<p>Needs Attention links to event approvals, automation alerts, failed posts, skipped themes and themes missing artwork. Read the detail of each alert; some counts cover the last seven days and can overlap. A dash means the check was unavailable, not zero. Choose Refresh before deciding what to fix.</p>
+<p>Needs Attention links to event approvals, automation alerts, skipped themes and themes missing artwork. Use Failed theme posts or Failed poll posts to open the relevant filtered history. Read the detail of each alert; some counts cover the last seven days and can overlap. A dash means the check was unavailable, not zero. Choose Refresh before deciding what to fix.</p>
 <p>Website Overview shows saved catalogue and theme totals. These can differ from the number of tools available for a particular host or from scheduled games. Use the linked filters to inspect actual items.</p>
 <a href="admin.html?workspace=Admin#admin-attention">Needs Attention ›</a><a href="admin.html?workspace=Admin#admin-overview">Website Overview ›</a>
 </div></details>
 <details><summary>How do I use the To-Do List and Maintenance backups?</summary><div class="answer">
+<p>In the <a href="#walkthrough">website walkthrough</a>, choose Reviewed, Needs work or Revisit for each section. Open Add a note, write a short reminder and use Add to To-Do to take it to the owner’s list. Progress and notes stay on this browser. Reset progress clears the section statuses and keeps notes and tasks.</p>
 <p>Open Admin → To-Do List. Type a task, choose its priority and tap Add. Tick to complete it, or open Completed and untick it to restore it. Tasks are saved in this browser only.</p>
 <p>Before switching devices or clearing browser data, open Maintenance and download your tasks. Restore tasks adds missing tasks and keeps existing versions. This is a personal-task backup, not a backup of the full site or database. Keep the file private.</p>
 <a href="admin.html?workspace=Admin#admin-tasks">To-Do List ›</a><a href="admin.html?workspace=Admin#admin-maintenance">Maintenance ›</a>
@@ -295,8 +404,8 @@ footer{margin:18px 4px;color:var(--pine-muted);font-size:13px}
 </div></details>
 </section>
 <p id="noResults" class="panel" hidden>No matching questions. Try a shorter search, or clear it to browse all sections.</p>
-<footer>Review the current status inside each tool before making changes. This guide does not control any bot settings. <a href="#reviewHeading">Back to your walkthrough ↑</a></footer>
-<noscript><p>The full guide is available without JavaScript. Search and your personal walkthrough ticks require JavaScript.</p></noscript>
+<footer>Review the current status inside each tool before making changes. This guide does not control any bot settings. <a href="#walkthrough">Back to your walkthrough ↑</a></footer>
+<noscript><p>The full guide is available without JavaScript. Search and the walkthrough require JavaScript.</p></noscript>
 </main>
 <script>
 (()=>{
@@ -308,6 +417,7 @@ let previousOpen=null;
 const normalize=s=>s.toLowerCase().replace(/[’‘]/g,"'").replace(/[^\p{L}\p{N}]+/gu,' ').trim();
 function filter(){
   const tokens=normalize(search.value).split(' ').filter(Boolean);
+  document.getElementById('walkthrough').hidden=!!tokens.length;
   if(tokens.length && !previousOpen)previousOpen=new Set(questions.filter(d=>d.open));
   let count=0;
   for(const g of groups){
@@ -331,32 +441,154 @@ function filter(){
 search.addEventListener('input',filter);
 clear.addEventListener('click',()=>{search.value='';filter();search.focus()});
 document.querySelectorAll('.jump a').forEach(a=>a.addEventListener('click',()=>{if(search.value){search.value='';filter();}}));
-function openLinkedQuestion(){
-  const target=document.getElementById(location.hash.slice(1));
-  if(target?.tagName==='DETAILS'){
-    if(target.hidden||target.closest('.faq-group').hidden){search.value='';filter();}
-    target.open=true;
+
+const workspace={games:'Games',creative:'Creative',schedule:'Schedule',community:'Community',admin:'Admin'};
+const sectionName=id=>id==='schedule'?'Schedule & Bot':workspace[id];
+const backHub=document.getElementById('backHub');
+for(const group of groups){
+  if(!Object.hasOwn(workspace,group.id))continue;
+  const nav=document.createElement('div');
+  nav.className='topic-actions';
+  for(const [href,title] of [
+    ['admin.html?workspace='+workspace[group.id],'Open '+sectionName(group.id)+' ›'],
+    ['#review-'+group.id,'Review this section'],
+    ['#findAnswer','Search FAQ ↑']
+  ]){
+    const link=document.createElement('a');
+    link.href=href;
+    link.textContent=title;
+    nav.append(link);
   }
+  group.querySelector('h2').after(nav);
+}
+function showLinkedSection(){
+  const target=document.getElementById(location.hash.slice(1));
+  if(!target)return;
+  const topic=target.closest('.faq-group'), card=target.closest('.review-item');
+  const id=topic?.id||card?.dataset.section;
+  if(Object.hasOwn(workspace,id)){
+    backHub.href='admin.html?workspace='+workspace[id];
+    backHub.textContent='‹ '+sectionName(id);
+  }
+  if((topic?.hidden||target.hidden||target.closest('#walkthrough')?.hidden)&&search.value){
+    search.value='';
+    filter();
+  }
+  if(target.tagName==='DETAILS')target.open=true;
+  if(card)card.querySelector('details').open=true;
+  if(topic||card||target.id==='walkthrough')requestAnimationFrame(()=>target.scrollIntoView({block:'start'}));
 }
 filter();
-openLinkedQuestion();
-window.addEventListener('hashchange',openLinkedQuestion);
-const checks=[...document.querySelectorAll('#reviewList input[type=checkbox]')], key='pineapple.websiteGuide.review.v1';
-const reviewStatus=document.getElementById('reviewStatus'), progress=document.getElementById('reviewProgress');
-const reset=document.getElementById('resetReview'), info=document.getElementById('reviewInfo');
-try{const saved=JSON.parse(localStorage.getItem(key)||'[]');if(Array.isArray(saved))checks.forEach(c=>c.checked=saved.includes(c.value));}
-catch{info.textContent='Your browser could not load your saved ticks. You can still use the checklist on this page.';}
-function sync(save){
-  const reviewed=checks.filter(c=>c.checked).map(c=>c.value);
-  reviewStatus.textContent=reviewed.length+' of '+checks.length+' reviewed';
-  progress.value=reviewed.length;
-  reset.disabled=!reviewed.length;
-  if(save)try{localStorage.setItem(key,JSON.stringify(reviewed));}
-  catch{info.textContent='Your browser cannot save ticks. Your review progress will only last while this page is open.';}
+window.addEventListener('hashchange',showLinkedSection);
+
+// Preserve the original five ticks when first opening this version. Each section
+// then has its own entry so updates in other tabs do not overwrite other notes.
+const prefix='pineapple.websiteGuide.review.v2.';
+const legacyKey='pineapple.websiteGuide.review.v1';
+const progress=document.getElementById('reviewProgress'), reviewStatus=document.getElementById('reviewStatus');
+const reset=document.getElementById('resetReview'), warning=document.getElementById('reviewWarn');
+const cards=[...document.querySelectorAll('#reviewList .review-item')];
+const controls=cards.map(card=>{
+  const id=card.dataset.section;
+  return {id,key:prefix+id,card,select:card.querySelector('select'),note:card.querySelector('textarea'),
+    label:card.querySelector('summary'),details:card.querySelector('details'),count:card.querySelector('.note-actions span'),
+    add:card.querySelector('button'),message:card.querySelector('.message'),raw:null,blocked:false};
+});
+let legacy=[];
+try{
+  const ticks=JSON.parse(localStorage.getItem(legacyKey)||'[]');
+  if(Array.isArray(ticks))legacy=ticks;
+}catch{warning.textContent='Earlier ticks could not be loaded in this browser.';}
+function render(){
+  let reviewed=0,started=false;
+  for(const c of controls){
+    const state=c.select.value;
+    c.select.dataset.value=state;
+    if(state==='done')reviewed++;
+    if(state)started=true;
+    const hasNote=!!c.note.value.trim();
+    c.label.textContent=hasNote?'View or edit note':'Add a note';
+    c.count.textContent=c.note.value.length+' / '+c.note.maxLength;
+    c.add.disabled=!hasNote||c.note.value.length>c.note.maxLength||c.blocked;
+  }
+  reviewStatus.textContent=reviewed+' of '+controls.length+' reviewed';
+  progress.value=reviewed;
+  reset.disabled=!started;
 }
-checks.forEach(c=>c.addEventListener('change',()=>sync(true)));
-reset.addEventListener('click',()=>{checks.forEach(c=>c.checked=false);sync(true);});
-sync(false);
+function load(c){
+  try{
+    const raw=localStorage.getItem(c.key);
+    const data=raw===null?{state:legacy.includes(c.id)?'done':'',note:''}:JSON.parse(raw);
+    if(!data||!['','done','work','revisit'].includes(data.state)||typeof data.note!=='string'||data.note.length>c.note.maxLength)throw Error();
+    c.raw=raw;
+    c.blocked=false;
+    c.select.value=data.state;
+    c.note.value=data.note;
+    c.message.textContent='';
+  }catch{
+    c.blocked=true;
+    c.message.textContent='Could not read saved progress. This section’s edits will only last on this page.';
+  }
+}
+function save(c){
+  render();
+  if(c.blocked)return;
+  try{
+    if(localStorage.getItem(c.key)!==c.raw){
+      c.blocked=true;
+      c.message.textContent='Another tab changed this section. Copy your note and refresh before editing.';
+      render();
+      return;
+    }
+    const raw=JSON.stringify({state:c.select.value,note:c.note.value});
+    localStorage.setItem(c.key,raw);
+    c.raw=raw;
+    c.message.textContent='';
+  }catch{
+    c.blocked=true;
+    c.message.textContent='Could not save. Copy this note before leaving the page.';
+    render();
+  }
+}
+for(const c of controls){
+  load(c);
+  c.select.addEventListener('change',()=>{
+    if(['work','revisit'].includes(c.select.value))c.details.open=true;
+    save(c);
+  });
+  c.note.addEventListener('input',()=>save(c));
+  c.add.addEventListener('click',()=>{
+    const note=c.note.value.trim().replace(/\s+/g,' ');
+    if(!note||c.blocked||note.length>c.note.maxLength)return;
+    // A single-use reference keeps the note out of the URL. Only the signed-in
+    // owner screen can add it to the task list.
+    try{
+      const id=crypto.getRandomValues(new Uint32Array(4)).join('-');
+      sessionStorage.setItem('pineapple.websiteGuide.task.v1',JSON.stringify({id,section:c.id,note,created:Date.now()}));
+      location.assign('admin.html?workspace=Admin&reviewTask='+id+'#admin-tasks');
+    }catch{
+      c.message.textContent='Could not open the task list. Your note stays here. Copy it into Admin → To-Do List.';
+    }
+  });
+}
+reset.addEventListener('click',()=>{
+  if(!confirm('Reset all five review statuses? Your notes and To-Do List will be kept.'))return;
+  for(const c of controls)if(c.select.value){c.select.value='';save(c);}
+});
+window.addEventListener('storage',event=>{
+  for(const c of controls){
+    if((event.key===c.key||event.key===null)&&!c.blocked){
+      if(c.card.contains(document.activeElement))continue;
+      load(c);
+    }
+  }
+  render();
+});
+window.addEventListener('pageshow',event=>{
+  if(event.persisted){for(const c of controls)if(!c.blocked)load(c);render();}
+});
+render();
+showLinkedSection();
 })();
 </script>
 </body>

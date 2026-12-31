@@ -18,14 +18,38 @@ const node=(tag,name,value='')=>{
 };
 const on='On',off='Off',check='Check',empty='No booking';
 const states={true:on,false:off};
-// The posting routes and controls in this hub currently target the test group.
-// Keep release statuses separate from the test clocks. Each feature gets its
-// own entry so a later, explicitly approved rollout can change it independently.
-// Never infer a main-group release from a running test or a successful post.
-const liveRelease=Object.freeze({
- photo:off,teaser:off,paper:off,announcement:off,games:off,quickie:off,
- review:'—',polls:off,attendance:off,welcome:off,faq:off
-});
+// These senders only have a test route. A running test clock says nothing
+// about release. New senders default to Check until their route is known.
+const testOnly='Test only';
+const testRoutes=new Set(['teaser','paper','announcement','games','quickie','polls','attendance','welcome','faq']);
+const releaseFor=feature=>feature==='review'?'—':testRoutes.has(feature)?testOnly:check;
+const themeSetup='daily-theme-picker.html?posting=rules#postControls';
+export function themeRoute(settings){
+ if(typeof settings?.enabled!=='boolean')return null;
+ if(settings.destination==='test'&&settings.main_enabled===false)return 'test';
+ if(settings.destination==='main'&&settings.main_enabled===true)return 'main';
+ return null;
+}
+function photoStatus(main,settings,now){
+ const route=themeRoute(settings);
+ const clockOn=main?.jobs?.themes;
+ const defaultTime=settings?.timezone==='Europe/London'&&typeof settings.posting_time==='string'?
+   hm(settings.posting_time.slice(0,5)):'';
+ const value={at:defaultTime,state:check,live:check,link:themeSetup,note:'Check the photo theme destination'};
+ if(!route)return value;
+ const active=!settings.enabled||clockOn===false?off:clockOn!==true||!defaultTime?check:on;
+ if(route==='main'){
+   // The hub supplies a seven-day preview for the test group only. Never
+   // present a test booking (or a missing test booking) as a live result.
+   return {...value,state:off,live:active,note:active===on?'Live group · Daily check':
+     active===off?'Live group selected · Posting paused':'Check the live theme clock'};
+ }
+ const photo=main?.overview?.photo;
+ const state=active!==on?active:!main?.overview?check:photo?on:empty;
+ return {...value,at:hm(photo?.time)||defaultTime,live:off,state,link:'daily-theme-picker.html?plan=week',
+   note:photo?join(day(dateMs(photo.day),now),photo.title):state===empty?'Nothing planned in the next seven days':
+     state===off?'Test group selected · Posting paused':'Check the weekly plan'};
+}
 // Use fixed destinations. Delivery records supply text, never a URL or markup.
 const reviewLinks={
  themes:['daily-theme-picker.html?posting=rules#postHistory','Posting history'],
@@ -89,17 +113,15 @@ function reviewState(m,g){
  const modeText={auto:'automatic',review:'for approval',manual:'manual'};
  return ['Mixed',modes.map((v,i)=>names[i]+' '+modeText[v]).join(' · ')];
 }
-export function overviewData(main,games,now=Date.now()){
+export function overviewData(main,games,now=Date.now(),themeSettings=main?.themeSettings){
  const jobs=main?.jobs||{}, gameOn=games?.jobs?.games;
  const m=main?.overview,g=games?.overview;
  const rows=[];
- function row(at,label,note,state,link,feature){
-   rows.push({at:at||'—',label,note,state,link,feature,live:liveRelease[feature]});
+ function row(at,label,note,state,link,feature,live=releaseFor(feature)){
+   rows.push({at:at||'—',label,note,state,link,feature,live});
  }
- const photo=m?.photo,photoAt=hm(photo?.time)||hm(main?.themeTime);
- const photoState=jobs.themes===false?off:jobs.themes!==true||!photoAt||!m?check:photo?on:empty;
- row(photoAt,'Photo theme',photo?join(day(dateMs(photo.day),now),photo.title):
-   photoState===empty?'Nothing planned in the next seven days':'Check the weekly plan',photoState,'daily-theme-picker.html?plan=week','photo');
+ const photo=photoStatus(main,themeSettings,now);
+ row(photo.at,'Photo theme',photo.note,photo.state,photo.link,'photo',photo.live);
  const teaser=g?.teaser;
  const hint=time(teaser?.hintAt),reveal=time(teaser?.closesAt);
  let teaserState=scheduleState(jobs.teasers,teaser);
@@ -145,10 +167,10 @@ export function overviewData(main,games,now=Date.now()){
  const polls=jobs.polls===false||main?.pollsEnabled===false?off:jobs.polls!==true||!m?check:
    valid(poll)?day(poll,now)+' '+time(poll):result||manual?'':'None queued';
  return {rows,drafts,...deliveryChecks(m,g,jobs.teasers),others:[
-   ['Game polls',join(polls,manual,result),manual||result||valid(poll)?reviewLinks.polls[0]:'telegram-poll-builder.html',liveRelease.polls],
-   ['Attendance polls',Array.isArray(m?.alerts)&&m.alerts.some(a=>a?.area==='attendance')?'Needs review · Stay open':'Stay open','attendance-weekly-test.html',liveRelease.attendance],
-   ['Welcome',states[main?.community?.enabled]||check,null,liveRelease.welcome],
-   ['FAQ',states[main?.community?.faqEnabled]||check,null,liveRelease.faq]],partial:!m||!g};
+   ['Game polls',join(polls,manual,result),manual||result||valid(poll)?reviewLinks.polls[0]:'telegram-poll-builder.html',releaseFor('polls')],
+   ['Attendance polls',!m?check:Array.isArray(m.alerts)&&m.alerts.some(a=>a?.area==='attendance')?'Needs review · Stay open':'Stay open','attendance-weekly-test.html',releaseFor('attendance')],
+   ['Welcome',states[main?.community?.enabled]||check,'bot-welcome.html',releaseFor('welcome')],
+   ['FAQ',states[main?.community?.faqEnabled]||check,'bot-welcome.html#faq',releaseFor('faq')]],partial:!m||!g};
 }
 function attention(alerts,localLink){
  const box=node('div','alerts');
@@ -195,7 +217,7 @@ function environmentStatus(environment,state,release=false){
  const name=node('span','environment-name',environment);
  const display=state==='Live'?'Running':state;
  const badge=node('span',release?'release-state':'state',display);
- badge.dataset.tone=release?(state===on?'on':'neutral'):
+ badge.dataset.tone=release?(state===on?'on':state===check?'warn':'neutral'):
    [on,'Live','Running','Sent','Once'].includes(state)?'on':[check,'Missed','Draft','Mixed'].includes(state)?'warn':'neutral';
  if(release&&state==='—')badge.setAttribute('aria-label','Internal planning only; no live posting destination');
  slot.append(name,badge);
@@ -208,7 +230,7 @@ export function renderOverview(root,main,games,opts={}){
    root.append(node('p','fallback','Schedule unavailable. Refresh to check.'));
    return;
  }
- const {rows,drafts,alerts,unchecked,others,partial}=overviewData(main,games);
+ const {rows,drafts,alerts,unchecked,others,partial}=overviewData(main,games,Date.now(),opts.themeSettings);
  const localLink=link=>opts.refresh?link:link.replace(/^bot-management\.html#/,'#');
  const top=node('div','head'),title=node('h2','title','Automation at a glance');
  const meta=node('span','meta','UK time');
@@ -220,8 +242,10 @@ export function renderOverview(root,main,games,opts={}){
  }
  root.append(top);
  const rollout=node('div','rollout');
- rollout.append(node('span','rollout-test','Test group · Independent testing'),
-  node('span','rollout-live','Live group · Locked'));
+ const themeLive=rows.find(r=>r.feature==='photo')?.live;
+ const summary=themeLive===on?'Photo themes on':themeLive===off?'Photo themes off':'Check photo themes';
+ rollout.append(node('span','rollout-test','Test group · UK schedules'),
+  node('span','rollout-live','Live group · '+summary));
  root.append(rollout);
  if(alerts.length)root.append(attention(alerts,localLink));
  if(unchecked)root.append(node('div','unchecked','Delivery checks unavailable for some schedules.'));

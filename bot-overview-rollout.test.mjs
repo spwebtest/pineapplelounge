@@ -5,6 +5,7 @@ import {overviewData,renderOverview} from './bot-overview.js';
 const now=Date.parse('2026-12-30T12:00:00Z');
 function fixture(){
  const main={themeTime:'07:00',pollsEnabled:true,
+  themeSettings:{destination:'test',main_enabled:false,enabled:true,timezone:'Europe/London',posting_time:'07:00:00'},
   jobs:{themes:true,teasers:true,daily:true,quickie:true,polls:true},
   community:{enabled:true,faqEnabled:false},
   paper:{next:'2026-12-31T08:00:00Z',time:'08:00',issues:[]},
@@ -16,23 +17,58 @@ function fixture(){
   game:{phase:'open',opensAt:now-60000,closesAt:now+300000,title:'Guess the Song',notice:'sent'}}};
  return {main,games};
 }
-test('live rollout is independent of the test clocks for every feature',()=>{
+test('test clocks do not enable live posting',()=>{
  const {main,games}=fixture(),data=overviewData(main,games,now);
  assert.equal(data.rows.length,7);
- assert.equal(data.rows.filter(r=>r.live==='Off').length,6);
+ assert.equal(data.rows.filter(r=>r.live==='Test only').length,5);
+ assert.equal(data.rows.find(r=>r.feature==='photo').live,'Off');
+ assert.equal(data.rows.find(r=>r.feature==='photo').state,'On');
  assert.equal(data.rows.find(r=>r.feature==='review').live,'—');
  assert.equal(data.rows.find(r=>r.feature==='games').state,'Live');
- assert.equal(data.rows.find(r=>r.feature==='games').live,'Off');
+ assert.equal(data.rows.find(r=>r.feature==='games').live,'Test only');
  assert.equal(data.others.find(r=>r[0]==='Welcome')[1],'On');
  assert.equal(data.others.find(r=>r[0]==='FAQ')[1],'Off');
- assert.ok(data.others.every(r=>r[3]==='Off'));
+ assert.ok(data.others.every(r=>r[3]==='Test only'));
  games.jobs.games=false;main.community.enabled=false;main.jobs.themes=false;
  const paused=overviewData(main,games,now);
  assert.equal(paused.rows.find(r=>r.feature==='games').state,'Off');
  assert.equal(paused.rows.find(r=>r.feature==='photo').state,'Off');
  assert.deepEqual(paused.rows.map(r=>[r.feature,r.live]),data.rows.map(r=>[r.feature,r.live]));
  assert.equal(paused.others.find(r=>r[0]==='Welcome')[1],'Off');
- assert.ok(paused.others.every(r=>r[3]==='Off'));
+ assert.ok(paused.others.every(r=>r[3]==='Test only'));
+});
+test('only the saved theme destination is active, with its own time and the shared clock',()=>{
+ const {main,games}=fixture();
+ const photo=()=>overviewData(main,games,now).rows.find(r=>r.feature==='photo');
+ const route=main.themeSettings;
+ Object.assign(route,{destination:'main',main_enabled:true,posting_time:'08:15:00'});
+ const live=photo();
+ assert.equal(live.state,'Off');
+ assert.equal(live.live,'On');
+ assert.equal(live.at,'08:15');
+ assert.doesNotMatch(live.note,/Test theme/);
+ assert.equal(live.link,'daily-theme-picker.html?posting=rules#postControls');
+ assert.equal(overviewData(main,games,now).rows.filter(r=>r.live==='On').length,1);
+ games.jobs.games=false;
+ main.jobs.teasers=false;
+ main.community.enabled=false;
+ assert.deepEqual(photo(),live);
+ main.jobs.themes=false;
+ assert.equal(photo().live,'Off');
+ main.jobs.themes=true;
+ route.enabled=false;
+ assert.equal(photo().live,'Off');
+ route.enabled=true;
+ delete main.jobs.themes;
+ assert.equal(photo().live,'Check');
+});
+test('missing or contradictory routing never implies either group is active or safely off',()=>{
+ const {main,games}=fixture();
+ for(const route of [null,{}, {...main.themeSettings,main_enabled:true},
+   {...main.themeSettings,destination:'main'}, {...main.themeSettings,enabled:'true'}]){
+   const photo=overviewData(main,games,now,route).rows.find(r=>r.feature==='photo');
+   assert.deepEqual([photo.state,photo.live],['Check','Check']);
+ }
 });
 class Element {
  constructor(tag){this.tag=tag;this.children=[];this.dataset={};this.attributes={};this.value='';}
@@ -55,13 +91,22 @@ test('rendered overview labels both environments for all posting features',()=>{
   assert.equal(find(root,'item').length,7);
   assert.equal(find(root,'environment-name').filter(el=>el.textContent==='Test group').length,11);
   assert.equal(find(root,'environment-name').filter(el=>el.textContent==='Live group').length,11);
-  assert.equal(find(root,'release-state').filter(el=>el.textContent==='Off').length,10);
+  assert.equal(find(root,'release-state').filter(el=>el.textContent==='Test only').length,9);
+  assert.equal(find(root,'release-state').filter(el=>el.textContent==='Off').length,1);
   assert.ok(find(root,'state').some(el=>el.textContent==='Running'));
-  assert.equal(find(root,'rollout-live')[0].textContent,'Live group · Locked');
+  assert.equal(find(root,'rollout-live')[0].textContent,'Live group · Photo themes off');
   assert.equal(find(root,'other-row').length,4);
-  // Lost test connectivity may not misrepresent availability or release live.
+  // The Admin workspace supplies the validated route separately from the clocks.
+  renderOverview(root,main,games,{themeSettings:{...main.themeSettings,destination:'main',main_enabled:true}});
+  assert.equal(find(root,'rollout-live')[0].textContent,'Live group · Photo themes on');
+  const theme=find(root,'item').find(item=>item.dataset.feature==='photo');
+  assert.equal(find(theme,'state')[0].textContent,'Off');
+  assert.equal(find(theme,'release-state')[0].textContent,'On');
+  // A failed read must clear stale live status and retain unaffected schedules.
   renderOverview(root,null,games);
   assert.ok(find(root,'fallback').length);
-  assert.equal(find(root,'release-state').filter(el=>el.textContent==='Off').length,10);
+  assert.equal(find(root,'rollout-live')[0].textContent,'Live group · Check photo themes');
+  assert.equal(find(root,'release-state').filter(el=>el.textContent==='Check').length,1);
+  assert.equal(find(root,'release-state').filter(el=>el.textContent==='Test only').length,9);
  }finally{globalThis.document=saved}
 });

@@ -188,6 +188,52 @@
     });
     render();
 
+    // The public guide never reads or writes owner tasks. Only this signed-in
+    // owner mount receives a note, once, in the tab where the owner sent it.
+    function receiveReviewNote() {
+      const url = new URL(location.href);
+      const ref = url.searchParams.get('reviewTask');
+      if (!ref || url.searchParams.get('workspace') !== 'Admin' || url.hash !== '#admin-tasks') return;
+      const handoff = 'pineapple.websiteGuide.task.v1';
+      const names = {games:'Games', creative:'Creative', schedule:'Schedule & Bot', community:'Community', admin:'Admin'};
+      const link = document.createElement('a');
+      link.href = 'website-guide.html#walkthrough';
+      link.textContent = 'Back to walkthrough';
+      status.after(link);
+      try {
+        url.searchParams.delete('reviewTask');
+        history.replaceState(history.state, '', url);
+        const data = JSON.parse(sessionStorage.getItem(handoff));
+        if (!data || data.id !== ref || typeof data.section !== 'string' || !Object.hasOwn(names, data.section) ||
+            typeof data.note !== 'string' || !data.note.trim() || !Number.isSafeInteger(data.created) ||
+            data.created > Date.now() || Date.now() - data.created > 15 * 60 * 1000) {
+          status.textContent = 'That request has expired. Open your walkthrough to add the note again.';
+          return;
+        }
+        sessionStorage.removeItem(handoff);
+        link.href = 'website-guide.html#review-' + data.section;
+        const title = names[data.section] + ' — ' + data.note.trim().replace(/\s+/g, ' ');
+        if (title.length > 180) {
+          status.textContent = 'Shorten the note in your walkthrough before adding it.';
+          return;
+        }
+        if (temporary) {
+          status.textContent = 'Could not save the task. Your note is still in the walkthrough.';
+          return;
+        }
+        if (tasks.some(t => !t.done && t.title.toLowerCase() === title.toLowerCase())) {
+          status.textContent = 'This note is already on your To-Do List.';
+          return;
+        }
+        const id = crypto.getRandomValues(new Uint32Array(4)).join('-');
+        save([...tasks, {id, title, priority:'Normal', done:false}], 'Walkthrough note added to your To-Do List.');
+        if (temporary) status.textContent = 'Task added for this page only. Your note remains in the walkthrough.';
+      } catch {
+        status.textContent = 'Could not add that task. Open your walkthrough and try again.';
+      }
+    }
+    receiveReviewNote();
+
     installBackup = area => {
       area.classList.add('pa-task-backup');
       area.innerHTML = `

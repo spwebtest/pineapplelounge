@@ -11,7 +11,7 @@
 <link rel="stylesheet" href="bot-overview.css?v=5">
 </head>
 <body>
-<header><div><a href="admin.html#bot-hub-heading">← Schedule &amp; Bot</a><span>Test group · Main group locked</span></div>
+<header><div><a href="admin.html?workspace=Schedule#bot-hub-heading">← Schedule &amp; Bot</a><a href="website-guide.html#schedule">Help with schedules →</a></div>
 <h1>🍍 Bot Status &amp; Controls</h1>
 <nav><a href="bot-messages.html">💬 Message Editor</a><a href="bot-personality.html">Personality Studio</a><a href="#community">Welcome &amp; FAQ</a><a href="#automation">Schedules</a><a href="#quickie">Quickie</a><a href="#edition">Daily Pineapple</a><a href="#activity">Game activity</a><a href="admin.html?workspace=Schedule#bot-hub-heading">All tools</a></nav></header>
 <main>
@@ -20,8 +20,8 @@
 <div class="bot-overview" id="overview" role="region" aria-label="Automation at a glance"></div>
 <div class="stats" id="stats"></div>
 <section id="automation">
-<div class="row"><h2>Test schedules</h2><button id="emergency" class="stop">Pause all test schedules</button></div>
-<p>Pauses six test schedules, automatic welcomes and the FAQ. Posts already in progress, manual sends and instant bot replies can still go through. Main group controls are locked.</p>
+<div class="row"><h2>Schedule controls</h2><button id="emergency" class="stop">Pause all six schedules</button></div>
+<p>Pauses the six schedules below plus automatic welcomes and the FAQ. <strong>This includes live photo themes if enabled.</strong> Separate attendance polls, posts in progress, manual sends and instant replies may still go through.</p>
 <div class="row"><h3>Sunday Review</h3><a href="bot-sunday.html">Plan and approve the week →</a></div>
 <small>See themes, Morning Glory and scheduled games together. Choose how each one runs on Sundays.</small>
 <div id="clocks"></div><p id="clockNote" role="status"></p>
@@ -30,7 +30,7 @@
     <h3>Photo themes · next 7 days</h3>
     <button type="button" id="weekCheck" aria-controls="weekRows" disabled>Check week</button>
   </div>
-  <small id="weekHint">UK time · Test group. Tap an empty day to choose a theme. Checking the week never sends a post.</small>
+  <small id="weekHint">This seven-day preview covers the test group only. Checking the week never sends a post.</small>
   <p id="weekStatus" role="status"></p>
   <ol id="weekRows" aria-label="Photo theme schedule"></ol>
   <div class="weekLinks">
@@ -40,7 +40,7 @@
 </div>
 <div class="row"><h3>Morning Glory · Games Test</h3><a href="bot-teaser-week.html">Plan morning questions →</a></div>
 <small>07:00–10:00 UK time. Generate a week of questions or write your own. Check the hints and answers before scheduling.</small>
-<details><summary>Posting calendar &amp; recent activity</summary>
+<details id="postingHistory"><summary>Posting calendar &amp; recent activity</summary>
 <p id="calendarNote"></p><div id="timeline"></div></details>
 </section>
 <section id="community">
@@ -138,5 +138,5 @@
 </div>
 <section id="tools"><h2>More tools</h2><p>Open Schedule &amp; Bot for planning, automated posting, live hosting and settings.</p><a href="admin.html?workspace=Schedule#bot-hub-heading">Back to Schedule &amp; Bot →</a></section>
 </main>
-<script type="module" src="bot-management.js?v=19"></script>
+<script type="module" src="bot-management.js?v=20"></script>
 </body></html>

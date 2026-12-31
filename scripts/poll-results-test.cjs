@@ -109,6 +109,12 @@ async function run(browser,width){
         if(!url.searchParams.get('select').split(',').includes(field))errors.push('Missing field '+field);
       }
       const status=url.searchParams.get('status');
+      if(url.searchParams.has('updated_at')){
+        const since=url.searchParams.get('updated_at');
+        if(status!=='eq.failed'||url.searchParams.get('owner_id')!=='eq.'+owner||
+            !['gte.2026-12-19T10:00:06.000Z','gte.2026-12-19T10:00:00.000Z'].includes(since))errors.push('Unmatched recent poll filter '+since);
+        return reply([{status:'failed',payload:{question:'Failed delivery example'},updated_at:now,scheduled_at:now}]);
+      }
       return reply([...jobs,...queue].filter(j=>!status||status==='eq.'+j.status));
     }
     if(p==='/rest/v1/telegram_poll_votes'&&method==='GET'&&['eq.poll-0','eq.poll-1'].includes(url.searchParams.get('poll_id')))return reply(votes);
@@ -559,7 +565,14 @@ async function run(browser,width){
     await page.goto(origin+'/telegram-poll-builder.html?view=results');
     await page.locator('[data-poll-panel="history"] .poll-result').first().waitFor();
     assert.equal(await page.getAttribute('[data-poll-tab="history"]','aria-pressed'),'true');
-    await page.goto(origin+'/telegram-poll-builder.html?attendance=1&view=results');
+    await page.goto(origin+'/telegram-poll-builder.html?view=results&history=failed7');
+    await page.locator('#historyRows').filter({hasText:'Failed delivery example'}).waitFor();
+    assert.equal(await page.locator('#historyFilter').inputValue(),'failed7');
+    assert.equal(await page.locator('#historyRows > div').count(),1);
+    await fits('failed delivery history');
+    await page.selectOption('#historyFilter','all');
+    await page.locator('[data-poll-panel="history"] .poll-result').first().waitFor();
+    await page.goto(origin+'/telegram-poll-builder.html?attendance=1&view=results&history=failed7');
     const previousReads=historyReads;
     assert.equal(await page.locator('.poll-tabs:visible,.game-mode:visible,.result-choice:visible,.game-only:visible').count(),0);
     assert.equal(await page.locator('#send:visible,#schedulePoll:visible,#postSeries:visible,#preset:visible').count(),0);

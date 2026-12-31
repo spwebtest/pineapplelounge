@@ -4,7 +4,7 @@ window.PineAdminOverview = (() => {
   'use strict';
   const owner = 'b5646017-ed08-4ee0-8979-bf80fa0b070e';
   const unavailable = () => ({
-    games: null, themes: null, approvals: null, failures: null, skippedThemes: null, automationWarnings: null
+    games: null, themes: null, approvals: null, failures: null, themeErrors: null, pollErrors: null, skippedThemes: null, automationWarnings: null
   });
 
   function gameSummary(rows) {
@@ -122,7 +122,7 @@ window.PineAdminOverview = (() => {
         ].map(promise => promise.catch(() => null)));
       if (auth !== session || auth?.user?.id !== owner) return unavailable();
       return {
-        games, themes, skippedThemes, automationWarnings: warnings,
+        games, themes, themeErrors, pollErrors, skippedThemes, automationWarnings: warnings,
         approvals: drafts === null || submissions === null ? null : drafts + submissions,
         failures: themeErrors === null || pollErrors === null ? null : themeErrors + pollErrors
       };

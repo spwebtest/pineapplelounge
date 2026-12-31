@@ -1,9 +1,10 @@
-import {lockRequest,hubRequest,themeWeekRequest} from './bot-calendar-session.js?v=hub5';
+import {lockRequest,hubRequest as requestHub,themeWeekRequest} from './bot-calendar-session.js?v=hub6';
 import {lockGames} from './bot-lock-in-games.mjs';
 import {pick,suggestion} from './quickie.mjs?v=3';
 import {createPaperEditor} from './daily-editor.js?v=mainchat1';
 import {digest,when} from './daily-pineapple.mjs?v=morning1';
-import {renderOverview} from './bot-overview.js?v=6';
+import {renderOverview,themeRoute} from './bot-overview.js?v=7';
+const hubRequest=(target,payload)=>requestHub(target,payload,{includeThemeSettings:true});
 const $ = id => document.getElementById(id);
 let now=0, version=0;
 const editor=createPaperEditor(paperAction);
@@ -43,9 +44,10 @@ function clear() {
 let openedSection='';
 function scrollToRequestedSection(){
   const id=location.hash.slice(1);
-  if(!['automation','themeWeek','community','quickie','edition','activity','tools'].includes(id)||id===openedSection)return;
+  if(!['automation','themeWeek','community','quickie','edition','activity','tools','postingHistory'].includes(id)||id===openedSection)return;
   const section=$(id);
   if(section&&!section.hidden&&(!$('desk').hidden||id==='tools')){
+    if(id==='postingHistory')section.open=true;
     openedSection=id;
     section.scrollIntoView({block:'start'});
   }
@@ -95,6 +97,10 @@ $('weekCheck').onclick=async()=>{
     }));
   }catch(error){
     if(checkingWeek!==check)return;
+    if(error.message==='not-test'&&sources[0]){
+      sources[0].themeSettings=null;
+      controls();
+    }
     $('weekStatus').textContent=error.message==='not-test'?
       'Test destination not confirmed. Check the posting settings.':
       'Week unavailable. Refresh the Hub and try again. Nothing was sent.';
@@ -265,7 +271,13 @@ function controls(){
   $('clocks').replaceChildren();
   const [main,games]=sources;
   if(!working)renderOverview($('overview'),main,games);
-  $('weekCheck').disabled=working||!!checkingWeek||!main?.jobs;
+  const route=themeRoute(main?.themeSettings);
+  $('weekCheck').hidden=route==='main';
+  $('weekCheck').disabled=working||!!checkingWeek||!main?.jobs||route==='main';
+  $('weekHint').textContent=route==='main'?
+    'The live group is selected. Use Weekday rules & history to check live posts. The week preview is test only.':
+    'Preview the test week in UK time. Tap an empty day to choose a theme. Checking the week never sends a post.';
+  if(route==='main')clearWeek();
   const states={...main?.jobs,...games?.jobs};
   const community=main?.community;
   $('communityState').textContent=community?'Test group · Welcomes '+(community.enabled?'on':'off')+' · FAQ '+(community.faqEnabled?'on':'off'):'Welcome status unavailable. Open the editor to check.';
@@ -299,6 +311,15 @@ function controls(){
   for(const key of jobKeys){
     const label=labels[key];
     const active=states[key],row=node('div','','item');
+    if(key==='themes'&&route!=='test'){
+      const link=node('a','Check settings →');
+      link.href='daily-theme-picker.html?posting=rules#postControls';
+      const info=route!=='main'?'Check destination':!main.themeSettings.enabled?'Live group · Posting paused':
+        active===true?'Live group · Clock on':active===false?'Live group · Clock paused':'Live group · Check clock';
+      row.append(node('strong',label),node('span',info),link);
+      $('clocks').append(row);
+      continue;
+    }
     if(key==='daily'){
       const link=node('a','Manage →');
       link.href='#edition';
@@ -318,12 +339,12 @@ function controls(){
     const off=key==='themes'&&!main?.themeTime || key==='polls'&&!main?.pollsEnabled;
     btn.disabled=working || !available || (!active && off);
     btn.onclick=()=>change(key,active?'pause':'resume');
-    row.append(node('strong',label),node('span',!available?'Unavailable':!active?'Paused':off?'Clock on · check settings':'Clock on'));
+    row.append(node('strong',key==='themes'?label+' · Test group':label),node('span',!available?'Unavailable':!active?'Paused':off?'Clock on · check settings':'Clock on'));
     if(available)row.append(btn);
     $('clocks').append(row);
   }
-  $('calendarNote').textContent=(main?.jobs?.themes && main.themeTime?'Daily photo check at '+main.themeTime+' UK. ':'')+
-    'Game starts, test polls, theme history and schedule changes · UK time. Failed, uncertain or held items need review.';
+  $('calendarNote').textContent=(route==='test' && main?.jobs?.themes && main.themeTime?'Daily test photo check at '+main.themeTime+' UK. ':'')+
+    'Game starts, test polls, test theme history and schedule changes · UK time. Failed, uncertain or held items need review.';
   const lines=[];
   if(main?.paper?.next)lines.push([Date.parse(main.paper.next),labels.daily,'Daily check']);
   for(const issue of main?.paper?.issues||[])if(issue.due)lines.push([Date.parse(issue.due),labels.daily,issue.phase]);
@@ -414,8 +435,10 @@ document.addEventListener('visibilitychange',()=>{
 async function change(key,action){
   if(working)return;
   const all=action==='pause_all';
-  if(!confirm(all?'Pause all six schedules, automatic welcomes and the group FAQ in test? Already running posts may finish.':
-    (action==='resume'?'Resume '+labels[key]+'? Overdue items may post immediately.':'Pause '+labels[key]+'? In-progress games may miss updates.')))return;
+  if(!confirm(all?'Pause all six schedules, automatic welcomes and the FAQ? This pauses live photo themes too if enabled. Posts already in progress may finish.':
+    (action==='resume'?'Resume '+labels[key]+'? Overdue items may post immediately.':
+      key==='themes'?'Pause the photo theme clock? This covers the current destination, including live if it has changed.':
+      'Pause '+labels[key]+'? In-progress games may miss updates.')))return;
   const id=version;
   working=true;
   controls();
@@ -435,7 +458,7 @@ async function change(key,action){
   const missed=keys.filter(k=>states[k] !== (action==='resume'));
   if(all && (sources[0]?.community?.enabled!==false || sources[0]?.community?.faqEnabled!==false))missed.push('welcome');
   $('clockNote').textContent=missed.length?'Unconfirmed: '+missed.map(k=>labels[k]).join(', ')+'. Refresh to check.':
-    all?'All six test schedules, automatic welcomes and the FAQ are off.':labels[key]+(action==='resume'?' resumed.':' paused.');
+    all?'All six schedules, automatic welcomes and the FAQ are off.':labels[key]+(action==='resume'?' resumed.':' paused.');
   working=false;
   controls();
 }
