@@ -11,6 +11,7 @@ on:
       - 'bot-calendar-session.js'
       - 'bot-game-week.*'
       - 'bot-custom-commands*'
+      - 'bot-showdown-receipts*'
       - 'bot-release.*'
       - 'bot-backups.*'
       - 'bot-overview*'
@@ -30,7 +31,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: node --test scripts/bot-health-test.mjs bot-custom-commands.test.mjs bot-overview-rollout.test.mjs
+      - run: node --test scripts/bot-health-test.mjs bot-custom-commands.test.mjs bot-showdown-receipts.test.mjs bot-overview-rollout.test.mjs
       - run: npm install --no-save playwright@1.51.1
       - run: npx playwright install --with-deps chromium
       - name: Exercise mobile and desktop owner tools with isolated data

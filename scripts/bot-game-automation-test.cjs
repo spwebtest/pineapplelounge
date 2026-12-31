@@ -50,7 +50,8 @@ async function check(browser,width) {
       nextAt:Date.parse('2027-03-22T20:00Z')};
     let deny=true,teaserError='',badReceipt=false;
     const teasers=new Map();
-    let hotRounds=[],existing=[];
+    const verified=cards.slice(0,5).map(c=>c.game);
+    let hotRounds=[],existing=[],botReady=verified;
     const hotId='hot-cold-auto-11111111-1111-4111-8111-111111111111';
     function teaserDate(d){
       const offset=d.date==='2027-03-28'?'+01:00':'Z';
@@ -60,7 +61,7 @@ async function check(browser,width) {
     await page.exposeFunction('fixture',p=>{
       requests.push(p);
       switch(p.op){
-        case 'week': return deny ? {error:'denied'} : {ok:true,preferences,gameTime:'18:45',items:cards,rounds:existing,blocked:[]};
+        case 'week': return deny ? {error:'denied'} : {ok:true,preferences,gameTime:'18:45',items:cards,rounds:existing,blocked:[],botReady};
         case 'hotColdList': return {ok:true,rounds:hotRounds};
         case 'hotColdSchedule': {
           const opensAt=Date.parse(p.date+'T'+p.time+':00Z');
@@ -76,7 +77,7 @@ async function check(browser,width) {
         case 'approveWeek': {
           const rounds=p.days.map(d=>booking(d,p.tone));
           if(calls(p.op).length===1)rounds[0].closesAt+=minute;
-          return {ok:true,preferences,items:[],rounds,blocked:[]};
+          return {ok:true,preferences,items:[],rounds,blocked:[],botReady};
         }
         case 'list': return {ok:true,rounds:[booking({date:'2027-03-27',time:'18:45',minutes:1,game:'showdown'})]};
         case 'bank': return {ok:true,items:[],preferences};
@@ -152,8 +153,37 @@ async function check(browser,width) {
       await page.check(tick(game));
     }
     existing=[];
+    // Lost readiness must drop automatic choices while preserving manual tests.
+    botReady=undefined;
     await click('#refresh');
     await page.locator('#rounds').filter({hasText:'No upcoming games'}).waitFor();
+    assert.match(await page.innerText('#readyNote'),/Couldn’t check/);
+    assert.equal(await page.locator('#days .include:checked').count(),2);
+    await page.selectOption('#monday','2027-03-22');
+    assert.equal(await page.locator('#days .include:checked').count(),0);
+    assert.ok(await page.isDisabled('#review'));
+    await page.check(tick('lock-in-song'));
+    await click('#review');
+    assert.equal(await page.locator('#summary .booking').count(),1);
+    assert.match(await page.innerText('#summary'),/Manual test/);
+    await click('#edit');
+    // A weekend game can become ready without changing the client.
+    botReady=['box'];
+    await click('#refresh');
+    await page.locator('#readyNote').filter({hasText:'A new draft'}).waitFor();
+    await page.selectOption('#monday','2027-03-29');
+    assert.equal(await page.locator('#days .include:checked').count(),1);
+    assert.ok(await page.isChecked(tick('box')));
+    assert.doesNotMatch(await page.innerText('#days [data-game="box"] summary'),/Manual test/);
+    for(const invalid of [['box','unsupported'],[],['box','box']]){
+      botReady=invalid;
+      await click('#refresh');
+      await page.locator('#readyNote').filter({hasText:invalid.length?'Couldn’t check':'No games are Bot Ready'}).waitFor();
+      assert.equal(await page.locator('#days .include:checked').count(),0);
+    }
+    botReady=verified;
+    await click('#refresh');
+    await page.locator('#readyNote').filter({hasText:'A new draft'}).waitFor();
     await page.selectOption('#monday','2027-03-22');
     await click('#review');
     assert.equal(await page.locator('#summary .booking').count(),5);

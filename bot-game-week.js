@@ -10,11 +10,9 @@ const make = (tag, text, cls = '') => {
   el.className = cls;
   return el;
 };
-// The manual planner can't see delivery receipts. Only preselect formats
-// verified by Sunday Review's weekly_bot_ready check. New formats opt in.
-const readyGames = new Set(['lock-in-mystery-monday','lock-in-song','lock-in-scotty','lock-in-celebrity','lock-in-movie']);
 const weekend = {showdown:'Showdown Saturday', box:'Mystery Box'};
-const games = [...readyGames,...Object.keys(weekend)];
+const games = ['lock-in-mystery-monday','lock-in-song','lock-in-scotty','lock-in-celebrity','lock-in-movie',...Object.keys(weekend)];
+let readyGames = new Set();
 const title = game => weekend[game] || lockGames[game]?.title;
 const capital = word => word[0].toUpperCase() + word.slice(1);
 const minute = 60000, day = 86400000;
@@ -253,6 +251,7 @@ function scrub() {
   generation++;
   dismiss();
   data = null;
+  readyGames.clear();
   voice();
   busy = stale = false;
   draft = [];
@@ -291,15 +290,35 @@ async function request(payload, apply) {
       stale = true;
       report(error.message === 'conflict' ? 'A booking or round has changed. Refresh the schedule and check your draft.' :
         'Couldn’t confirm the booking. Refresh the schedule before trying again.',true);
-    } else report('Couldn’t load the games. Check your connection and try again.',true);
+    } else {
+      if (payload.op === 'week') readiness(null);
+      report('Couldn’t load the games. Check your connection and try again.',true);
+    }
   } finally {
     if (current === generation) { busy = false; controls(); }
+  }
+}
+// Sunday Review checks completed delivery receipts. Missing or malformed data
+// leaves manual tests available without preselecting any games.
+function readiness(ids) {
+  const known = Array.isArray(ids) && ids.length <= games.length && new Set(ids).size === ids.length &&
+    ids.every(id => games.includes(id));
+  const previous = readyGames;
+  readyGames = new Set(known ? ids : []);
+  $('readyNote').textContent = !known ? 'Couldn’t check Bot Ready games. Refresh or tick individual games for a manual test.' :
+    !readyGames.size ? 'No games are Bot Ready yet. Tick individual games for a manual test.' :
+    'A new draft ticks Bot Ready games on free days. Tick any other game to run a manual test.';
+  // Never silently turn an automatic pick into a manual test on refresh.
+  for (const slot of draft) {
+    if (previous.has(slot.game) && !readyGames.has(slot.game)) slot.include = false;
+    fill(slot);
   }
 }
 function overview(result) {
   if (!result.preferences?.byGame || !Array.isArray(result.items) || !Array.isArray(result.blocked) ||
       !Array.isArray(result.rounds)) throw Error();
   data = result;
+  readiness(result.botReady);
   voice();
   stale = false;
   $('gate').hidden = true;

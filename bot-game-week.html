@@ -66,7 +66,8 @@
           <h2 id="heading" tabindex="-1">Your draft</h2>
           <span id="count" class="state" role="status"></span>
         </div>
-        <p>Only Bot Ready games on free days are ticked. Tap a title to see its clues or poll. Tick a manual test only if you want to try it in Games Test.</p>
+        <p id="readyNote" role="status"></p>
+        <p class="sub">Tap a title to see its clues or poll. Untick a day to skip it.</p>
         <p class="sub" id="settingsNote"></p>
         <div id="days"></div>
         <div class="row actions">
@@ -138,7 +139,7 @@
     </article>
   </template>
 </main>
-<script type="module" src="bot-game-week.js?v=ready1"></script>
+<script type="module" src="bot-game-week.js?v=ready2"></script>
 </body>
 </html>
 
