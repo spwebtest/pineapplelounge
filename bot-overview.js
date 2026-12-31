@@ -246,6 +246,35 @@ function telegramGuide(community,route){
  topic('Clubs & socials',testOnly,'Event posts and attendance polls go to the matching topic for CJ’s, Afterdark, Ecclesia or Independent socials.','attendance-weekly-test.html','Attendance settings');
  commands.append(node('h3','guide-title','Member commands · Test group'),
   node('div','guide-note','Send one command at a time. The bot answers in the same topic.'));
+ const manage=node('a','guide-link','Command Manager →');
+ manage.href='bot-commands.html';
+ commands.append(manage);
+ function commandHeading(text){
+   const heading=node('div','topic-info');
+   heading.append(node('strong','topic-name',text));
+   commands.append(heading);
+ }
+ function command(keys,description,scope){
+   const line=node('div','command'),labels=node('div','command-keys');
+   for(const key of keys.split(' '))labels.append(node('code','command-key',key));
+   const info=node('div','command-description',description);
+   if(scope)info.append(node('div','guide-note',scope));
+   line.append(labels,info);
+   commands.append(line);
+ }
+ const custom=community?.customCommands;
+ const validCustom=c=>typeof c?.name==='string'&&/^[a-z0-9_]{1,32}$/.test(c.name)&&
+   typeof c.description==='string'&&Array.isArray(c.topics)&&c.topics.length>0&&
+   c.topics.every(topic=>typeof topic==='string'&&topic.trim());
+ if(!Array.isArray(custom)||!custom.every(validCustom)){
+   commands.append(node('div','guide-note','Check custom commands in Command Manager.'));
+ }else if(!custom.length){
+   commands.append(node('div','guide-note','No custom commands are active for members in Test.'));
+ }else{
+   commandHeading('Active custom commands');
+   for(const c of custom)command('/'+c.name,c.description,c.topics.join(' · '));
+ }
+ commandHeading('Built-in commands');
  const faq=community?.faqEnabled;
  for(const [keys,description] of [
    ['/help /commands','Show member commands'],
@@ -261,12 +290,7 @@ function telegramGuide(community,route){
    ['/clubs','Browse events by club'],
    ['/clubwebsites','Find club websites'],
    ['/faq',faq===true?'Open the FAQ in Pineapple Games only':faq===false?'Off in Pineapple Games':'Check FAQ settings for Pineapple Games']
- ]){
-   const line=node('div','command'),labels=node('div','command-keys');
-   for(const key of keys.split(' '))labels.append(node('code','command-key',key));
-   line.append(labels,node('span','command-description',description));
-   commands.append(line);
- }
+ ])command(keys,description);
  const game=node('div','private');
  game.append(node('strong','topic-name','Lock In · Private chat only'),
    node('div','topic-info','Open the link during an active round. Send your answer privately, use /lock followed by your answer or send /pass to skip.'));

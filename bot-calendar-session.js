@@ -368,3 +368,28 @@ export function personalityRequest(p){
   return welcomeCall((base,headers)=>post(base+'/rest/v1/rpc/pine_reply_library_v1',
     JSON.stringify({p}),headers));
 }
+
+// Keep the session queue above shared with other owner requests on this page.
+export function commandRequest(p){
+  return welcomeCall((base,headers)=>post(base+'/rest/v1/rpc/pine_commands_owner_v1',
+    JSON.stringify({p}),headers));
+}
+export async function commandUpload(file){
+  const {identifyCommandFile,mediaTypes}=await import('./bot-command-kit.mjs');
+  const type=identifyCommandFile(new Uint8Array(await file.slice(0,12).arrayBuffer()));
+  if(!type||!file.size||file.size>(type==='mp4'?20000000:9000000)||
+    (file.type&&file.type!==mediaTypes[type]))throw Error('format');
+  const path=crypto.randomUUID()+'.'+type;
+  await welcomeCall((base,headers)=>fetch(base+'/storage/v1/object/command-media/'+path,
+    {method:'POST',headers:{...headers,'Content-Type':mediaTypes[type],'x-upsert':'false'},body:file,
+      credentials:'omit',redirect:'error',cache:'no-store',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(120000)}));
+  return path;
+}
+export async function commandMedia(path){
+  const {commandMediaPattern}=await import('./bot-command-kit.mjs');
+  if(!commandMediaPattern.test(path))throw Error('format');
+  const r=await welcomeCall((base,headers)=>post(base+'/storage/v1/object/sign/command-media/'+path,
+    JSON.stringify({expiresIn:900}),headers));
+  if(!r.signedURL?.startsWith('/object/sign/command-media/'+path+'?'))throw Error('unavailable');
+  return new URL(authEndpoint).origin+'/storage/v1'+r.signedURL;
+}

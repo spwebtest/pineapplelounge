@@ -3,7 +3,7 @@ import {lockGames} from './bot-lock-in-games.mjs';
 import {pick,suggestion} from './quickie.mjs?v=3';
 import {createPaperEditor} from './daily-editor.js?v=mainchat1';
 import {digest,when} from './daily-pineapple.mjs?v=morning1';
-import {renderOverview,themeRoute} from './bot-overview.js?v=8';
+import {renderOverview,themeRoute} from './bot-overview.js?v=9';
 const hubRequest=(target,payload)=>requestHub(target,payload,{includeThemeSettings:true});
 const $ = id => document.getElementById(id);
 let now=0, version=0;

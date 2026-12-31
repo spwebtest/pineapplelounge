@@ -145,3 +145,31 @@ test('topic guide keeps the live theme route separate from test commands and pri
   assert.match(faq(),/Check/);
  }finally{globalThis.document=saved}
 });
+test('member guide lists active custom Test names, descriptions and topics only',()=>{
+ const saved=globalThis.document;
+ globalThis.document={createElement:tag=>new Element(tag),createTextNode:value=>({textContent:value})};
+ try{
+  const {main,games}=fixture(),root=new Element('div');
+  main.community.customCommands=[
+    {name:'join',description:'How to join',topics:['Main Chat','Pineapple Games'],reply:'Saved response'},
+    {name:'next_game',description:'<b>Next game</b>',topics:['Any topic']}
+  ];
+  renderOverview(root,main,games);
+  const commands=()=>find(root,'commands')[0];
+  assert.ok(find(commands(),'guide-link').some(el=>el.href==='bot-commands.html'));
+  assert.deepEqual(find(commands(),'command-key').slice(0,2).map(el=>el.textContent),['/join','/next_game']);
+  assert.match(commands().textContent,/How to joinMain Chat · Pineapple Games/);
+  assert.match(commands().textContent,/<b>Next game<\/b>Any topic/);
+  assert.doesNotMatch(commands().textContent,/Saved response/);
+  main.community.customCommands=[];
+  renderOverview(root,main,games);
+  assert.match(commands().textContent,/No custom commands/);
+  assert.doesNotMatch(commands().textContent,/\/join|\/next_game/);
+  for(const value of [null,[null],[{name:'oops',description:'Bad topic',topics:[null]}]]){
+   main.community.customCommands=value;
+   renderOverview(root,main,games);
+   assert.match(commands().textContent,/Check custom commands/);
+   assert.match(commands().textContent,/\/rules/);
+  }
+ }finally{globalThis.document=saved}
+});

@@ -111,7 +111,7 @@ async function loadGlance(){
   glance.textContent='Checking automatic posts…';
   try{
     const [ui,main,game,themeSettings]=await Promise.all([
-      import('./bot-overview.js?v=8'),read(url).catch(()=>null),read(games).catch(()=>null),
+      import('./bot-overview.js?v=9'),read(url).catch(()=>null),read(games).catch(()=>null),
       import('./bot-calendar-session.js?v=hub6').then(m=>m.readThemeSettings({
         Authorization:'Bearer '+session.access_token, apikey:key
       })).catch(()=>null)

@@ -19,3 +19,18 @@ The existing test-group command handler uses `memberGuide(cmd,status)` for `/hel
 The worker reads the saved settings and claims each reply before a Telegram send. It stores a rotating keyed digest of the sender, the update number, timestamp and a short reply category for throttling and follow-ups. The cleanup job runs every ten minutes and removes records older than ten minutes. No message text or names go to that table. Pause all also switches off test chat. Re-enable it through Personality Studio.
 
 Run `node --test bot-chat-test.test.mjs bot-personality.test.mjs bot-overview-rollout.test.mjs` from the repository root. Browser fixtures in `scripts/personality-studio-test.cjs` and `scripts/bot-overview-test.cjs` simulate owner sessions without posting to Telegram.
+
+## Custom commands
+
+The server also bundles `bot-custom-commands.mjs`, `bot-command-kit.mjs` and a private `command-rooms.mjs` mapping. Keep the deployed mapping on the server. The private module exports `commandRooms` with separate test and live chat IDs and topic IDs. The live entry only maps Main Chat, the general topic. This mapping is exclusively for manual slash commands. It does not unlock any other feature.
+
+Import `routeCommand`, `commandStore` and `listCommands` from the custom commands module and `commandRooms` from the private module. After the welcome handler and before chat replies, keep the following integration.
+
+```ts
+const customStore=()=>commandStore((key:string)=>Deno.env.get(key));
+if(await routeCommand(u,{verified:!admin,rooms:commandRooms,api,token,store:customStore}))return new Response('OK');
+```
+
+The existing Test help handler appends `await listCommands(m,commandRooms,customStore)` for /commands and /help. A live member list is available only in Main Chat when it contains at least one enabled member entry. Admin-only commands check membership through Telegram and stay out of the member list. Their replies are visible in the topic.
+
+A saved command is a fixed reply with an optional link button and one optional image or MP4. Uploads stay in the private command-media bucket. A command can be copied between groups, so deleting a command does not delete the uploaded file. Settings for the copy are independent. Check command routing with `node --test bot-custom-commands.test.mjs` and the editor with `node scripts/bot-commands-test.cjs`.

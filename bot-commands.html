@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en-GB" data-pine-management="original">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src https://gbmsovbnvokdqxvihyek.supabase.co; img-src 'self' blob: https://gbmsovbnvokdqxvihyek.supabase.co; media-src 'self' blob: https://gbmsovbnvokdqxvihyek.supabase.co; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Command Manager · Pineapple Lounge</title>
+  <link rel="stylesheet" href="bot-management.css?v=9">
+  <link rel="stylesheet" href="pineapple-management.css?v=20261221-1">
+  <link rel="stylesheet" href="bot-commands.css?v=1">
+</head>
+<body>
+  <header>
+    <div><a href="bot-management.html">← Bot Hub</a><span>Owner only</span></div>
+    <h1>Command Manager</h1>
+    <p>Choose what the bot sends when someone types a command.</p>
+  </header>
+  <main>
+    <noscript>Enable JavaScript to manage commands.</noscript>
+    <div class="row" id="session">
+      <p id="status" role="status">Checking owner access…</p>
+      <a id="login" href="admin.html?workspace=Schedule#bot-hub-heading" hidden>Owner sign-in</a>
+      <button type="button" id="refresh" class="quiet" disabled>Refresh</button>
+    </div>
+    <div id="desk" hidden>
+      <section aria-labelledby="heading">
+        <div class="row">
+          <h2 id="heading">Your commands</h2>
+          <button type="button" id="create">+ New command</button>
+        </div>
+        <p id="counts" class="muted"></p>
+        <div id="list"></div>
+      </section>
+      <section class="built">
+        <details id="protected">
+          <summary>Built-in commands <span class="pill">Protected</span></summary>
+          <p class="muted">These commands run menus, events and games. You can look them up here. They can’t be changed or deleted in this editor.</p>
+          <dl id="system"></dl>
+        </details>
+      </section>
+    </div>
+    <form id="editor" hidden autocomplete="off" novalidate>
+      <div class="row">
+        <h2 id="title" tabindex="-1">New command</h2>
+        <button type="button" id="cancel" class="quiet">Cancel</button>
+      </div>
+      <fieldset id="controls">
+        <div class="columns">
+          <div>
+            <section aria-label="Command and reply">
+              <label for="name">Command</label>
+              <div class="slug"><span aria-hidden="true">/</span><input id="name" placeholder="today" maxlength="33" type="text" autocapitalize="none" spellcheck="false" aria-describedby="nameHelp"></div>
+              <small id="nameHelp">Start with a letter. Use up to 32 letters, numbers or underscores.</small>
+              <label for="description">Short description for /commands</label>
+              <input id="description" type="text" maxlength="60" placeholder="What’s happening today">
+              <div class="row line"><label for="text">Bot reply</label><small id="count">0 / 1,000</small></div>
+              <textarea id="text" rows="4" maxlength="1000" placeholder="Type the message that will appear in the topic."></textarea>
+              <label for="url">Website link <small>Optional</small></label>
+              <input id="url" type="url" maxlength="512" placeholder="https://" autocapitalize="none" spellcheck="false">
+              <div class="row attachments">
+                <label class="picker"><span id="pickLabel">+ Add artwork or video</span><input type="file" id="file" accept="image/jpeg,image/png,video/mp4,.jpg,.jpeg,.png,.mp4" aria-describedby="limits"></label>
+                <button type="button" class="quiet" id="remove" hidden>Remove</button>
+              </div>
+              <small id="limits">JPG or PNG up to 9 MB · MP4 up to 20 MB</small>
+              <small id="fileInfo" role="status"></small>
+            </section>
+            <section aria-label="Where it works">
+              <fieldset>
+                <legend>Telegram group</legend>
+                <div class="group">
+                  <label><input type="radio" name="environment" value="test" checked> Test</label>
+                  <label><input type="radio" name="environment" value="live" id="live"> Live</label>
+                </div>
+                <small id="groupHint"></small>
+                <p id="liveHint" hidden></p>
+              </fieldset>
+              <fieldset>
+                <legend>Topics</legend>
+                <div id="topics"></div>
+              </fieldset>
+              <label for="access">Who can use it?</label>
+              <select id="access"><option value="members">All members</option><option value="admins">Telegram admins only</option></select>
+              <small id="accessHint"></small>
+              <label class="toggle"><input type="checkbox" id="enabled" checked> Enable this command</label>
+            </section>
+          </div>
+          <section class="proof" aria-labelledby="previewTitle">
+            <div class="row"><h3 id="previewTitle">Reply preview</h3><span class="pill" id="target"></span></div>
+            <div class="scene">
+              <div id="prompt" class="bubble"></div>
+              <div class="bubble">
+                <strong>Pineapple</strong>
+                <div id="attachment"></div>
+                <div id="reply"></div>
+                <div id="website" hidden></div>
+              </div>
+            </div>
+            <p id="delivery"></p>
+            <small>Previewing and saving won’t send a message. The bot replies when someone uses the enabled command.</small>
+            <p role="alert" id="problem"></p>
+            <div class="row actions">
+              <button id="save" type="submit">Save to Test</button>
+              <button id="delete" class="quiet" type="button" hidden>Delete</button>
+            </div>
+            <p id="notice" role="status"></p>
+          </section>
+        </div>
+      </fieldset>
+    </form>
+  </main>
+  <script type="module" src="bot-commands.js?v=1"></script>
+</body>
+</html>
