@@ -3,7 +3,7 @@ import {lockGames} from './bot-lock-in-games.mjs';
 import {pick,suggestion} from './quickie.mjs?v=3';
 import {createPaperEditor} from './daily-editor.js?v=mainchat1';
 import {digest,when} from './daily-pineapple.mjs?v=morning1';
-import {renderOverview,themeRoute} from './bot-overview.js?v=7';
+import {renderOverview,themeRoute} from './bot-overview.js?v=8';
 const hubRequest=(target,payload)=>requestHub(target,payload,{includeThemeSettings:true});
 const $ = id => document.getElementById(id);
 let now=0, version=0;
@@ -168,7 +168,7 @@ window.addEventListener('pageshow',e=>{if(e.persisted) refresh();});
 
 const original='bot-openers/scotts-quickie/original.webp';
 const jobKeys=['daily','quickie','themes','polls','teasers','games'];
-const labels = {welcome:'Welcome & FAQ',daily:'Daily Pineapple',quickie:'Scotty’s Quickie',themes:'Photo themes',polls:'Game polls',teasers:'Morning Glory',games:'Scheduled games'};
+const labels = {chat:'Main Chat replies',welcome:'Welcome & FAQ',daily:'Daily Pineapple',quickie:'Scotty’s Quickie',themes:'Photo themes',polls:'Game polls',teasers:'Morning Glory',games:'Scheduled games'};
 const defaults = {quick:'First correct answer in the chat wins. You’ve got 60 seconds!',
   ...Object.fromEntries(Object.entries(lockGames).map(([key,g])=>[key,'Guess the '+g.answerLabel+' from up to six clues. Lock in your answer or pass.'])),
   teaser:'Post your guess in the test topic. Watch for hints!',hot:'Guess the location and follow the hot and cold clues.',
@@ -280,7 +280,7 @@ function controls(){
   if(route==='main')clearWeek();
   const states={...main?.jobs,...games?.jobs};
   const community=main?.community;
-  $('communityState').textContent=community?'Test group · Welcomes '+(community.enabled?'on':'off')+' · FAQ '+(community.faqEnabled?'on':'off'):'Welcome status unavailable. Open the editor to check.';
+  $('communityState').textContent=community?'Test group · Welcomes '+(community.enabled?'on':'off')+' · FAQ '+(community.faqEnabled?'on':'off')+' · Chat replies '+(community.chatEnabled===true?'on':community.chatEnabled===false?'off':'unconfirmed'):'Community status unavailable. Open the editors to check.';
   const q=main?.quickie;
   const on=q?.mode==='auto'||q?.mode==='once';
   const unavailable=!q || states.quickie!==on;
@@ -435,7 +435,7 @@ document.addEventListener('visibilitychange',()=>{
 async function change(key,action){
   if(working)return;
   const all=action==='pause_all';
-  if(!confirm(all?'Pause all six schedules, automatic welcomes and the FAQ? This pauses live photo themes too if enabled. Posts already in progress may finish.':
+  if(!confirm(all?'Pause all six schedules, automatic welcomes, the FAQ and Main Chat banter? This pauses live photo themes too if enabled. Posts already in progress may finish.':
     (action==='resume'?'Resume '+labels[key]+'? Overdue items may post immediately.':
       key==='themes'?'Pause the photo theme clock? This covers the current destination, including live if it has changed.':
       'Pause '+labels[key]+'? In-progress games may miss updates.')))return;
@@ -457,8 +457,9 @@ async function change(key,action){
   const keys=all?jobKeys:[key];
   const missed=keys.filter(k=>states[k] !== (action==='resume'));
   if(all && (sources[0]?.community?.enabled!==false || sources[0]?.community?.faqEnabled!==false))missed.push('welcome');
+  if(all && sources[0]?.community?.chatEnabled!==false)missed.push('chat');
   $('clockNote').textContent=missed.length?'Unconfirmed: '+missed.map(k=>labels[k]).join(', ')+'. Refresh to check.':
-    all?'All six schedules, automatic welcomes and the FAQ are off.':labels[key]+(action==='resume'?' resumed.':' paused.');
+    all?'All six schedules, automatic welcomes, the FAQ and Main Chat banter are off.':labels[key]+(action==='resume'?' resumed.':' paused.');
   working=false;
   controls();
 }

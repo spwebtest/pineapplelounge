@@ -129,7 +129,25 @@ header :focus-visible{outline-color:#ffdc85}
 #reviewChanges .bar{margin-top:10px}
 #notice{overflow-wrap:anywhere}
 #library summary{min-height:44px}
+#telegram{scroll-margin-top:12px;margin-top:18px;overflow-wrap:anywhere}
+#telegram .columns{margin-top:16px;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+#telegram .columns>div{background:var(--pine-card);padding:14px;border-radius:var(--pine-card-radius)}
+#telegram .columns>div>.toggle:first-child{margin-top:0}
+#testState{border-radius:20px;padding:4px 12px;font-size:.88rem;color:var(--pine-muted);background:var(--pine-card)}
+#testState[data-state=ready],#testNotice[data-state=ready]{color:var(--pine-ready);font-weight:700}
+#testNotice[data-state=error]{color:var(--pine-danger)}
+#testVoice{margin-top:0}
+#testCheek,.testActions{margin-top:14px}
+#testNotice{flex:1 1 12rem}
+#libraryUsage{background:var(--pine-card);padding:12px;border-radius:12px;font-size:.93rem}
+@media(max-width:800px){
+ #telegram .columns{grid-template-columns:1fr;gap:10px}
+ #telegram .columns>div{padding:12px}
+ #telegram .toggle:not(:first-child){margin-top:12px}
+ #telegram .columns .bar{gap:0 10px}
+}
 @media(max-width:520px){
+ .testActions button:not(.link){width:100%}
  .libraryBar{gap:0 8px}
  .libraryBar #status{font-size:.82rem;flex-basis:112px}
  .libraryBar #login{order:2}

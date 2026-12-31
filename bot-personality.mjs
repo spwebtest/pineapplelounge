@@ -1,4 +1,4 @@
-// Pure, local suggestions. No Telegram client, destinations, identities or transcripts.
+// Pure reply selection for Studio and the test bot. No destinations or user identities.
 import {voices} from './personality-voices.mjs';
 export {voices};
 export const defaults = Object.freeze({voice:'cheeky', level:7, match:true, jokes:true});
@@ -51,6 +51,7 @@ const neutral = {
   scott:['Scott’s in charge. I let him think that, anyway. 🍍','Scott tells the jokes. I handle the complaints.',
     'Scott has the admin buttons. I’ve got the crown.'],
   callback:['Still wearing the crown. Scott’s appeal is pending. 👑','Update from the fruit bowl. The crown stays with me.'],
+  crown:['You can borrow the crown. I’ll want it back before the next quiz. 👑','I’ll put you in charge of polishing the crown. That’s how Scott started.'],
   fruit:['Technically I’m a pineapple. Emotionally, I’m a biscuit away from a break.',
     'I’d make a fruit pun, but I’m trying to concentrate.'],
   sharper:['Bold words for someone talking to their fruit bowl. 😂','That’s going straight in my memoirs. Chapter one, the audacity.']
@@ -84,7 +85,7 @@ export function library(input) {
 const silent=(label,why)=>({key:'quiet',label,why,lines:[]});
 const plain=(key,label,why)=>({key,label,why,lines:neutral[key]});
 // Only classify a turn already addressed to the bot. No scores or memory per person.
-// 'previous' is a single decision code within one simulated conversation.
+// 'previous' is a single decision code from the same short conversation.
 export function decide({text,via,options,custom,previous,now}={}) {
   if(via!=='mention'&&via!=='reply') return silent('No reply','Pineapple only joins in when mentioned or replied to.');
   if(typeof text!=='string'||!text.trim()||text.length>500||/^\s*\//.test(text)) return silent('No reply','Commands and empty messages stay out of the conversation.');
@@ -129,11 +130,13 @@ export function decide({text,via,options,custom,previous,now}={}) {
     return say('tease','Light banter','Keep the teasing friendly.');
   }
   if(match&&level>=3&&voice!=='classic') {
+    if(jokes&&/\b(?:your crown|my crown|the crown|fruit bowl|tinned pineapple)\b/.test(s))
+      return plain('crown','The crown','A running joke about who gets to wear the crown.');
     if(jokes&&previous==='scott'&&/\b(again|really|go on|what else|tell me more|and then)\b/.test(s))return plain('callback','Running joke','A follow-up to the joke about Scott.');
     if(jokes&&/\bscott(?:y)?\b/.test(s)&&/\b(better|funni\w*|jokes?|boss|charge|right|wins|said|knows|tells)\b/.test(s))return plain('scott','Scott vs Pineapple','A friendly bit of rivalry with the host.');
     if(/\b(tell (?:us|me) a joke|dad joke|fruit pun|make me laugh)\b/.test(s))return plain('fruit','Dad joke','A little wordplay on request.');
   }
-  if(/\b(hi|hiya|hello|hey|howdy|morning|afternoon|evening|how are you|alright|awright|yo)\b/.test(s)||/👋/.test(text))return say('hello','Friendly hello','Start on a friendly note.');
+  if(/\b(hi|hiya|hello|hey|howdy|morning|afternoon|evening|how are you|hows (?:your day|it going|things)|alright|awright|yo)\b/.test(s)||/👋/.test(text))return say('hello','Friendly hello','Start on a friendly note.');
   if(play&&match&&level>=3&&voice!=='classic'&&!s)return say('tease','Light banter','A laugh gets a little banter back.');
   return plain('general','Neutral reply','No clear cue. Pineapple won’t assume it’s a dig.');
 }

@@ -21,6 +21,7 @@ const states={true:on,false:off};
 // These senders only have a test route. A running test clock says nothing
 // about release. New senders default to Check until their route is known.
 const testOnly='Test only';
+const chatSetup='bot-personality.html#telegram';
 const testRoutes=new Set(['teaser','paper','announcement','games','quickie','polls','attendance','welcome','faq']);
 const releaseFor=feature=>feature==='review'?'—':testRoutes.has(feature)?testOnly:check;
 const themeSetup='daily-theme-picker.html?posting=rules#postControls';
@@ -223,8 +224,58 @@ function environmentStatus(environment,state,release=false){
  slot.append(name,badge);
  return slot;
 }
+function telegramGuide(community,route){
+ const guide=node('details','guide');
+ const grid=node('div','guide-grid');
+ const topics=node('div','topics'),commands=node('div','commands');
+ guide.append(node('summary','guide-toggle','Where the bot posts & member commands'),grid);
+ grid.append(topics,commands);
+ topics.append(node('h3','guide-title','Telegram topics'));
+ function topic(name,scope,description,url,action){
+   const item=node('div','topic'),link=node('a','guide-link',action);
+   link.href=url;
+   item.append(node('strong','topic-name',name),node('span','topic-scope',' · '+scope),
+     node('div','topic-info',description),link);
+   topics.append(item);
+ }
+ const photoGroup=route==='test'?'Test group':route==='main'?'Live group':'Check destination';
+ topic('Daily Themes',photoGroup,'Daily photo prompts follow the saved weekday rules and date overrides.',themeSetup,'Theme settings');
+ topic('Main Chat',testOnly,'Welcomes with an optional FAQ button and the Daily Pineapple. When chat replies are on, tag @PineappleLoungeBot or reply directly to it. The bot ignores general chat.',chatSetup,'Chat settings');
+ topic('Pineapple Games',testOnly,'Morning Glory, Scotty’s Quickie, announcements, lobbies, rounds and Showdown votes.','bot-game-week.html','Game schedule');
+ topic('Game polls',testOnly,'Poll Builder sends standalone polls, quizzes and results here.','telegram-poll-builder.html','Poll Builder');
+ topic('Clubs & socials',testOnly,'Event posts and attendance polls go to the matching topic for CJ’s, Afterdark, Ecclesia or Independent socials.','attendance-weekly-test.html','Attendance settings');
+ commands.append(node('h3','guide-title','Member commands · Test group'),
+  node('div','guide-note','Send one command at a time. The bot answers in the same topic.'));
+ const faq=community?.faqEnabled;
+ for(const [keys,description] of [
+   ['/help /commands','Show member commands'],
+   ['/topics','See where the bot posts'],
+   ['/menu /start /heypineapple','Open the main menu'],
+   ['/rules','Read the group rules'],
+   ['/links','Find useful links'],
+   ['/forms','Open group forms'],
+   ['/events','Open the events menu'],
+   ['/schedule','List upcoming events'],
+   ['/weekend','This weekend’s events'],
+   ['/nextweekend','Next weekend’s events'],
+   ['/clubs','Browse events by club'],
+   ['/clubwebsites','Find club websites'],
+   ['/faq',faq===true?'Open the FAQ in Pineapple Games only':faq===false?'Off in Pineapple Games':'Check FAQ settings for Pineapple Games']
+ ]){
+   const line=node('div','command'),labels=node('div','command-keys');
+   for(const key of keys.split(' '))labels.append(node('code','command-key',key));
+   line.append(labels,node('span','command-description',description));
+   commands.append(line);
+ }
+ const game=node('div','private');
+ game.append(node('strong','topic-name','Lock In · Private chat only'),
+   node('div','topic-info','Open the link during an active round. Send your answer privately, use /lock followed by your answer or send /pass to skip.'));
+ commands.append(game);
+ return guide;
+}
 export function renderOverview(root,main,games,opts={}){
  if(!root)return;
+ const guideWasOpen=root.querySelector?.('.bo-guide')?.open;
  root.replaceChildren();
  if(!main&&!games){
    root.append(node('p','fallback','Schedule unavailable. Refresh to check.'));
@@ -246,17 +297,27 @@ export function renderOverview(root,main,games,opts={}){
  const summary=themeLive===on?'Photo themes on':themeLive===off?'Photo themes off':'Check photo themes';
  rollout.append(node('span','rollout-test','Test group · UK schedules'),
   node('span','rollout-live','Live group · '+summary));
+ const chat=main?.community?.chatEnabled;
+ const chatLink=node('a','rollout-chat','Test chat replies · '+(chat===true?on:chat===false?off:check));
+ chatLink.href=chatSetup;
+ rollout.append(chatLink);
  root.append(rollout);
  if(alerts.length)root.append(attention(alerts,localLink));
  if(unchecked)root.append(node('div','unchecked','Delivery checks unavailable for some schedules.'));
  root.append(...approvals(drafts));
  if(partial)root.append(node('p','fallback','Some schedules could not be checked. Refresh to try again.'));
+ const route=themeRoute(opts.themeSettings===undefined?main?.themeSettings:opts.themeSettings);
+ const guide=telegramGuide(main?.community,route);
+ guide.open=!!guideWasOpen;
+ root.append(guide);
+ const topics={photo:route?'Daily Themes':'',teaser:'Pineapple Games',games:'Pineapple Games',
+   announcement:'Pineapple Games',quickie:'Pineapple Games',review:'Planning only'};
  const list=node('ul','list');
  for(const {at,label,note,state,link,live,feature} of rows){
    const li=node('li','item'),body=node('div','text');
    const a=node('a','name',label);
    a.href=localLink(link);
-   body.append(a,node('span','note',note));
+   body.append(a,node('span','note',join(topics[feature],note)));
    const env=node('div','environments');
    env.append(environmentStatus('Test group',state),environmentStatus('Live group',live||check,true));
    li.dataset.feature=feature;

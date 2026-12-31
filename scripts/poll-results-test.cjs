@@ -185,7 +185,7 @@ async function run(browser,width){
     declineResults=true;
     await page.click('#send');
     assert.equal(actions.length,1,'Declining results must cancel the send');
-    assert.match(prompts.at(-2),/TEST.*\n\n.*1 minute.*totals/);
+    assert.match(prompts.at(-2),/Game polls \(test group\).*\n\n.*1 minute.*totals/);
     assert.match(prompts.at(-1),/Confirm automatic results/);
     declineResults=false;
     await page.click('#send');
@@ -235,7 +235,7 @@ async function run(browser,width){
     await page.click('#scheduleSeries');
     assert.equal(actions.length,4);
     assert.equal(await page.textContent('#scheduleFeedback'),'','Declining cannot leave a previous booking confirmation visible');
-    assert.match(prompts.at(-2),/12:30 UK.*TEST.*\n\nEach poll closes after 30 minutes/);
+    assert.match(prompts.at(-2),/12:30 UK.*Game polls \(test group\).*\n\nEach poll closes after 30 minutes/);
     assert.match(prompts.at(-1),/2 results messages/);
     declineResults=false;
     await page.click('#scheduleSeries');
@@ -332,7 +332,7 @@ async function run(browser,width){
     assert.ok(await end.isDisabled());
     await end.evaluate(e=>e.click());
     assert.match(prompts.at(-2),/Manual game/);
-    assert.match(prompts.at(-1),/post results.*[\s\S]*Pineapple Games TEST/);
+    assert.match(prompts.at(-1),/post results.*[\s\S]*Game polls \(test group\)/);
     finishResponse();
     await open.getByText(/Closing requested/).waitFor();
     assert.equal(historyReads,before+1,'One history refresh after requesting the close');

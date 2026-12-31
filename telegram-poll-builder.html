@@ -29,7 +29,7 @@
 html:not([data-context="attendance"]) #attendance,
 html[data-context="attendance"] :is(.poll-tabs,#login,.result-choice,.game-only,#roundTools,#hostVerdict,#quizFields,[data-poll-panel]:not([data-poll-panel="create"])){display:none!important}
 </style><main><div style="display:flex;flex-wrap:wrap;gap:8px 14px;justify-content:space-between"><a href="bot-management.html">← Bot Hub</a><a href="daily-theme-picker.html">Daily Theme Picker</a></div>
-<header><h1>Game polls</h1><p>Post now or schedule ahead. Choose who ends voting for each game.</p><small>Test group only · Main group disabled.</small></header>
+<header><h1>Game polls</h1><p>Post now or schedule ahead. Choose who ends voting for each game.</p><small>Game polls topic · Test group only · Main group disabled.</small></header>
 <nav class="poll-paths" aria-label="Poll type">
   <a href="telegram-poll-builder.html" aria-current="page">Game polls</a>
   <a href="attendance-weekly-test.html">Attendance polls →</a>
@@ -233,7 +233,7 @@ function syncMode(mode,seconds=votingSeconds){
     select.value=String(seconds);
     select.disabled=select.hidden=container.querySelector('label').hidden=!auto;
     $(select.getAttribute('aria-describedby')).textContent=auto?
-      'The timer starts when Telegram accepts each poll. The bot posts totals in Pineapple Games TEST after voting closes. This can take a few seconds. Pausing the poll schedule delays closing and results until you resume.':
+      'The timer starts when Telegram accepts each poll. The bot posts totals in Game polls (test group) after voting closes. This can take a few seconds. Pausing the poll schedule delays closing and results until you resume.':
       'Voting stays open until you choose End poll & post results in History & Results. This works for instant and scheduled polls.';
   }
 }
@@ -257,11 +257,11 @@ function confirmDelivery(action,settings,count=1,delay=0){
   if(attendanceOnly)return false;
   const duration=resultDurations.get(settings.result_seconds);
   const subject=count>1?'Each poll':'The poll';
-  const note=duration?subject+' closes after '+duration+'. The bot then posts '+(count>1?'each poll’s':'the')+' vote totals in Pineapple Games TEST.':
+  const note=duration?subject+' closes after '+duration+'. The bot then posts '+(count>1?'each poll’s':'the')+' vote totals in Game polls (test group).':
     'Manual · Use End poll & post results in History & Results to close '+(count>1?'each poll':'voting')+' and post totals.';
   if(!confirm(action+'\n\n'+note+'\n\n'+openingPlan(settings,count,delay).join(' ')+'\n\n'+votingInfo))return false;
   if(!duration)return true;
-  return confirm('Confirm automatic results in Pineapple Games TEST?\n\nVoting lasts '+duration+
+  return confirm('Confirm automatic results in Game polls (test group)?\n\nVoting lasts '+duration+
     ' from the moment Telegram accepts each poll. This adds '+(count>1?count+' results messages':'one results message')+' to the same test topic.\n\n'+votingInfo);
 }
 const london=options=>new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/London',...options});
@@ -413,7 +413,7 @@ function draw(){const root=$('answers');root.replaceChildren();options.forEach((
 if(Object.hasOwn(weeklyPolls,p))return prepareWeeklyPoll(weeklyPolls[p],0);
 roundHeader(null);
 $('kind').value=p==='quiz'?'quiz':'regular';$('question').value=({showdown:'Which would you choose?',stars:'How would you rate this?',crime:'How would you rate this crime?',flirt:'How would you rate this flirt line?'})[p]||'';options=['stars','crime','flirt'].includes(p)?[...stars]:p==='showdown'?['Option A','Option B']:p==='quiz'?['','','','']:p==='truefalse'?['True','False']:['',''];$('correct').value='';$('multiple').checked=false;draw()};for(const id of ['question','kind','multiple','correct','explanation'])$(id).addEventListener('input',preview);$('validate').onclick=()=>{const a=options.map(x=>x.trim());const err=!$('question').value.trim()?'Enter a question.':a.some(x=>!x)?'Fill every answer.':new Set(a.map(x=>x.toLowerCase())).size!==a.length?'Answers must be different.':$('kind').value==='quiz'&&$('correct').value===''?'Choose the correct answer.':'';$('status').textContent=err||'✓ Poll is valid and ready to use.'};draw();
-const api='https://gbmsovbnvokdqxvihyek.supabase.co',key='sb_publishable_atO5ihbyjaeLXHfHbAIY0w_a3RNnMsl',sessionKey='pineapple.community.auth.v1';let access='',pollOwnerId='',pendingId=null,pendingPayload=null;async function authenticate(body,grant){if(attendanceOnly)throw Error('Attendance preview only.');const r=await fetch(api+'/auth/v1/token?grant_type='+grant,{method:'POST',headers:{apikey:key,'Content-Type':'application/json'},body:JSON.stringify(body)});const d=await r.json();if(!r.ok||d.user?.id!=='b5646017-ed08-4ee0-8979-bf80fa0b070e')throw Error('Sign in with your authorised Pineapple account');access=d.access_token;pollOwnerId=d.user.id;localStorage.setItem(sessionKey,JSON.stringify({refreshToken:d.refresh_token}));}async function ensureAuth(){if(attendanceOnly)throw Error('Attendance preview only.');if(access)return;const saved=JSON.parse(localStorage.getItem(sessionKey)||'null');if(!saved?.refreshToken)throw Error('Please sign in below');await authenticate({refresh_token:saved.refreshToken},'refresh_token')}$('signin').onclick=async()=>{try{await authenticate({email:$('email').value,password:$('password').value},'password');$('password').value='';$('login').open=false;$('sendStatus').textContent='Signed in.'}catch(e){$('sendStatus').textContent=e.message}};$('send').onclick=async()=>{if(attendanceOnly||$('send').disabled)return;$('validate').click();if(!$('status').textContent.startsWith('✓'))return;const poll=currentPoll();const settings=resultOptions(),fingerprint=JSON.stringify({...poll,...settings});if(pendingId&&pendingPayload!==fingerprint){$('sendStatus').textContent='Previous delivery unresolved. Check Telegram before refreshing or sending another poll.';return}if(!confirmDelivery('Post this poll now in Pineapple Games TEST?',settings))return;$('send').disabled=true;try{await ensureAuth();const fresh=!pendingId;pendingId=pendingId||crypto.randomUUID();pendingPayload=fingerprint;const r=await fetch(api+'/functions/v1/pineapple-telegram-polls',{method:'POST',headers:{apikey:key,Authorization:'Bearer '+access,'Content-Type':'application/json'},body:JSON.stringify({action:'send',id:pendingId,poll,...settings})});const d=await r.json();
+const api='https://gbmsovbnvokdqxvihyek.supabase.co',key='sb_publishable_atO5ihbyjaeLXHfHbAIY0w_a3RNnMsl',sessionKey='pineapple.community.auth.v1';let access='',pollOwnerId='',pendingId=null,pendingPayload=null;async function authenticate(body,grant){if(attendanceOnly)throw Error('Attendance preview only.');const r=await fetch(api+'/auth/v1/token?grant_type='+grant,{method:'POST',headers:{apikey:key,'Content-Type':'application/json'},body:JSON.stringify(body)});const d=await r.json();if(!r.ok||d.user?.id!=='b5646017-ed08-4ee0-8979-bf80fa0b070e')throw Error('Sign in with your authorised Pineapple account');access=d.access_token;pollOwnerId=d.user.id;localStorage.setItem(sessionKey,JSON.stringify({refreshToken:d.refresh_token}));}async function ensureAuth(){if(attendanceOnly)throw Error('Attendance preview only.');if(access)return;const saved=JSON.parse(localStorage.getItem(sessionKey)||'null');if(!saved?.refreshToken)throw Error('Please sign in below');await authenticate({refresh_token:saved.refreshToken},'refresh_token')}$('signin').onclick=async()=>{try{await authenticate({email:$('email').value,password:$('password').value},'password');$('password').value='';$('login').open=false;$('sendStatus').textContent='Signed in.'}catch(e){$('sendStatus').textContent=e.message}};$('send').onclick=async()=>{if(attendanceOnly||$('send').disabled)return;$('validate').click();if(!$('status').textContent.startsWith('✓'))return;const poll=currentPoll();const settings=resultOptions(),fingerprint=JSON.stringify({...poll,...settings});if(pendingId&&pendingPayload!==fingerprint){$('sendStatus').textContent='Previous delivery unresolved. Check Telegram before refreshing or sending another poll.';return}if(!confirmDelivery('Post this poll now in Game polls (test group)?',settings))return;$('send').disabled=true;try{await ensureAuth();const fresh=!pendingId;pendingId=pendingId||crypto.randomUUID();pendingPayload=fingerprint;const r=await fetch(api+'/functions/v1/pineapple-telegram-polls',{method:'POST',headers:{apikey:key,Authorization:'Bearer '+access,'Content-Type':'application/json'},body:JSON.stringify({action:'send',id:pendingId,poll,...settings})});const d=await r.json();
 const rejection=artworkRejection(r,d);
 if(rejection){
   if(fresh){pendingId=null;pendingPayload=null}
@@ -424,7 +424,7 @@ $('saveSeries').textContent=selectedSeries?'Update collection':'Save named copy'
 $('collectionStatus').textContent=selectedSeries?'Collection loaded.':'Loaded a named copy. The saved collection is unchanged.';
 resetSeriesEdit();artwork.series={};series=r.polls.map(namedCopy);$('seriesName').value=r.name;$('seriesGame').value=knownGame('seriesGame',r.game)||'custom';$('interval').value=r.interval_seconds;drawSeries()})))});let posting=false,stopRequested=false;const runKey='pineapple.poll.series.run.v1';$('stopSeries').onclick=()=>{stopRequested=true;$('postProgress').textContent='Stopping after current poll…'};$('postSeries').onclick=async()=>{if(attendanceOnly||posting)return;$('postProgress').textContent='Checking collection…';$('collectionLive').scrollIntoView({block:'center'});const delay=Number($('interval').value);if(!series.length||!Number.isInteger(delay)||delay<5||delay>3600){$('postProgress').textContent='Add polls and choose a valid interval.';return}if(localStorage.getItem(runKey)){$('postProgress').textContent='Previous collection interrupted or unresolved. Check Telegram before clearing the run.';return}
 const settings=resultOptions(true);
-if(!confirmDelivery('Post '+series.length+(series.length===1?' poll':' polls')+' now in Pineapple Games TEST?',settings,series.length,delay)){
+if(!confirmDelivery('Post '+series.length+(series.length===1?' poll':' polls')+' now in Game polls (test group)?',settings,series.length,delay)){
   $('postProgress').textContent='Collection not posted.';
   return;
 }
@@ -494,8 +494,8 @@ function canEndGame(job){
 async function finishManualGame(job,button,feedback){
   if(!canEndGame(job)||button.disabled||!button.isConnected)return;
   const name=job.payload?.question||'This poll';
-  if(!confirm('End voting in Pineapple Games TEST?\n\n'+name+'\n\nMembers will no longer be able to vote.'))return;
-  if(!confirm('End poll & post results?\n\nThe bot will close this poll and post the final totals in Pineapple Games TEST. This cannot be undone.'))return;
+  if(!confirm('End voting in Game polls (test group)?\n\n'+name+'\n\nMembers will no longer be able to vote.'))return;
+  if(!confirm('End poll & post results?\n\nThe bot will close this poll and post the final totals in Game polls (test group). This cannot be undone.'))return;
   if(!canEndGame(job)||!button.isConnected)return;
   endRequests.set(job.id,'pending');
   button.disabled=true;
@@ -586,8 +586,8 @@ async function scheduleBooking(collection){
     const when=ukSchedule($(collection?'seriesTime':'scheduleTime').value);
     const settings=resultOptions(collection);
     const prompt=collection
-      ? 'Schedule '+count+(count===1?' poll':' polls')+' from '+ukStamp.format(when)+' UK in Pineapple Games TEST?'
-      : 'Schedule this poll for '+ukStamp.format(when)+' UK in Pineapple Games TEST? The bot will post it automatically.';
+      ? 'Schedule '+count+(count===1?' poll':' polls')+' from '+ukStamp.format(when)+' UK in Game polls (test group)?'
+      : 'Schedule this poll for '+ukStamp.format(when)+' UK in Game polls (test group)? The bot will post it automatically.';
     if(!confirmDelivery(prompt,settings,count,delay))return;
 
     // Both buttons share one confirmation area. Allow one request at a time.

@@ -9,11 +9,11 @@
   <title>Personality Studio · Pineapple Lounge</title>
   <link rel="stylesheet" href="bot-management.css?v=9">
   <link rel="stylesheet" href="pineapple-management.css?v=20261221-1">
-  <link rel="stylesheet" href="bot-personality.css?v=2">
+  <link rel="stylesheet" href="bot-personality.css?v=3">
 </head>
 <body>
   <header>
-    <div><a href="bot-management.html">← Bot Hub</a><span class="tag">Website only · No sending</span></div>
+    <div><a href="bot-management.html">← Bot Hub</a><a id="jumpTest" href="#telegram"><span class="tag">Test chat settings ↓</span></a></div>
     <div class="title">
       <svg viewBox="0 0 88 92" aria-hidden="true" width="68" height="71">
         <g stroke="#291e48" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" transform="rotate(9 44 46)">
@@ -44,7 +44,7 @@
     </div>
     <div class="workbench">
       <section class="voice" aria-labelledby="voiceTitle">
-        <h2 id="voiceTitle">Personality</h2>
+        <h2 id="voiceTitle">Practice personality</h2>
         <label for="voice" class="sr">Choose a personality</label>
         <select id="voice" autocomplete="off"></select>
         <p class="muted" id="description"></p>
@@ -60,7 +60,7 @@
             <div class="bar"><label for="level">Cheekiness</label><output for="level" id="amount"></output></div>
             <input type="range" min="1" max="10" step="1" id="level">
             <div class="scale"><span>Gentle</span><span>Playful</span><span>Bold</span></div>
-            <div class="toggle"><label for="jokes">Running jokes with Scott</label><input type="checkbox" id="jokes" role="switch"></div>
+            <div class="toggle"><label for="jokes">Running jokes about Scott and the crown</label><input type="checkbox" id="jokes" role="switch"></div>
             </div>
           </div>
         </div>
@@ -97,7 +97,7 @@
             <button>Try it</button>
           </form>
           <div id="examples" aria-label="Try an example"></div>
-          <small>Practice messages stay on this page. Nothing goes to Telegram.</small>
+          <small>Practice messages stay on this page. Change the bot in <a href="#telegram">test chat settings</a>.</small>
         </div>
         <div id="draftTools" hidden>
           <a id="review" class="action" href="bot-messages.html">Review in Message Editor →</a>
@@ -105,10 +105,55 @@
         </div>
       </section>
     </div>
+    <section id="telegram" aria-labelledby="telegramTitle">
+      <div class="bar"><h2 id="telegramTitle">Test chat settings</h2><strong id="testState">Checking…</strong></div>
+      <p class="muted"><b>Test group · Main Chat only</b> · Tag @PineappleLoungeBot or reply to one of its messages. It stays out of general conversation.</p>
+      <div id="testControls" hidden>
+        <div class="columns">
+          <div>
+            <div class="toggle">
+              <label for="testEnabled">Reply in Main Chat</label>
+              <input type="checkbox" id="testEnabled" role="switch">
+            </div>
+            <div class="toggle">
+              <label for="testLibrary">Use saved reply library</label>
+              <input type="checkbox" id="testLibrary" role="switch" aria-describedby="testLibraryHint">
+            </div>
+            <p id="testLibraryHint" class="muted">When this is on, the bot can use your <a id="reviewLibrary" href="#library">saved replies</a> and any future edits as soon as you save them. Switch it off for built-in replies only.</p>
+          </div>
+          <div>
+            <div class="bar">
+              <label for="testVoice">Bot personality</label>
+              <button class="link" id="copyPractice">Copy practice settings</button>
+            </div>
+            <select id="testVoice" autocomplete="off"></select>
+            <div id="testBanter">
+              <div class="toggle">
+                <label for="testMatch">Match their energy</label>
+                <input type="checkbox" id="testMatch" role="switch">
+              </div>
+              <div id="testCheek">
+                <div class="bar"><label for="testLevel">Cheekiness</label><output for="testLevel" id="testAmount"></output></div>
+                <input type="range" min="1" max="10" step="1" id="testLevel">
+                <div class="scale"><span>Gentle</span><span>Playful</span><span>Bold</span></div>
+                <div class="toggle"><label for="testJokes">Running jokes about Scott and the crown</label><input type="checkbox" id="testJokes" role="switch"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="bar testActions">
+        <small id="testNotice" role="status">Checking owner access…</small>
+        <a href="admin.html#bot-hub-heading" hidden id="testOwner">Owner sign-in</a>
+        <button id="testRefresh" class="link" hidden>Reload saved settings</button>
+        <button id="testSave" disabled hidden>Save test settings</button>
+      </div>
+    </section>
     <details id="library">
       <summary>Reply library <span id="name"></span></summary>
       <p id="access"><span id="accessHint">Checking owner access…</span> <a id="ownerLink" href="admin.html#bot-hub-heading" hidden>Owner sign-in</a></p>
       <div class="editor" hidden id="editor">
+        <p id="libraryUsage"></p>
         <div class="bar" id="sourceRow"><small id="source"></small><button class="link" id="localImport" hidden>Review device copy</button></div>
         <label for="editVoice">Personality</label>
         <select id="editVoice" autocomplete="off"></select>
@@ -136,6 +181,6 @@
     </details>
     <footer><a href="bot-messages.html">Message Editor</a><a href="bot-host-console.html">Banter Library</a><a href="bot-game-week.html">Weekly Game Planner</a></footer>
   </main>
-  <script type="module" src="bot-personality.js?v=2"></script>
+  <script type="module" src="bot-personality.js?v=3"></script>
 </body>
 </html>

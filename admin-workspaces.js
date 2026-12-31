@@ -67,7 +67,7 @@ groupsSchedule.append(
   ]),
   section('schedule-settings','Bot Settings',[
     ['bot-posting-settings.html','Draft posting planner','Try out times on this device. Bot schedules stay unchanged.'],
-    ['bot-personality.html','Personality Studio','Try matching the mood in chat, games and welcomes'],
+    ['bot-personality.html','Personality Studio','Control Main Chat replies in Test and practise the bot’s tone'],
     ['bot-messages.html','Message Editor','Edit, preview and test bot messages'],
     ['bot-welcome.html','Welcome & FAQ','Welcome messages and FAQ settings'],
     ['bot-management.html#activity','Game activity','Review live, held and recently finished games'],
@@ -111,7 +111,7 @@ async function loadGlance(){
   glance.textContent='Checking automatic posts…';
   try{
     const [ui,main,game,themeSettings]=await Promise.all([
-      import('./bot-overview.js?v=7'),read(url).catch(()=>null),read(games).catch(()=>null),
+      import('./bot-overview.js?v=8'),read(url).catch(()=>null),read(games).catch(()=>null),
       import('./bot-calendar-session.js?v=hub6').then(m=>m.readThemeSettings({
         Authorization:'Bearer '+session.access_token, apikey:key
       })).catch(()=>null)

@@ -110,3 +110,38 @@ test('rendered overview labels both environments for all posting features',()=>{
   assert.equal(find(root,'release-state').filter(el=>el.textContent==='Test only').length,9);
  }finally{globalThis.document=saved}
 });
+test('topic guide keeps the live theme route separate from test commands and private play',()=>{
+ const saved=globalThis.document;
+ globalThis.document={createElement:tag=>new Element(tag),createTextNode:value=>({textContent:value})};
+ try{
+  const {main,games}=fixture(),root=new Element('div');
+  const read=cls=>find(root,cls)[0];
+  const topic=name=>find(root,'topic').find(el=>find(el,'topic-name')[0].textContent===name);
+  const faq=()=>find(root,'command').find(el=>el.textContent.startsWith('/faq')).textContent;
+  main.community.chatEnabled=true;
+  renderOverview(root,main,games);
+  assert.equal(read('rollout-chat').href,'bot-personality.html#telegram');
+  assert.equal(read('rollout-chat').textContent,'Test chat replies · On');
+  assert.match(topic('Main Chat').textContent,/@PineappleLoungeBot/);
+  assert.match(topic('Pineapple Games').textContent,/Morning Glory.*Quickie.*Showdown/);
+  assert.match(topic('Game polls').textContent,/Poll Builder.*results/);
+  assert.match(topic('Clubs & socials').textContent,/CJ’s.*Afterdark.*Ecclesia.*Independent socials/);
+  assert.match(topic('Daily Themes').textContent,/Test group/);
+  assert.match(faq(),/Off/);
+  assert.deepEqual(find(root,'command-key').map(el=>el.textContent),[
+    '/help','/commands','/topics','/menu','/start','/heypineapple','/rules','/links','/forms',
+    '/events','/schedule','/weekend','/nextweekend','/clubs','/clubwebsites','/faq'
+  ]);
+  assert.match(read('private').textContent,/Private chat only.*\/lock.*\/pass/);
+  main.community={chatEnabled:false,faqEnabled:true};
+  renderOverview(root,main,games,{themeSettings:{...main.themeSettings,destination:'main',main_enabled:true}});
+  assert.match(topic('Daily Themes').textContent,/Live group/);
+  assert.equal(find(root,'topic-scope').filter(el=>el.textContent.includes('Test only')).length,4);
+  assert.match(read('rollout-chat').textContent,/Off/);
+  assert.match(faq(),/Open the FAQ in Pineapple Games only/);
+  renderOverview(root,null,games);
+  assert.match(topic('Daily Themes').textContent,/Check destination/);
+  assert.match(read('rollout-chat').textContent,/Check/);
+  assert.match(faq(),/Check/);
+ }finally{globalThis.document=saved}
+});
