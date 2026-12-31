@@ -1,4 +1,4 @@
-import {cyclePick,validCycle,nextWeekday} from './daily-theme-cycle.mjs?v=1';
+import {cyclePick,validCycle,nextWeekday} from './daily-theme-cycle.mjs?v=2';
 
 const weekdays=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
 const format=new Intl.DateTimeFormat('en-GB',{day:'numeric',month:'short',timeZone:'UTC'});
@@ -43,6 +43,9 @@ export function cycleEditor(panel,rule){
   start.type='date';
   start.required=true;
   const length=weeksInput('cycleWeeks',2);
+  const pattern=el('select','cyclePattern');
+  pattern.add(new Option('Return to main between themes','return'));
+  pattern.add(new Option('Continuous rotation','continuous'));
   const order=el('select','cycleOrder');
   order.add(new Option('In order','sequence'));
   order.add(new Option('Random order','random'));
@@ -52,7 +55,7 @@ export function cycleEditor(panel,rule){
   const repeatLabel=el('label','repeatLabel');
   repeatLabel.append(repeat,'Repeat cycle');
   settings.append(label('Starting '+day,start),label('Weeks on main theme',length),
-    label('Alternative order',order),repeatLabel);
+    label('Rotation pattern',pattern),label('Alternative order',order),repeatLabel);
 
   const instruction=el('small','cycleInstruction');
   const list=el('ol','cycleList');
@@ -71,7 +74,7 @@ export function cycleEditor(panel,rule){
   const feedback=el('div','cycleFeedback');
   feedback.setAttribute('role','status');
   const preview=el('ol','cyclePreview');
-  const heading=el('strong',null,'First eight weeks');
+  const heading=el('strong',null,'First twelve weeks');
   const note=el('small',null,'Calendar picks and special occasions can override a week. The cycle keeps counting.');
   box.append(settings,instruction,el('strong',null,'Alternative themes'),list,picker,feedback,heading,preview,note);
 
@@ -79,7 +82,7 @@ export function cycleEditor(panel,rule){
   function values(){
     const data={
       cycle_start:start.value,cycle_weeks:length.valueAsNumber,cycle_repeat:repeat.checked,
-      cycle_order:order.value,alternative_theme_ids:items.map(a=>a.id),
+      cycle_order:order.value,cycle_pattern:pattern.value,alternative_theme_ids:items.map(a=>a.id),
       cycle_alternative_weeks:items.map(a=>Number(a.weeks))
     };
     if(!primary||!available.has(primary))throw Error('Choose a Ready main theme for '+day+'.');
@@ -97,7 +100,9 @@ export function cycleEditor(panel,rule){
   }
   function refreshPreview(){
     instruction.textContent='Before the start date the main theme runs each week. '+
-      (repeat.checked?'The main theme returns between alternatives.':'After one alternative the main theme returns and stays.')+
+      (pattern.value==='continuous'
+        ?(repeat.checked?'All themes run in turn, then the cycle starts again.':'All themes run once in turn, then the main theme returns and stays.')
+        :(repeat.checked?'The main theme returns between alternatives.':'After one alternative the main theme returns and stays.'))+
       (order.value==='random'?' Random order shuffles the list for each pass.':'');
     start.setAttribute('aria-invalid',String((start.valueAsDate?.getUTCDay()||7)!==rule.weekday||!start.value));
     length.setAttribute('aria-invalid',String(!validWeeks(length.valueAsNumber)));
@@ -108,7 +113,7 @@ export function cycleEditor(panel,rule){
     try{data=values()}catch(error){feedback.textContent=error.message;return}
     feedback.textContent='';
     const current={...rule,...data,mode:'cycle',regular_theme_id:primary};
-    for(let i=0;i<8;i++){
+    for(let i=0;i<12;i++){
       const date=new Date(start.valueAsNumber+i*604800000);
       const iso=date.toISOString().slice(0,10);
       const id=cyclePick(current,iso);
@@ -167,6 +172,7 @@ export function cycleEditor(panel,rule){
     start.value=saved.cycle_start||nextWeekday(rule.weekday);
     length.value=saved.cycle_weeks??2;
     order.value=saved.cycle_order||'sequence';
+    pattern.value=saved.cycle_pattern||'return';
     repeat.checked=saved.cycle_repeat!==false;
     items=(saved.alternative_theme_ids||[]).map((id,i)=>({
       id,weeks:String(saved.cycle_alternative_weeks?.[i]??1)
@@ -179,7 +185,7 @@ export function cycleEditor(panel,rule){
     available=new Map(choices.map(t=>[t.id,t.name]));
     draw();
   }
-  start.oninput=length.oninput=order.onchange=repeat.onchange=refreshPreview;
+  start.oninput=length.oninput=order.onchange=pattern.onchange=repeat.onchange=refreshPreview;
   commit(rule);
   return {update,values,commit};
 }

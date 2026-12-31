@@ -23,7 +23,8 @@ export function validCycle(rule){
     id(rule.regular_theme_id)&&Array.isArray(ids)&&ids.length>0&&ids.every(id)&&
     new Set([rule.regular_theme_id,...ids]).size===ids.length+1&&
     Array.isArray(weeks)&&weeks.length===ids.length&&weeks.every(count)&&
-    ['sequence','random'].includes(rule.cycle_order)&&typeof rule.cycle_repeat==='boolean';
+    ['sequence','random'].includes(rule.cycle_order)&&typeof rule.cycle_repeat==='boolean'&&
+    (rule.cycle_pattern===undefined||['return','continuous'].includes(rule.cycle_pattern));
 }
 // One reproducible shuffle per pass through the alternatives. The order is
 // independent of preview time, so a multi-week alternative stays together.
@@ -48,6 +49,21 @@ export function cyclePick(rule,date){
   const week=(target-midnight(rule.cycle_start))/(7*DAY);
   const main=rule.regular_theme_id,run=rule.cycle_weeks,lengths=rule.cycle_alternative_weeks;
   if(week<run)return main;
+  // Continuous runs the main theme once, then every alternative in turn.
+  // A missing pattern is an older saved rule: keep the existing return behaviour.
+  if(rule.cycle_pattern==='continuous'){
+    const span=lengths.reduce((total,n)=>total+n,run);
+    const pass=Math.floor(week/span);
+    if(!rule.cycle_repeat&&pass>0)return main;
+    let remaining=week%span;
+    if(remaining<run)return main;
+    remaining-=run;
+    for(const index of orderFor(rule,pass)){
+      if(remaining<lengths[index])return rule.alternative_theme_ids[index];
+      remaining-=lengths[index];
+    }
+    return null;
+  }
   const span=lengths.reduce((total,n)=>total+run+n,0);
   const pass=Math.floor(week/span);
   if(!rule.cycle_repeat&&pass>0)return main;

@@ -2,7 +2,7 @@
 // the hub become approved calendar entries. A shuffle never writes anything.
 import {checkTestWeek,weekAt} from './bot-theme-week.mjs?v=2';
 
-import {cyclePick} from './daily-theme-cycle.mjs?v=1';
+import {cyclePick} from './daily-theme-cycle.mjs?v=2';
 
 const weekdays=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
 const day=date=>new Date(date+'T12:00Z').getUTCDay();

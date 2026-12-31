@@ -152,7 +152,7 @@ async function scenario(browser,width,user){
     await field('ruleArt').selectOption('shuffle');
     await field('cyclePreview').filter({hasText:magic.name}).waitFor();
     const preview=field('cyclePreview').locator('li span');
-    assert.deepEqual(await preview.allTextContents(),[mono,mono,mirror,mono,mono,magic,magic,mono].map(t=>t.name));
+    assert.deepEqual(await preview.allTextContents(),[mono,mono,mirror,mono,mono,magic,magic,mono,mono,mirror,mono,mono].map(t=>t.name));
     assert.equal(await field('cyclePreview').locator('time').first().getAttribute('datetime'),day(28));
     await checkWidth();
     // Wrong weekday and invalid counts must leave the stored Monday alone.
@@ -168,7 +168,7 @@ async function scenario(browser,width,user){
     const first=await saveRule();
     const expected={mode:'cycle',regular_theme_id:mono.id,alternative_theme_ids:[mirror.id,magic.id],
       cycle_start:day(28),cycle_weeks:2,cycle_alternative_weeks:[1,2],cycle_order:'sequence',
-      cycle_repeat:true,artwork_mode:'shuffle'};
+      cycle_repeat:true,cycle_pattern:'return',artwork_mode:'shuffle'};
     for(const [key,value] of Object.entries(expected))assert.deepEqual(first[key],value,key);
     await page.reload();
     await planned(28,mono);
@@ -184,9 +184,17 @@ async function scenario(browser,width,user){
     assert.ok(await field('cycleRepeat').isChecked());
     assert.deepEqual(await altWeeks.evaluateAll(els=>els.map(e=>e.value)),['1','2']);
     await checkWidth();
+    await field('cyclePattern').selectOption('continuous');
+    await field('cycleWeeks').fill('4');
+    await altWeeks.nth(0).fill('4');
+    await altWeeks.nth(1).fill('3');
+    assert.deepEqual(await preview.allTextContents(),[mono,mono,mono,mono,mirror,mirror,mirror,mirror,magic,magic,magic,mono].map(t=>t.name));
     await field('cycleOrder').selectOption('random');
     await field('cycleRepeat').uncheck();
     const second=await saveRule();
+    assert.equal(second.cycle_pattern,'continuous');
+    assert.equal(second.cycle_weeks,4);
+    assert.deepEqual(second.cycle_alternative_weeks,[4,3]);
     assert.equal(second.cycle_order,'random');
     assert.equal(second.cycle_repeat,false);
     await field('ruleMode').selectOption('fixed');

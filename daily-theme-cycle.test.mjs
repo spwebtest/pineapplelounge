@@ -38,7 +38,7 @@ test('shuffle is reproducible per pass and does not split multi-week choices',()
 test('invalid durations, weekdays and broken theme lists never make a selection',()=>{
   for(const patch of [{weekday:7},{cycle_start:'2026-02-30'},{cycle_weeks:0},{cycle_weeks:53},
     {cycle_alternative_weeks:[1]},{cycle_alternative_weeks:[1,0]},{cycle_alternative_weeks:[0.5,1]},
-    {cycle_order:'unknown'},{cycle_repeat:null},{regular_theme_id:null},{alternative_theme_ids:['mono','other']},
+    {cycle_pattern:'unknown'},{cycle_pattern:null},{cycle_order:'unknown'},{cycle_repeat:null},{regular_theme_id:null},{alternative_theme_ids:['mono','other']},
     {alternative_theme_ids:['mirror','mirror']},{alternative_theme_ids:[],cycle_alternative_weeks:[]}]){
     assert.equal(validCycle({...rule,...patch}),false);
     assert.equal(cyclePick({...rule,...patch},rule.cycle_start),null);
@@ -82,4 +82,24 @@ test('calendar and daily preview take priority, later weeks display cycle estima
   assert.equal((await view(3)).rows[0].title,'mono');
   assert.equal((await view(5)).rows[0].title,'magic');
   assert.equal(previews,7);
+});
+
+ test('continuous rotation runs every theme for its own duration, then repeats or returns',()=>{
+  const settings={...rule,cycle_pattern:'continuous',cycle_weeks:4,cycle_alternative_weeks:[4,3]};
+  const block=['mono','mono','mono','mono','mirror','mirror','mirror','mirror','magic','magic','magic'];
+  assert.ok(validCycle(settings));
+  assert.deepEqual(picks(settings,22),block.concat(block));
+  assert.deepEqual(picks({...settings,cycle_repeat:false},15),block.concat(['mono','mono','mono','mono']));
+  assert.deepEqual(picks(settings,2,-2),['mono','mono']);
+  const random={...settings,cycle_order:'random'};
+  const orders=new Set();
+  for(let pass=0;pass<20;pass++){
+    const actual=picks(random,11,pass*11);
+    assert.ok([block.join(' '),['mono','mono','mono','mono','magic','magic','magic','mirror','mirror','mirror','mirror'].join(' ')].includes(actual.join(' ')));
+    assert.deepEqual(actual,picks(structuredClone(random),11,pass*11));
+    orders.add(actual.join(' '));
+  }
+  assert.equal(orders.size,2);
+  const single={...settings,cycle_weeks:52,alternative_theme_ids:['mirror'],cycle_alternative_weeks:[52]};
+  assert.deepEqual(picks(single,4,102),['mirror','mirror','mono','mono']);
 });
