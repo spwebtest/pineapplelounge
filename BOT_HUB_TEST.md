@@ -81,3 +81,8 @@ The owner view refreshes every 20 seconds while open. Tap a total to see Telegra
 An open lobby is separate from the six scheduled jobs. End lobby closes it immediately, including the buttons on the old invitation. The invitation remains in Telegram. The server forgets a member’s name when they leave. Temporary per-lobby keys prevent duplicate selections. All entries expire with the lobby after 12 hours. Only the last game title, end time and summary counts remain. Discarding an unsent draft leaves the last summary intact.
 
 The site database hosts pine_lobby_owner_v1 and the service-only pine_lobby_worker_v1. The pineapple-lobby-test function confirms owner access and reserves the saved invitation before sending. The existing pineapple-telegram-bot webhook processes authenticated test-topic callbacks. Keep bot-lobby-card.mjs in sync on the site and both functions. The expiry job can only clear an expired roster. It never sends a message.
+
+
+## Where’s Scotty? Hot & Cold scheduling
+
+Open the Weekly game planner and use the Hot & Cold section to select a UK date, start time and duration. The owner can cancel an unstarted booking. The server selects an unused European capital from the existing location bank; guesses are accepted in Games Test only. Bookings reject overlapping tests. The existing Games automation switch controls the clock for both Lock In and scheduled Hot & Cold. Separate test-only proof clocks can be scoped to a single approved test. Sunday Review sees Hot & Cold bookings and leaves those days alone. It continues to suggest the existing weekday formats by default. Hot & Cold launches at its booked time; it does not yet generate a separate 10 am game announcement.

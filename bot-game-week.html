@@ -8,7 +8,7 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src https://gbmsovbnvokdqxvihyek.supabase.co https://iiykbpyfgqnzuhapvubp.supabase.co; object-src 'none'; base-uri 'none'; form-action 'none'">
   <title>Weekly game planner · Pineapple Bot Hub</title>
   <link rel="stylesheet" href="bot-lock-in.css?v=manual1">
-  <link rel="stylesheet" href="bot-game-week.css?v=timing2">
+  <link rel="stylesheet" href="bot-game-week.css?v=hotcold1">
 
 <link rel="stylesheet" href="pineapple-management.css?v=20261221-1">
 </head>
@@ -75,6 +75,21 @@
         </div>
       </section>
     </fieldset>
+    <section id="hotColdPlanner" class="panel" aria-labelledby="hotColdHeading">
+      <div class="row"><h2 id="hotColdHeading">Where’s Scotty? · Hot &amp; Cold</h2><span class="badge">Games Test</span></div>
+      <p>Choose a date, a time and how long members can guess. The bot picks a European capital, posts the artwork, gives distance and temperature feedback, then reveals the answer if nobody finds Scotty.</p>
+      <form id="hotColdForm">
+        <div class="settings">
+          <label>Date <input id="hotDate" type="date" required></label>
+          <label>Start (UK) <input id="hotTime" type="time" required></label>
+          <label>Duration <select id="hotMinutes"><option value="15">15 minutes</option><option value="30" selected>30 minutes</option><option value="45">45 minutes</option><option value="60">60 minutes</option><option value="90">90 minutes</option></select></label>
+        </div>
+        <div class="row hot-actions"><button id="hotBook" class="primary" type="submit" disabled>Schedule test game</button><button type="button" id="hotRefresh">Refresh</button></div>
+      </form>
+      <p class="sub">The Games automation switch controls delivery. <a href="bot-management.html">Open Bot Management</a>. Main group posting is locked. The location stays secret.</p>
+      <p id="hotStatus" role="status" aria-live="polite"></p>
+      <div id="hotColdRounds"></div>
+    </section>
     <section id="queue" class="panel" aria-labelledby="scheduleHeading">
       <div class="row">
         <h2 id="scheduleHeading">Scheduled games</h2>
@@ -123,6 +138,6 @@
     </article>
   </template>
 </main>
-<script type="module" src="bot-game-week.js?v=named1"></script>
+<script type="module" src="bot-game-week.js?v=hotcold1"></script>
 </body>
 </html>

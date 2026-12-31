@@ -50,6 +50,7 @@ function voice() {
   }
 }
 let data = null, draft = [], busy = false, stale = false, review = null, generation = 0;
+let hotColdRounds = [], hotBusy = false, hotReady = false;
 const report = (text, focus = false) => {
   $('status').textContent = text;
   if (focus) $('status').focus();
@@ -79,7 +80,7 @@ function schedule() {
     $('rounds').append(row);
   }
 }
-const reserved = date => data.rounds.some(r => r.kind && r.phase !== 'cancelled' && ukDate(r.opensAt) === date);
+const reserved = date => data.rounds.some(r => r.kind && r.phase !== 'cancelled' && ukDate(r.opensAt) === date) || hotColdRounds.some(r => r.enabled && r.phase!=='revealed' && ukDate(r.opensAt)===date);
 const available = (game, except) => data.items.filter(c => c.game === game && !c.used && c.id !== except);
 function choose(game, except) {
   const pool = available(game, except);
@@ -250,6 +251,7 @@ function scrub() {
   draft = [];
   showDraft();
   $('rounds').replaceChildren();
+  hotColdRounds=[];hotReady=false;hotBusy=false;$('hotColdRounds').replaceChildren();$('hotBook').disabled=true;
   $('gate').hidden = false;
   $('jump').hidden = $('planner').hidden = true;
   controls();
@@ -296,6 +298,8 @@ function overview(result) {
   $('gate').hidden = true;
   $('jump').hidden = $('planner').hidden = false;
   schedule();
+  if(!$('hotTime').value)$('hotTime').value=data.gameTime || '20:30';
+  void hotColdRequest({op:'hotColdList'});
 }
 function connect() {
   request({op:'week'},overview);
@@ -379,6 +383,58 @@ function approve() {
     report(n + (n === 1 ? ' game' : ' games') + ' scheduled in Pineapple Games Test.',true);
   });
 }
+
+function showHotCold(){
+  $('hotColdRounds').replaceChildren();
+  const rows=hotColdRounds.filter(r=>r.enabled || r.deadline>Date.now()-86400000);
+  if(!rows.length){$('hotColdRounds').append(make('p','No Hot & Cold games booked.','sub'));return;}
+  for(const r of rows){
+    const state=!r.enabled?'Cancelled':r.phase==='draft'?(r.opensAt<Date.now()?'Awaiting clock':'Scheduled'):r.phase==='starting'?'Starting':r.phase==='open'?'Playing':r.phase==='closed'?'Scotty found':'Revealed';
+    const row=booking(r.opensAt,'Hot & Cold',state);
+    row.querySelector('strong').append(make('span','Reveal '+label(r.deadline),'sub'));
+    if(r.enabled&&r.phase==='draft'&&r.opensAt>Date.now()){
+      const cancel=make('button','Cancel');cancel.type='button';cancel.disabled=hotBusy||!hotReady;
+      cancel.onclick=()=>void hotColdRequest({op:'hotColdCancel',roundId:r.id});row.append(cancel);
+    }
+    $('hotColdRounds').append(row);
+  }
+}
+async function hotColdRequest(payload){
+  if(hotBusy||!data)return;
+  const current=generation,write=payload.op!=='hotColdList';
+  if(write&&!hotReady)return;
+  hotBusy=true;$('hotBook').disabled=$('hotRefresh').disabled=true;showHotCold();
+  $('hotStatus').textContent=write?'Saving the test booking…':'Checking Hot & Cold bookings…';
+  let updated=false;
+  try{
+    const r=await lockRequest(payload);if(current!==generation)return;
+    if(r?.ok!==true||!Array.isArray(r.rounds)||r.rounds.some(x=>!/^hot-cold-auto-[a-f0-9-]{36}$/.test(x.id)||!Number.isSafeInteger(x.opensAt)||!Number.isSafeInteger(x.deadline)||x.opensAt>=x.deadline||typeof x.enabled!=='boolean'))throw Error();
+    if(payload.op==='hotColdSchedule'&&!r.rounds.some(x=>x.enabled&&x.phase==='draft'&&x.opensAt===opens(payload)&&x.deadline===x.opensAt+payload.minutes*minute))throw Error();
+    if(payload.op==='hotColdCancel'&&!r.rounds.some(x=>x.id===payload.roundId&&!x.enabled))throw Error();
+    hotColdRounds=r.rounds;hotReady=true;updated=write;
+    $('hotStatus').textContent=payload.op==='hotColdSchedule'?'Hot & Cold booked for Games Test.':payload.op==='hotColdCancel'?'Booking cancelled.':'';
+  }catch(e){
+    if(current!==generation)return;
+    hotReady=false;
+    $('hotStatus').textContent=e.message==='conflict'?'That time is already booked or the game has started. Refresh before trying again.':'Could not confirm the request. Refresh the bookings before trying again.';
+    if(e.message==='signin'||e.message==='denied'){scrub();return;}
+  }finally{
+    if(current===generation){
+      hotBusy=false;$('hotBook').disabled=!hotReady;$('hotRefresh').disabled=false;
+      showHotCold();if(draft.length)check();if(updated)connect();
+    }
+  }
+}
+$('hotDate').min=ukDate(Date.now());$('hotDate').value=ukDate(Date.now()+day);
+$('hotRefresh').onclick=()=>void hotColdRequest({op:'hotColdList'});
+$('hotColdForm').onsubmit=e=>{
+ e.preventDefault();
+ const p={op:'hotColdSchedule',date:$('hotDate').value,time:$('hotTime').value,minutes:Number($('hotMinutes').value)};
+ const start=opens(p);
+ if(!Number.isSafeInteger(start)||start<Date.now()+120000){$('hotStatus').textContent='Choose a future start at least two minutes away.';return;}
+ void hotColdRequest(p);
+};
+
 $('connect').onclick = $('refresh').onclick = connect;
 $('monday').onchange = () => { dates(); voice(); };
 $('tone').onchange = voice;
