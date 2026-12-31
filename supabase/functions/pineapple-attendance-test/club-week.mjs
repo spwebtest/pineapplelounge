@@ -63,8 +63,8 @@ function linkBody(links){
   return body;
 }
 
-// Only used for a claimed, explicitly reviewed job. Stop at the first missing
-// receipt. Preserve partial IDs for the existing calendar history and monitoring.
+// Only used for a claimed, explicitly reviewed job. Preserve confirmed poll
+// and calendar receipts separately. Never replay a partial delivery automatically.
 export async function deliverClub(job,ctx){
   const {topic,clubPack:pack}=job.item;
   const {url,headers,token,chat,topics,clubRpc,publish}=ctx;
@@ -88,14 +88,14 @@ export async function deliverClub(job,ctx){
        (method==='PATCH'&&JSON.stringify(rows[0].message_ids)!==JSON.stringify(ids)))throw Error('Receipt not recorded');
   };
   const record=status=>history('PATCH',{status,message_ids:ids,updated_at:new Date().toISOString()});
-  let started=false,finished=false;
+  let started=false,finished=false,pollReceipt=null;
   async function send(method,body){
     body.set('chat_id',chat);body.set('message_thread_id',String(topics[topic]));
     const r=await fetch('https://api.telegram.org/bot'+token+'/'+method,{
       method:'POST',body,redirect:'error',signal:AbortSignal.timeout(12000)});
     const data=await r.json(),m=data?.result;
     if(!r.ok||data?.ok!==true||String(m?.chat?.id)!==chat||m.message_thread_id!==topics[topic]||
-       !Number.isSafeInteger(m.message_id)||m.message_id<=0||ids.includes(m.message_id))throw Error('Unconfirmed post');
+       !Number.isSafeInteger(m.message_id)||m.message_id<=0||ids.includes(m.message_id)||m.message_id===pollReceipt?.message_id)throw Error('Unconfirmed post');
     ids.push(m.message_id);
     if(method==='sendPhoto'){
       if(!m.photo?.length)throw Error('Unconfirmed photo');
@@ -116,15 +116,25 @@ export async function deliverClub(job,ctx){
       body.set('caption','[TEST] What’s On · '+whatsOn.clubNames[topic]);
       await send('sendPhoto',body);
     }
-    await send('sendMessage',linkBody(pack.links));
-    finished=true;
-    if((await verify())?.status!=='current')return uncertain;
+    // Attendance is independent of the information link. Once the opening
+    // artwork is confirmed, send and verify the named poll before the links.
+    // A late link/receipt failure must never discard a confirmed poll or
+    // stop other clubs in the batch; preserve the separate calendar review.
+    if((await verify())?.status!=='current')throw Error('Booking changed after artwork');
     const checked=validateBatch({week:job.week,items:[job.item]});
     const result=await publish(checked.items[0]);
-    if(result.status==='sent'&&ids.includes(result.message_id))return uncertain;
-    return result;
+    if(result.status!=='sent'){
+      try{await record('uncertain')}catch{}
+      return result;
+    }
+    if(ids.includes(result.message_id))throw Error('Reused message receipt');
+    pollReceipt=result;
+    if((await verify())?.status!=='current')throw Error('Booking changed after poll');
+    await send('sendMessage',linkBody(pack.links));
+    finished=true;
+    return pollReceipt;
   }catch{
     if(started&&!finished)try{await record('uncertain')}catch{}
-    return uncertain;
+    return pollReceipt||uncertain;
   }
 }

@@ -281,7 +281,7 @@ for(const topic of ['cjs','afterdark','ecclesia']){
     assert.equal(state.booked.item.events.length,1);
     state.jobs=[claimed(state.booked.item)];
     assert.equal((await wake()).count,1);
-    assert.deepEqual(state.order,[...data.images.map(()=>'sendPhoto'),'sendMessage','sendPoll']);
+    assert.deepEqual(state.order,[...data.images.map(()=>'sendPhoto'),'sendPoll','sendMessage']);
     assert.equal(state.firstUrl,'https://example.org/diary');
     assert.equal(state.secondUrl,'https://'+topic+'.example.org/');
     assert.equal(state.noCards,true);
@@ -291,7 +291,7 @@ for(const topic of ['cjs','afterdark','ecclesia']){
     assert.equal(state.ops.find(o=>o.op==='finish').data.result,'sent');
   });
 }
-for(const mode of ['stale','duplicate','photoTimeout','wrongPhoto','linksDeclined','wrongLink']){
+for(const mode of ['stale','duplicate','photoTimeout','wrongPhoto']){
  test('No poll or automatic replay if '+mode,async()=>{
   await post(clubSetup());
   state.mode=mode;
@@ -302,6 +302,26 @@ for(const mode of ['stale','duplicate','photoTimeout','wrongPhoto','linksDecline
   if(['stale','duplicate'].includes(mode))assert.equal(state.order.length,0);
   else assert.equal(state.historyRow.status,'uncertain');
   assert.equal(state.ops.find(x=>x.op==='finish').data.result,mode==='stale'?'held':'uncertain');
+ });
+}
+for(const mode of ['linksDeclined','wrongLink']){
+ test('Confirmed poll remains sent when links need review · '+mode,async()=>{
+  await post(clubSetup());state.mode=mode;
+  state.jobs=[claimed(state.booked.item),claimed(item,2)];
+  assert.equal((await wake()).count,2);
+  assert.deepEqual(state.order,['sendPhoto','sendPoll','sendMessage','sendPoll']);
+  assert.equal(state.historyRow.status,'uncertain');
+  assert.equal(state.ops.filter(o=>o.op==='finish')[0].data.result,'sent');
+  assert.equal(state.ops.filter(o=>o.op==='finish')[0].data.message_id,51);
+  assert.equal(state.sends.length,2);
+ });
+}
+for(const mode of ['failed','timeout','wrong topic']){
+ test('Unconfirmed poll holds remaining links, no replay · '+mode,async()=>{
+  await post(clubSetup());state.mode=mode;state.jobs=[claimed(state.booked.item)];
+  assert.equal((await wake()).count,0);
+  assert.deepEqual(state.order,['sendPhoto','sendPoll']);
+  assert.equal(state.historyRow.status,'uncertain');
  });
 }
 test('Invalid club week, missed consent, stale bookings, wrong topic and oversized input cannot book',async()=>{

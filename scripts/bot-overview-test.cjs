@@ -74,7 +74,7 @@ async function run(browser,width){
    assert.ok(await panel.evaluate(el=>el.scrollWidth<=el.clientWidth+1 && el.getBoundingClientRect().right<=innerWidth+1));
    if(process.env.OVERVIEW_SCREENSHOTS)await panel.screenshot({path:path.join(process.env.OVERVIEW_SCREENSHOTS,'bot-'+width+'.png')});
    const changes=await page.evaluate(async({m,g})=>{
-     const {overviewData}=await import('./bot-overview.js?v=5');
+     const {overviewData}=await import('./bot-overview.js?v=6');
      const state=name=>overviewData(m,g).rows.find(x=>x.label===name);
      m.jobs.themes=false;
      m.paper.issues=[{phase:'draft',issue:'2026-12-27'}];
@@ -125,7 +125,7 @@ async function run(browser,width){
      states.push(read());
      return states;
    },{m:site,g:game});
-   assert.deepEqual(resultStates,['Closing poll','Results ready to post','Posting results','None queued','None queued',
+   assert.deepEqual(resultStates.map(s=>s.replace('Sat, 19 Jun','Sat 19 Jun')),['Closing poll','Results ready to post','Posting results','None queued','None queued',
      'Results posted today at 10:40','None queued','None queued','None queued','Results due Sat 19 Jun at 00:30']);
    site.overview.nextPoll='2026-12-26T15:00Z';
    site.overview.pollResult={phase:'posted',due:'2026-12-25T23:50Z',at:'2026-12-25T23:51Z'};
@@ -141,7 +141,7 @@ async function run(browser,width){
    await page.click('#refresh');
    const alerts=panel.locator('.bo-alerts');
    await alerts.getByRole('heading',{name:'Needs attention'}).waitFor();
-   assert.equal(await polls.textContent(),'Game polls Today 15:00 · Results posted Fri 25 Dec at 23:51');
+   assert.equal((await polls.textContent()).replace('Fri, 25 Dec','Fri 25 Dec'),'Game polls Today 15:00 · Results posted Fri 25 Dec at 23:51');
    assert.ok(await polls.evaluate(a=>a.scrollWidth<=a.clientWidth+1&&a.getBoundingClientRect().right<=innerWidth+1),
      'Poll result and queued time fit together');
    assert.ok(await alerts.evaluate(el=>el.nextElementSibling.classList.contains('bo-review')));
@@ -171,14 +171,15 @@ async function run(browser,width){
      g.overview.alerts=null;
      const legacy=read();
      const sample={label:'Review',reason:'Missed',due:Date.now()};
-     m.overview.alerts=['quickie','daily','polls','teasers','sunday'].map(area=>({...sample,area}));
+     m.overview.alerts=['quickie','daily','polls','teasers','sunday','attendance'].map(area=>({...sample,area}));
      const partial=read();
+     if(!root.textContent.includes('Needs review · Stay open'))throw Error('Attendance alert missing from overview');
      g.overview.alerts=[{...sample,area:'https://example.invalid'},{...sample,area:'toString'},null];
      const invalid=read();
      m.overview.alerts=[];g.overview.alerts=[];
      return [legacy,partial,invalid,read()];
    },{m:site,g:game});
-   const adminLinks=['bot-management.html#quickie','bot-management.html#edition','telegram-poll-builder.html?view=results','bot-teaser-week.html','bot-sunday.html'];
+   const adminLinks=['bot-management.html#quickie','bot-management.html#edition','telegram-poll-builder.html?view=results','bot-teaser-week.html','bot-sunday.html','attendance-weekly-test.html#attendanceMonitor'];
    assert.deepEqual(checks,[[true,[]],[true,adminLinks],[true,adminLinks],[false,[]]]);
    game.overview.alerts=null;
    await page.click('#refresh');

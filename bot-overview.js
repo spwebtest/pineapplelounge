@@ -34,6 +34,7 @@ const reviewLinks={
  games:['bot-game-week.html#queue','Scheduled games'],
  announcements:['bot-sunday.html','Sunday Review'],
  polls:['telegram-poll-builder.html?view=results','Poll history'],
+ attendance:['attendance-weekly-test.html#attendanceMonitor','Attendance batches'],
  quickie:['bot-management.html#quickie','Quickie settings'],
  sunday:['bot-sunday.html','Sunday Review']
 };
@@ -145,7 +146,7 @@ export function overviewData(main,games,now=Date.now()){
    valid(poll)?day(poll,now)+' '+time(poll):result||manual?'':'None queued';
  return {rows,drafts,...deliveryChecks(m,g,jobs.teasers),others:[
    ['Game polls',join(polls,manual,result),manual||result||valid(poll)?reviewLinks.polls[0]:'telegram-poll-builder.html',liveRelease.polls],
-   ['Attendance polls','Stay open','attendance-weekly-test.html',liveRelease.attendance],
+   ['Attendance polls',Array.isArray(m?.alerts)&&m.alerts.some(a=>a?.area==='attendance')?'Needs review · Stay open':'Stay open','attendance-weekly-test.html',liveRelease.attendance],
    ['Welcome',states[main?.community?.enabled]||check,null,liveRelease.welcome],
    ['FAQ',states[main?.community?.faqEnabled]||check,null,liveRelease.faq]],partial:!m||!g};
 }
