@@ -1,5 +1,5 @@
 import {personalityRequest} from './bot-calendar-session.js?v=personality1';
-import {voices,settings,pickVoice,decide,choose,validateLines,moods,library} from './bot-personality.mjs?v=3';
+import {voices,settings,pickVoice,decide,choose,validateLines,moods,library} from './bot-personality.mjs?v=4';
 import {studioDraft} from './personality-voices.mjs';
 const $=id=>document.getElementById(id);
 const localKey='pineapple.studio.v1';
@@ -45,6 +45,11 @@ function testNote(text,state=''){
 function testControls(){
   const draft=testDraft(),locked=busy||!testSaved||testBlocked;
   $('testControls').hidden=$('testSave').hidden=!testSaved;
+  const info=$('contextInfo');
+  info.hidden=!Number.isInteger(testSaved?.ai_remaining);
+  info.textContent=info.hidden?'':'Pineapple remembers the topic and reply number for up to ten minutes. '+
+    (testSaved.ai_remaining>0?'AI test allowance at last refresh: '+testSaved.ai_remaining+' replies. Only configured testers are eligible.':
+    'AI is off. Replies use the built-in conversation topics and your selected voice.');
   $('testSave').disabled=locked||!testDirty();
   $('testRefresh').hidden=!testBlocked;
   $('testRefresh').disabled=busy;
@@ -307,9 +312,12 @@ function drawChat(){
   $('scene').scrollTop=$('scene').scrollHeight;
 }
 function respond(text){
-  const result=decide({text,options:{...prefs,voice},custom,via:$('via').value,previous:history.at(-1)?.result.key});
+  const prior=history.at(-1);
+  const result=decide({text,options:{...prefs,voice},custom,via:$('via').value,
+    previous:prior?.result.key,previousJoke:prior?.joke});
   const answer=choose(result.lines,recent);
-  turn={text,result,answer};
+  const joke=result.key==='joke'?result.lines.indexOf(answer):result.key==='patter'?prior?.joke:undefined;
+  turn={text,result,answer,joke};
   if(answer)recent=[...recent,answer].slice(-20);
   drawChat();
 }

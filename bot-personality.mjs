@@ -1,5 +1,6 @@
 // Pure reply selection for Studio and the test bot. No destinations or user identities.
 import {voices} from './personality-voices.mjs';
+import {patter} from './pineapple-patter.mjs';
 export {voices};
 export const defaults = Object.freeze({voice:'cheeky', level:7, match:true, jokes:true});
 export const moods = {
@@ -47,16 +48,14 @@ const neutral = {
     'Happy to help. Is it about a game or the group?'],
   boundary:['I’m happy to chat. Let’s keep it friendly.','Let’s call a truce and start again.'],
   mild:['Fair enough, I’ll behave. 🍍','Aye, I walked into that one.'],
-  general:['I’m listening. What’s on your mind?','What would you like to know?'],
+  general:['I’ve lost the thread a wee bit. What do you mean?', 'You’ve got me there. What’s the story?'],
   scott:['Scott’s in charge. I let him think that, anyway. 🍍','Scott tells the jokes. I handle the complaints.',
     'Scott has the admin buttons. I’ve got the crown.'],
   callback:['Still wearing the crown. Scott’s appeal is pending. 👑','Update from the fruit bowl. The crown stays with me.'],
   crown:['You can borrow the crown. I’ll want it back before the next quiz. 👑','I’ll put you in charge of polishing the crown. That’s how Scott started.'],
-  fruit:['Technically I’m a pineapple. Emotionally, I’m a biscuit away from a break.',
-    'I’d make a fruit pun, but I’m trying to concentrate.'],
   sharper:['Bold words for someone talking to their fruit bowl. 😂','That’s going straight in my memoirs. Chapter one, the audacity.']
 };
-const stop=/\b(stop(?! laughing| smiling| giggling)|enough now|thats enough|leave me alone|back off|go away|dont (?:reply|respond|talk|tease|joke|answer)|no more (?:jokes|banter|replies)|be quiet|give it a rest|please shut up|shut up please|wind your neck in)\b/;
+const stop=/\b(stop(?! laughing| smiling| giggling)|enough now|thats enough|leave me alone|back off|go away|(?:dont|do not) (?:reply|respond|talk|tease|joke|answer|tell (?:us|me) (?:a |another )?joke)|no more (?:jokes|banter|replies)|be quiet|give it a rest|please shut up|shut up please|wind your neck in)\b/;
 const sensitive=/\b(admins?|report(?:ing|ed)?|urgent|emergency|privacy|unsafe|scared|threat(?:s|en|ened)?|bully(?:ing)?|bullied|harass\w*|abus\w*|creep\w*|stalk\w*|consent|grie\w*|bereave\w*|died|depressed|suicid\w*|hurt myself|self harm|unwanted|uncomfortable|complaint|private messages?|dm(?:s|ed)?|pm(?:s|ed)?)\b/;
 const unhappy=/\b((?:not|wasnt|isnt) (?:funny|ok|okay|a joke|joking|happy|working|cool|right|nice|helpful)|inappropriate|too far (?:this time|there)|youve gone too far|serious(?:ly)?|upset|sad|unfair|offended|offensive|really hurt|thats hurtful|hurt my feelings|dont (?:find|like|appreciate)|broken|problem|issue|failed|mistake|wrong answer|you got it wrong|doesnt work|isnt working|didnt work|annoyed|frustrated|actually angry|being rude|bad day|feeling down|not in the mood)\b/;
 const apology=/\b(sorry|my bad|apologies|i apologise|i apologize|didnt mean it|peace offering)\b/;
@@ -86,7 +85,7 @@ const silent=(label,why)=>({key:'quiet',label,why,lines:[]});
 const plain=(key,label,why)=>({key,label,why,lines:neutral[key]});
 // Only classify a turn already addressed to the bot. No scores or memory per person.
 // 'previous' is a single decision code from the same short conversation.
-export function decide({text,via,options,custom,previous,now}={}) {
+export function decide({text,via,options,custom,previous,previousJoke,now}={}) {
   if(via!=='mention'&&via!=='reply') return silent('No reply','Pineapple only joins in when mentioned or replied to.');
   if(typeof text!=='string'||!text.trim()||text.length>500||/^\s*\//.test(text)) return silent('No reply','Commands and empty messages stay out of the conversation.');
   const s=normalise(text);
@@ -108,12 +107,20 @@ export function decide({text,via,options,custom,previous,now}={}) {
     plain('boundary','Keep it calm','Pineapple sets a boundary without trading insults.');
   if(/\b(?:thanks|thank you|cheers) for (?:your |the |all your )?(?:help|helping)\b/.test(s)&&!text.includes('?'))
     return say('thanks','Warm reply','They’re thanking Pineapple for helping.');
-  if(/\b(help|rules|how (?:can|do) i|what do i do|confused|dont understand|need a hand|struggling|stuck|faq)\b/.test(s))return plain('help','Helpful','Questions about help get a straight answer.');
+  if(/\b(thanks for nothing|yeah right|not helpful)\b/.test(s))return plain('listen','Keep it calm','When the tone is unclear, take the concern seriously.');
+  const chat=patter({text,s,previous,previousJoke,voice,match,level});
+  if(chat?.key!=='patter'&&/\b(help|rules|how (?:can|do) i|what do i do|confused|dont understand|need a hand|struggling|stuck|faq)\b/.test(s))return plain('help','Helpful','Questions about help get a straight answer.');
+  if(chat) {
+    // A customised greeting still takes priority over built-in small talk.
+    if(chat.key==='day' && /\b(how are you|hows (?:your day|it going|things))\b/.test(s) &&
+      custom?.[voice]?.hello && JSON.stringify(custom[voice].hello)!==JSON.stringify(voices[voice].hello))
+      return say('hello','Friendly hello','Use your custom greeting.');
+    return chat;
+  }
   const dig=bold.test(s), nudge=cheek.test(s), late=slow.test(s);
   const kind=praise.test(s)||/[❤🥰😍💛👏👍]/u.test(text);
   if(kind&&!dig&&!late&&!/\b(yeah right|no thanks|thanks for nothing|not)\b/.test(s))
     return say('thanks','Warm reply','A little kindness gets some back.');
-  if(/\b(thanks for nothing|yeah right|not helpful)\b/.test(s))return plain('listen','Keep it calm','When the tone is unclear, take the concern seriously.');
   if(dig||nudge||late) {
     if(voice==='classic'&&late&&!dig)return say('slow','Straight answer','Acknowledge the wait.');
     if(dig&&!play&&!/^shut up (?:you )?(?:wee )?pineapple$/.test(s)&&!s.includes('roast me'))
@@ -134,7 +141,6 @@ export function decide({text,via,options,custom,previous,now}={}) {
       return plain('crown','The crown','A running joke about who gets to wear the crown.');
     if(jokes&&previous==='scott'&&/\b(again|really|go on|what else|tell me more|and then)\b/.test(s))return plain('callback','Running joke','A follow-up to the joke about Scott.');
     if(jokes&&/\bscott(?:y)?\b/.test(s)&&/\b(better|funni\w*|jokes?|boss|charge|right|wins|said|knows|tells)\b/.test(s))return plain('scott','Scott vs Pineapple','A friendly bit of rivalry with the host.');
-    if(/\b(tell (?:us|me) a joke|dad joke|fruit pun|make me laugh)\b/.test(s))return plain('fruit','Dad joke','A little wordplay on request.');
   }
   if(/\b(hi|hiya|hello|hey|howdy|morning|afternoon|evening|how are you|hows (?:your day|it going|things)|alright|awright|yo)\b/.test(s)||/👋/.test(text))return say('hello','Friendly hello','Start on a friendly note.');
   if(play&&match&&level>=3&&voice!=='classic'&&!s)return say('tease','Light banter','A laugh gets a little banter back.');

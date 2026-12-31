@@ -1,6 +1,7 @@
 // The verified webhook supplies the fixed test room and Telegram API. This module
 // never derives a destination from a message or sends a transcript to the RPC.
-import {dailyVoice,decide,library} from './bot-personality.mjs';
+import {dailyVoice,decide,library,pickVoice,voices} from './bot-personality.mjs';
+import {conversationAllowed,conversationFor} from './pineapple-conversation.mjs';
 const tag='@pineappleloungebot';
 const positive=n=>Number.isSafeInteger(n)&&n>0;
 
@@ -40,13 +41,24 @@ export function chatRpc(env,fetcher=fetch){
     return r.json();
   };
 }
-async function senderKey(secret,id,time){
+async function digest(secret,value){
   const encode=s=>new TextEncoder().encode(s);
   const key=await crypto.subtle.importKey('raw',encode(secret),{name:'HMAC',hash:'SHA-256'},false,['sign']);
-  const bytes=await crypto.subtle.sign('HMAC',key,encode('pine-test-chat/'+Math.floor(time/3600000)+'/'+id));
+  const bytes=await crypto.subtle.sign('HMAC',key,encode(value));
   return Array.from(new Uint8Array(bytes),x=>x.toString(16).padStart(2,'0')).join('');
 }
-export async function routeTestChat(update,{verified,room,botId,secret,store,api,now=Date.now()}){
+const topics=new Set(['joke','patter','day','work','weekend','general','hello','thanks','bold','tease','slow','crown','callback']);
+const chatTypes=new Set(['joke','patter','day','work','weekend','general','hello','thanks','bold','tease','slow']);
+function eligible(m,turn,choice,previous){
+  // Telegram can attach the topic's creation message to a top-level mention.
+  const root=m.reply_to_message?.forum_topic_created&&m.reply_to_message.message_id===m.message_thread_id;
+  if(!chatTypes.has(choice.key)||['listen','boundary','admin'].includes(previous)||
+    m.quote||m.external_reply||m.reply_to_story||m.checklist||m.business_connection_id||
+    m.reply_to_message&&!root&&turn.via!=='reply')return false;
+  if((m.entities||[]).some(e=>!['mention','bold','italic','underline','strikethrough','spoiler','custom_emoji'].includes(e.type)))return false;
+  return conversationAllowed(turn.text);
+}
+export async function routeTestChat(update,{verified,room,botId,secret,store,api,env,fetcher,now=Date.now()}){
   const m=update?.message;
   if(verified!==true||!secret||room?.locked!==false||!positive(room.thread)||m?.chat?.type!=='supergroup'||
     m.chat.id!==room.chat||m.message_thread_id!==room.thread||!positive(update.update_id)||
@@ -56,19 +68,46 @@ export async function routeTestChat(update,{verified,room,botId,secret,store,api
   // Read-only previews are never used as delivery requests. Stop requests stay silent.
   if(!decide(turn).lines.length)return true;
   try{
-    const actor=await senderKey(secret,m.from.id,now);
+    const actor=await digest(secret,'pine-test-chat/'+Math.floor(now/3600000)+'/'+m.from.id);
+    const signature=line=>digest(secret,'pine-test-chat-reply/'+actor+'/'+line);
     const event=update.update_id,rpc=store(),date=new Date(now);
     const result=await rpc('read',{event,actor,daily:dailyVoice(date)});
     const options=result?.chat;
     if(result?.ok!==true||options?.enabled!==true||!positive(options.revision))return true;
-    const choice=decide({...turn,options,now:date,previous:result.previous,
-      custom:options.useLibrary===true?library(result.custom):{}});
+    const voice=pickVoice(options,date);
+    const custom=options.useLibrary===true?library(result.custom):{};
+    const lastJoke=!result.tag&&['joke','patter'].includes(result.previous)&&Number.isInteger(result.line)?result.line:undefined;
+    const choice=decide({...turn,options,now:date,previous:result.previous,previousJoke:lastJoke,custom});
     if(!choice.lines.length)return true;
     const mood=['scott','boundary','listen','admin'].includes(choice.key)?choice.key:'other';
-    const text=choice.key==='help'?'Try /commands for help, /topics to find a post or /rules for the group rules.':
-      choice.lines[event%choice.lines.length];
-    const claim=await rpc('claim',{event,actor,revision:options.revision,mood});
+    const topic=topics.has(choice.key)?choice.key:null;
+    const size=choice.lines.length;
+    let index=event%size;
+    if(choice.key==='joke'&&lastJoke!==undefined)index=(lastJoke+1)%size;
+    else if(choice.key===result.previous&&index===result.line)index=(index+1)%size;
+    const line=choice.key==='patter'?lastJoke:topic?index:undefined;
+    let text=choice.key==='help'?'Try /commands for help, /topics to find a post or /rules for the group rules.':
+      choice.lines[index];
+    // Explicit custom replies, admin concerns and help never need a model.
+    const edited=custom[voice]?.[choice.key];
+    const override=edited&&JSON.stringify(edited)!==JSON.stringify(voices[voice][choice.key]);
+    const generate=options.ai_remaining>0&&!override&&eligible(m,turn,choice,result.previous)?
+      conversationFor(env,m.from.id,fetcher):null;
+    const ticket={event,actor,revision:options.revision};
+    const claim=await rpc('claim',{...ticket,mood,topic,line,wantAI:!!generate});
     if(claim?.ok!==true)return true;
+    if(generate&&claim.ai===true){
+      // Only the bot's own most recent model reply to this same tester can be
+      // used as context. Never copy a quoted member, a welcome or a transcript.
+      const parent=turn.via==='reply'&&m.reply_to_message?.text;
+      const previousReply=typeof parent==='string'&&parent.length<=350&&result.tag&&
+        await signature(parent)===result.tag?parent:undefined;
+      const generated=await generate({text:turn.text,previousReply,voice,level:options.level,
+        match:options.match,jokes:options.jokes});
+      if(generated)text=generated;
+      const confirm=await rpc('confirm',{...ticket,tag:generated?await signature(generated):null});
+      if(confirm?.ok!==true)return true;
+    }
     await api('sendMessage',{chat_id:room.chat,message_thread_id:room.thread,
       reply_parameters:{message_id:m.message_id,allow_sending_without_reply:false},
       text,disable_notification:true,link_preview_options:{is_disabled:true}});

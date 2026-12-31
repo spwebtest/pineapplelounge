@@ -43,7 +43,7 @@ test('Addressed chat uses saved library, fixed destination, one quiet threaded r
   assert.deepEqual(r.calls.map(c=>c.op),['read','claim']);
   assert.match(r.calls[0].p.actor,/^[a-f0-9]{64}$/);
   assert.deepEqual(Object.keys(r.calls[0].p).sort(),['actor','daily','event']);
-  assert.deepEqual(r.calls[1].p,{actor:r.calls[0].p.actor,revision:2,event:39,mood:'other'});
+  assert.deepEqual(r.calls[1].p,{actor:r.calls[0].p.actor,revision:2,event:39,mood:'other',topic:'hello',line:0,wantAI:false});
  }
 });
 test('Preferences, callback and guard paths',async()=>{
@@ -77,4 +77,81 @@ test('Member guide keeps private game commands separate and shows actual chat an
  assert.match(memberGuide('/topics',off),/replies are off/);
  assert.doesNotMatch(memberGuide('/topics',off),/Tag @|\/faq/);
  assert.throws(()=>chatRpc(()=>null));
+});
+
+function conversation({ai=0,reserve=true,confirm=true,fail=false}={}){
+ const prompts=[],sent=[],calls=[],states=new Map();
+ const env=name=>({PINEAPPLE_CHAT_AI:'enabled',PINEAPPLE_CHAT_TESTERS:'47,48',
+   PINEAPPLE_CHAT_OPENAI_KEY:'fixture'})[name];
+ let seq=202;
+ async function send(text,patch={},id=47){
+   const message={...reply,text,...patch};
+   const result=await trial({...message,from:{id,is_bot:false}},{
+     env,store:()=>async(op,p)=>{
+       const {actor}=p;
+       calls.push({op,p});
+       if(op==='read')return {ok:true,chat:{...settings,ai_remaining:ai},...states.get(actor)};
+       if(op==='claim'){
+         states.set(actor,{previous:p.topic||p.mood,line:p.line});
+         return {ok:true,ai:reserve&&p.wantAI};
+       }
+       if(op==='confirm'){states.get(actor).tag=p.tag;return {ok:confirm};}
+       throw Error('Unknown operation');
+     },
+     fetcher:async(url,init)=>{
+       prompts.push(JSON.parse(init.body).input);
+       if(fail)throw Error('Unavailable');
+       return {ok:true,json:async()=>({status:'completed',output:[
+         {type:'message',role:'assistant',content:[{type:'output_text',text:'The fruit bowl is on holiday '+(++seq)+'.'}]}]})};
+     },
+     api:(method,body)=>sent.push(body.text)
+   });
+   return result.used;
+ }
+ return {send,prompts,sent,calls};
+}
+test('Jokes, explanations, reactions and new topics follow the right sender, no text sent to storage',async()=>{
+ const {send,sent,prompts,calls}=conversation();
+ await send('Got any decent jokes for us?');
+ await send('I didnae get it');
+ await send('Another one please 😂');
+ await send('Why?',{},48);
+ await send('Just finished my shift');
+ await send('Just a quiet one');
+ assert.match(sent[0],/ceilidh/);assert.match(sent[1],/expected a song/);
+ assert.notEqual(sent[0],sent[2]);assert.match(sent[2],/duvet/);
+ assert.match(sent[3],/story|thread/);
+ assert.match(sent[4],/off the clock|Feet up/);assert.match(sent[5],/telly|menu/);
+ assert.equal(prompts.length,0);
+ assert.doesNotMatch(JSON.stringify(calls),/shift|decent|expected a song|jokes for us|finished|ceilidh|quiet one/);
+});
+test('Model calls require a reserved turn and stop at admin, safety, identity and scope boundaries',async()=>{
+ const {send,prompts,sent}=conversation({ai:4});
+ for(const text of ['Stop','Please help','I feel unsafe','You’re an idiot','My phone number is 12345678','That wasn’t funny','Sorry'])await send(text);
+ await send('Hello',{quote:{text:'something'}});
+ await send('Hello',{entities:[{type:'text_mention'}]});
+ await send('Hello',{reply_to_message:null});
+ await send('Hello',{message_thread_id:10});
+ await send('Hi',{},49);
+ assert.equal(prompts.length,0);
+ const root=conversation({ai:3});
+ await root.send(tag+' hello',{entities:message.entities,reply_to_message:{message_id:room.thread,forum_topic_created:{}}});
+ assert.deepEqual(root.prompts[0],[{role:'user',content:'hello'}]);
+ const a=conversation({ai:3,reserve:false});
+ await a.send('Any jokes?');assert.equal(a.prompts.length,0);assert.equal(a.sent.length,1);
+ const b=conversation({ai:3,confirm:false});
+ await b.send('Any jokes?');assert.equal(b.prompts.length,1);assert.equal(b.sent.length,0);
+ const c=conversation({ai:3,fail:true});
+ await c.send('Any jokes?');assert.equal(c.prompts.length,1);assert.match(c.sent[0],/ceilidh/);
+});
+test('Model sees only the addressed words and its own verified reply for that member',async()=>{
+ const {send,prompts,sent,calls}=conversation({ai:6});
+ await send('What is it like up there?');
+ await send('Any spare seats?',{reply_to_message:{...parent,text:sent[0]}});
+ await send('Any spare seats?',{reply_to_message:{...parent,text:sent[1]}},48);
+ await send('Still there?',{reply_to_message:{...parent,text:'Unexpected content'}});
+ assert.deepEqual(prompts[0],[{role:'user',content:'What is it like up there?'}]);
+ assert.deepEqual(prompts[1],[{role:'assistant',content:sent[0]},{role:'user',content:'Any spare seats?'}]);
+ assert.equal(prompts[2].length,1);assert.equal(prompts[3].length,1);
+ assert.doesNotMatch(JSON.stringify(calls),/spare seats|on holiday|Unexpected content/);
 });

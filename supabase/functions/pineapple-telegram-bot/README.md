@@ -2,7 +2,7 @@
 
 The existing Supabase webhook contains private routing and game credentials. Its deployed entry point stays on the server. For future releases, start with the current full function bundle and retain its webhook verification and other handlers.
 
-The bundle includes copies of `bot-chat-test.mjs`, `bot-personality.mjs` and `personality-voices.mjs` from the repository root. Refresh all three together after changing the reply logic. Library edits and test settings take effect through the existing owner API without redeploying.
+The bundle includes copies of `bot-chat-test.mjs`, `bot-personality.mjs`, `personality-voices.mjs`, `pineapple-patter.mjs` and `pineapple-conversation.mjs` from the repository root. Refresh these together after changing the reply logic. Library edits and test settings take effect through the existing owner API without redeploying.
 
 After webhook verification and the welcome handler, before private game handling, the integration uses the following imports and call.
 
@@ -11,7 +11,7 @@ import {routeTestChat,chatRpc,memberGuide} from './bot-chat-test.mjs';
 import {rooms} from './main-chat.mjs';
 
 const chatStore=()=>chatRpc((key:string)=>Deno.env.get(key));
-if(await routeTestChat(u,{verified:!admin,room:rooms.test,botId:Number(token.split(':')[0]),secret,store:chatStore,api}))return new Response('OK');
+if(await routeTestChat(u,{verified:!admin,room:rooms.test,botId:Number(token.split(':')[0]),secret,store:chatStore,api,env:(name:string)=>Deno.env.get(name)}))return new Response('OK');
 ```
 
 The existing test-group command handler uses `memberGuide(cmd,status)` for `/help`, `/commands` and `/topics` and adds buttons for Topics and Commands to the main menu. It reads `status` with `await chatStore()('status')` and can render with unknown status during an outage. Keep the existing FAQ button scoped to the enabled Games topic. Ignore commands addressed to a different bot.
@@ -19,6 +19,16 @@ The existing test-group command handler uses `memberGuide(cmd,status)` for `/hel
 The worker reads the saved settings and claims each reply before a Telegram send. It stores a rotating keyed digest of the sender, the update number, timestamp and a short reply category for throttling and follow-ups. The cleanup job runs every ten minutes and removes records older than ten minutes. No message text or names go to that table. Pause all also switches off test chat. Re-enable it through Personality Studio.
 
 Run `node --test bot-chat-test.test.mjs bot-personality.test.mjs bot-overview-rollout.test.mjs` from the repository root. Browser fixtures in `scripts/personality-studio-test.cjs` and `scripts/bot-overview-test.cjs` simulate owner sessions without posting to Telegram.
+
+## Conversation in Test Main Chat
+
+The bot responds only to a direct reply or a Telegram mention. The website practice chat uses the built-in voice and never calls a model. The test worker uses the last topic and reply number for up to ten minutes within the current hour. It can change a joke, explain it or follow a change of topic. The per-sender delay is 1.5 seconds. The group limit remains ten replies per minute.
+
+The optional AI trial starts off. Use only with testers who have opted in to sending their addressed text to OpenAI. Set a dedicated `PINEAPPLE_CHAT_OPENAI_KEY`, a comma-separated `PINEAPPLE_CHAT_TESTERS` list of those Telegram user IDs and `PINEAPPLE_CHAT_AI` set to `enabled` in server secrets. Never put those values in site code. An operator must also allocate a finite allowance in `pine_bot_hub.test_chat.ai_remaining` (zero by default, up to 100). Each reservation consumes one request even on failure. Setting it to zero prevents further reservations. The chat switch can pause all replies.
+
+Only the current addressed text and, on a direct reply, the last verified AI answer to that same tester may enter the model input. The worker uses a keyed digest of the answer to check this without retaining the words. A filter skips common sensitive topics and personal details, but free text can still contain identifying details. No Telegram profile fields or group history go to the model. The Responses API uses `store: false` and provider abuse monitoring can still apply. Custom lines, commands and moderation replies stay local. Failed model calls use a built-in reply if settings still permit it.
+
+Run `node --test bot-chat-test.test.mjs bot-personality.test.mjs pineapple-patter.test.mjs pineapple-conversation.test.mjs` for mock coverage. The tests never call Telegram or OpenAI.
 
 ## Custom commands
 
