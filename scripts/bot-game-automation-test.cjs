@@ -50,7 +50,7 @@ async function check(browser,width) {
       nextAt:Date.parse('2027-03-22T20:00Z')};
     let deny=true,teaserError='',badReceipt=false;
     const teasers=new Map();
-    let hotRounds=[];
+    let hotRounds=[],existing=[];
     const hotId='hot-cold-auto-11111111-1111-4111-8111-111111111111';
     function teaserDate(d){
       const offset=d.date==='2027-03-28'?'+01:00':'Z';
@@ -60,7 +60,7 @@ async function check(browser,width) {
     await page.exposeFunction('fixture',p=>{
       requests.push(p);
       switch(p.op){
-        case 'week': return deny ? {error:'denied'} : {ok:true,preferences,gameTime:'18:45',items:cards,rounds:[],blocked:[]};
+        case 'week': return deny ? {error:'denied'} : {ok:true,preferences,gameTime:'18:45',items:cards,rounds:existing,blocked:[]};
         case 'hotColdList': return {ok:true,rounds:hotRounds};
         case 'hotColdSchedule': {
           const opensAt=Date.parse(p.date+'T'+p.time+':00Z');
@@ -134,10 +134,35 @@ async function check(browser,width) {
     await page.locator('#hotColdRounds .booking').filter({hasText:'Cancelled'}).waitFor();
     assert.equal(calls('hotColdCancel').length,1);
     await page.locator('#hotBook:enabled').waitFor();
+    existing=[booking({...first,time:'18:45',minutes:5})];
+    await click('#refresh');
+    await page.locator('#rounds .booking').waitFor();
     await click('#generate');
     await page.waitForSelector('#days article');
     assert.match(await page.innerText('#planner'),/Everyone in the group can see each voter’s name and choice/);
     assert.equal(await page.inputValue('#monday'),'2027-03-22');
+    const tick=game=>'#days [data-game="'+game+'"] .include';
+    assert.equal(await page.locator('#days .include:checked').count(),4);
+    assert.ok(!await page.isChecked(tick(first.game)));
+    assert.match(await page.innerText('#days'),/Already booked/);
+    await page.selectOption('#monday','2027-03-29');
+    assert.equal(await page.locator('#days .include:checked').count(),5);
+    for(const game of ['showdown','box']){
+      assert.ok(!await page.isChecked(tick(game)));
+      await page.check(tick(game));
+    }
+    existing=[];
+    await click('#refresh');
+    await page.locator('#rounds').filter({hasText:'No upcoming games'}).waitFor();
+    await page.selectOption('#monday','2027-03-22');
+    await click('#review');
+    assert.equal(await page.locator('#summary .booking').count(),5);
+    assert.doesNotMatch(await page.innerText('#summary'),/Showdown Saturday|Mystery Box/);
+    await click('#edit');
+    for(const game of ['showdown','box'])await page.check(tick(game));
+    await click('#generate');
+    await page.locator('#count').filter({hasText:'5 of 7 selected'}).waitFor();
+    for(const game of ['showdown','box'])await page.check(tick(game));
     const sunday='#days [data-game="box"] .start';
     assert.equal(await page.inputValue(sunday),'18:45');
     assert.match(await page.innerText('#paceNote'),/fixed start time/);
@@ -149,6 +174,7 @@ async function check(browser,width) {
     }
     await page.fill(sunday,'12:00');
     await click('#review');
+    assert.equal(await page.locator('#summary .booking').filter({hasText:'Manual test'}).count(),2);
     assert.match(await page.innerText('#summary'),/12:00[\s\S]*10:00 UK · Artwork, description and start time/);
     assert.equal(await page.locator('#summary .booking').filter({hasText:'10:00 UK'}).count(),7);
     await click('#edit');

@@ -38,7 +38,7 @@ jobs:
           ADMIN_HUBS_ONLY: '1'
         run: |
           failed=0
-          for spec in bot-release bot-backups bot-overview admin-responsive; do
+          for spec in bot-release bot-backups bot-overview admin-responsive bot-game-automation; do
             echo "::group::$spec"
             node "scripts/$spec-test.cjs" || failed=1
             echo "::endgroup::"

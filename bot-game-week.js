@@ -10,8 +10,11 @@ const make = (tag, text, cls = '') => {
   el.className = cls;
   return el;
 };
-const games = ['lock-in-mystery-monday','lock-in-song','lock-in-scotty','lock-in-celebrity','lock-in-movie','showdown','box'];
+// The manual planner can't see delivery receipts. Only preselect formats
+// verified by Sunday Review's weekly_bot_ready check. New formats opt in.
+const readyGames = new Set(['lock-in-mystery-monday','lock-in-song','lock-in-scotty','lock-in-celebrity','lock-in-movie']);
 const weekend = {showdown:'Showdown Saturday', box:'Mystery Box'};
+const games = [...readyGames,...Object.keys(weekend)];
 const title = game => weekend[game] || lockGames[game]?.title;
 const capital = word => word[0].toUpperCase() + word.slice(1);
 const minute = 60000, day = 86400000;
@@ -101,8 +104,8 @@ function prepare(item, cards) {
 function issue(slot, windows) {
   const {date,game,card,opensAt,until} = slot;
   if (!card) return 'No unused rounds left. This day will be skipped.';
+  if (reserved(date)) return slot.include ? 'A game is already booked that day. Untick this day to keep it.' : 'Already booked. The existing game will stay in place.';
   if (!slot.include) return '';
-  if (reserved(date)) return 'A weekly game is already booked that day. Skip it or cancel the existing game.';
   if (!data.items.some(c => !c.used && c.id === card.id && c.game === game && c.answer === card.answer))
     return 'That round has been used. Swap it or skip this day.';
   if (opensAt === null) return 'Choose a valid UK time. Avoid the hour when the clocks change.';
@@ -148,8 +151,8 @@ function fill(s) {
   const poll = game === 'showdown';
   find('summary strong').textContent = title(game);
   const style = card?.level ? capital(card.level) + ' · ' : '';
-  find('summary span').textContent = !card ? 'Unavailable' : poll ? 'Named poll · 6 min' :
-    style + (s.minutes === 120 ? '08:00–20:00 · View clues' : 'View clues · 30 min');
+  const detail = poll ? 'Named poll · 6 min' : style + (s.minutes === 120 ? '08:00–20:00 · View clues' : 'View clues · 30 min');
+  find('summary span').textContent = !card ? 'Unavailable' : readyGames.has(game) ? detail : 'Manual test · ' + detail;
   find('.private').hidden = !card;
   find('.include').disabled = !card;
   find('.include').checked = s.include;
@@ -199,7 +202,7 @@ function mount(s) {
     find('.tools').after(label);
     toggle.onchange = () => { pace(s,toggle.checked); paceLabel(); check(); };
   }
-  include.onchange = () => { s.include = include.checked; check(); };
+  include.onchange = () => { s.include = include.checked; s.skipped = !s.include; check(); };
   start.oninput = () => { s.time = start.value; check(); };
   swap.onclick = () => generate(s);
   fill(s);
@@ -210,6 +213,10 @@ function dates() {
   draft.forEach((s,i) => {
     const ms = start + day*i;
     s.date = ukDate(ms);
+    // A manual test is approved for one card and date only. Changing the
+    // week or shuffling the draft requires a fresh tick for those tests.
+    s.include = !!s.card && readyGames.has(s.game) && !s.skipped && !reserved(s.date);
+    s.el.querySelector('.include').checked = s.include;
     const time = s.el.querySelector('time');
     time.dateTime = s.date;
     time.textContent = stamp.format(ms).replace(' ','\n');
@@ -314,6 +321,7 @@ function generate(slot) {
     const cards = picks.map(item => prepare(item,result.cards));
     if (slot) {
       slot.card = cards[0];
+      if (!readyGames.has(slot.game)) slot.include = false;
       fill(slot);
       slot.el.querySelector('details').open = true;
       slot.el.querySelector('summary').focus();
@@ -325,7 +333,7 @@ function generate(slot) {
       const allDay = game !== 'showdown' && (old ? old.minutes === 120 : $('allDay').checked);
       return {game,card,time:allDay ? '08:00' : old?.time ?? data.gameTime ?? '20:30',shortTime:old?.shortTime ?? data.gameTime ?? '20:30',
         minutes:game === 'showdown' ? 1 : allDay ? 120 : 5,
-        include:!!card && (!old?.card || old.include)};
+        skipped:old?.skipped ?? false,include:false};
     });
     showDraft();
   });
@@ -352,6 +360,7 @@ function showReview() {
     const start = opens(s);
     const end = start + 6*s.minutes*minute;
     const item = booking(start,title(s.game));
+    if (!readyGames.has(s.game)) item.querySelector('strong').append(make('span','Manual test','sub'));
     addFinish(item,start,end,s.game === 'showdown',s.minutes);
     const note = announcement(s);
     if (note) item.querySelector('strong').append(make('span',note,'sub'));
@@ -459,3 +468,4 @@ window.addEventListener('storage',e => {
 weeks();
 voice();
 connect();
+
