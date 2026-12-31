@@ -22,3 +22,7 @@ Run `node --test bot-showdown-receipts.test.mjs` and `node scripts/bot-game-auto
 If the final update has not arrived 45 seconds after voting was due to finish, the Test clock can check the original message via Telegram’s stopPoll method. The check runs only for an enabled weekly Showdown with a sent opening receipt. It cannot choose another destination or act on attendance polls. The result must be the same closed poll or an explicit Telegram response that the original poll has already closed. Missing messages and uncertain results never count as successful. If a stop request is inconclusive, the worker checks the original Telegram message once, at least 100 seconds later. The check temporarily adds a Bot menu button to the original unadorned Test poll and restores its empty keyboard. Only a response containing the matching closed poll in the original topic is proof. Checks expire after two hours.
 
 The private relay handles the worker-only checkShowdown operation. The private clock checks its existing operator proof and a separate request header before using the Test-only transport. Install both updated bundles before enabling the check migration. The check never sends an extra message or records a vote.
+
+## Manual Test games
+
+A one-off game can be marked `manual_trial` on its style record before the announcement window. This marks that game as having no expected weekly advert. It leaves actual notice receipts, delivery alerts for game steps, and the seven-day booking plan intact. The default remains false for normal bookings.
