@@ -64,12 +64,14 @@ export function conversationFor(env,memberId,fetcher=fetch){
       const response=await fetcher('https://api.openai.com/v1/responses',{
         method:'POST',redirect:'error',signal:AbortSignal.timeout(4800),
         headers:{'Content-Type':'application/json',Authorization:'Bearer '+key},
-        body:JSON.stringify({model:'gpt-4.1-mini',store:false,max_output_tokens:120,instructions:brief(turn),input})
+        body:JSON.stringify({model:'gpt-6-luna',reasoning:{effort:'none'},store:false,max_output_tokens:120,instructions:brief(turn),input})
       });
       if(!response.ok)return null;
       const data=await response.json();
-      if(data?.status!=='completed'||data.error||data.output?.length!==1)return null;
-      const message=data.output[0],part=message?.content?.[0];
+      if(data?.status!=='completed'||data.error||!Array.isArray(data.output))return null;
+      const output=data.output.filter(item=>item?.type!=='reasoning');
+      if(output.length!==1)return null;
+      const message=output[0],part=message?.content?.[0];
       if(message?.type!=='message'||message.role!=='assistant'||message.content?.length!==1||
         (message.status&&message.status!=='completed')||
         part?.type!=='output_text'||typeof part.text!=='string')return null;

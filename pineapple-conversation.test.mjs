@@ -43,7 +43,7 @@ test('Only the supplied text and eligible bot reply make up conversation input',
   assert.equal(method,'POST');assert.equal(redirect,'error');assert(signal instanceof AbortSignal);
   assert.equal(headers.Authorization,'Bearer sample-key');
   assert.deepEqual(body.input,[{role:'assistant',content:previousReply},{role:'user',content:text}]);
-  assert.equal(body.store,false);assert.equal(body.model,'gpt-4.1-mini');assert.equal(body.max_output_tokens,120);
+  assert.equal(body.store,false);assert.equal(body.model,'gpt-6-luna');assert.equal(body.reasoning.effort,'none');assert.equal(body.max_output_tokens,120);
   assert.match(body.instructions,/Cheekiness 7/);
   assert.doesNotMatch(JSON.stringify(body),/82517|5011|123456|sample-key|secret name|hidden|tools|chat_id/);
 });
@@ -78,4 +78,12 @@ test('Unsafe, partial or unavailable answers fall back without a second request'
     assert.equal(await run({...settings,text:'You around?'}),null);
     assert.equal(calls.length,1);
   }
+});
+
+test('Only the final message is used when a model returns reasoning metadata',async()=>{
+  const data=result();
+  data.output.unshift({type:'reasoning',summary:[]});
+  assert.equal(await fixture(ok(data)).run({text:'Hello there'}),answer);
+  data.output.push({type:'function_call'});
+  assert.equal(await fixture(ok(data)).run({text:'Hello there'}),null);
 });
