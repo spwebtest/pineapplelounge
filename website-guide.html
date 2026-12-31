@@ -1,22 +1,363 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Pineapple Website Guide</title><style>*{box-sizing:border-box}body{margin:0;background:#160e24;color:#fff;font:16px system-ui}main{max-width:780px;margin:auto;padding:20px}a{color:#e9b6ff}h1{color:#ffe17b}input{width:100%;padding:14px;border-radius:10px;font:inherit}details{background:#28163c;border:1px solid #8055a6;border-radius:12px;padding:16px;margin:12px 0}summary{font-weight:bold;cursor:pointer}p{line-height:1.55}[hidden]{display:none!important}</style></head><body><main><a href="admin.html">← Admin Hub</a><h1>🍍 Pineapple Website Guide</h1><p>Quick reference for administrators and guest hosts. Initial guide — individual game workflows will be expanded as verified.</p><input id="search" type="search" placeholder="Search guides, e.g. artwork, hosting, avatars" aria-label="Search guides"><details><summary>Admin overview and posting checks</summary>
-<p>Open Admin to check the saved game catalogue and your Pineapple photo themes. Tap either total to see the ready items. Games shown here include the whole saved catalogue, so this count can differ from the number ready on a particular host.</p>
-<p>Needs Attention links to event approvals, failed posts, skipped themes and missing artwork. The posting checks cover the last seven days. A cancelled theme can mean the calendar had no approved theme. A dash means a check was unavailable. Try Refresh before making changes.</p>
-<a href="admin.html?workspace=Admin#admin-attention">Review pending work</a></details>
-<details><summary>Personal tasks and backups</summary>
-<p>In Admin, open To-Do List. Type a task, choose its priority and tap Add. Tick it to complete it. Open Completed and untick it to put it back.</p>
-<p>Tasks are saved in this browser. Before switching device or clearing browser data, choose Maintenance and download your tasks. Restore tasks adds missing items and keeps current versions. The file contains personal tasks only. Keep it private.</p>
-<a href="admin.html?workspace=Admin#admin-maintenance">Open Maintenance</a></details>
-<details><summary>Finding Community tools</summary>
-<p>Community brings together clubs and socials, the Pineapple and Ecclesia theme libraries, PinePals, the toolkit, news, achievements and activities. Tap a section to expand or collapse it. Your browser remembers the sections you leave open.</p>
-<p>Use Creative for PinePal media and Games for the hosting tools. Schedule &amp; Bot holds the calendar, posting times and destinations.</p>
-<a href="admin.html?workspace=Community">Open Community</a></details>
-<details><summary>Getting started</summary><p>Open the Admin Hub and sign in. Use the workflow: plan, create, artwork, prepare, host and review.</p><a href="admin.html">Open tool →</a></details><details><summary>Games and planning</summary><p>Open Games Manager. Filter by game type or readiness, select a game and prepare its content. Use prepared games for game day.</p><a href="community-planning.html?manager=games">Open tool →</a></details><details><summary>Game builder</summary><p>Create word, memory and other supported puzzles. Import JSON where offered, preview the game and save it before hosting.</p><a href="game-format-builder.html">Open tool →</a></details><details><summary>Artwork and media</summary><p>Upload artwork in the Artwork Manager, match it to games or themes and save. For music, video and narration use Games Media; select the game and upload to its matching slot.</p><a href="game-media-lab.html">Open tool →</a></details>
-<details><summary>Daily Theme Hub · choosing and scheduling photo themes</summary>
-<p>As the owner, open <strong>Daily Theme Hub</strong> from Schedule &amp; Bot, Community or Creative → Content. All three open the same week. Ecclesia keeps its own library.</p>
-<p>Choose a theme for one date, or tap <strong>Fill empty days</strong> to suggest random themes for the gaps. Review the suggestions and change any you want. They remain drafts until you choose <strong>Save to calendar</strong>.</p>
-<p>An approved calendar entry takes priority for that date. Use <strong>Weekday rules</strong> for recurring choices. A manual day needs a calendar pick unless a Ready one-day occasion applies. Marking artwork Ready makes the theme available to pick.</p>
-<p>To run Mono Monday for two Mondays, open <a href="daily-theme-picker.html?posting=rules&amp;weekday=1">Monday’s rule</a> and choose <strong>Repeat &amp; Rotate</strong>. Pick Mono Monday as the main theme, choose the starting Monday and enter 2 weeks. Add an alternative for 1 week. Check the eight-week preview, choose how to vary the artwork and tap <strong>Save Monday</strong>.</p>
-<p>Each alternative has its own length. The main theme returns between alternatives. Random order shuffles the list once per pass. Switch off <strong>Repeat cycle</strong> for a single change followed by the main theme every week. Before the start date the main theme runs. Calendar picks and special occasions replace only their own dates.</p>
-<p>Saving a plan sends nothing immediately. The bot checks the test schedule at the configured UK time. Check posting history to see what went out.</p>
-<a href="daily-theme-picker.html?plan=week">Open Daily Theme Hub</a></details>
-<details><summary>Hosting live games</summary><p>Open the game's host page, configure players and settings, then open presentation. Use the host controls to progress and share screenshots or recordings to Telegram. Test before going live.</p><a href="horse-race.html">Open tool →</a></details><details><summary>Guest hosting</summary><p>Use the guest host link provided for the specific game. Prepare content and test presentation before the event; keep administrator credentials private.</p><a href="the-missing-notes-guest.html">Open tool →</a></details><details><summary>PinePals</summary><p>Use Member Manager for profiles, gamer tags and avatars; use team and couple managers for groupings.</p><a href="member-manager.html">Open tool →</a></details><details><summary>Community events</summary><p>Use Community Planning for club events, socials and holidays. Review dates and details before publishing.</p><a href="community-planning.html">Open tool →</a></details><details><summary>Results and troubleshooting</summary><p>Review game history and scoreboard where supported. If an update is not visible, refresh the page. Test audio with the device unmuted and check media assignments. Report the game, device and screenshot if a problem persists.</p><a href="scoreboard.html">Open tool →</a></details><details><summary>Commentary and narration</summary><p>Record short voice clips using iPhone Voice Memos, share to Files and upload to the relevant game media slot. Keep voice and music separate. Multiple clips per situation and automatic music ducking are planned, not yet available.</p><a href="game-media-lab.html#commentaryGuide">Open commentary guide →</a></details></main><script>document.getElementById('search').addEventListener('input',e=>{let q=e.target.value.toLowerCase();document.querySelectorAll('details').forEach(d=>{d.hidden=!d.textContent.toLowerCase().includes(q);if(q&&!d.hidden)d.open=true})})</script></body></html>
+<!doctype html>
+<html lang="en" data-pine-management="guide">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Pineapple Lounge · Website Guide &amp; FAQ</title>
+<link rel="stylesheet" href="pineapple-management.css?v=20261231-1">
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:light}
+body{margin:0;background:var(--pine-bg);color:var(--pine-ink);font:16px/1.55 system-ui,sans-serif}
+main{max-width:1080px;margin:auto;padding:16px clamp(12px,3vw,28px) 48px}
+a{color:var(--pine-link);font-weight:650;text-underline-offset:3px}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--pine-primary);outline-offset:3px}
+header{background:var(--pine-header);color:#fff;border-radius:var(--pine-panel-radius);padding:clamp(18px,4vw,30px)}
+header a{color:#fff;display:inline-block;padding:4px 0}
+h1{font-size:clamp(26px,4vw,36px);line-height:1.2;letter-spacing:-.035em;margin:12px 0 8px}
+h2{font-size:21px;line-height:1.3;letter-spacing:-.02em;margin:0 0 8px}
+h3{font-size:16px;margin:0 0 5px}
+p{margin:8px 0 12px}
+header p{margin:0;color:#ebe6f6}
+.panel,.faq-group{margin-top:16px;background:var(--pine-panel);border:1px solid var(--pine-divider);border-radius:var(--pine-panel-radius);padding:clamp(14px,2.5vw,22px);box-shadow:var(--pine-shadow)}
+.note{background:var(--pine-warning-bg);border:1px solid var(--pine-line);color:var(--pine-warning-ink);padding:12px 14px;border-radius:var(--pine-card-radius);margin:0 0 14px}
+.note a{color:inherit}
+.review-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px;margin:13px 0}
+.review-item{min-width:0;background:var(--pine-card);border:1px solid var(--pine-divider);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:6px}
+.review-item a{font-weight:750;line-height:1.3}
+.review-item p{font-size:13px;line-height:1.4;color:var(--pine-muted);margin:0;flex:1}
+.review-item label{display:flex;align-items:center;gap:7px;font-size:13px;min-height:32px;cursor:pointer}
+input[type=checkbox]{width:19px;height:19px;flex:none;accent-color:var(--pine-primary)}
+.progress-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+progress{height:12px;flex:1;min-width:100px;accent-color:var(--pine-primary)}
+.small{font-size:13px;color:var(--pine-muted)}
+#reviewStatus{font-size:14px;font-weight:650}
+.searchbar{display:flex;gap:8px;align-items:center;margin:8px 0}
+#search{width:100%;min-width:0;padding:12px;border-radius:10px;border:1px solid var(--pine-line);background:#fff;color:var(--pine-ink);font:inherit}
+button{cursor:pointer;font:inherit;font-weight:650;border-radius:10px;border:1px solid var(--pine-line);background:var(--pine-secondary);color:var(--pine-secondary-ink);padding:10px 12px;min-height:44px}
+button:disabled{opacity:.55;cursor:default}
+.jump{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0}
+.jump a{background:var(--pine-secondary);color:var(--pine-secondary-ink);border-radius:8px;padding:8px 12px;text-decoration:none;font-size:14px}
+.faq-group{scroll-margin-top:12px}
+.faq-group>p{color:var(--pine-muted)}
+details{background:var(--pine-card);border:1px solid var(--pine-divider);border-radius:var(--pine-card-radius);margin:8px 0;overflow-wrap:anywhere}
+summary{cursor:pointer;font-weight:750;padding:12px 14px;line-height:1.4}
+details[open] summary{border-bottom:1px solid var(--pine-divider)}
+.answer{padding:3px 14px 14px}
+.answer p:last-child{margin-bottom:0}
+.answer ul,.answer ol{padding-left:22px;margin:8px 0 12px}
+.answer li+li{margin-top:5px}
+.answer a{display:inline-block;margin:3px 12px 2px 0}
+.answer a:last-child{margin-right:0}
+[hidden]{display:none!important}
+footer{margin:18px 4px;color:var(--pine-muted);font-size:13px}
+@media(max-width:820px){.review-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:520px){.review-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.review-item:last-child{grid-column:1/-1}.searchbar{align-items:stretch}summary{padding:14px}.jump a{padding:8px 10px}}
+@media print{body{background:white;color:black}header{background:white;color:black;padding:0}header p,header a{color:black}.panel,.faq-group{box-shadow:none;break-inside:auto}.searchbar,.jump,.review-grid,.progress-row,#reviewInfo,#searchStatus,#resetReview{display:none}details{break-inside:avoid}}
+</style>
+</head>
+<body><main>
+<header>
+<a href="admin.html?workspace=Admin#admin-guide">‹ Admin Hub</a>
+<h1>Website Guide &amp; FAQ</h1>
+<p>Find the right tool, learn how to use it, and review the site at your own pace.</p>
+</header>
+<section class="panel" aria-labelledby="reviewHeading">
+<h2 id="reviewHeading">Your website walkthrough</h2>
+<p>Open each section and check that the tools, layout and information work the way you expect. You can look around without switching on any automation.</p>
+<div class="note"><strong>Testing and live are separate.</strong> Publishing website changes does not turn on Telegram automation for the main group. Before approving, sending or enabling anything, confirm the destination in that tool.</div>
+<div class="review-grid" id="reviewList">
+<div class="review-item"><a href="admin.html?workspace=Games">Games ›</a><p>Catalogue, hosting and game rules.</p><label><input type="checkbox" value="games"> Reviewed</label></div>
+<div class="review-item"><a href="admin.html?workspace=Creative">Creative ›</a><p>Artwork, engines and media.</p><label><input type="checkbox" value="creative"> Reviewed</label></div>
+<div class="review-item"><a href="admin.html?workspace=Schedule">Schedule &amp; Bot ›</a><p>Week plans, posting and controls.</p><label><input type="checkbox" value="schedule"> Reviewed</label></div>
+<div class="review-item"><a href="admin.html?workspace=Community">Community ›</a><p>Themes, members and events.</p><label><input type="checkbox" value="community"> Reviewed</label></div>
+<div class="review-item"><a href="admin.html?workspace=Admin">Admin ›</a><p>Alerts, tasks, forms and guides.</p><label><input type="checkbox" value="admin"> Reviewed</label></div>
+</div>
+<div class="progress-row"><strong id="reviewStatus" role="status">0 of 5 reviewed</strong><progress id="reviewProgress" aria-label="Sections reviewed" max="5" value="0"></progress><button type="button" id="resetReview" disabled>Reset checklist</button></div>
+<p class="small" id="reviewInfo">Your ticks are personal to this browser and are not approval to release a feature.</p>
+</section>
+<section class="panel" aria-labelledby="searchHeading">
+<h2 id="searchHeading">Find an answer</h2>
+<label for="search">Search by question, feature or task</label>
+<div class="searchbar"><input type="search" id="search" placeholder="e.g. Mono Monday, artwork, pause, Hot &amp; Cold" autocomplete="off"><button type="button" id="clearSearch" disabled>Clear</button></div>
+<p id="searchStatus" class="small" role="status" aria-live="polite"></p>
+<nav class="jump" aria-label="FAQ topics">
+<a href="#getting-started">Getting started</a><a href="#games">Games</a><a href="#creative">Creative</a><a href="#schedule">Schedule &amp; Bot</a><a href="#community">Community</a><a href="#admin">Admin</a><a href="#troubleshooting">Troubleshooting</a>
+</nav>
+</section>
+
+<section class="faq-group" id="getting-started">
+<h2>Getting started</h2>
+<details><summary>Where do I start, and what are the five sections for?</summary><div class="answer">
+<p>Sign in to the <a href="admin.html">Admin Hub</a> with your own account. The Games, Creative, Schedule, Community and Admin tabs organise the same website tools by what you want to do.</p>
+<p>For a game, the usual workflow is: choose a game → prepare content → assign artwork and media → preview → host or schedule → review results.</p>
+<p>Owners, administrators and guest hosts may have different access. If a tool says Owner access, use the owner account or ask the owner to carry out that task. Do not share administrator credentials.</p>
+</div></details>
+<details><summary>What does Test, Main, Ready, Draft and Approved mean?</summary><div class="answer">
+<ul><li><strong>Test:</strong> the bot sends to the designated test group/topic, not the main community.</li><li><strong>Main:</strong> a feature has a separately configured and enabled main-group destination. Check the real destination, not just whether the website is live.</li><li><strong>Ready:</strong> the item is ready to select. <strong>Bot Ready</strong> identifies supported automatic game formats; it does not switch on their schedule.</li><li><strong>Draft:</strong> prepared material awaiting review. It is not a confirmed posting.</li><li><strong>Approved / scheduled:</strong> the reviewed content can go out at its scheduled time if its automation and destination are enabled.</li><li><strong>Posted:</strong> look for a successful delivery in the relevant history; check Telegram if unsure.</li></ul>
+<a href="bot-management.html">Check Bot Status &amp; Controls ›</a>
+</div></details>
+<details><summary>How do we release features gradually?</summary><div class="answer">
+<p>Review each feature in the test group, check the actual posts, timing and results, and fix any issues. Start with Daily Themes, then Morning Glory, Daily Pineapple, Scotty’s Quickie, attendance and finally individual automated games.</p>
+<p>Do not assume every feature already has a main-group switch. Some need separate destination setup before release. The owner should confirm the target group and topic and any permissions, then approve each release separately.</p>
+<p>After a release, monitor delivery and duplicates; keep a rollback plan. A pause is not a deletion of messages already sent.</p>
+<a href="#daily-theme-release">Daily Theme release controls ›</a>
+</div></details>
+</section>
+
+<section class="faq-group" id="games">
+<h2>Games</h2>
+<p>Find the right format, prepare rounds and host a game.</p>
+<details><summary>How do I choose a game and tell which ones are ready?</summary><div class="answer">
+<p>Open Games in Admin Hub. Browse the catalogue, or use the game filters to narrow down the type, readiness and delivery method. Use the Bot Ready filter for automatic Telegram formats. A game ready for manual hosting is not necessarily ready for automatic posting.</p>
+<p>Choose the game’s host or preparation link. In development and testing games can still need work, so preview before using them with members.</p>
+<a href="admin.html?workspace=Games">Games catalogue ›</a><a href="game-rules.html">Game rules &amp; guides ›</a>
+</div></details>
+<details><summary>How do I prepare a manual game?</summary><div class="answer">
+<ol><li>Open Games Manager or its preparation shortcut. Choose a game, date and format.</li><li>Prepare questions, private answers, puzzles or rounds using the appropriate builder. Import JSON only where the tool offers it.</li><li>Match the artwork and any audio. Preview and save the prepared game.</li><li>Open the host page on game day and test it before sharing a screenshot or recording to Telegram.</li></ol>
+<a href="community-planning.html?manager=games">Games Manager ›</a><a href="game-format-builder.html">Game builder ›</a><a href="community-planning.html?view=prepare">Manual weekly planner ›</a>
+</div></details>
+<details><summary>How do I host with a presentation screen or guest host?</summary><div class="answer">
+<p>Open the game's host controls and set up players, rounds and any sound or artwork. Where the game provides a public/presentation view, use that for the group or screen recording. Return to the host view to progress the game. Keep private answers, host PINs and admin controls out of recordings.</p>
+<p>Guest hosts should use their supplied game-specific guest link. Test the presentation on the device they will use and do not share owner credentials. Different games have different controls; use their game rules.</p>
+<a href="game-rules.html">Game rules ›</a><a href="the-missing-notes-guest.html">Missing Notes guest hosting ›</a>
+</div></details>
+<details><summary>How do I run Where’s Scotty? and Hot &amp; Cold?</summary><div class="answer">
+<p>The manual Where’s Scotty? tools can be opened directly. Hot &amp; Cold uses location guesses and distance estimates as clues. For an automated test round, use Weekly game planner → Where’s Scotty? · Hot &amp; Cold, set the timing and review the booking before scheduling. Check Scheduled games and use the available cancellation control if the round must not run.</p>
+<p>Check the game's scheduled destination and the game clock. Bot Ready does not mean a recurring game is enabled.</p>
+<a href="wheres-scotty.html">Where’s Scotty? ›</a><a href="wheres-scotty-hot-cold.html">Hot &amp; Cold ›</a><a href="bot-game-week.html">Automated weekly planner ›</a>
+</div></details>
+<details><summary>How do I prepare Lock In or Pass?</summary><div class="answer">
+<p>Choose a game from the bank or start a new one. Load or enter the six clues in order, the private answer and accepted variants where supported. Check difficulty and preview before selecting Review for bot. If approved, Schedule test game creates a test booking, rather than a main-group game.</p>
+<p>For a custom format or when you want to run it yourself, use Host this round manually. The host dashboard shows active, upcoming and recent automated games.</p>
+<a href="bot-lock-in.html">Lock In game bank ›</a><a href="bot-host-console.html">Live Host Dashboard ›</a>
+</div></details>
+<details><summary>Where do results, winners and previous games go?</summary><div class="answer">
+<p>Use the game’s own results screen, Game history &amp; favourites, or Scoreboards where supported. Not every game automatically records results. Check the correct game and player/PinePal before recording or correcting a score.</p>
+<a href="community-planning.html?view=history">Game history ›</a><a href="scoreboard.html">Scoreboards ›</a>
+</div></details>
+</section>
+
+<section class="faq-group" id="creative">
+<h2>Creative</h2>
+<p>Build content and organise the assets used by your games and themes.</p>
+<details><summary>What is the difference between Games and Game Engines?</summary><div class="answer">
+<p>Creative → Games organises game content and its saved catalogue. Game Engines groups reusable game formats and their capabilities. Use Games to work on an individual game; use Game Engines when checking which formats support a particular activity. Hosting still happens from Games or Schedule &amp; Bot.</p>
+<a href="admin.html?workspace=Creative">Creative Hub ›</a>
+</div></details>
+<details><summary>How do I upload or replace artwork, including a batch?</summary><div class="answer">
+<ol><li>Open Creative → Bulk Upload &amp; Assign Artwork, or the artwork library.</li><li>Choose your files or supported batch import, inspect the suggested game matches and correct any mismatches.</li><li>Assign the right poster to the right game or theme. Save the assignment and preview it on the intended game page.</li></ol>
+<p>Check unclassified artwork before removing local browser data. For daily themes use the theme library’s own artwork, variations and readiness controls. A missing poster can stop an automated selection.</p>
+<a href="game-artwork-library.html">Artwork library ›</a><a href="game-media-lab.html?artwork=match">Bulk matching ›</a><a href="daily-theme-picker.html?artwork=missing">Missing theme artwork ›</a>
+</div></details>
+<details><summary>How do I add music, sound effects, narration or video?</summary><div class="answer">
+<p>Open Games Media, select the game and upload your own or permitted audio/video to the appropriate slot. For narration, record short voice clips (for example in iPhone Voice Memos), save to Files and upload to the voice slot. Keep narration and background audio separate.</p>
+<p>Creative → Audio &amp; effects contains the audio tools, including trimming, fading, reversing and exporting. Test playback with the device unmuted. Commentary options differ by engine; do not assume automatic ducking or multi-clip playback is available everywhere.</p>
+<a href="game-media-lab.html">Games Media ›</a><a href="game-media-lab.html?workspace=audio">Audio Editor ›</a>
+</div></details>
+<details><summary>How do I make prompts, quiz content or PinePal artwork?</summary><div class="answer">
+<p>Use Content for game prompts and supported builders. Preview generated or imported content, correct errors, then save it where appropriate. PinePal media has separate avatar, encounter and media tools; review the image before assigning it to a member or using it in a game.</p>
+<a href="game-prompt-maker.html">Prompt maker ›</a><a href="pinepal-avatar-lab.html">PinePal avatar lab ›</a><a href="pinepal-media-factory.html">PinePal media factory ›</a>
+</div></details>
+</section>
+
+<section class="faq-group" id="schedule">
+<h2>Schedule &amp; Bot</h2>
+<p>Manage the week, automated posts, delivery checks and live rounds.</p>
+<details><summary>Where do I see what is automated, when it runs and where it posts?</summary><div class="answer">
+<p>Open Schedule &amp; Bot and check Automation at a glance. Bot Status &amp; Controls shows the schedules, next seven days of photo themes, recent activity, delivery alerts and the destination labels. Refresh to check current status rather than relying on a time written in this guide.</p>
+<p>The Master Calendar provides a planning view. Posting Times &amp; Destinations is a draft planner: changes made there are stored on this device and do not themselves start, stop or reroute the bot. Use the real controls in each linked feature.</p>
+<a href="admin.html?workspace=Schedule">Schedule &amp; Bot ›</a><a href="bot-management.html">Bot Status &amp; Controls ›</a><a href="community-planning.html">Master Calendar ›</a>
+</div></details>
+<details><summary>Do I need to approve themes and games every week?</summary><div class="answer">
+<p>Open Sunday Review. Each supported area has a separate mode:</p>
+<ul><li><strong>Manual:</strong> you choose what to plan; unfilled slots are left for you.</li><li><strong>Generate and approve:</strong> at 06:00 UK on Sunday, suggestions are drafted for the following Monday to Sunday. Review and approve the items you want to schedule.</li><li><strong>Fully automatic:</strong> the Sunday process fills eligible gaps and schedules them in the test group without a further approval.</li></ul>
+<p>Existing bookings and weekday rules stay in place. Review the whole week, fill gaps or swap suggestions, and use Review &amp; approve. Only eligible content can be scheduled. Attendance has its own approval step. While testing, choose the level of review you are comfortable with; check the stored modes and actual schedules.</p>
+<a href="bot-sunday.html">Sunday Review ›</a>
+</div></details>
+<details><summary>How do I create and edit Morning Glory, the morning teaser?</summary><div class="answer">
+<ol><li>Open Morning Glory and choose the week. Fill empty days for suggestions, or enter your own question, private answer and alternative accepted answers.</li><li>Set the question, optional hint and reveal times in order. The current planner permits 07:00–10:00 UK, so the round must finish by 10:00.</li><li>Check the group preview. Review drafts to save without scheduling, or Review schedule to approve test delivery.</li></ol>
+<p>Check the Bot Hub for the start, hint and reveal. If a delivery is held or uncertain, investigate rather than approving a duplicate.</p>
+<a href="bot-teaser-week.html">Morning Glory planner ›</a>
+</div></details>
+<details><summary>How do I change Scotty’s Quickie frequency and times?</summary><div class="answer">
+<p>In Bot Status &amp; Controls → Scotty’s Quickie, select Every 2–5 days or Every day, then choose the earliest and latest time (10:05–23:55 UK). Save timing. The bot selects a random start inside the window and skips clashes.</p>
+<p>Enable surprises starts the automatic test routine; Stop Quickie stops that routine. Test once in 2 minutes sends a real test round if accepted. Manual round controls let you copy a question and reveal yourself instead.</p>
+<a href="bot-management.html#quickie">Quickie controls ›</a>
+</div></details>
+<details><summary>How do I edit the Daily Pineapple newspaper?</summary><div class="answer">
+<p>Open The Daily Pineapple in Bot Hub. Choose today or tomorrow, select the sections and review the preview. Save draft keeps edits private; a saved draft blocks the automatic edition for that date until resolved.</p>
+<p>Approve &amp; schedule sends that exact reviewed edition once at its chosen time. Copy for Telegram is clipboard-only. Automatic morning delivery builds fresh editions from selected sections at the saved time (default 08:00 UK). Keep personal details and private conversations out of editions.</p>
+<a href="bot-management.html#edition">Daily Pineapple editor ›</a>
+</div></details>
+<details><summary>How do I schedule an automated evening game or change its start?</summary><div class="answer">
+<p>Use Automated Weekly Games to generate and review a week of supported games. Swap unsuitable suggestions and approve only games you mean to test. The current automatic flow announces an approved game at 10:00 UK, then starts it at the saved time.</p>
+<p>Sunday Review offers Change time for eligible scheduled games between 12:00 and 23:25 UK. Both the old and new times must be more than five minutes away. Check the new time, artwork and approval. The game clock must be enabled for an automatic game to start.</p>
+<a href="bot-game-week.html">Weekly game planner ›</a><a href="bot-sunday.html">Sunday Review ›</a>
+</div></details>
+<details><summary>How do I run game polls, quizzes or live rounds?</summary><div class="answer">
+<p>Use Game Polls &amp; Quiz Series to create a question and answers, review the preview, choose the settings and send now or schedule to the displayed destination. For game polls, choose the appropriate manual or automatic results behaviour. Named polls show voters' identities and choices; check the display before sending.</p>
+<p>Live Host Dashboard is for controlling supported ongoing games, viewing results and managing bot banter. Use Pause, Resume, Stop game or Cancel game only when you mean to change the real test round. The Live Lobby handles participants, spectators and readiness where supported.</p>
+<a href="telegram-poll-builder.html">Polls &amp; quiz series ›</a><a href="bot-host-console.html">Live Host Dashboard ›</a><a href="bot-lobby.html">Live Lobby ›</a>
+</div></details>
+<details><summary>How do I edit bot messages, personality and welcomes?</summary><div class="answer">
+<p>Message Editor stores editable bot text; preview changes before saving or sending a test. Personality Studio and the live host banter library let you review the available replies and tone. Welcome &amp; FAQ manages welcome variations, rules video, optional song, buttons and FAQ answers.</p>
+<p>Use Try a join or Try rules &amp; FAQ to practise; Send test welcome is an actual test message. Check the destination and activity. The Welcome &amp; FAQ on this page means bot messages to members; this Website Guide is for operating the site.</p>
+<a href="bot-messages.html">Message Editor ›</a><a href="bot-personality.html">Personality Studio ›</a><a href="bot-welcome.html">Welcome &amp; FAQ ›</a>
+</div></details>
+<details><summary>How do I pause the bot or stop a particular feature?</summary><div class="answer">
+<p>Use the relevant schedule’s pause or stop option in Bot Status &amp; Controls to stop that test feature. For an emergency, Pause all test schedules pauses the six test schedules, automatic welcomes and the FAQ. It does not delete already-sent messages, and posts in progress, manual sends and instant replies can still go through.</p>
+<p>Check the status afterward. Individual live game controls are in Live Host Dashboard. The draft-plan pause in Posting Settings does not stop actual bot activity. For a separately enabled main-group theme feed use its own Emergency pause or Return to test group control.</p>
+<a href="bot-management.html#automation">Test schedule controls ›</a><a href="bot-host-console.html">Live game controls ›</a>
+</div></details>
+</section>
+
+<section class="faq-group" id="community">
+<h2>Community</h2>
+<p>Photo themes, socials, attendance, membership and member tools.</p>
+<details><summary>Where do I pick daily photo themes? Do the random ideas post?</summary><div class="answer">
+<p>Daily Theme Hub is the central tool. Open it from Community → Daily Themes, Schedule &amp; Bot, or Creative. All routes lead to the same theme planner; Coral’s Ecclesia library is separate.</p>
+<ol><li>In Plan themes choose a date, or use Fill empty days for suggestions.</li><li>Check the theme, poster and captions; change any suggestion you do not want.</li><li>Use Save to calendar to book the approved dates.</li></ol>
+<p>Library → Random idea · preview only is for inspiration and does not post or book a date by itself. Use Weekday rules to automate recurring selections. Only a scheduled or eligible rule-selected theme posts when the bot is enabled.</p>
+<a href="daily-theme-picker.html?plan=week">Plan themes ›</a><a href="daily-theme-picker.html?posting=rules">Weekday rules ›</a>
+</div></details>
+<details><summary>How do I make Mono Monday run for a certain number of weeks?</summary><div class="answer">
+<ol><li>Open Daily Theme Hub → Weekday rules → Monday.</li><li>Set Theme selection to Repeat &amp; Rotate and pick the Ready main theme, e.g. Mono Monday.</li><li>Choose a starting Monday and Weeks on main theme, e.g. 2.</li><li>Add each alternative theme and give it its own number of weeks (1–52).</li><li>Choose Rotation pattern, Alternative order and whether to Repeat cycle. Check First twelve weeks, then save Monday.</li></ol>
+<p>For example, Monday can run Mono Monday for 2 weeks, then an alternative theme for 4 weeks. Continuous rotation runs every theme in turn. Return to main between themes brings Mono Monday back between alternatives. Random order shuffles alternatives once per pass. If Repeat cycle is off, the main theme eventually returns and stays.</p>
+<p>Approved date-specific bookings and eligible special occasions override individual weeks; the underlying rotation keeps counting. Before the start date, the main theme runs each week.</p>
+<a href="daily-theme-picker.html?posting=rules&amp;weekday=1">Monday’s rule ›</a>
+</div></details>
+<details><summary>How do I choose a fixed, random or seasonal theme, or fix an empty date?</summary><div class="answer">
+<p>In Weekday rules choose Fixed for the same theme, Random for random eligible choices, Rotate or Weighted for the corresponding rotating/weighted selection, Repeat &amp; Rotate for custom week counts, or Manual / Off for calendar entries rather than an automatic recurring choice.</p>
+<p>In the library use the day and seasonal filters. Check captions, artwork, readiness and permitted register. Mark a theme Ready only when its content is suitable. A Ready theme can be selected, but is not a booking. Use the plan to fill days marked Needs a theme, then check the seven-day preview and posting history.</p>
+<a href="daily-theme-picker.html?posting=rules">Rules &amp; posting history ›</a><a href="daily-theme-picker.html?plan=week">Seven-day plan ›</a>
+</div></details>
+<details id="daily-theme-release"><summary>How do I move Daily Themes from testing to the main group?</summary><div class="answer">
+<p>Owner only: open Weekday rules &amp; posting history, expand Main Pineapple group setup and enter the verified main Telegram group and topic details. Use Save main group details; this keeps main delivery disabled. Check main group permissions, including the bot’s permission to post and pin.</p>
+<p>Only use Activate main group when the group owner has approved the release and the upcoming themes, destination and posting time are correct. Return to test group or Emergency pause can be used if a problem occurs. Merely reading these instructions changes nothing.</p>
+<a href="daily-theme-picker.html?posting=rules#postControls">Daily Theme posting controls ›</a>
+</div></details>
+<details><summary>How do I add club events and Scottish socials?</summary><div class="answer">
+<p>Community → Clubs &amp; Socials has Club events, Scottish socials, Scottish organisers, clubs abroad and weekly event lists. Add or review the event date, time, venue and public information link; check for duplicates. Review pending community submissions before approving them.</p>
+<p>Weekly Event Lists prepares the upcoming events in date order. Check that linked event details are correct before sharing. The dedicated Socials &amp; events guide covers submissions and approvals in more detail.</p>
+<a href="community-planning.html?view=clubs">Club events ›</a><a href="community-planning.html?view=socials">Scottish socials ›</a><a href="community-planning.html?view=clubs&amp;packs=1">Weekly Event Lists ›</a><a href="socials-admin-guide.html">Socials &amp; events guide ›</a>
+</div></details>
+<details><summary>How do I set up Who’s Going? attendance polls?</summary><div class="answer">
+<p>Choose this week or next week in Who’s Going?, generate weekly polls, review the event choices and planned posting times, and use the review/approval controls for the required batches. Manual selection and sample test polls are also available.</p>
+<p>Attendance polls use named voting and stay open; they are different from game polls with a reveal or closing time. A club announcement is intended to include its poster, confirmed attendance poll and information links. Inspect Posting history &amp; reminders for individual delivery receipts. If the poll is uncertain or missing, check actual Telegram messages before sending it again.</p>
+<a href="attendance-weekly-test.html">Who’s Going? ›</a>
+</div></details>
+<details><summary>Where are PinePals, membership and the community toolkit?</summary><div class="answer">
+<p>Community → PinePals &amp; Membership contains member profiles, avatars, teams and couples where available. Use the appropriate manager to edit each record. The Joining guide explains membership requirements; reading it does not register a person or automatically invite them. Admissions remain manual.</p>
+<p>Community Toolkit contains the member tools; News &amp; History includes earlier games and the Daily Pineapple sample, and Achievements links to the scoreboard. Protect members' personal information and only use authorised content.</p>
+<a href="member-manager.html">Member Manager ›</a><a href="avatar-manager.html">Avatar Manager ›</a><a href="team-manager.html">Teams ›</a><a href="couple-manager.html">Couples ›</a><a href="join.html">Joining guide ›</a><a href="community-toolkit.html">Community Toolkit ›</a>
+</div></details>
+</section>
+
+<section class="faq-group" id="admin">
+<h2>Admin</h2>
+<p>Review outstanding work, tasks, forms, guides and maintenance.</p>
+<details><summary>What should I check under Needs Attention and Website Overview?</summary><div class="answer">
+<p>Needs Attention links to event approvals, automation alerts, failed posts, skipped themes and themes missing artwork. Read the detail of each alert; some counts cover the last seven days and can overlap. A dash means the check was unavailable, not zero. Choose Refresh before deciding what to fix.</p>
+<p>Website Overview shows saved catalogue and theme totals. These can differ from the number of tools available for a particular host or from scheduled games. Use the linked filters to inspect actual items.</p>
+<a href="admin.html?workspace=Admin#admin-attention">Needs Attention ›</a><a href="admin.html?workspace=Admin#admin-overview">Website Overview ›</a>
+</div></details>
+<details><summary>How do I use the To-Do List and Maintenance backups?</summary><div class="answer">
+<p>Open Admin → To-Do List. Type a task, choose its priority and tap Add. Tick to complete it, or open Completed and untick it to restore it. Tasks are saved in this browser only.</p>
+<p>Before switching devices or clearing browser data, open Maintenance and download your tasks. Restore tasks adds missing tasks and keeps existing versions. This is a personal-task backup, not a backup of the full site or database. Keep the file private.</p>
+<a href="admin.html?workspace=Admin#admin-tasks">To-Do List ›</a><a href="admin.html?workspace=Admin#admin-maintenance">Maintenance ›</a>
+</div></details>
+<details><summary>Where are Forms &amp; Responses and the other website guides?</summary><div class="answer">
+<p>Forms &amp; Responses in Admin opens the existing Google links; access depends on your Google permissions. Website Guide contains this searchable guide, the Socials &amp; events guide and game rules. Member-facing joining instructions are in Community and on the public site.</p>
+<a href="admin.html?workspace=Admin#admin-forms">Forms &amp; Responses ›</a><a href="admin.html?workspace=Admin#admin-guide">Website Guide ›</a>
+</div></details>
+</section>
+
+<section class="faq-group" id="troubleshooting">
+<h2>Troubleshooting</h2>
+<details><summary>Why has a scheduled post not appeared?</summary><div class="answer">
+<ol><li>Check the exact group, topic, date and UK time.</li><li>Check that the feature is enabled, not paused, and the item is approved or eligible. Check for missing artwork or a theme gap.</li><li>Refresh Bot Status &amp; Controls and inspect the relevant posting history or activity. Held, overdue or uncertain deliveries need investigation.</li><li>Look in Telegram before retrying. If part of a bundle has posted, do not resend the entire bundle blindly.</li></ol>
+<p>Give the owner the feature, planned time, destination label, visible error and a screenshot with private member information cropped out.</p>
+<a href="bot-management.html">Bot status ›</a>
+</div></details>
+<details><summary>Why is a button missing or a tool asking me to sign in?</summary><div class="answer">
+<p>Check that you are in the correct workspace and signed in with the right account. Some planners and live controls require owner access; a guest host does not have all admin controls. If your session has expired, sign in again through Admin Hub and reopen the tool.</p>
+<p>Refresh if the layout looks out of date. If a tool will not load, note your device/browser and the page. Do not clear local data before backing up browser-only tasks or unclassified work.</p>
+<a href="admin.html">Admin Hub ›</a>
+</div></details>
+<details><summary>What information should I report when something needs fixing?</summary><div class="answer">
+<p>Tell the owner which section and tool, what you were trying to do, what you expected and what actually happened. Include any displayed status or error, the device, UK time and a screenshot if useful. Do not include passwords, tokens, private answers or identifiable member data.</p>
+<p>Use the Admin To-Do List for changes you want to remember; it stays in your own browser. Pass the actual issue to the owner if someone else needs to work on it.</p>
+<a href="admin.html?workspace=Admin#admin-tasks">Make a personal task ›</a>
+</div></details>
+</section>
+<p id="noResults" class="panel" hidden>No matching questions. Try a shorter search, or clear it to browse all sections.</p>
+<footer>Review the current status inside each tool before making changes. This guide does not control any bot settings. <a href="#reviewHeading">Back to your walkthrough ↑</a></footer>
+<noscript><p>The full guide is available without JavaScript. Search and your personal walkthrough ticks require JavaScript.</p></noscript>
+</main>
+<script>
+(()=>{
+'use strict';
+const search=document.getElementById('search'), clear=document.getElementById('clearSearch');
+const groups=[...document.querySelectorAll('.faq-group')], questions=groups.flatMap(g=>[...g.querySelectorAll('details')]);
+const status=document.getElementById('searchStatus'), noResults=document.getElementById('noResults');
+let previousOpen=null;
+const normalize=s=>s.toLowerCase().replace(/[’‘]/g,"'").replace(/[^\p{L}\p{N}]+/gu,' ').trim();
+function filter(){
+  const tokens=normalize(search.value).split(' ').filter(Boolean);
+  if(tokens.length && !previousOpen)previousOpen=new Set(questions.filter(d=>d.open));
+  let count=0;
+  for(const g of groups){
+    let matches=0;
+    const heading=g.querySelector('h2').textContent;
+    for(const d of g.querySelectorAll('details')){
+      const haystack=normalize(heading+' '+d.textContent);
+      const show=tokens.every(t=>haystack.includes(t));
+      d.hidden=!show;
+      if(show){matches++;count++;}
+      if(tokens.length)d.open=show;
+      else if(previousOpen)d.open=previousOpen.has(d);
+    }
+    g.hidden=!matches;
+  }
+  if(!tokens.length)previousOpen=null;
+  clear.disabled=!search.value;
+  noResults.hidden=count!==0;
+  status.textContent=tokens.length?count+' matching '+(count===1?'question':'questions'):questions.length+' questions across the website';
+}
+search.addEventListener('input',filter);
+clear.addEventListener('click',()=>{search.value='';filter();search.focus()});
+document.querySelectorAll('.jump a').forEach(a=>a.addEventListener('click',()=>{if(search.value){search.value='';filter();}}));
+function openLinkedQuestion(){
+  const target=document.getElementById(location.hash.slice(1));
+  if(target?.tagName==='DETAILS'){
+    if(target.hidden||target.closest('.faq-group').hidden){search.value='';filter();}
+    target.open=true;
+  }
+}
+filter();
+openLinkedQuestion();
+window.addEventListener('hashchange',openLinkedQuestion);
+const checks=[...document.querySelectorAll('#reviewList input[type=checkbox]')], key='pineapple.websiteGuide.review.v1';
+const reviewStatus=document.getElementById('reviewStatus'), progress=document.getElementById('reviewProgress');
+const reset=document.getElementById('resetReview'), info=document.getElementById('reviewInfo');
+try{const saved=JSON.parse(localStorage.getItem(key)||'[]');if(Array.isArray(saved))checks.forEach(c=>c.checked=saved.includes(c.value));}
+catch{info.textContent='Your browser could not load your saved ticks. You can still use the checklist on this page.';}
+function sync(save){
+  const reviewed=checks.filter(c=>c.checked).map(c=>c.value);
+  reviewStatus.textContent=reviewed.length+' of '+checks.length+' reviewed';
+  progress.value=reviewed.length;
+  reset.disabled=!reviewed.length;
+  if(save)try{localStorage.setItem(key,JSON.stringify(reviewed));}
+  catch{info.textContent='Your browser cannot save ticks. Your review progress will only last while this page is open.';}
+}
+checks.forEach(c=>c.addEventListener('change',()=>sync(true)));
+reset.addEventListener('click',()=>{checks.forEach(c=>c.checked=false);sync(true);});
+sync(false);
+})();
+</script>
+</body>
+</html>
