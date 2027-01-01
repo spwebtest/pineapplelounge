@@ -145,8 +145,14 @@ window.PineGameFormats = (() => {
     quiet.onclick=()=>{noTyping=!noTyping;render()};
     const clear=element('button','clear-traits','Clear');
     clear.type='button';
-    clear.setAttribute('aria-label','Clear response, media and no typing filters');
-    clear.onclick=()=>{reset();render();reply.focus()};
+    clear.setAttribute('aria-label','Clear response, media, component and no typing filters');
+    clear.onclick=()=>{
+      reset();
+      const component=bar.querySelector('#gameComponentFilter');
+      if (component) component.value='';
+      render();
+      reply.focus();
+    };
     bar.append(quiet,clear);
     panel.append(bar);
     function reset() {
@@ -161,7 +167,7 @@ window.PineGameFormats = (() => {
         else url.searchParams.delete(key);
       }
       quiet.setAttribute('aria-pressed',String(noTyping));
-      clear.hidden=!reply.value&&!clue.value&&!noTyping;
+      clear.hidden=!reply.value&&!clue.value&&!noTyping&&!bar.querySelector('#gameComponentFilter')?.value;
     }
     function match(value, values, mixed) {
       if (!value) return true;
@@ -215,6 +221,7 @@ window.PineGameFormats = (() => {
     const hint = element('div','run-hint');
     panel.append(group,hint);
     const filters=traitControls(panel,params,render);
+    const components=window.PineGameComponents?.mount(panel,params,render);
     search.after(panel);
     for (const mode of Object.keys(modes)) {
       const b = element('button','');
@@ -225,7 +232,9 @@ window.PineGameFormats = (() => {
       b.onclick=()=>{chosen=mode;render()};
       group.append(b);
     }
-    document.getElementById('resetGameFilters').addEventListener('click',()=>{chosen='all';filters.reset()},true);
+    document.getElementById('resetGameFilters').addEventListener('click',()=>{
+      chosen='all';filters.reset();components?.reset();
+    },true);
     const extras = versions.map(reference);
     const present = new Set();
     let browsing=false;
@@ -238,6 +247,7 @@ window.PineGameFormats = (() => {
       panel.hidden=!gamesView;
       group.hidden=!browsing;
       filters.sync(gamesView,url);
+      components?.sync(gamesView,url);
       if (chosen==='all') url.searchParams.delete('run');
       else url.searchParams.set('run',chosen);
       for (const b of group.children) b.setAttribute('aria-pressed',String(chosen===b.dataset.run));
@@ -273,6 +283,7 @@ window.PineGameFormats = (() => {
       }
       if (tile.hidden) return true;
       if (!filters.accepts(traits)) return false;
+      if (components && !components.accepts(name,variant)) return false;
       if (!browsing) return true;
       if (chosen!=='all' && chosen!==mode) return false;
       present.add(id);
@@ -283,6 +294,7 @@ window.PineGameFormats = (() => {
       const term = key(search.value);
       for (const {row,mode,name,variant,traits,query} of extras) {
         if (!filters.accepts(traits)) continue;
+        if (components && !components.accepts(name,variant)) continue;
         if ((chosen!=='all' && chosen!==mode) || !query.includes(term)) continue;
         if (present.has(query) || (present.has(key(name)) && labels.get(key(name))?.variant===variant)) continue;
         if (name==='GIF Challenge' && (present.has(key(name)) || present.has(key(variant)))) continue;

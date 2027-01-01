@@ -1,0 +1,98 @@
+/* The catalogue filters cards. This dashboard shows each playable version. */
+#dashboard #gameRunFilter .component-field {flex-basis:238px}
+#dashboard #gameRunFilter .gc-filter-note {margin:8px 2px;font-size:.9rem;color:var(--pine-muted)}
+#dashboard #gameComponents {
+  margin:10px 0; padding:0; min-width:0; max-width:100%;
+  background:var(--pine-panel); border:1px solid var(--pine-divider); border-radius:12px;
+  color:var(--pine-ink); scroll-margin-top:12px; line-height:1.4
+}
+#dashboard #gameComponents>summary {
+  display:flex;align-items:center;gap:10px;list-style:none;cursor:pointer;
+  min-height:46px;padding:10px 14px;color:var(--pine-link);font-size:.97rem;font-weight:700
+}
+#gameComponents>summary::-webkit-details-marker {display:none}
+#dashboard #gameComponents>summary::before {
+  content:"";width:7px;height:7px;flex:none;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(-45deg)
+}
+#dashboard #gameComponents[open]>summary::before {transform:rotate(45deg)}
+#dashboard #gameComponents>summary small {margin-left:auto;color:var(--pine-muted);font-size:.83rem;font-weight:550}
+#gameComponents :is(summary,a,.gc-scroll):focus-visible {outline:3px solid var(--pine-primary);outline-offset:1px}
+#dashboard #gameComponents .gc-body {border-top:1px solid var(--pine-divider);padding:14px;min-width:0}
+#gameComponents .gc-top {display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}
+#dashboard #gameComponents h3 {font-size:1.05rem;margin:0;color:var(--pine-ink);line-height:1.3}
+#dashboard #gameComponents p {font-size:.87rem;color:var(--pine-muted);line-height:1.45;margin:6px 0}
+#dashboard #gameComponents #componentStatus {margin:3px 0 0}
+:root[data-pine-management="admin"] #dashboard #gameComponents button {
+  display:flex;align-items:center;justify-content:center;min-height:44px;width:auto;min-width:0;
+  border:1px solid var(--pine-line)!important;background:var(--pine-panel)!important;color:var(--pine-link)!important;
+  margin:0;padding:7px 12px;border-radius:10px;font-size:.9rem;font-weight:650;line-height:1.3
+}
+#dashboard #gameComponents button:disabled {opacity:.62;cursor:default}
+#gameComponents .gc-totals {display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:14px}
+:root[data-pine-management="admin"] #dashboard #gameComponents .gc-totals button {
+  flex-direction:column;gap:3px;width:100%;padding:10px 5px;background:var(--pine-card)!important;
+  border-color:var(--pine-divider)!important;font-size:.83rem;white-space:normal;text-wrap:balance
+}
+#gameComponents .gc-totals b {font-size:1.12rem;font-variant-numeric:tabular-nums}
+:root[data-pine-management="admin"] #dashboard #gameComponents button:is([aria-pressed=true],:hover:enabled) {
+  background:var(--pine-secondary)!important;color:var(--pine-secondary-ink)!important;border-color:var(--pine-primary)!important
+}
+:root[data-pine-management="admin"] #dashboard #gameComponents button[aria-pressed=true] {box-shadow:inset 0 0 0 1px var(--pine-primary)}
+#gameComponents .gc-query {display:flex;flex-wrap:wrap;gap:8px;align-items:flex-end;margin:14px 0}
+#dashboard #gameComponents .gc-query label {flex:1 1 230px;min-width:0;margin:0;display:grid;gap:4px;font-size:.85rem;font-weight:650}
+:root[data-pine-management="admin"] #dashboard #gameComponents .gc-query :is(select,input) {
+  width:100%;min-width:0;max-width:none;min-height:44px;height:44px;margin:0!important;
+  padding:6px 9px;font:inherit;font-size:1rem;font-weight:450;text-overflow:ellipsis
+}
+#gameComponents .gc-key {display:flex;gap:5px;flex-wrap:wrap}
+#gameComponents [data-state=saved] {--badge-fill:#dbf6e9;--badge-ink:#086448}
+#gameComponents [data-state=shared] {--badge-fill:#e3eeff;--badge-ink:#174d9a}
+#gameComponents [data-state=missing] {--badge-fill:#ffefd2;--badge-ink:#804700}
+#gameComponents [data-state=default] {--badge-fill:#eee8fe;--badge-ink:#573199}
+#gameComponents [data-state=unknown] {--badge-fill:#ffe5e8;--badge-ink:#8b2744}
+#gameComponents [data-state=unsupported] {--badge-fill:transparent;--badge-ink:var(--pine-muted)}
+#dashboard #gameComponents :is(.gc-key span,.gc-badge) {
+  display:inline-flex;align-items:center;justify-content:center;border-radius:8px;margin:0;
+  padding:4px 8px;font-size:.81rem;font-weight:650;line-height:1.25;text-decoration:none;
+  background:var(--badge-fill)!important;color:var(--badge-ink)!important
+}
+#dashboard #gameComponents .gc-badge {min-height:34px}
+#dashboard #gameComponents a.gc-badge:hover {text-decoration:underline}
+#gameComponents .gc-shown {margin:10px 0 6px;font-size:.86rem;font-weight:650}
+#dashboard #gameComponents .gc-scroll {max-height:min(60vh,520px);overflow:auto;border:1px solid var(--pine-divider);border-radius:10px}
+#dashboard #gameComponents table {width:100%;table-layout:fixed;margin:0;border-spacing:0;border-collapse:separate}
+#dashboard #gameComponents :is(th,td) {
+  border:0;border-bottom:1px solid var(--pine-divider);padding:6px 4px;vertical-align:middle;text-align:center;
+  font-size:.86rem;letter-spacing:normal;text-transform:none;line-height:1.35;white-space:normal;
+  background:var(--pine-panel);color:var(--pine-ink);overflow-wrap:anywhere
+}
+#dashboard #gameComponents th:first-child {width:24%;text-align:left;padding-left:12px}
+#dashboard #gameComponents thead th {position:sticky;top:0;z-index:1;background:var(--pine-card);padding-block:10px}
+#gameComponents .gc-mobile-label {display:none}
+@media(max-width:900px) {
+  #dashboard #gameComponents .gc-scroll {border:none;border-radius:0}
+  #dashboard #gameComponents table {display:block}
+  #dashboard #gameComponents thead {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  #dashboard #gameComponents tbody {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr));gap:10px}
+  #dashboard #gameComponents tbody tr {display:block;border:1px solid var(--pine-divider);border-radius:10px;overflow:hidden}
+  #dashboard #gameComponents tbody th:first-child {display:block;width:100%;padding:9px 10px;background:var(--pine-card);font-size:.94rem}
+  #dashboard #gameComponents td {display:flex;align-items:center;justify-content:space-between;gap:6px;padding:4px 8px;text-align:left}
+  #dashboard #gameComponents td:last-child {border:0}
+  #dashboard #gameComponents .gc-mobile-label {display:inline;min-width:0}
+  #dashboard #gameComponents .gc-badge {flex:none;min-width:78px;min-height:38px}
+}
+@media(max-width:720px) {
+  #dashboard #gameRunFilter .trait-field.component-field {flex:1 1 100%}
+  #dashboard #gameComponents .gc-body {padding:10px}
+  #gameComponents .gc-totals {display:flex;flex-wrap:wrap;gap:6px}
+  #dashboard #gameComponents .gc-totals button {flex:1 1 110px}
+  #dashboard #gameComponents>summary small {display:none}
+  #dashboard #gameComponents .gc-query label {flex-basis:100%}
+  #dashboard #gameComponents .gc-query button {flex:auto}
+}
+#dashboard:has(#gameRunFilter[data-checking-media]) :is(#gameCount,#gameEmpty) {display:none!important}
+#dashboard #gameComponents #componentSearch,
+#dashboard #gameComponents #componentSearch::placeholder {letter-spacing:normal!important;text-align:left!important}
+@media(min-width:901px) {
+  #dashboard #gameComponents {scroll-margin-top:58px}
+}
