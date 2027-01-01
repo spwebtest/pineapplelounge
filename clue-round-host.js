@@ -15,8 +15,8 @@
     },
     'Guess the Songs': {
       mode:'songs', label:'One clue per song · 2 to 8',
-      summary:'Share the clues together. Ask everyone for their count first.',
-      instructions:'Give everyone time to play. Ask for numbers only, then reveal the song titles together for self-scoring.',
+      summary:'Members watch the video and type the titles of the songs they recognise.',
+      instructions:'Share your video in the group. Use this board for optional clues and enter your titles in clip order. Once everyone has had time to reply, reveal the titles together.',
       examples:[
         ['Set 1 · In colour',['A submarine in a sunny colour','Rain in a regal colour','A pale shade of winter festivities','A red door gets a very dark makeover'],['Yellow Submarine','Purple Rain','White Christmas','Paint It Black']],
         ['Set 2 · On the move',['Dancing under a downpour','A long and winding route','An expressway straight to the underworld','Walking across a sunbeam'],['Singin’ in the Rain','The Long and Winding Road','Highway to Hell','Walking on Sunshine']],
@@ -153,7 +153,7 @@
   function visible(){
     if(revealed)return {badge:'THE REVEAL',values:answers,footer:songs?'How many did you get?':'Did you get it right?'};
     if(zoom)return {badge:'DETAIL '+(step+1)+' / '+scales.length,values:[],footer:'What’s the object?'};
-    if(songs)return {badge:clues.length+' SONGS',values:clues,footer:'Just your count, no titles yet!'};
+    if(songs)return {badge:clues.length+' SONGS',values:clues,footer:'Type the song titles you hear!'};
     if(identity)return {badge:'CLUE '+(step+1)+' / '+clues.length,values:clues.slice(0,step+1),footer:'Who do you think it is?'};
     const line=reverse?clues[0].split(' ').reverse().join(' '):clues[0];
     return {badge:reverse?'REVERSED WORDS':'BACKWARDS PLOT',values:[line],footer:reverse?'Name the song':'Name the film'};
