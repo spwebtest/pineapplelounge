@@ -79,7 +79,7 @@ window.PineGameCompletion = (() => {
       if(kind==='bot-games')return ['bot','test'].includes(g.mode);
       if(kind==='art-unknown'||kind==='art-missing'){
         const art=g.art||g.tile?.dataset.artworkState;
-        return result.pending.some(c=>c.id==='art') && (kind==='art-missing'?art==='missing':art!=='missing');
+        return !g.perDraft && result.pending.some(c=>c.id==='art') && (kind==='art-missing'?art==='missing':art!=='missing');
       }
       return result.state===kind || result.pending.some(c=>c.id===kind);
     }
@@ -102,7 +102,8 @@ window.PineGameCompletion = (() => {
       if(scanning)warnings.push('Artwork '+artCount+' of '+artTotal);
       else {
         const known=games.filter(g=>['saved','missing'].includes(g.art||g.tile?.dataset.artworkState)).length;
-        warnings.push('Artwork checked for '+known+' of '+games.length);
+        const perDraft=games.filter(g=>g.perDraft).length;
+        warnings.push('Artwork checked for '+known+' of '+(games.length-perDraft)+(perDraft?' · '+perDraft+' per draft':''));
       }
       const draftCount=[...drafts.values()].filter(d=>d.dirty).length;
       if(draftCount)warnings.push(draftCount+' unsaved');
@@ -307,8 +308,28 @@ window.PineGameCompletion = (() => {
     // Check the same poster sources as the game cards. Keep lookup failures
     // separate from an empty folder and reuse shared results within this visit.
     async function inspectArt(g) {
+      if(g.perDraft)return;
       const task=async()=>{
         let unknown=!catalogue;
+        g.posterNote='';
+        if(g.reference && g.variant==='60-second round'){
+          try{
+            if(await window.PineMedia.quickiePosterAvailable()){
+              g.posterNote='Original bot poster found';
+              return 'saved';
+            }
+          }catch{unknown=true}
+        }
+        if(g.reference && ['Showdown Saturday','Rate the Flirt'].includes(g.name)){
+          const shared=g.name==='Rate the Flirt'?'Flirt or Divert':g.name;
+          try{
+            const result=await window.PineMedia.themePosterMatch(shared);
+            if(result.state==='saved'){
+              g.posterNote='Shared · '+shared;
+              return 'saved';
+            }
+          }catch{unknown=true}
+        }
         for(const id of g.ids)for(const cue of ['thumbnail','thumbnail-christmas','thumbnail-alternative']){
           const key=id+'/'+cue;
           if(!artCache.has(key)) artCache.set(key,window.PineMedia.status(id,cue).catch(()=>null));
@@ -359,14 +380,14 @@ window.PineGameCompletion = (() => {
       artCache.clear();
       for(const g of games)g.reading=null;
       announce='';
-      await batch(games);
+      await batch(games.filter(g=>!g.perDraft));
     };
     async function populate(reset=false) {
       const previous=new Map(games.map(g=>[g.key,g]));
       const current=source();
       await Promise.all(current.map(async g=>{
         const prior=previous.get(g.key);
-        if(prior&&!reset){g.art=prior.art;g.reading=prior.reading}
+        if(prior&&!reset){g.art=prior.art;g.reading=prior.reading;g.posterNote=prior.posterNote}
         const alias=window.PineGameMatch.aliases[model.norm(g.name)];
         const ids=await window.resolveGameArtworkIds(g.name,catalogue||[]);
         if(alias&&!ids.includes(alias))ids.unshift(alias);
@@ -395,7 +416,7 @@ window.PineGameCompletion = (() => {
         // Check saved approvals immediately. The whole-library scan is opt-in.
         const verify=games.filter(g=>{
           const d=model.decode(reviews.get(g.key));
-          return repeat.has(g.key)||(d.approved&&!d.choices.art)||g.key===active;
+          return !g.perDraft&&(repeat.has(g.key)||(d.approved&&!d.choices.art)||g.key===active);
         });
         if(verify.length)await batch(verify);
       }catch{

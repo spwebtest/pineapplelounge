@@ -109,8 +109,22 @@ async function exercise(browser, width) {
     assert.equal(result.packCount,1);
     assert.equal(result.percent,100);
     assert.equal(result.kept,'skip');
+    await page.evaluate(()=>{
+      window.PineMedia.status=async id=>({state:id==='daily-teaser'?'saved':'missing'});
+      window.PineMedia.quickiePosterAvailable=async()=>true;
+      window.PineMedia.themePosterMatch=async label=>({state:label==='Flirt or Divert'?'saved':'missing'});
+    });
     await main.fill('Where’s Scotty');
     await open();
+    await panel.locator('#completionArt').click();
+    await page.waitForFunction(()=>!document.getElementById('completionArt').disabled);
+    for (const name of ['Morning Glory','Rate the Flirt','Scotty’s Quickie','Crime Ratings']) {
+      await search.fill(name);
+      await filter.selectOption('art-missing');
+      assert.equal(await rows.count(),0,name+' incorrectly marked missing');
+      await filter.selectOption('');
+      assert.equal(await rows.count(),1,name+' should have one review');
+    }
     await search.fill('Showdown Saturday');
     assert.equal(await rows.count(),2,'One version per Showdown format, independent of catalogue search');
     const variants = await rows.allInnerTexts();
@@ -134,8 +148,15 @@ async function exercise(browser, width) {
     await panel.getByText(/not saved|could not save|couldn.t save|failed to save|unable to save|save failed/i).first().waitFor();
     assert.equal(writes.length,1);
     assert.equal(saved.size,0);
+    // Keep the session response faster than the catalogue script to cover the
+    // startup race that used to leave Host Games missing on the first visit.
+    await page.route('**/game-completion.js*',async r=>{
+      await new Promise(resolve=>setTimeout(resolve,350));
+      await r.fallback();
+    },{times:1});
     await page.reload();
     await open();
+    assert.equal(await page.locator('#gameHostNav').count(),1);
     await search.fill('Wordle');
     await filter.selectOption('ready');
     assert.equal(await rows.count(),0);

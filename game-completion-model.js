@@ -73,7 +73,7 @@ window.PineCompletionModel = (() => {
     }
     add('engine',!!g.engine,free?'No engine needed':g.engine?(g.assigned?g.engine:g.engine+' · default'):'Assign an engine or choose none',{locked:true,exclude:free});
     const art=g.art||g.tile?.dataset.artworkState;
-    add('art',art==='saved',({saved:'Poster found',missing:'No poster found',unknown:'Could not check',checking:'Checking poster…'})[art]||'Poster unchecked',{skip:true});
+    add('art',art==='saved',({draft:'Confirm the cover in Poll Builder',saved:g.posterNote||'Poster found',missing:'No poster found',unknown:'Could not check',checking:'Checking poster…'})[art]||'Poster unchecked',{skip:true});
     add('rules',g.rules,g.ruleWarning?'Check the response format':g.rules?'Instructions found':g.rulesUnknown?'Could not check rules':'Confirm the rules');
     add('content',g.packs>0,g.packs>0?g.packs+' ready '+(g.packs===1?'pack':'packs'):g.packUnknown?'Could not check content':'Confirm the content',{skip:!video&&!audio});
     add('host',false,bot?'Bot runs the game':free?'No host controls needed':'Check the controls',{exclude:free||bot});
@@ -105,7 +105,11 @@ window.PineCompletionModel = (() => {
     g.ruleWarning=g.key==='guessthesongs' && /leave the titles out|reply with just the number/i.test(rule?.rules||'');
     g.rules=!g.ruleWarning && !!(g.inline||rule?.rules?.trim());
     g.rulesUnknown=!rows&&!g.rules;
-    g.ids=ids;
+    g.perDraft=g.reference && title==='crimeratings';
+    if(g.perDraft)g.art='draft';
+    if(g.reference && title==='morningglory')ids.unshift('daily-teaser');
+    if(g.reference && title==='ratetheflirt')ids.unshift('flirt-or-divert');
+    g.ids=[...new Set(ids)];
     g.packs=0;
     g.packUnknown=!packs&&!!route.kind;
     if(!specific || !route.kind || route.draft || route.demo || route.sample) return;
