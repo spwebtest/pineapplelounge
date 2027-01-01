@@ -1,5 +1,5 @@
 import {questionRequest} from './bot-calendar-session.js?v=questions1';
-import {banks,limits,levels,uses,statuses,normal,item,draft,contentItem,validate,duplicate,parseRows,checkRows,example,csv} from './bot-question-tools.mjs?v=1';
+import {banks,limits,levels,uses,statuses,normal,item,draft,contentItem,validate,duplicate,parseRows,checkRows,example,csv} from './bot-question-tools.mjs?v=2';
 import {engines,questionKey,contentUrl,openQuestionHost,quizData} from './question-engines.mjs?v=1';
 
 const $=id=>document.getElementById(id);
@@ -20,6 +20,8 @@ const ordered=engines.map(e=>[e.id,e.name]).sort((a,b)=>a[1].localeCompare(b[1],
 const params=new URLSearchParams(location.search);
 let bank=Object.hasOwn(banks,params.get('bank'))?params.get('bank'):params.has('engine')?'content':'teaser';
 const pageSize=24;
+const quantity=(n,noun)=>n+' '+noun+(n===1?'':'s');
+const latestBatches=new Map(); // Keep just the IDs of this tab’s last addition per bank.
 let db={},links=new Map(),chosen=new Set(),visible=[],page=0,busy=false,stale=false,version=0,submitFn,returnFn;
 let firstEngine=engineMap.has(params.get('engine'))?params.get('engine'):'';
 const own=()=>bank!=='content';
@@ -50,7 +52,7 @@ function dismiss(){
  $('dialogTitle').textContent='';submitFn=returnFn=null;
 }
 function scrub(signin=false){
- version++;stale=false;dismiss();db={};links.clear();visible=[];chosen.clear();page=0;
+ version++;stale=false;dismiss();db={};links.clear();latestBatches.clear();$('batchOnly').checked=false;$('latest').hidden=true;visible=[];chosen.clear();page=0;
  $('workspace').hidden=true;$('login').hidden=!signin;
  for(const id of ['resultsList','stock','banks','category','resultCount','selected','bankInfo'])$(id).replaceChildren();
  $('search').value='';$('reveal').checked=false;lock(false);
@@ -115,7 +117,7 @@ function setBank(name,move=true){
  options($('engine'),[['none','Unassigned'],...ordered],'All engines',firstEngine);
  $('engine').disabled=!db.content;firstEngine='';
  $('sort').value='default';$('search').value='';$('reveal').checked=false;
- $('category').value='';resetCategories();filter();
+ $('batchOnly').checked=false;$('category').value='';resetCategories();filter();
  if(move){
   const url=new URL(location.href);url.searchParams.set('bank',bank);url.searchParams.delete('engine');
   history.replaceState(null,'',url);
@@ -126,6 +128,7 @@ function resetCategories(){
  options($('category'),all.map(s=>[s,s]),'All categories',$('category').value);
 }
 function clear(){
+ $('batchOnly').checked=false;
  for(const id of ids)$(id).value=id==='sort'?'default':'';
 }
 function stock(){
@@ -147,15 +150,20 @@ function stock(){
   },'');
   b.dataset.filter=key;
   const u=$('usage').value,s=$('stage').value;
-  b.setAttribute('aria-pressed',String(key==='stock'?u==='unused'&&s==='approved':key==='all'?!s&&!u:uses.includes(key)?u===key&&!s:s===key&&!u));
+  b.setAttribute('aria-pressed',String(key==='stock'?u==='unused'&&s==='approved':key==='all'?!s&&!u&&!$('batchOnly').checked:uses.includes(key)?u===key&&!s:s===key&&!u));
   b.append(node('strong',String(n)),document.createTextNode(label));area.append(b);
  }
 }
 function filter(reset=true){
  if(reset){page=0;chosen.clear();}
+ const latest=latestBatches.get(bank);
+ $('latest').hidden=!latest?.size;
+ $('batchCount').textContent=latest?.size?'('+latest.size+')':'';
+ const batch=$('batchOnly').checked&&latest;
  const values=Object.fromEntries(ids.map(k=>[k,$(k).value]));
  const query=normal(values.search);
  visible=list().filter(r=>{
+  if(batch&&!batch.has(r.id))return false;
   const tags=enginesFor(r);
   return (!query||normal([r.category,r.question,r.answer,r.hint,...r.variants,...tags.map(x=>engineMap.get(x))].join(' ')).includes(query))
    &&(!values.difficulty||r.difficulty===values.difficulty)
@@ -201,7 +209,7 @@ function paint(){
  $('pager').hidden=visible.length<=pageSize;$('prev').disabled=page===0;
  $('next').disabled=(page+1)*pageSize>=visible.length;
  $('page').textContent=(page+1)+' / '+Math.ceil(visible.length/pageSize);
- $('resultCount').textContent=visible.length+' of '+list().length+' questions';selection();
+ $('resultCount').textContent=visible.length+' of '+quantity(list().length,'question');selection();
 }
 function selection(){
  const n=chosen.size;
@@ -265,31 +273,41 @@ async function write(target,request,message){
   const r=await questionRequest(target,request);
   if(id!==version)return;
   if(r?.ok===false)throw failed(r,target);
+  let added=null;
   if(target==='content'){
    if(!r?.ok||!Number.isInteger(r.skipped)||!Number.isInteger(r.added??r.removed))throw Error();
    const next=await questionRequest('content',{action:'list'});
    if(id!==version)return;
    db.content=unpack(next,'content');indexContent();
-   message=(r.added??r.removed)+(request.action==='remove'?' assignments removed.':' saved to Content.')+
+   message=(request.action==='remove'?quantity(r.removed,'assignment')+' removed.':r.added+' saved to Content.')+
     (r.skipped?' '+r.skipped+' unchanged.':'')+' No games started.';
   }else{
    const data=unpack(r,target);
    const saved=new Map(data.map(row=>[row.id,row]));
-   const old=db[target]||[];
-   const newIds=new Set(old.map(x=>x.id));
-   if(request.rows.some(x=>x.id&&saved.get(x.id)?.revision!==x.revision+1)||
-    data.filter(x=>!newIds.has(x.id)).length<request.rows.filter(x=>!x.id).length)throw Error();
+   if(request.rows.some(x=>x.id&&saved.get(x.id)?.revision!==x.revision+1))throw Error();
+   const inserted=request.rows.filter(x=>!x.id);
+   if(inserted.length){
+    // Ignore simultaneous additions made from another tab. Match only
+    // newly allocated IDs whose question and answer were in this save.
+    const known=new Set(db[target].map(x=>x.id));
+    const expected=new Set(inserted.map(questionKey));
+    added=new Set(data.filter(x=>!known.has(x.id)&&expected.has(questionKey(x))).map(x=>x.id));
+    if(added.size!==inserted.length)throw Error();
+    latestBatches.set(target,added);
+   }
    db[target]=data;
   }
   dismiss();chosen.clear();
   const preserve=bank===target||target==='content';
   if(preserve){
-   const added=target!=='content'&&request.rows.some(row=>!row.id);
-   if(added){clear();if(request.rows.every(r=>r.stage==='draft'))$('stage').value='draft';}
-   resetCategories();filter(added);
+   resetCategories();
    for(const b of $('banks').children)b.querySelector('span').textContent=db[b.dataset.bank]?String(db[b.dataset.bank].length):'Offline';
-   if(!visible.length&&list().length)message+=' Clear the filters to see other questions.';
   }else setBank(target);
+  if(added){
+   clear();$('batchOnly').checked=true;message+=' Showing the latest batch only.';
+  }
+  filter(Boolean(added));
+  if(!visible.length&&list().length)message+=' Clear the filters to see other questions.';
   status(message,'good');
   $('access').scrollIntoView({block:'nearest'});
  }catch(e){
@@ -369,8 +387,8 @@ function bulk(state={}){
 function preview(entries,target,back){
  const rows=checkRows(entries,target,db[target]);
  const accepted=rows.filter(r=>!r.issue).map(r=>r.row),skipped=rows.length-accepted.length;
- form('Review · '+banks[target],'Save '+accepted.length+' drafts',()=>save(target,accepted,
-  accepted.length+' saved to '+banks[target]+' as drafts. '+(skipped?skipped+' skipped. ':'')+'Review before approving.'),back);
+ form('Review · '+banks[target],'Save '+quantity(accepted.length,'draft'),()=>save(target,accepted,
+  quantity(accepted.length,'draft')+' saved to '+banks[target]+'. '+(skipped?skipped+' skipped. ':'')+'Review before approving.'),back);
  note(accepted.length+' valid · '+skipped+' skipped. Only valid questions will be saved. Nothing will be scheduled.',skipped?'warning':'notice');
  const review=node('div','','review-list');
  for(const {line,row,issue} of rows){
@@ -388,7 +406,7 @@ function download(name,content,type){
 function copy(rows){
  const available=Object.keys(banks).filter(x=>x!==bank&&db[x]);
  if(!available.length)return status('Refresh to load another bank first.','bad');
- form('Copy '+rows.length+' questions','Review copies',()=>{
+ form('Copy '+quantity(rows.length,'question'),'Review copies',()=>{
   if(to.value==='content')return assign(rows,true);
   preview(rows.map((v,i)=>({row:draft(v),line:i+1})),to.value,()=>copy(rows));
  });
@@ -431,7 +449,7 @@ function host(rows){
 function stageChange(rows,stage){
  const archive=stage==='archived',eligible=rows.filter(r=>r.usage!=='scheduled'&&r.stage!==stage);
  const action=archive?'Archive':'Approve';
- form(action+' questions',action+' '+eligible.length,()=>save(bank,eligible.map(r=>({...r,stage})),
+ form(action+' '+quantity(eligible.length,'question'),action+' '+eligible.length,()=>save(bank,eligible.map(r=>({...r,stage})),
   eligible.length+(archive?' archived. Use Edit to restore as a draft.':' approved.')));
  note(archive?'Archived questions are kept for reference and left out of future picks. You can restore them later.':
   'Approved questions become eligible for future picks under the bank’s usual rules. Existing rounds stay in place.');
@@ -447,12 +465,12 @@ function classify(rows){
    r.category!==eligible[i].category||r.difficulty!==eligible[i].difficulty);
   if(!next.length)return problem('Choose a new category or difficulty.');
   for(const row of next){const issue=validate(row,bank);if(issue)return problem(issue);}
-  return save(bank,next,next.length+' questions updated.');
+  return save(bank,next,quantity(next.length,'question')+' updated.');
  });
  const level=choice('batchLevel','Difficulty',levels,'',fields,'Keep current levels');
  const category=field('batchCategory','Category');category.placeholder='Keep current categories';category.maxLength=60;
  if(bank==='quickie')note('The category appears on the Quickie poster.');
- if(eligible.length<rows.length)note((rows.length-eligible.length)+' scheduled questions will stay unchanged.','warning');
+ if(eligible.length<rows.length)note(quantity(rows.length-eligible.length,'scheduled question')+' will stay unchanged.','warning');
  rowSummary(eligible);$('submit').disabled=!eligible.length;
 }
 const actions={assign,copy,approve:r=>stageChange(r,'approved'),archive:r=>stageChange(r,'archived'),classify,host};
@@ -468,12 +486,13 @@ $('create').onclick=()=>edit();
 $('bulk').onclick=()=>bulk();
 $('export').onclick=()=>{
  const rows=chosen.size?selected():visible;
- if(rows.length&&confirm('This CSV includes private answers and hints for '+rows.length+' questions. Download it?'))
+ if(rows.length&&confirm('This CSV includes private answers and hints for '+quantity(rows.length,'question')+'. Download it?'))
   download(bank+'-questions.csv',csv(rows),'text/csv');
 };
 $('all').onchange=()=>{chosen=new Set($('all').checked?visible.map(r=>r.id):[]);paint();};
 $('deselect').onclick=()=>{chosen.clear();paint();};
 $('reveal').onchange=()=>{for(const d of $('resultsList').querySelectorAll('details'))d.open=$('reveal').checked;};
+$('batchOnly').onchange=()=>filter();
 $('clear').onclick=()=>{clear();filter();};
 for(const id of ids)$(id)[id==='search'?'oninput':'onchange']=()=>filter();
 for(const [id,step] of [['prev',-1],['next',1]])$(id).onclick=()=>{

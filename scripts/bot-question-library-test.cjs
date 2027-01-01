@@ -17,6 +17,7 @@ const question=(name,i)=>({id:name+i,revision:1,question:name+' sample '+i+'?',a
    const data={teaser:Array.from({length:26},(_,i)=>question('Morning',i)),quickie:[0,1,2].map(i=>question('Quick',i)),content:[question('Saved',0)]};
    Object.assign(data.teaser[1],{usage:'scheduled',day:'2030-01-03'});
    Object.assign(data.teaser[2],{usage:'used',day:'2030-01-02'});
+   data.teaser[3].stage='draft';
    data.teaser[0].question='Test <img src=x> & sample';
    let denied=false,offline='',writes=0;
    p.setDefaultTimeout(6000);
@@ -87,9 +88,11 @@ const question=(name,i)=>({id:name+i,revision:1,question:name+' sample '+i+'?',a
    await click('submit');assert.equal(writes,0);
    assert.equal(await p.locator('.review-list .issue').count(),3);await layout();
    await submit();assert.equal(data.teaser.length,27);assert.equal(data.teaser.at(-1).stage,'draft');
+   assert.equal(await get('batchOnly').isChecked(),true);assert.equal(await get('resultCount').innerText(),'1 of 27 questions');
    assert.deepEqual(data.teaser.at(-1).variants,['4','IV']);
    await click('all');await click('approve');await submit();assert.equal(data.teaser.at(-1).stage,'approved');
-   await click('clear');await get('search').fill('Maths');await checkFirst();await click('archive');await submit();
+   assert.equal(data.teaser[3].stage,'draft');
+   await click('clear');assert.equal(await get('batchOnly').isChecked(),false);await get('search').fill('Maths');await checkFirst();await click('archive');await submit();
    assert.equal(data.teaser.at(-1).stage,'archived');
    await p.locator('.question button').first().click();await get('newStage').selectOption('draft');await submit();
    assert.equal(data.teaser.at(-1).stage,'draft');
@@ -104,8 +107,10 @@ const question=(name,i)=>({id:name+i,revision:1,question:name+' sample '+i+'?',a
    await click('bulk');await get('importFile').setInputFiles({name:'sample.csv',mimeType:'text/csv',buffer:Buffer.from('Question,Answer\n"One, two?",Three')});
    await p.waitForFunction(()=>document.getElementById('paste').value.includes('Three'));
    await click('submit');await submit();assert.equal(data.quickie.at(-1).question,'One, two?');
+   assert.equal(await get('batchOnly').isChecked(),true);assert.equal(await get('resultCount').innerText(),'1 of 5 questions');
    await click('all');await click('classify');await get('batchCategory').fill('Counting');await submit();
    assert.equal(data.quickie.at(-1).category,'Counting');
+   assert.equal(data.quickie.at(-2).category,'Maths');
    await click('clear');await click('all');await click('archive');await click('submit');
    assert.match(await get('problem').innerText(),/two approved/);await click('close');
    await tab('content');assert.equal(await get('create').isVisible(),false);await checkFirst();await layout();

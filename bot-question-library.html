@@ -38,7 +38,7 @@
     <label>Game engine<select id="engine"></select></label>
     <label>Order<select id="sort"><option value="default">Library order</option><option value="az">Question A–Z</option><option value="date">Latest date</option><option value="level">Easiest first</option></select></label>
    </div>
-   <div class="row prefs"><label><input type="checkbox" id="reveal"> Show answers and hints</label><div class="actions"><button class="quiet" id="clear">Clear filters</button><button class="secondary" id="export">Export CSV</button></div></div>
+   <div class="row prefs"><label id="latest" hidden><input id="batchOnly" type="checkbox"> Latest batch <span id="batchCount"></span></label><label><input type="checkbox" id="reveal"> Show answers and hints</label><div class="actions"><button class="quiet" id="clear">Clear filters</button><button class="secondary" id="export">Export CSV</button></div></div>
   </section>
   <section id="results" aria-labelledby="resultCount">
    <div class="row"><label id="checkLabel"><input id="all" type="checkbox"> Select filtered</label><strong id="resultCount" aria-live="polite"></strong></div>
@@ -61,5 +61,5 @@
   <div class="actions dialogFoot"><button id="back" type="button" class="secondary">Cancel</button><button id="submit" type="submit">Save</button></div>
  </form>
 </dialog>
-<script type="module" src="bot-question-library.js?v=1"></script>
+<script type="module" src="bot-question-library.js?v=2"></script>
 </body></html>

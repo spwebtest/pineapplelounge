@@ -31,6 +31,8 @@ export function validate(row,bank){
  if(!l||!statuses.includes(row.stage))return 'Select a bank and status.';
  if(!safe(row.category,60)||/[\t\r\n]/.test(row.category))return 'Use a category of 1–60 characters on one line.';
  if(!levels.includes(row.difficulty))return 'Choose Easy, Medium or Hard.';
+ if(!row.question)return 'Add a question.';
+ if(!row.answer)return 'Add an answer.';
  if(!safe(row.question,l.question)||!signature(row.question,bank))return 'Enter a question of up to '+l.question+' characters.';
  if(!safe(row.answer,l.answer)||/[\t\r\n]/.test(row.answer)||normal(row.answer).startsWith('/')||normal(row.answer).length>l.answer)
   return 'Use one answer of up to '+l.answer+' characters without a leading slash.';
