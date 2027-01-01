@@ -335,7 +335,7 @@ function saveGame(asCopy=false){
  if(asCopy){
   modal('Save a new copy','Save copy',()=>{
    const data=payload(game,{id:'',revision:0,title:name.value});
-   const issue=check(data);
+   const issue=check({...game,title:data.title});
    if(issue)return problem(issue.message);
    saveDocument(data);
   });
