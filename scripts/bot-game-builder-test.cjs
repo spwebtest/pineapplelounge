@@ -65,7 +65,7 @@ const library=Array.from({length:16},(_,i)=>fixture('Test',i+1));
    const closed=()=>at('sheet').waitFor({state:'hidden'}),submit=async()=>{await click('submit');await closed();};
    const checkLayout=async()=>assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1&&
      [...document.querySelectorAll('dialog[open]')].every(x=>x.scrollWidth<=x.clientWidth+1)),'Layout at '+width);
-   const ready=()=>p.waitForFunction(()=>document.getElementById('state').textContent==='Saved'&&!document.getElementById('work').inert);
+   const ready=()=>p.locator('#work:not([inert]) #state').filter({hasText:/^Saved$/}).waitFor();
    await p.goto(origin+'/bot-question-library.html');await at('workspace').waitFor();
    for(const item of (await p.locator('.question input').all()).slice(0,3))await item.check();
    await click('buildGame');await at('roundEditor').waitFor();
