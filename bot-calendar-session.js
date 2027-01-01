@@ -412,3 +412,16 @@ export function backupRequest(p){
 export function healthRequest(){
   return welcomeCall((base,headers)=>post(base+'/functions/v1/pineapple-health-check','{}',headers));
 }
+
+// Serialise both owner transports with the same refresh-token queue. The
+// caller only chooses a bank. It cannot supply an endpoint or request a send.
+export function questionRequest(bank,p) {
+  if(bank==='teaser'){
+    const work=welcomeQueue.then(()=>calendarRequest({op:'questions',request:p}));
+    welcomeQueue=work.catch(()=>{});
+    return work;
+  }
+  if(bank!=='quickie'&&bank!=='content')return Promise.reject(Error('invalid'));
+  const rpc=bank==='quickie'?'pine_question_bank_v1':'pine_question_content_v1';
+  return welcomeCall((base,headers)=>post(base+'/rest/v1/rpc/'+rpc,JSON.stringify({p}),headers));
+}

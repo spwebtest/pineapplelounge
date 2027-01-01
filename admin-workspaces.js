@@ -162,7 +162,29 @@ const audioEditorLink=document.createElement('a');audioEditorLink.className='til
 const list=unc.lastElementChild;async function loadCustom(){list.textContent='Loading…';let local={};try{local=JSON.parse(localStorage.getItem('pineapple.artwork.unclassified')||'{}');const cloud=await PineMedia.catalogue();for(const r of cloud)if(r.description?.startsWith('Artwork classification: Unclassified'))local[r.game_id]=r.title;list.replaceChildren();for(const [id,name] of Object.entries(local)){const existing=cloud.find(r=>r.game_id===id);if(existing&&!existing.description?.startsWith('Artwork classification: Unclassified'))continue;const card=document.createElement('article'),img=document.createElement('img'),input=document.createElement('input'),kind=document.createElement('select'),day=document.createElement('select'),save=document.createElement('button'),msg=document.createElement('p');card.style.cssText='padding:12px;border:1px solid #ffffff40;margin:8px 0';img.style.cssText='width:180px;max-width:100%;display:block';img.alt=name;input.value=name;for(const n of ['Unclassified','Individual game','Weekly game theme'])kind.add(new Option(n,n));for(const n of ['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'])day.add(new Option(n,n));day.hidden=true;kind.onchange=()=>day.hidden=kind.value!=='Weekly game theme';save.textContent='Save to catalogue';save.onclick=async()=>{if(!input.value.trim())return;save.disabled=true;try{const description='Artwork classification: '+kind.value+(kind.value==='Weekly game theme'?' — '+day.value:'');const result=await PineMedia.catalogue({game_id:id,title:input.value.trim(),description,published:false});if(!result.some(r=>r.game_id===id))throw Error('Save not verified');msg.textContent='Saved permanently — artwork retained';if(kind.value!=='Unclassified'){delete local[id];localStorage.setItem('pineapple.artwork.unclassified',JSON.stringify(local));}else{local[id]=input.value.trim();localStorage.setItem('pineapple.artwork.unclassified',JSON.stringify(local));}}catch(e){msg.textContent=e.message}finally{save.disabled=false}};card.append(img,input,kind,day,save,msg);list.append(card);(async()=>{for(const cue of ['thumbnail','thumbnail-alternative','thumbnail-christmas'])try{const u=await PineMedia.url(id,cue);if(u){img.src=u;break}}catch{}})()}if(!list.children.length)list.textContent='No unclassified names found on this device or in the saved catalogue.'}catch(e){list.textContent='Unable to load: '+e.message}}unc.querySelector('button').onclick=loadCustom;loadCustom();
 // Open the same weekly planner from Creative, Schedule and Community.
 const contentPane=panes[groupsUI.findIndex(([name])=>name==='Content')];
-contentPane.prepend(take(...themeHub));
+const questions=document.createElement('a');
+questions.className='tile';
+questions.href='bot-question-library.html';
+questions.innerHTML='<span>❓</span><strong>Question Library</strong><small>Browse and import Daily Teaser and Scotty’s Quickie questions, or assign them to game engines.</small><b>OPEN →</b>';
+contentPane.prepend(questions,take(...themeHub));
+const gallery=enginePane.querySelector('#creativeEngineGallery');
+if(gallery){
+  const form=document.createElement('form');
+  form.action='bot-question-library.html';
+  form.style.cssText='display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:0 0 12px';
+  const open=document.createElement('button');
+  open.textContent='Question Library →';
+  form.append(open);
+  gallery.querySelector('.grid').before(form);
+  import('./question-engines.mjs?v=1').then(({engines})=>{
+    const picker=document.createElement('select');
+    picker.name='engine';
+    picker.style.cssText='max-width:100%;min-width:0;flex:1 1 210px';
+    picker.setAttribute('aria-label','Show questions by engine');
+    picker.append(new Option('All game engines',''),...engines.map(e=>new Option(e.name,e.id)));
+    form.prepend(picker);
+  }).catch(()=>{}); // The unfiltered link still works.
+}
 let active='Games';
 try {
   // The catalogue adds ?games=Individual during startup, even on a plain

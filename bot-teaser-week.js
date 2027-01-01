@@ -1,4 +1,4 @@
-import {calendarRequest} from './bot-calendar-session.js?v=20261223-teasers';
+import {calendarRequest} from './bot-calendar-session.js?v=questions1';
 const $=id=>document.getElementById(id);
 const el=(tag,text)=>{const n=document.createElement(tag);n.textContent=text;return n};
 const fmt=(options,tz='UTC')=>new Intl.DateTimeFormat('en-GB',{timeZone:tz,...options});
@@ -135,6 +135,40 @@ function pending(b){
  busy=b;$('planner').inert=b;$('connect').disabled=b;
  $('planner').setAttribute('aria-busy',String(b));
 }
+let libraryChecked=false;
+async function openLibraryQuestion(){
+ if(libraryChecked||!globalThis.location?.search)return;
+ const id=new URLSearchParams(location.search).get('question');
+ if(id===null)return;
+ libraryChecked=true;
+ const unavailable='This library question is unavailable or already booked. Your planner is unchanged.';
+ if(!id||id.length>100){state(unavailable);return;}
+ // Find an empty date across the whole planning window, including gaps
+ // before the first clear week. Never replace a draft, booking or local edit.
+ let date=first;
+ while(date<=add(lastStart,6)&&(dates.has(date)||value(date)))date=add(date,1);
+ if(date>add(lastStart,6)){state('No empty mornings in the next 31 days. All saved dates are unchanged.');return;}
+ try{
+  const bank=await calendarRequest({op:'questions',request:{action:'list'}});
+  if(!connected)return;
+  const card=bank?.ok===true&&Array.isArray(bank.rows)?bank.rows.find(r=>r.id===id):null;
+  if(!card||card.stage!=='approved'||card.usage!=='unused'||dates.has(date)||value(date)||
+    typeof card.question!=='string'||!card.question.trim()||card.question.length>1000||
+    !['easy','medium','hard'].includes(card.difficulty)||typeof card.hint!=='string'||card.hint.length>1000||
+    typeof card.answer!=='string'||/[\r\n]/.test(card.answer+card.hint)||!Array.isArray(card.variants)||
+    card.variants.some(v=>typeof v!=='string'||/[\r\n]/.test(v))){state(unavailable);return;}
+  const draft={...empty(),question:card.question,answer:card.answer,hint:card.hint,
+   difficulty:card.difficulty,variants:card.variants.join('\n')};
+  if(issue(date,draft)){state(unavailable);return;}
+  if(!week().includes(date)){start=date<lastStart?date:lastStart;$('first').value=start;}
+  dirty.set(date,draft);seen.add(card.question);selected=date;
+  state('Library question added to '+label(date)+' for review. It is unsaved and nothing has been scheduled.');
+ }catch(error){
+  if(!connected)return;
+  if(['denied','signin'].includes(error.message))throw error;
+  state('Couldn’t load the library question. Your planner is unchanged.');
+ }
+}
 async function connect(){
  if(busy)return;
  if(dirty.size){state('Save or clear your changes before refreshing dates.');return;}
@@ -160,6 +194,7 @@ async function connect(){
   connected=true;$('approved').disabled=false;
   $('identity').textContent='Owner signed in';$('connect').textContent='Refresh dates';
   $('gate').hidden=true;$('planner').hidden=false;state('');
+  await openLibraryQuestion();
  }catch(e){scrub();state(report(e));}
  finally{pending(false);if(connected)select(selected);}
 }
@@ -194,7 +229,7 @@ async function generate(single){
   for(const item of r.suggestions){
    const {date,question,answer,hint,variants,difficulty:level}=item;
    if(!targets.includes(date)||suggestions.has(date)||!['easy','medium','hard'].includes(level)||
-     (difficulty!=='mixed'&&level!==difficulty)||![question,answer,hint].every(v=>typeof v==='string'&&v.trim())||
+     (difficulty!=='mixed'&&level!==difficulty)||![question,answer].every(v=>typeof v==='string'&&v.trim())||typeof hint!=='string'||hint.length>1000||
      !Array.isArray(variants)||variants.some(v=>typeof v!=='string'||/[\r\n]/.test(v))||
      /[\r\n]/.test(answer+hint)||keys.has(questionKey(question)))throw Error();
    keys.add(questionKey(question));

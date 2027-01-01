@@ -12,6 +12,7 @@ window.PineToolSearch = (() => {
     'bot-management.html#automation': 'bot settings times schedule pause resume stop automation destinations emergency controls',
     'bot-management.html#edition': 'newspaper editor schedule',
     'bot-management.html#quickie': 'quickie scotty surprise timer',
+    'bot-question-library.html': 'bulk add browse import export questions content game engines scott daily teaser morning glory scotty quickie',
     'bot-teaser-week.html': 'daily teaser hints questions change times',
     'bot-game-week.html': 'automatic schedule hot and cold wheres scotty',
     'bot-sunday.html': 'automatic approvals approve drafts weekly plan',

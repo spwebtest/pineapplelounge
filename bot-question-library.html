@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en-GB" data-pine-management="original">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src https://gbmsovbnvokdqxvihyek.supabase.co https://iiykbpyfgqnzuhapvubp.supabase.co; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Question Library · Pineapple Lounge</title>
+<link rel="stylesheet" href="bot-management.css?v=10">
+<link rel="stylesheet" href="pineapple-management.css?v=20261221-1">
+<link rel="stylesheet" href="bot-question-library.css?v=1">
+</head>
+<body>
+<header>
+ <div><a href="bot-management.html">← Bot Hub</a><span>Owner only</span></div>
+ <h1>Question Library</h1>
+ <nav aria-label="Related tools"><a href="community-planning.html?manager=games&amp;tab=saved">Saved Content</a><a href="bot-teaser-week.html">Morning planner</a><a href="bot-management.html#quickie">Quickie settings</a></nav>
+</header>
+<main>
+ <noscript>Enable JavaScript to access your questions.</noscript>
+ <div class="row" id="access"><p id="status" role="status" aria-live="polite">Checking owner access…</p>
+ <a id="login" href="admin.html?workspace=Schedule#bot-hub-heading" hidden>Owner sign-in</a>
+ <button type="button" id="refresh" class="quiet" disabled>Refresh</button></div>
+ <div id="workspace" hidden>
+  <nav id="banks" aria-label="Question banks"></nav>
+  <section aria-labelledby="bankHeading">
+   <div class="row top"><div><h2 id="bankHeading"></h2><small id="bankInfo"></small></div>
+    <div class="actions" id="createActions"><button id="bulk" class="secondary">Bulk add</button><button id="create">+ Question</button></div>
+    <a id="manageContent" href="community-planning.html?manager=games&amp;tab=saved" hidden>Manage in Content →</a>
+   </div>
+   <div id="stock" aria-label="Question counts"></div>
+   <p class="notice" id="advice"></p>
+   <div id="filters">
+    <label class="wide">Search<input id="search" type="search" placeholder="Question, answer, hint or category" autocomplete="off"></label>
+    <label>Difficulty<select id="difficulty"></select></label>
+    <label>Category<select id="category"></select></label>
+    <label>Use<select id="usage"></select></label>
+    <label>Status<select id="stage"></select></label>
+    <label>Game engine<select id="engine"></select></label>
+    <label>Order<select id="sort"><option value="default">Library order</option><option value="az">Question A–Z</option><option value="date">Latest date</option><option value="level">Easiest first</option></select></label>
+   </div>
+   <div class="row prefs"><label><input type="checkbox" id="reveal"> Show answers and hints</label><div class="actions"><button class="quiet" id="clear">Clear filters</button><button class="secondary" id="export">Export CSV</button></div></div>
+  </section>
+  <section id="results" aria-labelledby="resultCount">
+   <div class="row"><label id="checkLabel"><input id="all" type="checkbox"> Select filtered</label><strong id="resultCount" aria-live="polite"></strong></div>
+   <div id="selection" hidden>
+    <div class="row"><strong id="selected"></strong><button id="deselect" class="quiet">Clear selection</button></div>
+    <div class="actions" id="batchActions"><button id="assign">Assign to engine</button><button id="copy" class="secondary">Copy to…</button>
+    <button id="classify" class="secondary">Edit batch</button><button id="approve" class="secondary">Approve</button><button id="archive" class="danger">Archive</button>
+    <button id="host" class="secondary">Use in host</button></div>
+   </div>
+   <div id="resultsList"></div>
+   <div id="pager" class="row"><button class="secondary" id="prev">Previous</button><span id="page"></span><button class="secondary" id="next">Next</button></div>
+  </section>
+ </div>
+</main>
+<dialog id="panel" aria-labelledby="dialogTitle">
+ <form id="tool" autocomplete="off" novalidate>
+  <div class="row"><h2 id="dialogTitle"></h2><button id="close" type="button" aria-label="Close" class="quiet">✕</button></div>
+  <div id="fields"></div>
+  <p role="alert" id="problem" hidden></p>
+  <div class="actions dialogFoot"><button id="back" type="button" class="secondary">Cancel</button><button id="submit" type="submit">Save</button></div>
+ </form>
+</dialog>
+<script type="module" src="bot-question-library.js?v=1"></script>
+</body></html>
