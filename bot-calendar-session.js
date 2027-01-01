@@ -425,3 +425,13 @@ export function questionRequest(bank,p) {
   const rpc=bank==='quickie'?'pine_question_bank_v1':'pine_question_content_v1';
   return welcomeCall((base,headers)=>post(base+'/rest/v1/rpc/'+rpc,JSON.stringify({p}),headers));
 }
+
+// Owner-only game saves and Test controls use the same refresh queue as the library.
+// A save, restore, template or assignment can never submit a launch request.
+export function mixedLibrary(p){
+  return welcomeCall((base,headers)=>post(base+'/rest/v1/rpc/pine_mixed_library_v1',JSON.stringify({p}),headers));
+}
+export function mixedRunner(p){
+  if(!['status','start','stop'].includes(p?.action))return Promise.reject(Error('invalid'));
+  return welcomeCall((base,headers)=>post(base+'/rest/v1/rpc/pine_mixed_game_v1',JSON.stringify({p}),headers));
+}

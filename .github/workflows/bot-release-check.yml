@@ -11,6 +11,9 @@ on:
       - 'bot-calendar-session.js'
       - 'bot-game-week.*'
       - 'bot-question-*'
+      - 'bot-game-builder.*'
+      - 'mixed-*'
+      - 'scripts/mixed-*'
       - 'bot-teaser-week.*'
       - 'question-engines.mjs'
       - 'quickie-library-card*'
@@ -40,7 +43,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: node --test scripts/bot-health-test.mjs bot-custom-commands.test.mjs bot-showdown-receipts.test.mjs bot-overview-rollout.test.mjs bot-question-tools.test.mjs quickie-library-card.test.mjs scripts/teaser-library-test.mjs
+      - run: node --test scripts/bot-health-test.mjs bot-custom-commands.test.mjs bot-showdown-receipts.test.mjs bot-overview-rollout.test.mjs bot-question-tools.test.mjs quickie-library-card.test.mjs scripts/teaser-library-test.mjs mixed-game-kit.test.mjs
       - run: npm install --no-save playwright@1.51.1
       - run: npx playwright install --with-deps chromium
       - name: Exercise mobile and desktop owner tools with isolated data
@@ -48,7 +51,7 @@ jobs:
           ADMIN_HUBS_ONLY: '1'
         run: |
           failed=0
-          for spec in bot-release bot-backups bot-overview admin-responsive bot-game-automation bot-question-library question-engines; do
+          for spec in bot-release bot-backups bot-overview admin-responsive bot-game-automation bot-question-library question-engines mixed-host bot-game-builder; do
             echo "::group::$spec"
             node "scripts/$spec-test.cjs" || failed=1
             echo "::endgroup::"

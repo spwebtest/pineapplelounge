@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en-GB" data-pine-management="original">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src https://gbmsovbnvokdqxvihyek.supabase.co https://iiykbpyfgqnzuhapvubp.supabase.co; object-src 'none'; base-uri 'none'; form-action 'none'; img-src 'self' data:; style-src 'self' 'unsafe-inline'">
+<title>Build a Game · Pineapple Lounge</title>
+<link rel="stylesheet" href="bot-management.css?v=10">
+<link rel="stylesheet" href="pineapple-management.css?v=20261221-1">
+<link rel="stylesheet" href="bot-game-builder.css?v=1">
+<link rel="stylesheet" href="mixed-host.css?v=1">
+</head>
+<body>
+<header>
+ <div><a href="bot-question-library.html">← Question Library</a><span>Owner only</span></div>
+ <h1>Build a Game</h1>
+ <nav aria-label="Management"><a href="community-planning.html?manager=games&amp;tab=saved">Saved Content</a><a href="bot-management.html">Bot Hub</a><a href="telegram-poll-builder.html">Poll Builder</a></nav>
+</header>
+<main id="builder">
+ <noscript>Enable JavaScript to use this builder.</noscript>
+ <div class="bar" id="gate"><p id="feedback" role="status">Checking owner access…</p><a id="signIn" hidden href="admin.html?workspace=Creative">Owner sign-in</a><button class="quiet" id="reload" disabled>Refresh</button></div>
+ <div id="work" hidden>
+  <aside id="live" hidden aria-label="Test game status"><div><strong id="liveTitle"></strong><p id="liveInfo"></p></div><div class="actions"><button class="quiet" id="checkLive">Check status</button><button class="danger" id="stop" hidden>Stop game</button></div></aside>
+  <section id="setup" aria-label="Game settings">
+   <div class="bar"><div class="actions"><button id="newGame" class="quiet">New game</button><button id="templates" class="soft">Templates</button><button id="saved" class="soft">Saved games</button></div><strong id="state"></strong></div>
+   <div class="settings"><label>Game name<input id="title" autocomplete="off" placeholder="Name your game" maxlength="100"></label>
+   <label>Hosting<select id="mode"><option value="manual">Manual host</option><option value="bot">Bot · Games Test only</option></select></label></div>
+   <p id="modeHint" class="explain"></p>
+   <div class="bar"><div class="actions"><button id="save">Save game</button><button id="saveAs" class="soft" hidden>Save a copy</button><button id="saveTemplate" class="soft">Save template</button><button id="assignGame" class="soft">Assign to game</button></div>
+   <div class="actions"><button id="previewGame" class="soft">Preview</button><button id="play" class="dark">Host game</button></div></div>
+  </section>
+  <section id="welcome" aria-labelledby="beginTitle">
+   <h2 id="beginTitle">Start with your own questions</h2>
+   <p>Pick questions and polls from your libraries, write a round or choose a template below.</p>
+   <div class="actions"><button id="firstLibrary">Add from library</button><button id="firstRound" class="soft">Write a round</button></div>
+   <h3>Start with a template</h3><div id="presetGrid" class="presetGrid"></div>
+   <div class="bar"><h3>My templates</h3><button class="quiet" id="allTemplates">Manage</button></div>
+   <div id="myPresets" class="presetGrid"></div>
+  </section>
+  <div id="gameBody" hidden>
+   <section id="lineup" aria-labelledby="lineupTitle">
+    <div class="bar"><h2 id="lineupTitle">Rounds</h2><button id="batch" class="quiet">Edit all</button></div>
+    <p id="summary"></p>
+    <div class="actions"><button id="pick">Add from library</button><button class="soft" id="add">+ Round</button></div>
+    <p class="explain">Drag to reorder or use the move buttons.</p>
+    <div id="lineItems" aria-label="Round order"></div>
+   </section>
+   <section id="roundEditor" aria-label="Round editor">
+    <div class="bar"><h2 id="roundNumber"></h2><div class="actions"><button id="up" class="soft" aria-label="Move round up">↑ Up</button><button id="down" class="soft" aria-label="Move round down">↓ Down</button><button id="remove" class="danger">Remove</button></div></div>
+    <div class="bar"><button class="quiet" id="swap">Replace from library</button><button class="quiet" id="copyRound">Duplicate round</button></div>
+    <div class="settings"><label>Round format<select id="format"><option value="open">Open question</option><option value="poll">Poll</option><option value="true-false">True or false</option></select></label>
+    <label>Seconds<input id="seconds" type="number" min="15" max="600" step="1" inputmode="numeric"></label></div>
+    <label class="block" id="questionLabel">Question<textarea rows="3" id="question" placeholder="What would you like to ask?"></textarea></label>
+    <div id="answerArea"></div>
+    <p id="issue" role="status"></p>
+    <div class="bar"><button class="soft" id="prev">Previous</button><button class="soft" id="next">Next</button></div>
+   </section>
+  </div>
+ </div>
+</main>
+<dialog id="sheet" aria-labelledby="sheetTitle">
+ <form id="sheetForm" autocomplete="off" novalidate>
+  <div class="bar"><h2 id="sheetTitle"></h2><button type="button" class="quiet" id="x" aria-label="Close">✕</button></div>
+  <div id="sheetBody"></div>
+  <p id="sheetError" role="alert" hidden></p>
+  <div class="actions" id="sheetFoot"><button class="soft" id="cancel" type="button">Cancel</button><button id="submit" type="submit">Continue</button></div>
+ </form>
+</dialog>
+<script type="module" src="bot-game-builder.js?v=1"></script>
+</body>
+</html>

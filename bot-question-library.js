@@ -473,7 +473,15 @@ function classify(rows){
  if(eligible.length<rows.length)note(quantity(rows.length-eligible.length,'scheduled question')+' will stay unchanged.','warning');
  rowSummary(eligible);$('submit').disabled=!eligible.length;
 }
-const actions={assign,copy,approve:r=>stageChange(r,'approved'),archive:r=>stageChange(r,'archived'),classify,host};
+async function buildGame(rows){
+ if(rows.some(x=>x.stage==='archived')){$('selected').textContent='Restore or deselect archived questions before creating a game.';return;}
+ const source=bank;
+ try{
+  const {startBuilder}=await import('./mixed-game-kit.mjs?v=1');
+  if(source===bank&&!$('workspace').hidden)startBuilder(rows.map(row=>({id:row.id,bank:source})));
+ }catch(e){status(e.message,'bad');$('access').scrollIntoView({block:'nearest'});}
+}
+const actions={buildGame,assign,copy,approve:r=>stageChange(r,'approved'),archive:r=>stageChange(r,'archived'),classify,host};
 for(const [id,fn] of Object.entries(actions))$(id).onclick=()=>{
  const rows=selected();if(!rows.length||busy||stale)return;
  if(rows.length>100){

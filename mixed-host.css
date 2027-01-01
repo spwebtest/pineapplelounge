@@ -1,0 +1,113 @@
+/* Opaque even around the edges so the builder's private answers stay hidden. */
+body:has(dialog.mh-host[open]){overflow:hidden}
+dialog.mh-host{
+ --mh-ink:#281c44;--mh-purple:#5c33a8;--mh-muted:#645777;
+ box-sizing:border-box;width:100%;height:100%;height:100dvh;
+ max-width:none;max-height:none;inset:0;overflow:auto;overscroll-behavior:contain;
+ margin:0;padding:0;border:0;border-radius:0;background:#f3f1fa;color:var(--mh-ink);
+ text-align:left;font:400 1rem/1.45 system-ui,sans-serif;overflow-wrap:anywhere;color-scheme:light
+}
+dialog.mh-host::backdrop{background:#291e48}
+.mh-host [hidden]{display:none!important}
+.mh-host *{box-sizing:border-box;min-width:0}
+.mh-host :is(button,summary,input,textarea):focus-visible{outline:3px solid #cd7307;outline-offset:3px}
+.mh-host button{
+ border:0;border-radius:11px;display:block;width:auto;font:670 .95rem/1.2 system-ui,sans-serif;
+ margin:0;padding:11px;min-height:46px;letter-spacing:normal;cursor:pointer;
+ background:#e7dff6;color:#4c297d;transition:box-shadow .15s
+}
+.mh-host button:disabled{opacity:.5;cursor:default}
+@media (hover:hover){.mh-host button:hover:enabled{box-shadow:inset 0 0 0 2px #9373cd}}
+.mh-host button.mh-primary{background:var(--mh-purple);color:#fff}
+.mh-host button.mh-revealbutton{background:#ffda81;color:#462703}
+.mh-host button.mh-exit{flex:0 0 auto;background:white;border:1px solid #ddd4eb;color:#4c297d}
+.mh-wrap{
+ width:min(92%,780px);margin-inline:auto;
+ padding:max(16px,env(safe-area-inset-top)) 0 max(28px,env(safe-area-inset-bottom))
+}
+.mh-top,.mh-meta{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.mh-mode,.mh-count,.mh-phase,.mh-reveal strong{
+ font-size:.75rem;font-weight:800;letter-spacing:.075em;text-transform:uppercase
+}
+.mh-mode{color:var(--mh-purple)}
+.mh-title{margin:1px 0 0;font-size:clamp(1.15rem,4vw,1.55rem);line-height:1.21;text-wrap:balance}
+.mh-wrap p{margin:0}
+.mh-wrap .mh-note{font-size:.92rem;color:var(--mh-muted);margin:9px 0 15px}
+.mh-board{
+ padding:clamp(16px,4vw,34px);border-radius:21px;background:
+ radial-gradient(ellipse at 105% -8%,#5b3f8a 0%,transparent 58%),#291e48;
+ color:#fff;box-shadow:0 10px 18px #39215c12
+}
+.mh-tags,.mh-time{display:grid;gap:5px;justify-items:start}
+.mh-time{justify-items:end;gap:2px;flex:0 0 auto;font-variant-numeric:tabular-nums}
+.mh-digits{font-size:clamp(1.7rem,7vw,2.5rem);font-weight:780;letter-spacing:-.04em;line-height:1.1}
+.mh-count,.mh-phase{color:#ffdf94}
+.mh-phase{font-size:.7rem}
+.mh-badge{display:inline-block;color:#f0e8ff;background:#ffffff1c;border-radius:9px;padding:4px 9px;font-weight:650;font-size:.85rem}
+.mh-progress{
+ appearance:none;-webkit-appearance:none;border:0;display:block;margin:16px 0 0;
+ width:100%;height:6px;background:#ffffff24;border-radius:9px;overflow:hidden;color:#ffda81
+}
+.mh-progress::-webkit-progress-bar{background:transparent}
+.mh-progress::-webkit-progress-value{background:#ffda81;border-radius:9px}
+.mh-progress::-moz-progress-bar{background:#ffda81;border-radius:9px}
+.mh-board[data-clock=expired] .mh-time{color:#ffc3cc}
+.mh-board[data-clock=expired] .mh-phase{color:#ffc3cc}
+.mh-board .mh-prompt{
+ margin:clamp(19px,4vw,32px) 0 5px;color:#fff;font-size:clamp(1.38rem,4.2vw,2.05rem);
+ line-height:1.29;font-weight:710;white-space:pre-wrap;text-wrap:pretty;letter-spacing:-.021em
+}
+.mh-board .mh-prompt[data-size=medium]{font-size:clamp(1.18rem,3.7vw,1.65rem)}
+.mh-board .mh-prompt[data-size=long]{font-size:clamp(1.04rem,3vw,1.28rem);line-height:1.45;font-weight:580}
+.mh-options{
+ display:grid;gap:8px;list-style:none;padding:0;margin:20px 0 0;grid-template-columns:minmax(0,1fr)
+}
+.mh-choice{
+ color:#fff;display:flex;align-items:center;gap:11px;background:#ffffff12;
+ border:1px solid #ffffff29;padding:11px 13px;border-radius:12px;font-weight:550;line-height:1.4
+}
+.mh-letter{
+ display:grid;place-items:center;flex:0 0 28px;height:28px;background:#ffffff21;color:#fff;
+ font-size:.87rem;font-weight:800;border-radius:9px
+}
+.mh-choice.mh-correct{background:#ffe4a2;color:#38224d;border-color:#ffe4a2}
+.mh-correct .mh-letter{color:#fff;background:#4d2a73}
+.mh-reveal:not(:empty){
+ margin-top:17px;display:grid;gap:3px;border-radius:12px;padding:13px 16px;
+ background:#fff3d3;color:#452a0a;white-space:pre-wrap;font-size:1.12rem;font-weight:670
+}
+.mh-reveal strong{color:#834807}
+.mh-nav,.mh-pair,.mh-controls,.mh-scoreactions,.mh-scoreform{
+ display:grid;gap:8px;margin-top:12px;grid-template-columns:repeat(2,minmax(0,1fr))
+}
+.mh-controls{grid-template-columns:1.15fr .9fr 1.35fr}
+.mh-controls:has(button:last-child:not([hidden])){grid-template-columns:repeat(2,minmax(0,1fr))}
+.mh-nav{grid-template-columns:1fr 1.4fr 1fr;margin-top:8px}
+.mh-wrap .mh-small,.mh-wrap .mh-feedback:not(:empty){font-size:.88rem;color:var(--mh-muted);margin:11px 0 0}
+.mh-wrap .mh-feedback:not(:empty){color:var(--mh-purple);font-weight:650}
+.mh-fallback textarea,.mh-scoreform input{
+ font:400 1rem/1.35 system-ui,sans-serif;width:100%;height:auto;border:1px solid #c6bada;
+ background:#fff;border-radius:10px;padding:10px;color:var(--mh-ink)
+}
+.mh-fallback textarea{min-height:104px;margin-top:9px}
+.mh-scores{margin:17px 0 0;border:1px solid #e4dcef;background:#fff;padding:0 14px;border-radius:15px}
+.mh-scores[open]{padding-bottom:15px}
+.mh-scores summary{padding:13px 0;cursor:pointer;color:var(--mh-ink);font-weight:700}
+.mh-scoreform{grid-template-columns:1fr auto;margin-top:0}
+.mh-leaderboard:not(:empty){display:flex;gap:7px;flex-wrap:wrap;margin-top:13px}
+.mh-host button.mh-player{display:flex;align-items:center;gap:9px;background:#f4f0fb;text-align:left}
+.mh-player strong{flex-shrink:0;background:var(--mh-purple);border-radius:7px;padding:3px 7px;color:#fff}
+.mh-wrap .mh-end{color:#ffdf94;margin:10px 0 0}
+@media(min-width:590px){
+ .mh-options{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .mh-controls:has(button:last-child:not([hidden])){grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+@media(max-width:430px){
+ .mh-host button{font-size:.855rem;padding:9px 6px}
+ .mh-controls,.mh-nav,.mh-pair{gap:6px}
+ .mh-choice{padding:8px 9px;gap:9px}
+ .mh-options[data-size=many]{gap:5px}
+ .mh-options[data-size=many] .mh-choice{padding-block:6px}
+ .mh-top{gap:6px}
+ .mh-title{max-height:3.63em;overflow:auto}
+}

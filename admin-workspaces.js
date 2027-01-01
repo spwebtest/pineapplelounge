@@ -166,7 +166,11 @@ const questions=document.createElement('a');
 questions.className='tile';
 questions.href='bot-question-library.html';
 questions.innerHTML='<span>❓</span><strong>Question Library</strong><small>Browse and import Daily Teaser and Scotty’s Quickie questions, or assign them to game engines.</small><b>OPEN →</b>';
-contentPane.prepend(questions,take(...themeHub));
+const mixedBuilder=document.createElement('a');
+mixedBuilder.className='tile';
+mixedBuilder.href='bot-game-builder.html';
+mixedBuilder.innerHTML='<span>🎛️</span><strong>Build a Game</strong><small>Mix questions and polls. Save templates, set timers and host your games.</small><b>OPEN →</b>';
+contentPane.prepend(questions,mixedBuilder,take(...themeHub));
 const gallery=enginePane.querySelector('#creativeEngineGallery');
 if(gallery){
   const form=document.createElement('form');
