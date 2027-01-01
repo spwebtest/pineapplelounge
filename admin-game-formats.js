@@ -312,7 +312,7 @@ window.PineGameFormats = (() => {
       }
       return count;
     }
-    return {sync,check,append,matches};
+    return {sync,check,append,matches,components,references:()=>extras};
   }
   function decorate(tile, heading) {
     if (!heading || !tile.dataset.run) return;

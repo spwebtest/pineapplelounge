@@ -222,6 +222,7 @@ window.PineGameComponents = (() => {
       status.textContent=failures ? failures+' media '+(failures===1?'folder':'folders')+' unavailable. Refresh to check again.'
         : games.length+' game versions · Checked '+new Date().toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});
       drawTable();
+      document.dispatchEvent(new Event('game-components-checked'));
       if (filter.value) render();
       else updateNote();
     }
@@ -268,7 +269,27 @@ window.PineGameComponents = (() => {
       if (!records) return false;
       return catalogue.forTitle(name,variant).some(game=>matches(records.get(game),filter.value));
     }
-    return {sync,reset,accepts};
+    // Completion can reuse this inventory without fetching the same media twice.
+    function summary(name,variant) {
+      const games=catalogue.forTitle(name,variant);
+      if (!games.length) return [];
+      return games.map(game=>{
+        if (!records) return {title:game.title};
+        const record=records.get(game);
+        const supported=keys.filter(k=>record[k].state!=='unsupported');
+        return {title:game.title, saved:supported.filter(k=>isSaved(record[k].state)).map(k=>types[k][0]),
+          unknown:supported.some(k=>record[k].state==='unknown')};
+      });
+    }
+    function review(title) {
+      view.value='';
+      search.value=title;
+      panelView.open=true;
+      showRows();
+      ensure();
+      panelView.scrollIntoView({block:'start'});
+    }
+    return {sync,reset,accepts,summary,review};
   }
   return {mount};
 })();

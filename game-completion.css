@@ -1,0 +1,126 @@
+/* Owner launch checklist. Maintain the same scale as the adjacent media dashboard. */
+#dashboard #gameCompletion {
+  margin:10px 0;padding:0;min-width:0;max-width:100%;background:var(--pine-panel);
+  border:1px solid var(--pine-divider);border-radius:12px;color:var(--pine-ink);
+  line-height:1.4;scroll-margin-top:60px
+}
+#dashboard #gameCompletion>summary {
+  display:flex;align-items:center;gap:10px;list-style:none;cursor:pointer;min-height:46px;
+  padding:10px 14px;color:var(--pine-link);font-size:.97rem;font-weight:700
+}
+#gameCompletion>summary::-webkit-details-marker {display:none}
+#dashboard #gameCompletion>summary small {margin-left:auto;font-size:.83rem;font-weight:550;color:var(--pine-muted)}
+#dashboard #gameCompletion>summary::before,#dashboard #gameCompletion .finish-toggle::after {
+  content:"";width:7px;height:7px;flex:none;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(-45deg)
+}
+#dashboard #gameCompletion[open]>summary::before,#dashboard #gameCompletion .finish-toggle[aria-expanded=true]::after {transform:rotate(45deg)}
+#gameCompletion .finish-body {padding:14px;border-top:1px solid var(--pine-divider);min-width:0}
+#dashboard #gameCompletion h3 {margin:0;font-size:1.08rem;color:var(--pine-ink)}
+#dashboard #gameCompletion p {font-size:.88rem;line-height:1.45;color:var(--pine-muted);margin:5px 0}
+#gameCompletion :is(.finish-actions,.finish-top,.finish-tools,.finish-controls,.finish-pages,.finish-query,.finish-component) {
+  display:flex;flex-wrap:wrap;gap:8px;align-items:center;min-width:0
+}
+#gameCompletion .finish-top {justify-content:space-between}
+#gameCompletion :is(summary,button,input,a,select):focus-visible {outline:3px solid var(--pine-primary);outline-offset:2px}
+:root[data-pine-management="admin"] #dashboard #gameCompletion button {
+  display:flex;align-items:center;justify-content:center;min-height:44px;width:auto;min-width:0;
+  border:1px solid var(--pine-line)!important;background:var(--pine-panel)!important;color:var(--pine-link)!important;
+  margin:0;padding:8px 11px;border-radius:10px;font-size:.9rem;font-weight:650;line-height:1.3;
+  text-transform:none;white-space:normal;letter-spacing:normal;cursor:pointer
+}
+:root[data-pine-management="admin"] #dashboard #gameCompletion button:disabled {cursor:default;opacity:.56}
+#gameCompletion .finish-totals {display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:10px 0}
+:root[data-pine-management="admin"] #dashboard #gameCompletion .finish-total {
+  justify-content:space-between;gap:6px;min-height:58px;text-align:left;font-size:.85rem;flex-wrap:wrap;
+  background:var(--pine-card)!important;border-color:var(--pine-divider)!important
+}
+#gameCompletion .finish-total b {font-size:1.35rem;font-variant-numeric:tabular-nums}
+:root[data-pine-management="admin"] #dashboard #gameCompletion button:is([aria-pressed=true],:hover:enabled) {
+  background:var(--pine-secondary)!important;color:var(--pine-secondary-ink)!important;border-color:var(--pine-primary)!important
+}
+:root[data-pine-management="admin"] #dashboard #gameCompletion button[aria-pressed=true] {box-shadow:inset 0 0 0 1px var(--pine-primary)}
+#gameCompletion .finish-query {margin:14px 0;align-items:flex-end}
+#dashboard #gameCompletion .finish-query label {display:grid;gap:4px;margin:0;min-width:0;flex:1 1 175px;font-size:.84rem;font-weight:650}
+#dashboard #gameCompletion .finish-query label:first-child {flex:1.5 1 200px}
+#dashboard #gameCompletion .finish-query label:nth-child(2) {flex:1 1 235px}
+:root[data-pine-management="admin"] #dashboard #gameCompletion :is(input[type=search],select) {
+  font-family:inherit;min-width:0;width:100%;max-width:none;height:44px;min-height:44px;
+  margin:0!important;padding:6px 9px;font-size:.94rem;font-weight:480;text-overflow:ellipsis
+}
+#dashboard #gameCompletion #completionSearch,
+#dashboard #gameCompletion #completionSearch::placeholder {letter-spacing:normal!important;text-align:left!important}
+#gameCompletion .finish-range {font-size:.88rem;font-weight:650;margin:9px 0;scroll-margin-top:76px}
+#completionRows {display:grid;gap:7px;grid-template-columns:minmax(0,1fr)}
+#dashboard #gameCompletion .finish-row {margin:0;padding:0;border:0;min-width:0}
+:root[data-pine-management="admin"] #dashboard #gameCompletion .finish-toggle {
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(150px,22%) minmax(160px,22%) 12px;gap:14px;
+  padding:12px 15px;width:100%;text-align:left;scroll-margin-top:70px
+}
+:root[data-pine-management="admin"] #dashboard #gameCompletion .finish-toggle[aria-expanded=true] {
+  background:var(--pine-card)!important;border-color:var(--pine-primary)!important;border-radius:10px 10px 0 0
+}
+#gameCompletion .finish-title {display:grid;min-width:0;gap:4px;overflow-wrap:anywhere}
+#dashboard #gameCompletion .finish-title strong {font-size:.98rem;color:var(--pine-ink)!important}
+#dashboard #gameCompletion :is(.finish-title,.finish-meter,.finish-check) small {font-size:.8rem;font-weight:500;color:var(--pine-muted)!important;line-height:1.35}
+#gameCompletion .finish-meter {display:grid;align-items:center;gap:4px 8px;grid-template-columns:auto minmax(0,1fr)}
+#gameCompletion .finish-meter b {font-size:.98rem;font-variant-numeric:tabular-nums}
+#gameCompletion progress {width:100%;height:10px;accent-color:var(--pine-primary)}
+#gameCompletion .finish-meter small {grid-column:1/-1}
+#dashboard #gameCompletion .finish-next {
+  justify-self:start;padding:5px 9px;border-radius:8px;color:#774600;background:#fff0ce;
+  font-size:.82rem;line-height:1.3;overflow-wrap:anywhere
+}
+#dashboard #gameCompletion [data-state=hold] .finish-next {color:#5e5472;background:#ece9f2}
+#dashboard #gameCompletion [data-state=approval] .finish-next {color:#174d9a;background:#e3eeff}
+#dashboard #gameCompletion [data-state=ready] .finish-next {color:#086448;background:#dbf6e9}
+#gameCompletion .finish-editor {padding:14px;border:1px solid var(--pine-line);border-top:none;border-radius:0 0 10px 10px}
+#gameCompletion .finish-tools {gap:6px 14px;margin:0 0 10px}
+#dashboard #gameCompletion .finish-tools a {display:inline-flex;align-items:center;min-height:34px;font-size:.9rem;font-weight:650;text-decoration:underline;text-underline-offset:3px;color:var(--pine-link)!important}
+#gameCompletion .finish-checks {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:6px}
+#gameCompletion .finish-check {display:flex;align-items:center;gap:9px;border-radius:9px;padding:9px;background:var(--pine-card)}
+#gameCompletion .finish-check-label {display:grid;gap:3px;flex:auto;min-width:0;font-size:.87rem;overflow-wrap:anywhere}
+#gameCompletion .finish-mark {display:grid;place-items:center;border-radius:50%;height:23px;width:23px;flex:none;color:#815000;background:#ffebc4;font-weight:750}
+#gameCompletion [data-state=done] .finish-mark {background:#d8f3e6;color:#086448}
+#gameCompletion [data-state=skip] .finish-mark {background:#e8e6ee;color:#534f68}
+:root[data-pine-management="admin"] #dashboard #gameCompletion .finish-check select {width:44%;font-size:.88rem}
+#gameCompletion .finish-components {margin:10px 0 0;font-size:.86rem}
+#gameCompletion .finish-component {margin-top:6px;color:var(--pine-muted)}
+#dashboard #gameCompletion .finish-approval {display:flex;align-items:center;gap:8px;margin:8px 0 0;min-height:44px;font-weight:700;font-size:.95rem}
+#dashboard #gameCompletion .finish-approve {width:21px;height:21px;margin:0;min-height:0;accent-color:var(--pine-primary)}
+#gameCompletion .finish-approval:has(input:disabled) {color:var(--pine-muted)}
+#gameCompletion .finish-controls {margin-top:10px}
+:root[data-pine-management="admin"] #dashboard #gameCompletion button.finish-save {background:var(--pine-primary)!important;color:white!important}
+#dashboard #gameCompletion .finish-message:not(:empty) {color:#902043;background:#ffebef;padding:6px;border-radius:5px}
+#gameCompletion .finish-pages {justify-content:center;margin:12px 0 0;font-size:.9rem}
+#dashboard #gameCompletion .finish-warning {padding:9px 12px;background:#fff0ce;color:#774600;border-radius:8px;margin:6px 0 12px}
+@media(max-width:920px) {
+  #gameCompletion .finish-totals {grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:760px) {
+  #dashboard #gameCompletion {scroll-margin-top:10px}
+  #dashboard #gameCompletion>summary small {display:none}
+  #gameCompletion :is(.finish-body,.finish-editor) {padding:9px}
+  #gameCompletion .finish-totals {grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+  #gameCompletion .finish-total {grid-column:span 2}
+  #gameCompletion .finish-total:nth-child(3),#gameCompletion .finish-total:nth-child(4) {grid-column:span 3;order:2}
+  #dashboard #gameCompletion .finish-query label,#dashboard #gameCompletion .finish-query label:nth-child(n) {flex-basis:100%}
+  #gameCompletion :is(.finish-actions,.finish-controls,.finish-query) button {flex:1 1 115px}
+  #gameCompletion .finish-actions {width:100%}
+  :root[data-pine-management="admin"] #dashboard #gameCompletion .finish-toggle {
+    grid-template-columns:minmax(0,1fr) auto 10px;gap:8px;padding:10px;scroll-margin-top:14px
+  }
+  #gameCompletion .finish-title {grid-column:1/3}
+  #gameCompletion .finish-toggle::after {grid-column:3;grid-row:1}
+  #gameCompletion .finish-meter {grid-column:1/3;grid-row:2;grid-template-columns:auto minmax(0,1fr) auto}
+  #gameCompletion .finish-meter small {grid-column:auto}
+  #gameCompletion .finish-next {grid-column:1/-1}
+  :root[data-pine-management="admin"] #dashboard #gameCompletion :is(select,input[type=search]) {font-size:1rem}
+  #gameCompletion .finish-tools {gap:3px 12px}
+  #gameCompletion .finish-range {scroll-margin-top:10px}
+}
+@media(max-width:480px) {
+  #gameCompletion .finish-check {flex-wrap:wrap;gap:6px}
+  #gameCompletion .finish-check-label {flex:1;min-width:0}
+  :root[data-pine-management="admin"] #dashboard #gameCompletion .finish-check select {width:100%;font-size:1rem}
+  :root[data-pine-management="admin"] #dashboard #gameCompletion .finish-total {flex-direction:column;align-items:start;justify-content:space-between;gap:2px;padding:7px;font-size:.8rem;overflow-wrap:anywhere}
+}
