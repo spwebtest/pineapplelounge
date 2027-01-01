@@ -18,7 +18,7 @@ export const defaultFaq = [
   },
   {
     id: 'games', label: 'Joining a game',
-    answer: 'Look out for the host’s post in Telegram. Some games run all day and others are live. Each post tells you how to join and where to send your answer.',
+    answer: 'Follow the game post. For Guess the Movie (Lock In), tap the clue link and send one film title privately to the bot. Wait or use /pass for another clue. Group guesses don’t count.',
     url: site + '/games.html'
   },
   {

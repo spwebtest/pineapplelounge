@@ -409,6 +409,16 @@ window.PineGameCompletion = (() => {
         [catalogue,packs]=results.map(r=>r.status==='fulfilled'&&Array.isArray(r.value)?r.value:null);
         artCache.clear();
         await populate(true);
+        // A guide link may open a known catalogue entry for review. Only
+        // apply it on first load so Refresh keeps the owner's current filters.
+        if(!loaded){
+          const key=new URLSearchParams(location.search).get('reviewGame');
+          const game=key && games.find(g=>g.key===key);
+          if(game){
+            active=game.key;
+            search.value=game.name;
+          }
+        }
         loaded=true;
         content.hidden=false;
         loading=false;
@@ -468,6 +478,7 @@ window.PineGameCompletion = (() => {
       if(panel.open)url.searchParams.set('completion','1');
       else{
         url.searchParams.delete('completion');
+        url.searchParams.delete('reviewGame');
         if(url.hash==='#gameCompletion')url.hash='';
       }
       history.replaceState(history.state,'',url);

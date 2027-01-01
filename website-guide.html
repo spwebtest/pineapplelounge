@@ -189,8 +189,15 @@ footer{margin:18px 4px;color:var(--pine-muted);font-size:13px}
 <p>To run a game, choose the format, prepare the content, assign artwork and media, then preview it before hosting or scheduling it. Check results afterwards.</p>
 <p>Owners, administrators and guest hosts may have different access. If a tool says Owner access, ask the owner to carry out that task. Do not share administrator credentials.</p>
 </div></details>
-<details><summary>What does Test, Main, Ready, Draft and Approved mean?</summary><div class="answer">
-<ul><li><strong>Test:</strong> the bot sends to the designated test group/topic, not the main community.</li><li><strong>Main:</strong> a feature has a separately configured and enabled main-group destination. Check the real destination, not just whether the website is live.</li><li><strong>Ready:</strong> the item is ready to select. <strong>Bot Ready</strong> identifies supported automatic game formats; it does not switch on their schedule.</li><li><strong>Draft:</strong> prepared material awaiting review. It is not a confirmed posting.</li><li><strong>Approved / scheduled:</strong> the reviewed content can go out at its scheduled time if its automation and destination are enabled.</li><li><strong>Posted:</strong> look for a successful delivery in the relevant history; check Telegram if unsure.</li></ul>
+<details><summary>What do Test, Main, Ready, Draft, Approved and Scheduled mean?</summary><div class="answer">
+<ul>
+<li><strong>Test</strong> sends to the designated test group or topic. <strong>Main</strong> means the feature has a separate destination in the main group. Check the destination for each feature.</li>
+<li><strong>Ready</strong> means you can select the item. <strong>Bot Ready</strong> means the bot supports the game format.</li>
+<li><strong>Draft</strong> means the content is waiting for review.</li>
+<li><strong>Approved for launch</strong> records the owner’s decision in Game completion. It leaves the schedule and posting settings unchanged.</li>
+<li><strong>Scheduled</strong> means a booking exists. Check the start time, destination and whether the game clock is running.</li>
+<li><strong>Posted</strong> means the bot recorded a delivery. Check the relevant Telegram topic if you’re unsure.</li>
+</ul>
 <a href="bot-management.html">Check Bot Status &amp; Controls ›</a>
 </div></details>
 <details><summary>How do we release features gradually?</summary><div class="answer">
@@ -212,12 +219,24 @@ footer{margin:18px 4px;color:var(--pine-muted);font-size:13px}
 <p>Choose the game’s host or preparation link. In development and testing games can still need work, so preview before using them with members.</p>
 <a href="admin.html?workspace=Games">Games catalogue ›</a><a href="game-rules.html">Game rules &amp; guides ›</a>
 </div></details>
-<details><summary>Which games are ready for launch?</summary><div class="answer">
+<details id="game-completion"><summary>Which games are ready for launch?</summary><div class="answer">
 <p>In Games, open <strong>Game completion</strong>. It covers current catalogue games and separate play formats. It leaves out builders, themes, duplicates, archived entries and unapproved suggestions. Each Showdown Saturday format has its own review.</p>
 <p>Choose <strong>Closest to launch</strong> or filter for a specific check. Open a row to see the engine assignment, artwork, rules, content, controls, round media, bot status and testing. <strong>Check artwork</strong> looks for saved posters across the list. Opening a row checks that game alone.</p>
 <p>Automatic checks use saved rules and compatible Ready packs. Select <strong>Confirmed</strong> after checking material yourself, or <strong>Needs work</strong> to flag an issue. Optional items do not affect the percentage. For Guess the Songs, confirm the actual round video. An intro is optional.</p>
 <p>Each required check has equal weight, including final approval. <strong>Awaiting approval</strong> means every other requirement has passed. Select <strong>Approve for launch</strong> and <strong>Save review</strong> to record your decision. Saving a review never publishes, schedules or posts a game, or changes Bot Ready. The existing five-point checklist shares the manual checks.</p>
 <a href="admin.html?workspace=Games&amp;completion=1#gameCompletion">Game completion ›</a>
+</div></details>
+<details id="guess-the-movie"><summary>What’s left before Guess the Movie can launch?</summary><div class="answer">
+<p>Open <strong>Guess the Movie — Lock In or Pass</strong> in Game completion. Give the poster a moment to load. <strong>6 of 7 (86%) · Awaiting approval</strong> means the only checklist item left is the owner’s decision. The engine, poster, rules, content, bot support and test round count towards the score. An intro video is optional.</p>
+<p>Check the poster, six clues, film title and accepted spellings for the round you want. In the test topic, check that private guesses count and the final reveal names the right winners. The dashboard uses the Bot Ready label for the test check. You can verify the actual result in Telegram.</p>
+<p>When satisfied, the owner can select <strong>Approve for launch</strong> and <strong>Save review</strong>. Check <strong>Scheduled games</strong> in the Release Centre separately. If it says <strong>Test only</strong>, automatic games still go to Pineapple Games Test. Main-group delivery needs its own setup before the bot can run the game there.</p>
+<p><strong>Guess the Movie by Squares</strong> is a separate game where a host reveals parts of a picture. It has its own checklist.</p>
+<a href="admin.html?workspace=Games&amp;completion=1&amp;reviewGame=guessthemovielockinorpass#gameCompletion">Open the Movie checklist ›</a><a href="bot-lock-in.html#queue">Check existing bookings ›</a><a href="bot-release.html#release">Check the destination ›</a>
+</div></details>
+<details id="movie-answers"><summary>How do members answer Guess the Movie and who wins?</summary><div class="answer">
+<p>In <strong>Lock In or Pass</strong>, six clues get easier as the game goes on. Tap the link on a clue and send the film title privately to the bot. You can wait or send <strong>/pass</strong> for another clue. You get <strong>one final guess for the whole game</strong>. Group guesses don’t count and can spoil the game for others.</p>
+<p>Everyone who guessed correctly on the earliest winning clue shares the win. For example, if two people get it right on clue 3 and nobody did on clues 1 or 2, both win. In a manually hosted game, follow the host’s instructions for sending a private answer.</p>
+<a href="game-rules.html#lock-in-movie">Member rules for Guess the Movie ›</a>
 </div></details>
 <details><summary>Which games have intro videos, effects or music?</summary><div class="answer">
 <p>In Games, use <strong>Components</strong> to find cards with a saved intro, sound effects, background music, winner celebration or outro. You can also find missing uploads. A card can cover several versions.</p>
@@ -239,8 +258,9 @@ footer{margin:18px 4px;color:var(--pine-muted);font-size:13px}
 <p>Check the game's scheduled destination and the game clock. Bot Ready does not mean a recurring game is enabled.</p>
 <a href="wheres-scotty.html">Where’s Scotty? ›</a><a href="wheres-scotty-hot-cold.html">Hot &amp; Cold ›</a><a href="bot-game-week.html">Automated weekly planner ›</a>
 </div></details>
-<details><summary>How do I prepare Lock In or Pass?</summary><div class="answer">
-<p>Choose a game from the bank or start a new one. Load or enter the six clues in order, the private answer and accepted variants where supported. Check difficulty and preview before selecting Review for bot. If approved, Schedule test game creates a test booking, rather than a main-group game.</p>
+<details id="lock-in"><summary>How do I prepare Lock In or Pass?</summary><div class="answer">
+<p>Check <strong>View schedule</strong> first to avoid booking the same game twice. Choose the game and pick an unused round from the bank or write your own. Load the six clues from hardest to easiest, check the private answer and add any accepted spellings, one per line.</p>
+<p>Set the UK start time and clue interval, then choose <strong>Review for bot</strong> to preview the timings. <strong>Schedule test game</strong> creates a real booking in Pineapple Games Test.</p>
 <p>For a custom format or when you want to run it yourself, use Host this round manually. The host dashboard shows active, upcoming and recent automated games.</p>
 <a href="bot-lock-in.html">Lock In game bank ›</a><a href="bot-host-console.html">Live Host Dashboard ›</a>
 </div></details>
